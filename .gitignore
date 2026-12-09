@@ -9,3 +9,4 @@ __pycache__/
 # says never to upload or publish them, and this repo is public)
 .claude/skills/cartoon-3d-short/references/frames/
 .claude/skills/cartoon-3d-short/references/sheets/
+assets-private/
