@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/@fontsource/poppins/files/poppins-latin-900-italic.woff2);font-weight:900;font-style:italic}
+@font-face{font-family:P;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;font-family:P;font-weight:900;font-style:italic;line-height:.98;letter-spacing:-1px;text-align:center;
+  paint-order:stroke fill;-webkit-text-stroke:22px #0b0b10;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.top{top:90px;font-size:118px}.bot{top:1330px;font-size:124px}
+.y{color:#FFE23B}.w{color:#fff}.k{color:var(--k)}
+.pill{position:absolute;left:50%;transform:translateX(-50%) rotate(-2deg);top:1700px;font-family:P;font-weight:800;font-size:44px;letter-spacing:2px;
+  padding:14px 34px;border-radius:999px;color:#fff;background:var(--pill);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.tag{position:absolute;left:40px;top:40px;font:700 30px P;color:#fff;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:12px}
+.sticker .t{-webkit-text-stroke:0;filter:none}
+.sticker .t span{background:#fff;color:#111;padding:0 24px;border-radius:22px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.sticker .t span.k{background:var(--k);color:#111}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<div id="ui"></div>
+<script type="module">
+import * as THREE from "three";
+const opt = new URLSearchParams(location.search).get("o") || "A";
+const O = {
+  A: { name: "A · STUDIO GREEN", bg: "#0f4d3a", wall: "#14684d", floor: "#0c3d2e", light: "#fff4e0", rim: "#7dffcf", key: "#7CFF6B", pill: "#22c55e", cam: [0, 4.4, 15.5], look: [0, 3.2, 0], props: "studio" },
+  B: { name: "B · SUNSET POP", bg: "#ff8a4c", wall: "#ff5f6d", floor: "#ffb36b", light: "#ffd9a8", rim: "#ff3d7f", key: "#FF4FA3", pill: "#ff3d7f", cam: [3.5, 3.6, 15], look: [0, 3.6, 0], props: "sunset" },
+  C: { name: "C · NEON NIGHT", bg: "#0a1a6b", wall: "#1236c9", floor: "#08103f", light: "#cfe0ff", rim: "#2ef2ff", key: "#2EF2FF", pill: "#6d28d9", cam: [-3, 4.2, 15], look: [0, 3.4, 0], props: "neon" },
+  D: { name: "D · PASTEL FUTURE", bg: "#cdb8ff", wall: "#f6b6d8", floor: "#efe9ff", light: "#ffffff", rim: "#9b8cff", key: "#FFD43B", pill: "#7c5cff", cam: [0, 4.6, 16], look: [0, 3.8, 0], props: "future", sticker: true },
+}[opt];
+
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(O.bg); s.fog = new THREE.Fog(O.bg, 16, 40);
+const cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 100); cam.position.set(...O.cam); cam.lookAt(...O.look);
+
+s.add(new THREE.HemisphereLight(O.light, O.floor, 0.9));
+const key = new THREE.DirectionalLight(O.light, 2.2); key.position.set(4, 9, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; Object.assign(key.shadow.camera, { left: -8, right: 8, top: 10, bottom: -4 }); s.add(key);
+const fill = new THREE.DirectionalLight("#ffffff", 1.1); fill.position.set(0, 4, 10); s.add(fill);
+const rim = new THREE.DirectionalLight(O.rim, 2.4); rim.position.set(-5, 5, -6); s.add(rim);
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.75, ...o });
+const add = (g, m, p = [0, 0, 0], rot = [0, 0, 0], sc = [1, 1, 1], par = s) => { const x = new THREE.Mesh(g, m); x.position.set(...p); x.rotation.set(...rot); x.scale.set(...sc); x.castShadow = x.receiveShadow = true; par.add(x); return x; };
+
+// ground + back wall
+add(new THREE.PlaneGeometry(80, 80), M(O.floor), [0, 0, 0], [-Math.PI / 2, 0, 0]);
+const wall = add(new THREE.PlaneGeometry(40, 20), M(O.wall), [0, 10, -6]);
+
+// ---------- our host: original low-poly character ----------
+const host = new THREE.Group(); s.add(host);
+const skin = M("#9a6038"), hoodie = M("#14b8a6"), jeans = M("#2f4fbf"), shoe = M("#f5f5f5"), beanie = M("#ff8a1f"), dark = M("#15151a");
+add(new THREE.IcosahedronGeometry(1.05, 1), skin, [0, 4.25, 0], [0, 0, 0], [1, 1.04, 0.98], host);           // head
+add(new THREE.SphereGeometry(1.08, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.1), beanie, [0, 4.42, -0.02], [-0.12, 0, 0], [1, 0.95, 1], host); // beanie
+add(new THREE.TorusGeometry(1.0, 0.14, 6, 18), beanie, [0, 4.45, 0], [Math.PI / 2 - 0.12, 0, 0], [1.02, 1, 1], host); // beanie rim
+for (const x of [-0.38, 0.38]) {                                                                                // round glasses + eyes
+  add(new THREE.TorusGeometry(0.27, 0.05, 6, 16), dark, [x, 4.25, 0.98], [0, x * 0.25, 0], [1, 1, 1], host);
+  add(new THREE.SphereGeometry(0.09, 8, 6), dark, [x, 4.25, 0.96], [0, 0, 0], [1, 1, 1], host);
+  add(new THREE.SphereGeometry(0.035, 6, 4), M("#ffffff", { emissive: "#ffffff" }), [x + 0.04, 4.29, 1.03], [0, 0, 0], [1, 1, 1], host);
+}
+add(new THREE.BoxGeometry(0.24, 0.05, 0.05), dark, [0, 4.25, 1.0], [0, 0, 0], [1, 1, 1], host);                // bridge
+add(new THREE.TorusGeometry(0.2, 0.04, 6, 12, Math.PI), dark, [0, 3.86, 0.94], [0, 0, Math.PI], [1, 0.8, 1], host); // smile
+add(new THREE.CylinderGeometry(0.85, 1.0, 1.9, 8), hoodie, [0, 2.35, 0], [0, 0, 0], [1, 1, 0.8], host);        // body
+add(new THREE.TorusGeometry(0.55, 0.16, 6, 12), hoodie, [0, 3.25, 0], [Math.PI / 2, 0, 0], [1, 1, 1], host);    // hood collar
+for (const sd of [-1, 1]) {
+  const arm = new THREE.Group(); arm.position.set(sd * 1.0, 3.0, 0); host.add(arm);
+  arm.rotation.z = sd * 0.18; arm.rotation.x = opt === "B" && sd > 0 ? 0 : 0;
+  add(new THREE.CylinderGeometry(0.24, 0.22, 1.5, 7), hoodie, [0, -0.75, 0], [0, 0, 0], [1, 1, 1], arm);
+  add(new THREE.IcosahedronGeometry(0.24, 0), skin, [0, -1.58, 0], [0, 0, 0], [1, 1, 1], arm);
+  add(new THREE.CylinderGeometry(0.34, 0.3, 1.5, 7), jeans, [sd * 0.4, 0.75, 0], [0, 0, 0], [1, 1, 1], host);
+  add(new THREE.BoxGeometry(0.55, 0.3, 0.85), shoe, [sd * 0.4, 0.15, 0.15], [0, 0, 0], [1, 1, 1], host);
+}
+if (opt === "A") { // mic stand
+  add(new THREE.CylinderGeometry(0.04, 0.04, 3.4, 6), dark, [0, 1.7, 1.25]);
+  add(new THREE.CapsuleGeometry(0.17, 0.25, 4, 8), M("#c9ccd6", { metalness: 0.6, roughness: 0.35 }), [0, 3.5, 1.2], [0.5, 0, 0]);
+}
+
+// ---------- scene props ----------
+const rnd = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+if (O.props === "studio") { // acoustic foam grid + glowing ring
+  for (let i = -6; i <= 6; i++) for (let j = 0; j < 8; j++) add(new THREE.BoxGeometry(1.25, 1.25, 0.35), M(j % 2 ^ i % 2 ? "#17795a" : "#126247"), [i * 1.35, 0.8 + j * 1.35, -5.8]);
+  const ring = add(new THREE.TorusGeometry(3.1, 0.22, 10, 48), M("#b9ffe2", { emissive: "#7dffcf", emissiveIntensity: 0.8 }), [0, 5.0, -5.2]);
+}
+if (O.props === "sunset") { // big sun, skyline, bunting
+  wall.visible = false;
+  add(new THREE.CircleGeometry(3.4, 40), new THREE.MeshBasicMaterial({ color: "#fff1b8" }), [0, 7.2, -14]);
+  for (let i = -8; i <= 8; i++) { const h = 3 + rnd() * 7; add(new THREE.BoxGeometry(1.6, h, 1.6), M(["#c23a6b", "#a8325e", "#e0507a"][i & 1 ? 0 : 1 + (i % 3 === 0)]), [i * 2.1, h / 2, -11 - rnd() * 3]); }
+  for (let i = 0; i < 14; i++) add(new THREE.ConeGeometry(0.28, 0.5, 3), M(["#ffe23b", "#2ef2ff", "#7c5cff", "#ffffff"][i % 4]), [-6 + i * 0.95, 8.2 - Math.sin(i / 13 * Math.PI) * 0.8, -3], [Math.PI, 0, 0]);
+  for (let i = 0; i < 70; i++) { const c = ["#ffe23b", "#2ef2ff", "#ff4fa3", "#7c5cff", "#ffffff"][i % 5]; add(new THREE.CapsuleGeometry(0.28, 0.6, 3, 6), M(c), [-7 + rnd() * 14, 0.6, -2 - rnd() * 5]); add(new THREE.IcosahedronGeometry(0.3, 0), M("#e8b48a"), [-7 + rnd() * 14, 1.5, -2 - rnd() * 5]); }
+}
+if (O.props === "neon") { // brick wall, neon tubes, haze
+  for (let j = 0; j < 14; j++) for (let i = -8; i <= 8; i++) add(new THREE.BoxGeometry(1.15, 0.5, 0.3), M(j % 3 ? "#1540e0" : "#1236c9"), [i * 1.2 + (j % 2) * 0.6, 0.3 + j * 0.55, -5.8]);
+  for (const [x, y, c] of [[-3.2, 7.6, "#2ef2ff"], [3.2, 6.6, "#ff4fa3"], [0, 9.2, "#ffe23b"]]) { add(new THREE.CapsuleGeometry(0.1, 3.2, 4, 8), new THREE.MeshBasicMaterial({ color: c }), [x, y, -5.5], [0, 0, Math.PI / 2]); const pl = new THREE.PointLight(c, 18, 9); pl.position.set(x, y, -4.5); s.add(pl); }
+  add(new THREE.CylinderGeometry(1.3, 1.3, 0.9, 16), M("#0d1650"), [-2.8, 0.45, 1.6]);
+}
+if (O.props === "future") { // pastel towers, flying car, teleport ring
+  wall.visible = false;
+  for (let i = -7; i <= 7; i++) { const h = 6 + rnd() * 10; const t = add(new THREE.CylinderGeometry(0.9, 1.1, h, 6), M(["#f6b6d8", "#cdb8ff", "#bfe7ff", "#ffffff"][(i + 8) % 4]), [i * 2.4, h / 2, -12 - rnd() * 4]); }
+  const car = new THREE.Group(); car.position.set(3.2, 8.3, -4); car.rotation.set(0.1, -0.6, 0.12); s.add(car);
+  add(new THREE.CapsuleGeometry(0.5, 1.2, 4, 8), M("#ff6fa8", { roughness: 0.4 }), [0, 0, 0], [0, 0, Math.PI / 2], [1, 1, 1], car);
+  add(new THREE.SphereGeometry(0.45, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M("#bfe7ff", { transparent: true, opacity: 0.8 }), [0, 0.3, 0], [0, 0, 0], [1, 1, 1], car);
+  add(new THREE.TorusGeometry(1.9, 0.12, 8, 40), M("#ffffff", { emissive: "#9b8cff", emissiveIntensity: 0.9 }), [0, 0.06, 0], [-Math.PI / 2, 0, 0]);
+}
+r.render(s, cam);
+
+// ---------- captions (two-tier hook: yellow lead-in, white subject, key word in scene colour) ----------
+document.documentElement.style.setProperty("--k", O.key); document.documentElement.style.setProperty("--pill", O.pill);
+const ui = document.getElementById("ui"); if (O.sticker) ui.className = "sticker";
+const sp = (c, t) => O.sticker ? `<span class="${c === "k" ? "k" : ""}">${t}</span>` : `<span class="${c}">${t}</span>`;
+ui.innerHTML = `
+  <div class="t top">${sp("y", "What if")}<br>${sp("w", "the internet")}</div>
+  <div class="t bot">${sp("w", "went off for")}<br>${sp("k", "a whole week?")}</div>
+  <div class="pill">DAY 1</div>
+  <div class="tag">${O.name}</div>`;
+document.fonts.ready.then(() => { document.body.dataset.ready = "1"; });
+</script>
+</body></html>
