@@ -11,7 +11,9 @@ export type V3 = [number, number, number];
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const ease = (t: number) => t * t * (3 - 2 * t);
 export const ramp = (f: number, a: number, b: number) => ease(interpolate(f, [a, b], [0, 1], clamp));
-export const voiceAt = (f: number) => VOICE_ENV[Math.max(0, Math.min(VOICE_ENV.length - 1, Math.round(f)))] ?? 0;
+let ENV: number[] = VOICE_ENV;
+export const setVoiceEnv = (e: number[]) => { ENV = e; };
+export const voiceAt = (f: number) => ENV[Math.max(0, Math.min(ENV.length - 1, Math.round(f)))] ?? 0;
 
 const matCache = new Map<string, THREE.MeshStandardMaterial>();
 export const mat = (c: string, rough = 0.75, flat = true) => {
@@ -31,7 +33,8 @@ export type Pose = {
   /** shoulder pitch (- = forward/up), abduction (+ = out to the side), elbow bend (- = forearm forward/up) */
   armL: [number, number, number]; armR: [number, number, number];
   head: V3; talk: number; blink: number; mood?: "talk" | "smile" | "shock" | "flat";
-  phoneR?: "hand" | "ear" | "mic" | "cash" | null; lean?: number; bounce?: number; hipsHands?: boolean;
+  phoneR?: "hand" | "ear" | "mic" | "cash" | null; lean?: number;
+  legL?: [number, number, number]; legR?: [number, number, number]; twist?: number; sway?: number; look?: [number, number]; brow?: number; bounce?: number; hipsHands?: boolean;
 };
 
 export const Ball: React.FC<{ r: number; c: string; p?: V3; s?: V3; d?: number }> = ({ r, c, p, s, d = 1 }) => (
@@ -67,12 +70,18 @@ export const Person: React.FC<{ look: Look; pose: Pose; pos?: V3; rot?: number }
   const hc = look.hairColor ?? "#17130f";
   return (
     <group position={[pos[0], pos[1] + (pose.bounce ?? 0), pos[2]]} rotation={[0, rot, 0]} scale={look.scale ?? 1}>
-      {/* legs and shoes */}
-      {[-0.17, 0.17].map((x) => <group key={x}>
-        <mesh material={mat(look.pants)} position={[x, 0.55, 0]} castShadow><cylinderGeometry args={[0.15, 0.14, 1.05, 9]} /></mesh>
-        {look.slippers ? <mesh material={mat(look.skin)} position={[x, 0.07, 0.06]} castShadow><boxGeometry args={[0.22, 0.12, 0.36]} /></mesh> : <mesh material={mat(look.shoes ?? "#f4f4f2", 0.5)} position={[x, 0.08, 0.06]} castShadow><boxGeometry args={[0.26, 0.17, 0.42]} /></mesh>}
-        <mesh material={mat("#d8d8d4", 0.5)} position={[x, 0.01, 0.06]}><boxGeometry args={[0.28, 0.04, 0.44]} /></mesh></group>)}
-      <group rotation={[pose.lean ?? 0, 0, 0]} position={[0, 0, 0]}>
+      {/* legs: hip pitch (- = forward), knee bend (+ = back), out to the side */}
+      {[1, -1].map((sd) => { const x = sd * 0.17; const lg = (sd === 1 ? pose.legL : pose.legR) ?? [0, 0, 0];
+        return <group key={sd} position={[x, 1.08, 0]} rotation={[lg[0], 0, sd * (lg[2] ?? 0)]}>
+          <mesh material={mat(look.pants)} position={[0, -0.26, 0]} castShadow><cylinderGeometry args={[0.155, 0.14, 0.54, 10]} /></mesh>
+          <group position={[0, -0.52, 0]} rotation={[lg[1], 0, 0]}>
+            <mesh material={mat(look.pants)}><sphereGeometry args={[0.14, 10, 8]} /></mesh>
+            <mesh material={mat(look.pants)} position={[0, -0.24, 0]} castShadow><cylinderGeometry args={[0.14, 0.135, 0.5, 10]} /></mesh>
+            <group rotation={[-(lg[0] + lg[1]) * 0.6, 0, 0]} position={[0, -0.48, 0]}>
+              {look.slippers ? <mesh material={mat(look.skin)} position={[0, -0.01, 0.06]} castShadow><boxGeometry args={[0.22, 0.12, 0.36]} /></mesh> : <mesh material={mat(look.shoes ?? "#f4f4f2", 0.5)} position={[0, 0, 0.06]} castShadow><boxGeometry args={[0.26, 0.17, 0.42]} /></mesh>}
+              <mesh material={mat(look.slippers ? "#2f6fd0" : "#d8d8d4", 0.5)} position={[0, -0.07, 0.06]}><boxGeometry args={[0.28, 0.04, 0.44]} /></mesh></group>
+          </group></group>; })}
+      <group rotation={[pose.lean ?? 0, pose.twist ?? 0, pose.sway ?? 0]} position={[0, 0, 0]}>
         {/* torso */}
         <mesh material={mat(look.top === "jacket" ? (look.under ?? "#f2efe6") : look.topColor)} position={[0, 1.5, 0]} castShadow><cylinderGeometry args={[0.38, 0.33, 0.85, 10]} /></mesh>
         <mesh material={mat(look.pants)} position={[0, 1.08, 0]}><cylinderGeometry args={[0.34, 0.33, 0.12, 10]} /></mesh>
@@ -97,7 +106,7 @@ export const Person: React.FC<{ look: Look; pose: Pose; pos?: V3; rot?: number }
         {/* neck + head */}
         <mesh material={mat(look.skin)} position={[0, 2.0, 0]}><cylinderGeometry args={[0.11, 0.13, 0.16, 8]} /></mesh>
         <group position={[0, 2.42, 0.02]} rotation={pose.head}>
-          <mesh material={mat(look.skin, 0.65)} castShadow scale={[look.wide ?? 1, 1.02, 0.96]}><sphereGeometry args={[0.42, 12, 10]} /></mesh>
+          <mesh material={mat(look.skin, 0.65)} castShadow scale={[look.wide ?? 1, 1.02, 0.96]}><sphereGeometry args={[0.42, 16, 12]} /></mesh>
           {/* ears + earrings */}
           {[-1, 1].map((s) => <group key={s}><mesh material={mat(look.skin)} position={[s * 0.41, 0, 0]} scale={[0.5, 1, 0.8]}><sphereGeometry args={[0.09, 8, 6]} /></mesh>
             {look.hoops ? <mesh position={[s * 0.44, -0.12, 0.02]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.055, 0.012, 6, 16]} /><meshStandardMaterial color="#d9d9e0" metalness={0.8} roughness={0.2} /></mesh>
@@ -105,9 +114,9 @@ export const Person: React.FC<{ look: Look; pose: Pose; pos?: V3; rot?: number }
           {/* face */}
           <Ball r={0.085} c={new THREE.Color(look.skin).multiplyScalar(0.9).getStyle()} p={[0, -0.04, 0.42]} s={[1.05, 0.95, 0.9]} />
           {!look.glasses || look.glasses === "clear" ? [-0.14, 0.14].map((x) => <group key={x} position={[x, 0.07, 0.37]}>
-            <mesh scale={[1, Math.max(0.1, 1 - pose.blink), 0.6]}><sphereGeometry args={[0.042, 10, 8]} /><meshStandardMaterial color="#0d0d10" roughness={0.2} /></mesh>
+            <mesh position={[(pose.look?.[0] ?? 0) * 0.03, (pose.look?.[1] ?? 0) * 0.025, 0]} scale={[1, Math.max(0.1, 1 - pose.blink), 0.6]}><sphereGeometry args={[0.046, 12, 10]} /><meshStandardMaterial color="#0d0d10" roughness={0.2} /></mesh>
             <mesh position={[0.014, 0.016, 0.026]} scale={[1, Math.max(0.1, 1 - pose.blink), 1]}><sphereGeometry args={[0.011, 6, 4]} /><meshBasicMaterial color="#ffffff" /></mesh></group>) : null}
-          {[-0.14, 0.14].map((x) => <mesh key={`b${x}`} material={mat(hc)} position={[x, 0.18 + (pose.mood === "shock" ? 0.04 : 0), 0.37]} rotation={[0.1, 0, (x > 0 ? -1 : 1) * (pose.mood === "shock" ? -0.12 : 0.06)]}><boxGeometry args={[0.13, 0.04, 0.05]} /></mesh>)}
+          {[-0.14, 0.14].map((x) => <mesh key={`b${x}`} material={mat(hc)} position={[x, 0.18 + (pose.mood === "shock" ? 0.04 : 0) + (pose.brow ?? 0) * 0.05, 0.37]} rotation={[0.1, 0, (x > 0 ? -1 : 1) * (pose.mood === "shock" ? -0.12 : 0.06)]}><boxGeometry args={[0.13, 0.04, 0.05]} /></mesh>)}
           {look.glasses === "sun" ? <group position={[0, 0.08, 0.39]}>
             {[-0.14, 0.14].map((x) => <mesh key={x} position={[x, 0, 0]}><boxGeometry args={[0.2, 0.11, 0.03]} /><meshStandardMaterial color="#121418" roughness={0.15} metalness={0.4} /></mesh>)}
             <mesh><boxGeometry args={[0.1, 0.025, 0.02]} /><meshStandardMaterial color="#e2b23a" metalness={0.7} /></mesh></group> : null}
@@ -119,7 +128,7 @@ export const Person: React.FC<{ look: Look; pose: Pose; pos?: V3; rot?: number }
             <mesh position={[0, -0.005, 0.03]} scale={[1 + smile * 0.2, 1, 1]}><boxGeometry args={[0.13, 0.025 + 0.01 * open, 0.02]} /><meshStandardMaterial color="#fbfbf8" /></mesh>
           </group>
           {look.beard ? <>
-            <mesh material={mat(look.beard)} position={[0, -0.1, 0.0]} rotation={[Math.PI / 2 + 0.45, 0, 0]} scale={[1.0, 0.95, 1.0]}><torusGeometry args={[0.4, 0.048, 6, 20, Math.PI]} /></mesh>
+            <mesh material={mat(look.beard)} position={[0, -0.08, 0.0]} rotation={[Math.PI / 2 + 0.95, 0, 0]} scale={[1.0, 0.95, 1.0]}><torusGeometry args={[0.4, 0.048, 6, 20, Math.PI]} /></mesh>
             <mesh material={mat(look.beard)} position={[0, -0.36, 0.25]} scale={[1.3, 0.7, 0.8]}><icosahedronGeometry args={[0.1, 1]} /></mesh>
             <mesh material={mat(look.beard)} position={[0, -0.115, 0.415]} scale={[1, 0.35, 0.5]}><boxGeometry args={[0.22, 0.08, 0.06]} /></mesh></> : null}
           {look.fila ? <group position={[0.02, 0.3, -0.02]} rotation={[-0.1, 0, -0.18]}>

@@ -15,19 +15,19 @@ const useG = (start: number) => start + useCurrentFrame();
 
 // ---------------- cast ----------------
 const BASE = { skin: "#6a3f27", hair: "short" as const, hairColor: "#141110", beard: "#141110", wide: 1.08 };
-const RICH: Look = { ...BASE, top: "jacket", topColor: "#1c1c22", under: "#f3f0e6", pants: "#2b2f3a", chain: true, glasses: "sun" };
-const LAPO: Look = { ...BASE, top: "tee", topColor: "#d9c9a3", pants: "#4a5a7a", slippers: true };
-const STAR: Look = { ...BASE, top: "tee", topColor: "#f3f0e6", pants: "#2b2f3a", chain: true };
+export const RICH: Look = { ...BASE, top: "jacket", topColor: "#1c1c22", under: "#f3f0e6", pants: "#2b2f3a", chain: true, glasses: "sun" };
+export const LAPO: Look = { ...BASE, top: "tee", topColor: "#d9c9a3", pants: "#4a5a7a", slippers: true };
+export const STAR: Look = { ...BASE, top: "tee", topColor: "#f3f0e6", pants: "#2b2f3a", chain: true };
 const DAD: Look = { skin: "#5e3a22", hair: "short", hairColor: "#cfcfcf", beard: "#d8d8d8", glasses: "clear", fila: "#34508f", top: "jacket", topColor: "#34508f", under: "#34508f", pants: "#34508f", shoes: "#2a1d14", scale: 1.05 };
-const PRODUCER: Look = { skin: "#7b4a2c", hair: "beanie", hatColor: "#b03a2e", top: "hoodie", topColor: "#2f3e5a", pants: "#2c3140", headphones: "#16161a" };
-const FRIENDS: Look[] = [
+export const PRODUCER: Look = { skin: "#7b4a2c", hair: "beanie", hatColor: "#b03a2e", top: "hoodie", topColor: "#2f3e5a", pants: "#2c3140", headphones: "#16161a" };
+export const FRIENDS: Look[] = [
   { skin: "#8a5534", hair: "puffs", top: "tee", topColor: "#e46b8f", pants: "#3e4f86", hoops: true },
   { skin: "#5e3a24", hair: "twists", top: "hoodie", topColor: "#6d58b0", pants: "#2c3140" },
   { skin: "#9b6440", hair: "bun", top: "tee", topColor: "#e7a83a", pants: "#3c5c9e", hoops: true },
   { skin: "#714429", hair: "beanie", hatColor: "#2f9e6a", top: "tee", topColor: "#3e8ed0", pants: "#2c3140" },
 ];
 
-const blink = (g: number, o = 0) => { const p = (g + o) % 103; return p < 4 ? Math.sin((p / 4) * Math.PI) : 0; };
+export const blink = (g: number, o = 0) => { const p = (g + o) % 103; return p < 4 ? Math.sin((p / 4) * Math.PI) : 0; };
 /** calm standing pose that talks with the voice; gest = frames where the left hand makes a point */
 const talkPose = (g: number, extra: Partial<Pose> = {}, gest: number[] = []): Pose => {
   const v = voiceAt(g); const gst = Math.max(0, ...gest.map((a) => ramp(g, a, a + 9) * (1 - ramp(g, a + 34, a + 48))));
@@ -44,22 +44,22 @@ const dance = (g: number, o = 0, k = 1): Partial<Pose> => {
 const ARMS_UP: Partial<Pose> = { armL: [-2.7, 0.45, -0.2], armR: [-2.7, 0.45, -0.2] };
 
 // ---------------- camera + canvas ----------------
-const Rig: React.FC<{ p: V3; l: V3; p2?: V3; l2?: V3; len: number }> = ({ p, l, p2, l2, len }) => {
+export const Rig: React.FC<{ p: V3; l: V3; p2?: V3; l2?: V3; len: number }> = ({ p, l, p2, l2, len }) => {
   const f = useCurrentFrame(); const { camera } = useThree(); const t = ease(Math.min(1, f / len));
   camera.position.copy(new THREE.Vector3(...p).lerp(new THREE.Vector3(...(p2 ?? p)), t)); camera.lookAt(new THREE.Vector3(...l).lerp(new THREE.Vector3(...(l2 ?? l)), t)); return null;
 };
-const Canvas3: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Canvas3: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 30, near: 0.05, far: 120 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>{children}</ThreeCanvas>
 );
 
 // ---------------- new sets ----------------
-const Confetti3D: React.FC<{ g: number; n?: number; area?: [number, number, number] }> = ({ g, n = 90, area = [8, 7, 4] }) => {
+export const Confetti3D: React.FC<{ g: number; n?: number; area?: [number, number, number] }> = ({ g, n = 90, area = [8, 7, 4] }) => {
   const cols = ["#f4a8b8", "#9be0a8", "#f6d58a", "#a8c8f4", "#ffffff"];
   return <>{Array.from({ length: n }, (_, i) => { const y = area[1] - (((g * (0.03 + (i % 5) * 0.006)) + i * 0.37) % area[1]);
     return <mesh key={i} position={[((i * 0.618) % 1 - 0.5) * area[0], y, ((i * 0.377) % 1 - 0.5) * area[2] + 0.5]} rotation={[g * 0.1 + i, g * 0.07 + i * 2, i]}>
       <planeGeometry args={[0.09, 0.05]} /><meshBasicMaterial color={cols[i % 5]} side={THREE.DoubleSide} /></mesh>; })}</>;
 };
-const Stage: React.FC<{ g: number; confetti?: boolean }> = ({ g, confetti }) => (
+export const Stage: React.FC<{ g: number; confetti?: boolean }> = ({ g, confetti }) => (
   <><Lights bg="#2a1f4a" floor="#231a3d" warm="#fff0f6" fog={[16, 34]} />
     <mesh position={[0, 0.25, -0.5]} receiveShadow castShadow><boxGeometry args={[9, 0.5, 4.5]} /><meshStandardMaterial color="#3a2e63" roughness={0.6} /></mesh>
     <mesh position={[0, 0.51, 1.74]}><boxGeometry args={[9, 0.03, 0.06]} /><meshBasicMaterial color="#ffd24a" /></mesh>
@@ -74,11 +74,11 @@ const Stage: React.FC<{ g: number; confetti?: boolean }> = ({ g, confetti }) => 
 const crowdPose = (g: number, i: number, hype = 1): Pose => { const s = Math.abs(Math.sin(g * 0.3 + i * 1.7));
   return { armL: [-2.3 - 0.4 * s * hype, 0.4, -0.3], armR: [-0.5 - 1.8 * hype * ((i % 2) ? s : 1 - s), 0.4, -0.8], head: [-0.15, 0, 0], talk: 0, blink: 0, mood: "smile", bounce: s * 0.12 * hype };
 };
-const Crowd: React.FC<{ g: number; z?: number }> = ({ g, z = 3.6 }) => {
+export const Crowd: React.FC<{ g: number; z?: number }> = ({ g, z = 3.6 }) => {
   const looks: Look[] = [...FRIENDS, PRODUCER, { ...FRIENDS[1], topColor: "#e5484d" }, { ...FRIENDS[0], topColor: "#2f9e6a", hair: "bun" }, { ...FRIENDS[3], topColor: "#f2b84b" }];
   return <>{Array.from({ length: 9 }, (_, i) => <Person key={i} look={looks[i % looks.length]} pose={crowdPose(g, i)} pos={[[-4.2, -3.2, -2.2, -1.4, 1.4, 2.2, 3.2, 4.2, 5.2][i], 0, z + (i % 3) * 0.6]} rot={Math.PI + Math.sin(i) * 0.2} />)}</>;
 };
-const TinyStudio: React.FC<{ g: number; night?: boolean }> = ({ g, night }) => (
+export const TinyStudio: React.FC<{ g: number; night?: boolean }> = ({ g, night }) => (
   <><Lights bg={night ? "#241d36" : "#3d3550"} floor="#3a2f2a" warm="#ffd9a0" fog={[10, 22]} />
     <mesh position={[0, 3, -2.3]} receiveShadow><boxGeometry args={[12, 6, 0.2]} /><meshStandardMaterial color={night ? "#3a3152" : "#4c4266"} roughness={0.95} /></mesh>
     {[[-1.6, 3.2], [-0.6, 3.6], [1.2, 3.0], [1.9, 3.9], [-2.4, 2.2]].map(([x, y], i) => <mesh key={i} position={[x, y, -2.15]} rotation={[0, 0, (i - 2) * 0.08]}><boxGeometry args={[0.8, 0.8, 0.14]} /><meshStandardMaterial color={i % 2 ? "#2b2b33" : "#36363f"} flatShading /></mesh>)}
@@ -98,7 +98,7 @@ const TinyStudio: React.FC<{ g: number; night?: boolean }> = ({ g, night }) => (
     </group>
   </>
 );
-const MicPop: React.FC<{ p: V3 }> = ({ p }) => (
+export const MicPop: React.FC<{ p: V3 }> = ({ p }) => (
   <group position={p}><MicStand p={[0, 0, 0]} />
     <mesh position={[0, 2.68, 0.32]}><torusGeometry args={[0.16, 0.015, 6, 20]} /><meshStandardMaterial color="#111" /></mesh>
     <mesh position={[0, 2.68, 0.32]}><circleGeometry args={[0.15, 20]} /><meshBasicMaterial color="#222" transparent opacity={0.45} side={THREE.DoubleSide} /></mesh></group>
@@ -120,7 +120,7 @@ const Parlour: React.FC = () => (
 );
 
 // ---------------- 2D pieces ----------------
-const strokeText: React.CSSProperties = { fontFamily: FONT, fontWeight: 900, fontStyle: "italic", letterSpacing: -1, paintOrder: "stroke fill", WebkitTextStroke: "16px #0d0d10", filter: "drop-shadow(0 6px 0 rgba(0,0,0,0.25))" } as React.CSSProperties;
+export const strokeText: React.CSSProperties = { fontFamily: FONT, fontWeight: 900, fontStyle: "italic", letterSpacing: -1, paintOrder: "stroke fill", WebkitTextStroke: "16px #0d0d10", filter: "drop-shadow(0 6px 0 rgba(0,0,0,0.25))" } as React.CSSProperties;
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const w = (i: number): React.CSSProperties => ({ opacity: f >= W[i].at - 1 ? 1 : 0, display: "inline-block", marginRight: 18, transform: `scale(${interpolate(f, [W[i].at - 1, W[i].at + 4], [0.6, 1], clamp)})` });
@@ -139,13 +139,13 @@ const Caption: React.FC<{ until: number }> = ({ until }) => {
   return <div style={{ position: "absolute", left: 90, right: 90, top: 1170, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 52, lineHeight: 1.18, color: "#ffe23b",
     WebkitTextStroke: "7px #141414", paintOrder: "stroke fill", textShadow: "0 3px 0 rgba(0,0,0,0.55)" } as React.CSSProperties}>{W.slice(ph.a, ph.b + 1).map((x) => x.w).join(" ")}</div>;
 };
-const Pill: React.FC<{ text: string; at: number; top?: number; bg?: string }> = ({ text, at, top = 150, bg = "#2f9e6a" }) => {
+export const Pill: React.FC<{ text: string; at: number; top?: number; bg?: string }> = ({ text, at, top = 150, bg = "#2f9e6a" }) => {
   const f = useCurrentFrame(); const k = ramp(f, at, at + 8);
   return <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: k }}>
     <div style={{ background: bg, color: "#fff", fontFamily: FONT, fontWeight: 800, fontSize: 42, letterSpacing: 1, padding: "12px 30px", borderRadius: 12, border: "3px solid rgba(255,255,255,0.75)", transform: `scale(${0.8 + 0.2 * k})` }}>{text}</div></div>;
 };
-const Stripes: React.FC<{ bg: string }> = ({ bg }) => <>{<AbsoluteFill style={{ background: bg }} />}{Array.from({ length: 9 }, (_, i) => <div key={i} style={{ position: "absolute", left: -400 + i * 220, top: -200, width: 40, height: 2600, background: "rgba(255,255,255,0.06)", transform: "rotate(20deg)" }} />)}</>;
-const Hands: React.FC<{ f: number }> = ({ f }) => <>{[[120, 760], [120, 880], [120, 1000], [890, 760], [890, 880], [890, 1000]].map(([x, y], i) => <div key={i} style={{ position: "absolute", left: x, top: y + Math.sin(f * 0.08) * 6, width: 92, height: 104, borderRadius: 46, background: "radial-gradient(circle at 35% 30%, #8a5534, #5e3620)", boxShadow: "0 8px 14px rgba(0,0,0,0.3)" }} />)}</>;
+export const Stripes: React.FC<{ bg: string }> = ({ bg }) => <>{<AbsoluteFill style={{ background: bg }} />}{Array.from({ length: 9 }, (_, i) => <div key={i} style={{ position: "absolute", left: -400 + i * 220, top: -200, width: 40, height: 2600, background: "rgba(255,255,255,0.06)", transform: "rotate(20deg)" }} />)}</>;
+export const Hands: React.FC<{ f: number }> = ({ f }) => <>{[[120, 760], [120, 880], [120, 1000], [890, 760], [890, 880], [890, 1000]].map(([x, y], i) => <div key={i} style={{ position: "absolute", left: x, top: y + Math.sin(f * 0.08) * 6, width: 92, height: 104, borderRadius: 46, background: "radial-gradient(circle at 35% 30%, #8a5534, #5e3620)", boxShadow: "0 8px 14px rgba(0,0,0,0.3)" }} />)}</>;
 
 /** record title card like the reference */
 const VinylCard: React.FC<ShotProps> = () => {
