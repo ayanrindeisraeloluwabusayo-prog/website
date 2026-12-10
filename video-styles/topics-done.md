@@ -48,3 +48,5 @@ Made (27 Nov 2026): the McGurk effect (Yanny/Laurel; McGurk & MacDonald 1976; Ba
 Made (27 Nov 2026): phone brain drain (Steve Jobs; Ward 2017; Ruiz Pardo & Minda 2022).
 Made (27 Nov 2026): night owls smarter? (Imperial 2024 BMJ Public Health; Kanazawa & Perina 2009).
 Made (10 Dec 2026, new What If style): what if the internet went off for a whole week (owner's script).
+
+what-if-davido: "What if Davido was a Lapo baby?" (owner script), Made (preview)
