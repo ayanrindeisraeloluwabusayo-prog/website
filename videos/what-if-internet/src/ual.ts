@@ -44,6 +44,7 @@ const modelQ = (b: THREE.Object3D, root: THREE.Object3D) => {
 export class Retarget {
   private srcs = new Map<string, Src>();
   private tb: Record<string, THREE.Object3D> = {};
+  private dups: Record<string, THREE.Object3D[]> = {};
   private trest: Record<string, THREE.Quaternion> = {};
   private thip0 = new THREE.Vector3();
   private thipM = new THREE.Vector3();
@@ -53,7 +54,7 @@ export class Retarget {
   private srcRef = "Idle_Loop";
   constructor(private target: THREE.Object3D, idle?: THREE.AnimationClip, opts?: { map?: [string, string][]; srcRef?: string; hips?: string }) {
     if (opts?.map) this.map = opts.map; if (opts?.srcRef) this.srcRef = opts.srcRef; if (opts?.hips) this.hipsName = opts.hips;
-    target.traverse((o) => { if (o.name) this.tb[key(o.name)] = o; });
+    target.traverse((o) => { if (!o.name) return; const k = key(o.name); if (this.tb[k]) (this.dups[k] ??= []).push(o); else this.tb[k] = o; });
     // reference pose of the cartoon: its own standing idle (arms down), matched to the library's standing idle
     const saved = target.quaternion.clone(); target.quaternion.identity(); target.position.set(0, 0, 0);
     if (idle) { const m = new THREE.AnimationMixer(target); const a = m.clipAction(idle); a.play(); m.setTime(0); }
@@ -102,6 +103,16 @@ export class Retarget {
     }
     const h = this.tb[this.hipsName]; if (h && h.parent && !skipLegs) { this.target.updateMatrixWorld(true); const tq = new THREE.Quaternion(); this.target.getWorldQuaternion(tq);
       const wp = this.target.localToWorld(this.thipM.clone()).add(A.d.clone().applyQuaternion(tq)); h.position.copy(h.parent.worldToLocal(wp)); h.updateMatrixWorld(true); }
+    // duplicate bones (some files keep a second copy of the head chain for the face pieces): match them in world space
+    if (Object.keys(this.dups).length) {
+      this.target.updateMatrixWorld(true);
+      for (let pass = 0; pass < 2; pass++) for (const [k, ds] of Object.entries(this.dups)) {
+        const p = this.tb[k]; if (!p) continue;
+        for (const d of ds) { if (!d.parent) continue; d.parent.updateWorldMatrix(true, false);
+          const m = new THREE.Matrix4().copy(d.parent.matrixWorld).invert().multiply(p.matrixWorld);
+          m.decompose(d.position, d.quaternion, d.scale); d.updateMatrixWorld(true); }
+      }
+    }
     void rootQ;
     return true;
   }
