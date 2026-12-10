@@ -12,6 +12,13 @@ let loading: Promise<void> | null = null;
 export const loadUAL = () => (loading ??= Promise.all(LIBS.map((n) => new GLTFLoader().loadAsync(staticFile(`models/${n}.glb`)).then((g) => { libs.set(n, g); }))).then(() => undefined));
 export const ualReady = () => libs.size === LIBS.length;
 
+/** Mixamo character bone <- library bone */
+export const MIXAMO_MAP: [string, string][] = [
+  ["mixamorigHips", "pelvis"], ["mixamorigSpine", "spine_01"], ["mixamorigSpine1", "spine_02"], ["mixamorigSpine2", "spine_03"], ["mixamorigNeck", "neck_01"], ["mixamorigHead", "Head"],
+  ["mixamorigLeftShoulder", "clavicle_l"], ["mixamorigLeftArm", "upperarm_l"], ["mixamorigLeftForeArm", "lowerarm_l"], ["mixamorigLeftHand", "hand_l"],
+  ["mixamorigRightShoulder", "clavicle_r"], ["mixamorigRightArm", "upperarm_r"], ["mixamorigRightForeArm", "lowerarm_r"], ["mixamorigRightHand", "hand_r"],
+  ["mixamorigLeftUpLeg", "thigh_l"], ["mixamorigLeftLeg", "calf_l"], ["mixamorigLeftFoot", "foot_l"], ["mixamorigRightUpLeg", "thigh_r"], ["mixamorigRightLeg", "calf_r"], ["mixamorigRightFoot", "foot_r"],
+];
 /** cartoon bone <- library bone */
 const MAP: [string, string][] = [
   ["Hips", "pelvis"], ["Abdomen", "spine_01"], ["Torso", "spine_03"], ["Neck", "neck_01"], ["Head", "Head"],
@@ -41,14 +48,18 @@ export class Retarget {
   private thip0 = new THREE.Vector3();
   private thipM = new THREE.Vector3();
   private thipH = 1;
-  constructor(private target: THREE.Object3D, idle?: THREE.AnimationClip) {
+  private hipsName = "Hips";
+  private map: [string, string][] = MAP;
+  private srcRef = "Idle_Loop";
+  constructor(private target: THREE.Object3D, idle?: THREE.AnimationClip, opts?: { map?: [string, string][]; srcRef?: string; hips?: string }) {
+    if (opts?.map) this.map = opts.map; if (opts?.srcRef) this.srcRef = opts.srcRef; if (opts?.hips) this.hipsName = opts.hips;
     target.traverse((o) => { if (o.name) this.tb[key(o.name)] = o; });
     // reference pose of the cartoon: its own standing idle (arms down), matched to the library's standing idle
     const saved = target.quaternion.clone(); target.quaternion.identity(); target.position.set(0, 0, 0);
     if (idle) { const m = new THREE.AnimationMixer(target); const a = m.clipAction(idle); a.play(); m.setTime(0); }
     target.updateMatrixWorld(true);
-    for (const [t] of MAP) if (this.tb[t]) this.trest[t] = modelQ(this.tb[t], target);
-    const h = this.tb["Hips"]; if (h) { this.thip0.copy(h.position); const w = new THREE.Vector3(); h.getWorldPosition(w); this.thipM.copy(w); this.thipH = Math.max(0.01, w.y); }
+    for (const [t] of this.map) if (this.tb[t]) this.trest[t] = modelQ(this.tb[t], target);
+    const h = this.tb[this.hipsName]; if (h) { this.thip0.copy(h.position); const w = new THREE.Vector3(); h.getWorldPosition(w); this.thipM.copy(target.worldToLocal(w.clone())); this.thipH = Math.max(0.01, w.y); }
     target.quaternion.copy(saved);
   }
   private src(lib: string, g: GLTF): Src {
@@ -56,10 +67,10 @@ export class Retarget {
     const root = skClone(g.scene) as THREE.Object3D;
     const bones: Record<string, THREE.Object3D> = {}; root.traverse((o) => { if (o.name) bones[key(o.name)] = o; });
     const mixer = new THREE.AnimationMixer(root);
-    const ref = g.animations.find((a) => a.name === "Idle_Loop") ?? libs.get("ual1")!.animations.find((a) => a.name === "Idle_Loop");
+    const ref = g.animations.find((a) => a.name === this.srcRef) ?? libs.get("ual1")!.animations.find((a) => a.name === this.srcRef);
     if (ref) { const a = mixer.clipAction(ref); a.play(); mixer.setTime(0); a.stop(); }
     root.updateMatrixWorld(true);
-    const rest: Record<string, THREE.Quaternion> = {}; for (const [, s] of MAP) if (bones[key(s)]) rest[s] = modelQ(bones[key(s)], root);
+    const rest: Record<string, THREE.Quaternion> = {}; for (const [, s] of this.map) if (bones[key(s)]) rest[s] = modelQ(bones[key(s)], root);
     const p = bones["pelvis"]; const w = new THREE.Vector3(); p.getWorldPosition(w);
     const s: Src = { root, mixer, bones, rest, hip0: w.clone(), hipH: Math.max(0.01, w.y) };
     this.srcs.set(lib, s); return s;
@@ -72,7 +83,7 @@ export class Retarget {
       s.mixer.stopAllAction(); const a = s.mixer.clipAction(f.c); a.reset(); a.play();
       s.mixer.setTime(lp ? tt % f.c.duration : Math.min(tt, f.c.duration - 0.001)); s.root.updateMatrixWorld(true);
       const out: Record<string, THREE.Quaternion> = {};
-      for (const [tn, sn] of MAP) { const b = s.bones[key(sn)]; if (b && s.rest[sn] && this.trest[tn]) out[tn] = modelQ(b, s.root).multiply(s.rest[sn].clone().invert()).multiply(this.trest[tn]); }
+      for (const [tn, sn] of this.map) { const b = s.bones[key(sn)]; if (b && s.rest[sn] && this.trest[tn]) out[tn] = modelQ(b, s.root).multiply(s.rest[sn].clone().invert()).multiply(this.trest[tn]); }
       const p = s.bones["pelvis"]; const pw = new THREE.Vector3(); p.getWorldPosition(pw); const d = pw.sub(s.hip0).multiplyScalar(this.thipH / s.hipH);
       return { out, d };
     };
@@ -81,7 +92,7 @@ export class Retarget {
       if (B) { for (const k of Object.keys(A.out)) if (B.out[k]) A.out[k] = B.out[k].clone().slerp(A.out[k], 1 - blendFrom.w); A.d.lerp(B.d, blendFrom.w); } }
     // write model-space rotations into local bone rotations, parents first (MAP is in hierarchy order)
     const rootQ = new THREE.Quaternion(); this.target.getWorldQuaternion(rootQ);
-    for (const [tn] of MAP) {
+    for (const [tn] of this.map) {
       if (skipLegs && /Leg|Foot/.test(tn)) continue;
       const b = this.tb[tn]; const q = A.out[tn]; if (!b || !q || !b.parent) continue;
       b.parent.updateWorldMatrix(true, false);
@@ -89,7 +100,8 @@ export class Retarget {
       b.quaternion.copy(pq.invert().multiply(q));
       b.updateMatrixWorld(true);
     }
-    const h = this.tb["Hips"]; if (h && h.parent && !skipLegs) { this.target.updateMatrixWorld(true); const wp = this.target.localToWorld(this.thipM.clone().add(A.d)); h.position.copy(h.parent.worldToLocal(wp)); h.updateMatrixWorld(true); }
+    const h = this.tb[this.hipsName]; if (h && h.parent && !skipLegs) { this.target.updateMatrixWorld(true); const tq = new THREE.Quaternion(); this.target.getWorldQuaternion(tq);
+      const wp = this.target.localToWorld(this.thipM.clone()).add(A.d.clone().applyQuaternion(tq)); h.position.copy(h.parent.worldToLocal(wp)); h.updateMatrixWorld(true); }
     void rootQ;
     return true;
   }
