@@ -200,7 +200,7 @@ const PHR: { a: number; b: number }[] = (() => { const o: { a: number; b: number
 const Caption: React.FC<{ until: number }> = ({ until }) => {
   const f = useCurrentFrame(); if (f < F(10) - 2 || f >= until) return null;
   const ph = PHR.find((p, i) => f >= W[p.a].at - 2 && (i + 1 >= PHR.length || f < W[PHR[i + 1].a].at - 2)); if (!ph) return null;
-  return <div style={{ position: "absolute", left: 90, right: 90, top: 1170, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 50, lineHeight: 1.18, color: "#ffe23b",
+  return <div style={{ position: "absolute", left: 90, right: 90, top: 1170, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 50, lineHeight: 1.18, color: "#ffe23b", WebkitTextStroke: "7px #141414", paintOrder: "stroke fill",
     textShadow: "0 3px 0 rgba(0,0,0,0.55), 0 0 14px rgba(0,0,0,0.35)" }}>{W.slice(ph.a, ph.b + 1).map((x) => x.w).join(" ")}</div>;
 };
 const Pill: React.FC<{ text: string; at: number; top?: number; bg?: string }> = ({ text, at, top = 150, bg = "#2f9e6a" }) => {
@@ -290,7 +290,50 @@ const S8: React.FC<ShotProps> = ({ start, len }) => { const g = start + useCurre
     <Person look={FRIENDS[1]} pose={{ ...talkPose(g + 30), ...hand, mood: "flat", head: [0.3, Math.sin(g * 0.45) * 0.3, 0] }} pos={[1.5, 0, -0.3]} rot={-0.35} />
     <Person look={FRIENDS[2]} pose={{ ...talkPose(g + 50), ...ear }} pos={[0.6, 0, -1.6]} rot={-0.1} /></Canvas3>; };
 
-export const TOON_END = F(70) - 2;
+const S9: React.FC<ShotProps> = ({ start, len }) => { const g = start + useCurrentFrame(); const k = ramp(g, F(74), F(74) + 10);
+  return <Canvas3><Rig p={[0.2, 2.5, 5.0]} l={[0, 2.25, 0]} p2={[0.1, 2.45, 3.4]} len={len} /><PurpleStudio />
+    <Person look={HOST} pose={{ ...talkPose(g), armL: [-0.3 - 1.9 * k, 0.35, -1.9 * k - 0.4], armR: [-0.3 - 1.9 * k, 0.35, -1.9 * k - 0.4], mood: k > 0.5 ? "shock" : "talk", head: [-0.12 * k, 0, 0] }} /></Canvas3>; };
+/** the planet going dark, city lights switching off */
+const WorldCard: React.FC<ShotProps> = ({ start }) => {
+  const f = useCurrentFrame(); const g = start + f; const off = ramp(g, F(80), F(82) + 6);
+  const dots = Array.from({ length: 60 }, (_, i) => ({ x: 120 + ((i * 97) % 520), y: 140 + ((i * 53) % 480), t: (i * 7) % 60 }));
+  return <AbsoluteFill style={{ background: "#1c2440" }}>
+    {Array.from({ length: 50 }, (_, i) => <div key={i} style={{ position: "absolute", left: (i * 173) % 1080, top: (i * 311) % 1920, width: 4, height: 4, borderRadius: 2, background: "#fff", opacity: 0.35 + 0.3 * Math.sin(f * 0.1 + i) }} />)}
+    <div style={{ position: "absolute", left: 160, top: 500, width: 760, height: 760, borderRadius: 380, overflow: "hidden", transform: `scale(${1 + f * 0.0015})`,
+      background: `radial-gradient(circle at 35% 30%, ${off > 0.5 ? "#3a4f7a" : "#5fa8e8"}, ${off > 0.5 ? "#141d33" : "#2a5ea8"})`, boxShadow: `0 0 ${120 * (1 - off) + 20}px rgba(120,190,255,${0.5 * (1 - off) + 0.1})` }}>
+      {[[120, 160, 260, 200], [420, 120, 220, 280], [200, 430, 300, 200], [480, 470, 180, 160]].map(([x, y, w, h], i) => <div key={i} style={{ position: "absolute", left: x - f * 0.8, top: y, width: w, height: h, borderRadius: "45% 55% 50% 40%", background: off > 0.5 ? "#26365a" : "#6cc28a" }} />)}
+      {dots.map((d, i) => { const on = g < F(80) + d.t * 0.4; return <div key={`d${i}`} style={{ position: "absolute", left: d.x - f * 0.8, top: d.y, width: 12, height: 12, borderRadius: 6, background: "#ffe07a", opacity: on ? 1 : 0, boxShadow: "0 0 12px #ffd24a" }} />; })}
+    </div>
+    <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 96, letterSpacing: 6, color: "#e6ecff" }}>{off > 0.5 ? "OFFLINE" : "ONLINE"}</div>
+    <div style={{ position: "absolute", top: 1360, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 600, fontSize: 42, letterSpacing: 4, color: "#e6ecff", opacity: off }}>EVERY COUNTRY · EVERY NETWORK</div>
+  </AbsoluteFill>;
+};
+const S11: React.FC<ShotProps> = ({ start, len }) => { const g = start + useCurrentFrame();
+  return <Canvas3><Rig p={[-0.8, 2.5, 6.0]} l={[0, 2.2, 0]} p2={[-0.3, 2.5, 4.2]} len={len} /><GreenStudio onAir />
+    <Person look={HOST} pose={{ ...talkPose(g, {}, [F(86)]), mood: g > F(88) ? "smile" : "talk", lean: 0.08 * ramp(g, F(85), F(88)) }} pos={[0, 0.16, 0]} /><MicStand p={[0.55, 0.16, 0.55]} /></Canvas3>; };
+/** chat app going silent, phone held in two hands */
+const ChatPhone: React.FC<ShotProps> = ({ start }) => {
+  const f = useCurrentFrame(); const g = start + f;
+  const rows = [["Family Group 👨‍👩‍👧", "Mum: Good morning all"], ["Work Team", "Meeting at 10"], ["Tunde", "Bro, you dey?"], ["Class of 2019", "Photos from the party"], ["Mummy", "Call me"]];
+  const gone = (i: number) => ramp(g, F(98) + i * 4, F(98) + i * 4 + 8);
+  const empty = ramp(g, F(100), F(100) + 8);
+  return <AbsoluteFill style={{ background: "#2f7d5f" }}>
+    {Array.from({ length: 9 }, (_, i) => <div key={i} style={{ position: "absolute", left: -400 + i * 220, top: -200, width: 40, height: 2600, background: "rgba(255,255,255,0.06)", transform: "rotate(20deg)" }} />)}
+    <div style={{ position: "absolute", left: 150, top: 230 + Math.sin(f * 0.08) * 6, width: 780, height: 1340, borderRadius: 34, background: "#1b1b1f", padding: 18, transform: `rotate(${2 + Math.sin(f * 0.05)}deg)`, boxShadow: "0 30px 60px rgba(0,0,0,0.4)" }}>
+      <div style={{ width: "100%", height: "100%", borderRadius: 24, background: "#f4f1ea", overflow: "hidden", fontFamily: FONT }}>
+        <div style={{ background: "#1f7a5a", color: "#fff", padding: "50px 34px 24px", fontSize: 46, fontWeight: 700 }}>Chats <span style={{ float: "right", fontSize: 30, opacity: 0.8, marginTop: 14 }}>{g > F(91) ? "Waiting for network…" : ""}</span></div>
+        {rows.map(([n, m], i) => <div key={i} style={{ display: "flex", gap: 22, alignItems: "center", padding: "26px 30px", borderBottom: "2px solid #e3ded3", opacity: 1 - gone(i), transform: `translateX(${-80 * gone(i)}px)` }}>
+          <div style={{ width: 86, height: 86, borderRadius: 43, background: ["#e46b8f", "#6d58b0", "#e7a83a", "#3e8ed0", "#2f9e6a"][i] }} />
+          <div style={{ flex: 1 }}><div style={{ fontSize: 36, fontWeight: 700, color: "#1d1d1f" }}>{n}</div><div style={{ fontSize: 28, color: "#77736a" }}>{m}</div></div>
+          <div style={{ width: 44, height: 44, borderRadius: 22, background: "#25b36b", color: "#fff", fontSize: 26, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", opacity: g > F(93) ? 0 : 1 }}>{[47, 3, 1, 12, 2][i] > 9 ? "9+" : [47, 3, 1, 12, 2][i]}</div></div>)}
+        <div style={{ textAlign: "center", marginTop: -380, fontSize: 44, fontWeight: 700, color: "#9a9488", opacity: empty }}>No new messages</div>
+      </div>
+    </div>
+    {[[120, 760], [120, 880], [120, 1000], [890, 760], [890, 880], [890, 1000]].map(([x, y], i) => <div key={i} style={{ position: "absolute", left: x, top: y + Math.sin(f * 0.08) * 6, width: 92, height: 104, borderRadius: 46, background: "radial-gradient(circle at 35% 30%, #9a6038, #6b3f22)", boxShadow: "0 8px 14px rgba(0,0,0,0.3)" }} />)}
+  </AbsoluteFill>;
+};
+
+export const TOON_END = F(102) - 2;
 export const TOON_FRAMES = TOON_END + 15;
 const SHOTS: { a: number; b: number; C: React.FC<ShotProps>; ui?: React.ReactNode }[] = [
   { a: 0, b: F(10) - 2, C: S1 },
@@ -300,7 +343,11 @@ const SHOTS: { a: number; b: number; C: React.FC<ShotProps>; ui?: React.ReactNod
   { a: F(26) - 2, b: F(34) - 2, C: S5, ui: <><Pill text="NOT SLOW" at={F(26)} /><Pill text="NOT THE NETWORK" at={F(28)} top={225} bg="#7a5cc6" /><Pill text="COMPLETELY GONE" at={F(32)} top={300} bg="#e5484d" /></> },
   { a: F(34) - 2, b: F(43) - 2, C: WeekCard },
   { a: F(43) - 2, b: F(50) - 2, C: S7, ui: <Pill text="NO PANIC… YET" at={F(46)} /> },
-  { a: F(50) - 2, b: TOON_FRAMES, C: S8, ui: <Pill text="TRYING EVERYTHING" at={F(51)} bg="#e5484d" /> },
+  { a: F(50) - 2, b: F(70) - 2, C: S8, ui: <Pill text="TRYING EVERYTHING" at={F(51)} bg="#e5484d" /> },
+  { a: F(70) - 2, b: F(78) - 2, C: S9, ui: <Pill text="NOT YOUR NETWORK" at={F(75)} bg="#7a5cc6" /> },
+  { a: F(78) - 2, b: F(83) - 2, C: WorldCard },
+  { a: F(83) - 2, b: F(90) - 2, C: S11, ui: <Pill text="IT GETS INTERESTING" at={F(86)} /> },
+  { a: F(90) - 2, b: TOON_FRAMES, C: ChatPhone, ui: <Pill text="WHATSAPP: SILENT" at={F(92)} /> },
 ];
 export const ToonPreview: React.FC = () => {
   const f = useCurrentFrame();
