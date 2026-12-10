@@ -85,22 +85,23 @@ Style: map-story-collage skill (one short sentence per beat, real dates and numb
 58. In 1352, the explorer Ibn Battuta crossed the Sahara to see Mali for himself.
 59. By then, Musa's brother Sulayman was king.
 60. Ibn Battuta had heard so much about Mali's gold that he expected a rich welcome.
-61. The welcome gift he was sent was three loaves of bread, some fried meat and a bowl of sour milk. He wrote that he laughed.And around 1375, a mapmaker on the island of Majorca, in Spain, drew a map of the whole known world.
-62. In the middle of West Africa, he painted a king on a throne, wearing a crown and holding up a piece of gold.
-63. The label calls him Musse Melly, lord of Guinea.
-64. Majorca is about two thousand six hundred kilometres from Timbuktu.
-65. The mapmaker never met him. Musa had died almost forty years before.
-66. The gold was enough to put him on the map.
+61. The welcome gift he was sent was three loaves of bread, some fried meat and a bowl of sour milk. He wrote that he laughed.
+62. And around 1375, a mapmaker on the island of Majorca, in Spain, drew a map of the whole known world.
+63. In the middle of West Africa, he painted a king on a throne, wearing a crown and holding up a piece of gold.
+64. The label calls him Musse Melly, lord of Guinea.
+65. Majorca is about two thousand six hundred kilometres from Timbuktu.
+66. The mapmaker never met him. Musa had died almost forty years before.
+67. The gold was enough to put him on the map.
 
 ## FIG. 09 · HOW RICH WAS HE?  (94 words, ~29 s)
 
-67. Today you will see claims that Mansa Musa was worth four hundred billion dollars.
-68. That number came from a celebrity website in 2012.
-69. Historians say his wealth cannot be counted. Nobody wrote down what he owned, and gold had a different value then.
-70. What we do have is one line from al-Umari, written in Cairo about twelve years after the visit.
-71. He said the price of gold still had not recovered.
-72. Twelve years.
-73. One man's trip to pray, and one of the biggest cities in the world was still feeling it twelve years later.
+68. Today you will see claims that Mansa Musa was worth four hundred billion dollars.
+69. That number came from a celebrity website in 2012.
+70. Historians say his wealth cannot be counted. Nobody wrote down what he owned, and gold had a different value then.
+71. What we do have is one line from al-Umari, written in Cairo about twelve years after the visit.
+72. He said the price of gold still had not recovered.
+73. Twelve years.
+74. One man's trip to pray, and one of the biggest cities in the world was still feeling it twelve years later.
 
 ## Notes on disputed or delicate points
 - Caravan of ~60,000: Britannica's figure; medieval numbers are estimates.
