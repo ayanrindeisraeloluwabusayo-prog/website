@@ -63,3 +63,5 @@ hallucinations (Mason & Brady 2009), smelling fear (de Groot et al. 2012), brain
 Map story pitches (10 Dec 2026, map-story-collage skill, scored on YouTube): Mansa Musa's hajj (11.7M views in the last year),
 the Louisiana Purchase and Haiti (22M last year), the Berlin Conference (2.8M last year). Tested low: how Nigeria got its name,
 Adwa/Ethiopia, Liberia's founding, straight African borders.
+
+- Made (10 Dec 2026): Mansa Musa map story (16:9, ~5.5 min, map-story-collage kit, Kokoro voice; new era test).
