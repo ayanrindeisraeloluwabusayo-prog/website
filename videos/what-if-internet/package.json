@@ -1,0 +1,19 @@
+{
+  "name": "what-if-internet",
+  "private": true,
+  "scripts": { "dev": "remotion studio" },
+  "dependencies": {
+    "@fontsource/poppins": "5.0.8",
+    "@react-three/fiber": "9.1.2",
+    "@remotion/bundler": "4.0.541",
+    "@remotion/cli": "4.0.541",
+    "@remotion/renderer": "4.0.541",
+    "@remotion/three": "4.0.541",
+    "@types/three": "0.176.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.541",
+    "three": "0.176.0"
+  },
+  "devDependencies": { "@types/react": "19.3.0", "typescript": "5.9.3" }
+}
