@@ -100,7 +100,16 @@ author's mix levels) were the original author's preferences: confirm them with t
 Before writing any cartoon script, read `.claude/skills/cartoon-3d-short/OWNER-STORY-PLAYBOOK.md` (the owner's
 six-beat story formula, do's and don'ts, the look notes and the Nigerian story bank).
 
-## The owner's video style: SaaS motion design in every video
+## New era (from 10 Dec 2026): read this before the video sections below
+
+The owner has started a new era of videos and is experimenting. The standing rules made for the old videos are retired:
+the SaaS treatment in every video, the under-30 MB delivery, the 4-thumbnail step, the sound-library-only music rule and
+`video-styles/OWNER-VIDEO-RECIPE.md`. Treat those sections as history, not rules. For each new video, ask or take the owner's
+settings for that video (first example: the Mansa Musa map story, `videos/mansa-musa`: Kokoro voice, no thumbnail, a
+good-quality file of any reasonable size, music chosen to suit the story). Fact-checking, crediting sources and not copying
+other creators still apply.
+
+## The owner's video style: SaaS motion design in every video (retired in the new era)
 
 Every video made for the owner gets a SaaS motion design treatment (the style software companies use
 for product launches), with real depth: a hook headline in the first second, the "product" (the
@@ -121,18 +130,18 @@ songs) unless the owner names it. Treat each new request as its own project.
 `video-styles/` holds frame-by-frame studies of editing styles the owner wants to use (technique
 only, never the source footage, wording or branding). `blue-serif-explainer.md` is the first.
 
-## Delivery
+## Delivery (retired in the new era)
 
 Send the owner one file per finished video: the under-30 MB copy only (about 2.5-2.8 Mb/s video, AAC audio). Do not
 send or keep a separate full-quality copy unless the owner asks for one.
 
-## Thumbnails
+## Thumbnails (retired in the new era)
 
 Every video gets a thumbnail in the video's own look (blue serif explainer style), chosen by the owner from 4
 previewed options, then baked into the video's first frames and exported as `final/<name>-thumbnail.jpg`. One
 design must work on TikTok, YouTube Shorts and Instagram alike (rules in the `blue-explainer-video` skill, step 8).
 
-## Music choice
+## Music choice (retired in the new era)
 
 Choose each video's music yourself from `sound-library/` by feel (the topic's mood, the message, the edit's pace
 against the track's rhythm and beat). Never default to Slow Spooky; vary the tracks. The owner names a track only
@@ -171,7 +180,7 @@ of git), and install the graphics libraries its face tracking needs: `apt-get in
 libgl1`. A `TypeError: 'NoneType' object is not callable` printed at the very end of a run is a harmless
 shutdown message from mediapipe; check that the output file exists.
 
-## The owner's video recipe
+## The owner's video recipe (old psychology videos; retired in the new era)
 
 Before making any psychology video, read `video-styles/OWNER-VIDEO-RECIPE.md` (voice, stock clips, 3D shot, music level,
 thumbnail and delivery settings agreed in chat).
