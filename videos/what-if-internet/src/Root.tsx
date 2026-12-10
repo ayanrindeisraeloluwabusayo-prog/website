@@ -6,11 +6,12 @@ import React from "react";
 import { Composition } from "remotion";
 import { Film, FRAMES } from "./Film";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
+import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Film" component={Film} width={1080} height={1920} fps={30} durationInFrames={FRAMES} />
-    {([["ThumbA", ThumbA], ["ThumbB", ThumbB], ["ThumbC", ThumbC], ["ThumbD", ThumbD]] as const).map(([id, C]) => (
+    {([["ThumbA", ThumbA], ["ThumbB", ThumbB], ["ThumbC", ThumbC], ["ThumbD", ThumbD], ["P1", P1], ["P2", P2], ["P3", P3], ["P4", P4], ["Looks", Looks], ["DKnee", DKnee], ["DThigh", DThigh], ["DSit", DSit]] as const).map(([id, C]) => (
       <Composition key={id} id={id} component={C} width={1080} height={1920} fps={30} durationInFrames={1} />))}
   </>
 );
