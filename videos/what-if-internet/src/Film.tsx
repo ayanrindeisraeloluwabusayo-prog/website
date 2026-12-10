@@ -17,9 +17,9 @@ export const END = W[W.length - 1].end + 12;
 export const FRAMES = END + 84;
 type V3 = [number, number, number];
 type Cam = { p: V3; l: V3; p2?: V3; l2?: V3; fov?: number; fn?: (f: number) => { p: V3; l: V3 } };
-type Shot = { w: number; set: (f: number) => React.ReactNode; cast?: Cast[]; cam: Cam; ui?: React.ReactNode };
+export type Shot = { w: number; set: (f: number) => React.ReactNode; cast?: Cast[]; cam: Cam; ui?: React.ReactNode };
 
-const HERO = { model: "Casual_Male", skin: SKIN.brown };
+export const HERO = { model: "Casual_Male", skin: SKIN.brown };
 const FULL: Cam = { p: [0, 3.2, 14], l: [0, 1.9, 0] };
 const MED: Cam = { p: [0, 3.0, 9.5], l: [0, 2.0, 0] };
 const CLOSE: Cam = { p: [0, 2.9, 6.4], l: [0, 2.3, 0] };
@@ -157,7 +157,7 @@ const CamRig: React.FC<{ cam: Cam; len: number }> = ({ cam, len }) => {
   return null;
 };
 
-const Shot3D: React.FC<{ shot: Shot; len: number }> = ({ shot, len }) => {
+export const Shot3D: React.FC<{ shot: Shot; len: number }> = ({ shot, len }) => {
   const f = useCurrentFrame();
   return (
     <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: shot.cam.fov ?? 34, near: 0.1, far: 300 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
