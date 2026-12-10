@@ -175,3 +175,14 @@ shutdown message from mediapipe; check that the output file exists.
 
 Before making any psychology video, read `video-styles/OWNER-VIDEO-RECIPE.md` (voice, stock clips, 3D shot, music level,
 thumbnail and delivery settings agreed in chat).
+
+## Map story videos (map-story-collage skill)
+
+The `map-story-collage` skill (from Bruce, @bruceisrich on X, "Map Story Kit", ZIP uploaded by the owner on 10 Dec 2026, code
+reviewed before install) makes collage-style map story videos drawn fully in code: one engraved paper map, a flying camera,
+halftone paper cut-outs, marker ink, one yellow accent and ransom-note letters. Use it only when the owner asks for a map story
+(history or geography that moves across a map). It is its own look (cream paper, ink and yellow, never blue), separate from the
+blue serif explainer. Learn from its Alaska example but make the owner's own stories. Before the first map video, confirm with the
+owner which of their standing video rules apply to this style (Kokoro voice, thumbnails, under-30 MB delivery, SaaS treatment).
+Setup in a cloud session: `pip install opencv-python-headless` (numpy and Pillow are already there); fonts and Natural Earth map
+data download from raw.githubusercontent.com, which works here.
