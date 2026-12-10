@@ -188,7 +188,7 @@ const EndCard: React.FC = () => {
 };
 
 // music: steady bed, dipping a little under the voice; MUSIC_GAIN is calibrated after the first mix
-const { musicGain: MUSIC_GAIN = 1, stem = "all" } = getInputProps() as { musicGain?: number; stem?: string };
+const { musicGain: MUSIC_GAIN = 1.275, stem = "all" } = getInputProps() as { musicGain?: number; stem?: string };
 const talking = (x: number) => W.some((w) => x >= w.at - 3 && x < w.end + 3);
 const musicLevel = (x: number) => {
   let duck = 0; for (let d = -6; d <= 6; d += 3) duck += talking(x + d) ? 1 : 0;
