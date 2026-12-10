@@ -10,11 +10,13 @@ import { UalTest } from "./UalTest";
 import { MotionSample } from "./MotionSample";
 import { AjTest } from "./AjTest";
 import { PodcastPreview, PREVIEW_FRAMES } from "./Podcast";
+import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Toon" component={ToonPreview} width={1080} height={1920} fps={30} durationInFrames={TOON_FRAMES} />
     <Composition id="Podcast" component={PodcastPreview} width={1080} height={1920} fps={30} durationInFrames={PREVIEW_FRAMES} />
     <Composition id="AjTest" component={AjTest} width={1080} height={1920} fps={30} durationInFrames={240} />
     <Composition id="MotionSample" component={MotionSample} width={1080} height={1920} fps={30} durationInFrames={180} />
