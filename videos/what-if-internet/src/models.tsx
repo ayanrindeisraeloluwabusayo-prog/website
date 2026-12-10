@@ -48,6 +48,10 @@ export type Cast = {
   wear?: ("headphones" | "glasses" | "cap")[];
   /** play this clip on the arms and head instead (e.g. sitting legs + standing arms holding a phone) */
   upper?: Anim;
+  /** shake the head no */
+  shake?: boolean;
+  /** 0..1 mouth opening set from outside (talking in time with the voice) */
+  mouthOpen?: number;
 };
 /** Ready-made poses (on top of the animation) */
 export const POSE = {
@@ -100,8 +104,8 @@ export const Character: React.FC<Cast & { from: number }> = (c) => {
     root.traverse((o) => { if (o.name) bones[o.name.replace(/[.\s]/g, "")] = o; });
     // phone in the right fist
     const phone = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.78, 0.06), new THREE.MeshStandardMaterial({ color: "#16161d", roughness: 0.35, metalness: 0.3 }));
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.7), new THREE.MeshBasicMaterial({ color: "#8fd3ff" }));
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.56, 0.05), new THREE.MeshStandardMaterial({ color: "#16161d", roughness: 0.35, metalness: 0.3 }));
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.5), new THREE.MeshBasicMaterial({ color: "#8fd3ff" }));
     screen.position.z = 0.032; phone.add(body, screen); body.castShadow = true;
     const cash = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.36, 0.08), new THREE.MeshStandardMaterial({ color: "#2f9e44", flatShading: true }));
     // mouth on the head
@@ -134,13 +138,14 @@ export const Character: React.FC<Cast & { from: number }> = (c) => {
     for (const b of ["ShoulderR", "UpperArmR", "LowerArmR", "FistR", "ShoulderL", "UpperArmL", "LowerArmL", "FistL", "Head", "Neck"]) if (inst.bones[b] && inst.tb[b]) inst.bones[b].quaternion.copy(inst.tb[b].quaternion);
   }
   for (const [b, r] of Object.entries(c.pose ?? {})) { const bone = inst.bones[b.replace(/[.\s]/g, "")]; if (bone) bone.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0], r[1], r[2]))); }
+  if (c.shake && inst.bones["Head"]) inst.bones["Head"].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.sin(f * 0.45) * 0.45, 0)));
   const fist = inst.bones["FistR"], head = inst.bones["Head"];
   if (fist) { for (const k of [inst.phone, inst.cash]) if (k.parent) k.parent.remove(k);
-    if (c.hold === "phone") { fist.add(inst.phone); inst.phone.position.set(0, 0.35, 0.12); inst.phone.rotation.set(0, Math.PI, 0); inst.phone.scale.setScalar(1 / Math.max(0.001, fist.getWorldScale(new THREE.Vector3()).x) * (c.scale ?? 1) * 0.01 * 100); }
+    if (c.hold === "phone") { fist.add(inst.phone); inst.phone.position.set(0, 0.26, 0.1); inst.phone.rotation.set(0, Math.PI, 0); inst.phone.scale.setScalar(1 / Math.max(0.001, fist.getWorldScale(new THREE.Vector3()).x) * (c.scale ?? 1) * 0.01 * 100); }
     if (c.hold === "cash") { fist.add(inst.cash); inst.cash.position.set(0, 0.3, 0.1); } }
   if (head) { if (inst.mouth.parent) inst.mouth.parent.remove(inst.mouth);
     if (c.mouth) { head.add(inst.mouth); const m = c.mouthAt ?? [0, 0.32, 0.62]; inst.mouth.position.set(m[0], m[1], m[2]);
-      const open = c.mouth === "talk" ? 0.25 + 0.75 * Math.abs(Math.sin(f * 0.9)) : c.mouth === "o" ? 1 : 0.2;
+      const open = c.mouth === "talk" ? (c.mouthOpen !== undefined ? 0.15 + 0.85 * c.mouthOpen : 0.25 + 0.75 * Math.abs(Math.sin(f * 0.9))) : c.mouth === "o" ? 1 : 0.2;
       const w = c.mouth === "o" ? 0.13 : c.mouth === "flat" ? 0.22 : 0.26;
       inst.mouth.scale.set(w, c.mouth === "smile" || c.mouth === "sad" ? 0.06 : 0.16 * open, 0.06);
       inst.mouth.rotation.set(0, 0, 0); } }
