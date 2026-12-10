@@ -2,7 +2,7 @@
 // Every shot starts on a word of the narration; every move and card lands on its line.
 import React from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate, getInputProps } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { WORDS } from "./speech";
@@ -188,7 +188,7 @@ const EndCard: React.FC = () => {
 };
 
 // music: steady bed, dipping a little under the voice; MUSIC_GAIN is calibrated after the first mix
-const MUSIC_GAIN = 1;
+const { musicGain: MUSIC_GAIN = 1, stem = "all" } = getInputProps() as { musicGain?: number; stem?: string };
 const talking = (x: number) => W.some((w) => x >= w.at - 3 && x < w.end + 3);
 const musicLevel = (x: number) => {
   let duck = 0; for (let d = -6; d <= 6; d += 3) duck += talking(x + d) ? 1 : 0;
@@ -231,9 +231,9 @@ export const Film: React.FC = () => {
       {f >= F(395) - 2 && f < END ? <BigWords until={END} lines={[{ idx: [395, 396, 397], color: "#FFE23B", top: 1290, size: 118 }, { idx: [398, 399, 400], color: "#ffffff", top: 1410, size: 118 }]} /> : null}
       <Phrases from={F(10) - 2} to={F(395) - 2} />
       {f >= END ? <EndCard /> : null}
-      <Audio src={staticFile("media/voice.mp3")} />
-      <Audio src={staticFile("music_ponpon.wav")} volume={(x) => musicLevel(x)} />
-      {SFX.map(([at, src, v], i) => <Sequence key={i} from={at} durationInFrames={90} layout="none"><Audio src={staticFile(`sfx/${src}.wav`)} volume={v * 0.4} /></Sequence>)}
+      {stem !== "music" ? <Audio src={staticFile("media/voice.mp3")} /> : null}
+      {stem !== "nomusic" ? <Audio src={staticFile("music_ponpon.wav")} volume={(x) => musicLevel(x)} /> : null}
+      {stem !== "music" && SFX.map(([at, src, v], i) => <Sequence key={i} from={at} durationInFrames={90} layout="none"><Audio src={staticFile(`sfx/${src}.wav`)} volume={v * 0.4} /></Sequence>)}
     </AbsoluteFill>
   );
 };
