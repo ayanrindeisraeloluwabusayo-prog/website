@@ -60,3 +60,6 @@ why we compare ourselves (Vogel et al. 2014).
 Offered (27 Nov 2026, round 14, "crazy" facts, scored on YouTube): Ganzfeld hallucinations (Wackermann et al. 2008), strange face
 in the mirror (Caputo 2010), why we say "ow" (Swee & Schirmer 2015), why 7 and 37 feel random (Kubovy & Psotka 1976), quietest room
 hallucinations (Mason & Brady 2009), smelling fear (de Groot et al. 2012), brain decides before you do (Soon et al. 2008).
+Map story pitches (10 Dec 2026, map-story-collage skill, scored on YouTube): Mansa Musa's hajj (11.7M views in the last year),
+the Louisiana Purchase and Haiti (22M last year), the Berlin Conference (2.8M last year). Tested low: how Nigeria got its name,
+Adwa/Ethiopia, Liberia's founding, straight African borders.

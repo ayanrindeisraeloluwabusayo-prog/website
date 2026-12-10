@@ -4,7 +4,7 @@ views of the most-viewed videos from the last 12 months, and the most-liked matc
 (free quota 10,000/day; search has its own daily cap, resets midnight US Pacific)."""
 import os, json, sys, urllib.request, urllib.parse, html, re, math
 import datetime
-KEY=os.environ["YOUTUBE_API_KEY"]; SINCE=(datetime.datetime.utcnow()-datetime.timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
+KEY=os.environ["YOUTUBE_API_KEY"]; SINCE=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
 import time
 def get(path, **p):
     p["key"]=KEY
