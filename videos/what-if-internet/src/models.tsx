@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as skClone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { loadUAL, ualReady, Retarget } from "./ual";
 
 export type Anim = "Idle" | "Walk" | "Run" | "Jump" | "Victory" | "SitDown" | "StandUp" | "PickUp" | "Walk_Carry" | "Run_Carry"
   | "Punch" | "RecieveHit" | "Death" | "Defeat" | "Roll" | "SwordSlash" | "Shoot_OneHanded";
@@ -17,9 +18,9 @@ const load = (name: string) => {
 };
 /** Load every model the film uses before anything is drawn (holds the render until they are all in). */
 export const usePreload = (names: string[]) => {
-  const [ready, setReady] = useState(() => names.every((n) => done.has(n)));
+  const [ready, setReady] = useState(() => names.every((n) => done.has(n)) && ualReady());
   const [handle] = useState(() => (ready ? null : delayRender("models", { timeoutInMilliseconds: 180000 })));
-  useEffect(() => { if (ready) return; Promise.all(names.map(load)).then(() => { setReady(true); }); }, [ready, names]);
+  useEffect(() => { if (ready) return; Promise.all([...names.map(load), loadUAL()]).then(() => { setReady(true); }); }, [ready, names]);
   useEffect(() => { if (ready && handle !== null) { const id = requestAnimationFrame(() => requestAnimationFrame(() => continueRender(handle))); return () => cancelAnimationFrame(id); } }, [ready, handle]);
   return ready;
 };
@@ -48,6 +49,10 @@ export type Cast = {
   wear?: ("headphones" | "glasses" | "cap")[];
   /** play this clip on the arms and head instead (e.g. sitting legs + standing arms holding a phone) */
   upper?: Anim;
+  /** smooth library animations (86 clips): [clip, start frame, loop?]; moves blend into each other over 8 frames */
+  ual?: [string, number, boolean?][];
+  /** keep the cartoon's own legs (e.g. chair-sitting pose) and take only the upper body from the library */
+  ualUpperOnly?: boolean;
   /** shake the head no */
   shake?: boolean;
   /** 0..1 mouth opening set from outside (talking in time with the voice) */
@@ -117,7 +122,8 @@ export const Character: React.FC<Cast & { from: number }> = (c) => {
     const twin = skClone(gltf.scene) as THREE.Object3D; const tb: Record<string, THREE.Object3D> = {};
     twin.traverse((o) => { if (o.name) tb[o.name.replace(/[.\s]/g, "")] = o; });
     const tmix = new THREE.AnimationMixer(twin);
-    return { root, mixer, clips: gltf.animations, bones, phone, screen, cash, mouth, tb, tmix };
+    const rt = new Retarget(root, gltf.animations.find((k) => k.name === "Idle"));
+    return { root, mixer, clips: gltf.animations, bones, phone, screen, cash, mouth, tb, tmix, rt };
   }, [gltf, c.skin, c.tint, (c.wear ?? []).join()]);
 
   if (!inst) return null;
@@ -133,6 +139,13 @@ export const Character: React.FC<Cast & { from: number }> = (c) => {
   const loop = cur[2] ?? (cur[0] === "Idle" || cur[0] === "Walk" || cur[0] === "Run" || cur[0] === "Walk_Carry" || cur[0] === "Run_Carry");
   act.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); act.clampWhenFinished = true;
   inst.mixer.setTime(loop ? t : Math.min(t, clip.duration - 0.001));
+  if (c.ual && c.ual.length) {
+    let ci = 0; for (let i = 0; i < c.ual.length; i++) if (f >= c.ual[i][1]) ci = i;
+    const [nm, st, lp] = c.ual[ci]; const isLoop = lp ?? /_Loop$/.test(nm);
+    const prev = ci > 0 ? c.ual[ci - 1] : null; const w = prev ? Math.max(0, 1 - (f - st) / 8) : 0;
+    if (!c.ualUpperOnly) inst.mixer.stopAllAction();
+    inst.rt.apply(nm, Math.max(0, f - st) / fps, isLoop, prev && w > 0 ? { name: prev[0], t: (f - prev[1]) / fps, loop: prev[2] ?? /_Loop$/.test(prev[0]), w: w * w * (3 - 2 * w) } : undefined, c.ualUpperOnly);
+  }
   if (c.upper) {
     const uc = inst.clips.find((k) => k.name === c.upper)!; inst.tmix.stopAllAction(); const ua = inst.tmix.clipAction(uc); ua.reset(); ua.play(); inst.tmix.setTime((f / fps) % uc.duration);
     for (const b of ["ShoulderR", "UpperArmR", "LowerArmR", "FistR", "ShoulderL", "UpperArmL", "LowerArmL", "FistL", "Head", "Neck"]) if (inst.bones[b] && inst.tb[b]) inst.bones[b].quaternion.copy(inst.tb[b].quaternion);
