@@ -18,7 +18,7 @@ const BASE = { skin: "#6a3f27", hair: "short" as const, hairColor: "#141110", be
 export const RICH: Look = { ...BASE, top: "jacket", topColor: "#1c1c22", under: "#f3f0e6", pants: "#2b2f3a", chain: true, glasses: "sun" };
 export const LAPO: Look = { ...BASE, top: "tee", topColor: "#d9c9a3", pants: "#4a5a7a", slippers: true };
 export const STAR: Look = { ...BASE, top: "tee", topColor: "#f3f0e6", pants: "#2b2f3a", chain: true };
-const DAD: Look = { skin: "#5e3a22", hair: "short", hairColor: "#cfcfcf", beard: "#d8d8d8", glasses: "clear", fila: "#34508f", top: "jacket", topColor: "#34508f", under: "#34508f", pants: "#34508f", shoes: "#2a1d14", scale: 1.05 };
+export const DAD: Look = { skin: "#5e3a22", hair: "short", hairColor: "#cfcfcf", beard: "#d8d8d8", glasses: "clear", fila: "#34508f", top: "jacket", topColor: "#34508f", under: "#34508f", pants: "#34508f", shoes: "#2a1d14", scale: 1.05 };
 export const PRODUCER: Look = { skin: "#7b4a2c", hair: "beanie", hatColor: "#b03a2e", top: "hoodie", topColor: "#2f3e5a", pants: "#2c3140", headphones: "#16161a" };
 export const FRIENDS: Look[] = [
   { skin: "#8a5534", hair: "puffs", top: "tee", topColor: "#e46b8f", pants: "#3e4f86", hoops: true },
@@ -103,7 +103,7 @@ export const MicPop: React.FC<{ p: V3 }> = ({ p }) => (
     <mesh position={[0, 2.68, 0.32]}><torusGeometry args={[0.16, 0.015, 6, 20]} /><meshStandardMaterial color="#111" /></mesh>
     <mesh position={[0, 2.68, 0.32]}><circleGeometry args={[0.15, 20]} /><meshBasicMaterial color="#222" transparent opacity={0.45} side={THREE.DoubleSide} /></mesh></group>
 );
-const Parlour: React.FC = () => (
+export const Parlour: React.FC = () => (
   <><Lights bg="#e9d3b0" floor="#b07a4f" warm="#fff2dc" />
     <mesh position={[0, 3, -2.4]} receiveShadow><boxGeometry args={[14, 6, 0.2]} /><meshStandardMaterial color="#efdcb9" roughness={0.95} /></mesh>
     <mesh position={[0, 0.6, -2.28]}><boxGeometry args={[14, 1.2, 0.05]} /><meshStandardMaterial color="#c88f5f" /></mesh>

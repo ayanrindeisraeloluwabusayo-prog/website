@@ -8,6 +8,7 @@ import { WORDS20 } from "./speech20";
 import { VOICE_ENV } from "./voiceEnv";
 import { VOICE_ENV20 } from "./voiceEnv20";
 import { FONT, Lights, Look, Person, Pose, V3, clamp, ease, mat, ramp, setVoiceEnv, voiceAt } from "./kit";
+import { DAD, PRODUCER, Parlour, STAR } from "./Davido";
 import { Canvas3, Confetti3D, Crowd, FRIENDS, LAPO, MicPop, Pill, RICH, Rig, Stage, TinyStudio, blink, strokeText } from "./Davido";
 
 type Word = { w: string; at: number; end: number; p: number };
@@ -288,3 +289,102 @@ export const Davido15: React.FC<{ v: "12" | "20" }> = ({ v }) => {
 };
 export const _keep = { ease, mat, Lights, Confetti3D };
 export type _L = Look;
+
+// ================= full video (1.2x voice) =================
+const PayUp: React.FC<ShotProps> = ({ start, len }) => { const g = useG(start); const give = ramp(g, F(81), F(82) + 4); const dig = g < F(78);
+  return <Canvas3><Rig p={[0.3, 2.5, 9.0]} l={[0, 2.0, 0]} p2={[0.1, 2.4, 7.6]} len={len} /><TinyStudio g={g} />
+    <Person look={PRODUCER} pose={{ ...base(g, 10), ...lip(g), armL: [-1.3 + 0.1 * Math.sin(g * 0.4), 0.15, -0.25], legR: [-0.15, 0.1 + 0.15 * Math.max(0, Math.sin(g * 0.5)), 0], head: [0.05, 0.1, 0.12] }} pos={[1.1, 0, 0]} rot={-0.6} />
+    <Person look={DAVIDO} pose={{ ...base(g, 20), mood: dig ? "smile" : "flat", brow: dig ? 0 : 0.6,
+      ...(dig ? { armL: [0.05, 0.25, -0.2], armR: [0.05, 0.25, -0.2], head: [0.4, 0, 0], look: [0, -1] as [number, number] }
+        : { armR: [-0.85 - 0.5 * give, 0.05 - 0.3 * give, -1.4 + 0.9 * give], armL: [-0.85, 0.05, -1.4 + 0.15 * Math.sin(g * 0.6)], phoneR: "cash" as const, head: [0.3 - 0.3 * give, 0.3 * give, 0] }) }} pos={[-0.9, 0, 0.2]} rot={0.5} />
+    {dig ? [-1, 1].map((s) => <mesh key={s} position={[-0.9 + s * 0.36, 1.05, 0.35]} scale={ramp(g, F(74), F(75))}><boxGeometry args={[0.18, 0.24, 0.05]} /><meshStandardMaterial color="#f4f1ea" /></mesh>) : null}
+  </Canvas3>; };
+const DadScene: React.FC<ShotProps> = ({ start, len }) => { const f = useCurrentFrame(); const g = start + f; const wag = Math.sin(g * 0.55);
+  const enter = Math.min(1, f / 26); const dx = 2.8 - 2.85 * ease(enter); const brochure = ramp(g, F(99), F(100) + 4); const up = g > F(103);
+  return <Canvas3><Rig p={[-0.2, 2.8, 10.6]} l={[-0.8, 1.7, -0.8]} p2={[-0.4, 2.7, 9.2]} len={len} /><Parlour />
+    <Person look={DAVIDO} pose={{ ...base(g, 40), ...SIT, armL: [-0.5, 0.1, -0.6], armR: [-0.5, 0.1, -0.6], head: up ? [-0.1, -0.35, 0] : [0.45, -0.2, 0], mood: up ? "shock" : "flat", brow: up ? 1 : 0, lean: up ? 0 : 0.2 }} pos={[-1.8, 0, -1.5]} />
+    <group position={[dx, 0, 0.1]} rotation={[0, f < 26 ? -Math.PI / 2 : -0.85 + 0.15 * Math.sin(g * 0.03), 0]}>
+      <Person look={DAD} pose={{ ...base(g), ...(f < 26 ? walk(g, 0.2) : {}), ...lip(g), brow: -0.3,
+        armR: f < 26 ? [0, 0.2, -0.5] : [-1.55, 0.3 + 0.12 * wag, -1.2], armL: brochure > 0 ? [-1.4 * brochure, 0.2, -0.6] : [0.05, 0.3, -0.4], head: [0, 0.2 * wag * (f < 26 ? 0 : 1), 0] }} />
+      {brochure > 0 ? <group position={[0.42, 1.88, 0]} rotation={[-1.4 * brochure, 0, 0.2]}><mesh position={[0, -0.95, 0.15]} rotation={[1.4 * brochure - 0.2, 0, 0]}><boxGeometry args={[0.55, 0.7, 0.02]} /><meshStandardMaterial color="#2d5fb8" /></mesh></group> : null}
+    </group></Canvas3>; };
+const Grind2: React.FC<ShotProps> = ({ start, len }) => { const f = useCurrentFrame(); const g = start + f; const k = f < len / 2;
+  return <Canvas3><Rig p={k ? [-1.2, 2.4, 5.6] : [1.2, 2.6, 6.2]} l={[0, 2.1, 0]} p2={k ? [-0.4, 2.5, 4.8] : [0.6, 2.5, 5.0]} len={len} /><TinyStudio g={g} night />
+    {k ? <><Chair p={[0, 0, -0.4]} c="#e8e8e2" /><Person look={DAVIDO} pose={{ ...base(g), ...SIT, armR: [-1.0, 0.05, -0.9 + 0.1 * Math.sin(g * 0.9)], armL: [-1.0, 0.05, -1.0], head: [0.4, 0, 0.05], mood: "flat", look: [0, -1] }} pos={[0, -0.1, -0.3]} />
+      <mesh position={[0, 1.55, 0.35]} rotation={[-1.1, 0, 0]}><planeGeometry args={[0.55, 0.4]} /><meshStandardMaterial color="#f7f3e6" side={THREE.DoubleSide} /></mesh></>
+      : <><Person look={DAVIDO} pose={{ ...base(g), ...step(g, 0, 0.5), armR: [-1.25, 0.2, -1.85], phoneR: "mic", talk: 0.3 + 0.7 * Math.abs(Math.sin(g * 0.42)), mood: "talk" }} /><MicPop p={[-0.5, 0, 0.7]} /></>}
+    {Array.from({ length: 4 }, (_, i) => { const t = ((g + i * 9) % 36) / 36; return <mesh key={i} position={[0.3 - i * 0.18, 2.8 - t * 0.6 + (k ? -0.25 : 0), 0.5]} scale={[0.6, 1, 0.6]}><sphereGeometry args={[0.035, 6, 6]} /><meshStandardMaterial color="#9fd8ff" transparent opacity={1 - t} /></mesh>; })}
+  </Canvas3>; };
+const Stronger: React.FC<ShotProps> = ({ start, len }) => { const g = useG(start); const flex = ramp(g, F(122), F(123));
+  return <Canvas3><Rig p={[0.4, 2.2, 7.2]} l={[0, 2.0, 0]} p2={[0.2, 2.4, 5.8]} len={len} /><Compound g={g} />
+    <Person look={DAVIDO} pose={{ ...base(g), mood: flex > 0.5 ? "smile" : "flat", brow: flex,
+      armL: [-1.6 * flex - 0.1 * (1 - flex), 0.9 * flex + 0.2, -2.0 * flex], armR: [-1.6 * flex - 0.1, 0.9 * flex + 0.2, -2.0 * flex], legL: [0, 0, 0.12 * flex], legR: [0, 0, 0.12 * flex], bounce: hit(g, F(122), 8) * 0.15 }} pos={[0, 0, 0.6]} />
+    <Puffs g={g} p={[0, 0.2, 0.6]} rate={5} c="#ffe9a8" size={0.25 * flex} rise={0.02} /></Canvas3>; };
+const Party: React.FC<ShotProps> = ({ start, len }) => { const g = useG(start);
+  return <Canvas3><Rig p={[-1.5, 2.6, 9.6]} l={[0, 1.9, 0]} p2={[1.2, 2.5, 8.4]} len={len} /><Compound g={g} />
+    <Person look={DAVIDO} pose={{ ...base(g), ...step(g), mood: "smile" }} pos={[0, 0, 0.6]} />
+    {[...FRIENDS, { ...FRIENDS[2], topColor: "#c2477a" }].map((l, i) => <Person key={i} look={l} pose={{ ...base(g, i * 13), ...step(g, i * 7, 0.8), mood: "smile" }} pos={[[-1.8, 1.8, -1.0, 1.0, -2.8][i], 0, [-0.2, -0.2, -1.4, -1.4, -0.9][i]]} rot={[0.45, -0.45, 0.25, -0.25, 0.6][i]} />)}
+    <Person look={{ ...FRIENDS[3], scale: 0.6, hair: "short", hairColor: "#141110" }} pose={{ ...base(g, 50), ...step(g, 3, 1.2), mood: "smile" }} pos={[1.0, 0, 1.4]} rot={-0.3} />
+    <Chair p={[2.9, 0, -1.4]} r={-0.6} /></Canvas3>; };
+const Superstar2: React.FC<ShotProps> = ({ start, len }) => { const g = useG(start); const up = ramp(g, F(145), F(146) + 4); const star = g > F(146);
+  return <Canvas3><Rig p={[0, 3.6, 9.0]} l={[0, 2.6, 0]} p2={[0, 4.8, 13.0]} l2={[0, 2.4, 0]} len={len} /><Stage g={g} confetti={star} />
+    <Person look={star ? STAR : DAVIDO} pose={{ ...base(g), ...(star ? step(g, 0, 0.5) : {}), ...(up > 0 ? { armL: [-2.7 * up - 0.1, 0.45, -0.2] as V3, armR: [-2.7 * up - 0.1, 0.45, -0.2] as V3 } : { armR: [-1.25, 0.2, -1.85] as V3, phoneR: "mic" as const, talk: Math.abs(Math.sin(g * 0.4)) }), mood: up > 0.5 ? "smile" : "talk", brow: up }} pos={[0, 0.5, 0]} />
+    <Crowd g={g} /></Canvas3>; };
+const Road: React.FC<ShotProps> = ({ start, len }) => { const f = useCurrentFrame(); const g = start + f; const stopAt = len - 40; const walking = f < stopAt;
+  const z = -4 + Math.min(f, stopAt) * 0.055;
+  return <Canvas3><Rig p={[1.6, 2.4, z + 6.4]} l={[0, 2.0, z]} p2={[0.8, 2.5, z + 5.0]} len={len} /><Compound g={g} />
+    <group position={[0, 0, z]}><Person look={STAR} pose={{ ...base(g), ...(walking ? walk(g) : { armL: [0.05, 0.55, -1.9] as V3, armR: [0.05, 0.55, -1.9] as V3 }), ...(walking ? {} : lip(g)), mood: walking ? "smile" : "talk", look: walking ? [0.4, 0] as [number, number] : [0, 0] }} /></group>
+    <Person look={{ ...FRIENDS[2], topColor: "#c2477a" }} pose={{ ...base(g, 30), armL: [-2.6, 0.5, -0.3 + 0.3 * Math.sin(g * 0.5)], mood: "smile" }} pos={[-3, 0, -2.2]} rot={0.6} /></Canvas3>; };
+const QuestionShot: React.FC<ShotProps> = ({ start, len }) => { const g = useG(start); const shrug = ramp(g, F(176), F(177));
+  return <Canvas3><Rig p={[0.4, 2.3, 7.0]} l={[0, 1.8, 0]} p2={[0.15, 2.2, 5.2]} len={len} /><Compound g={g} />
+    <Chair p={[0, 0, -0.1]} />
+    <Person look={DAVIDO} pose={{ ...base(g), ...SIT, ...lip(g), armL: [-0.4 - 0.4 * hit(g, F(167), 30), 0.2 + 0.6 * shrug, -1.0 - 0.9 * shrug], armR: [-0.4, 0.2 + 0.6 * shrug, -1.0 - 0.9 * shrug], head: [0, 0.1 * Math.sin(g * 0.05), 0.15 * shrug], brow: 0.5 + 0.5 * shrug }} pos={[0, -0.1, 0]} /></Canvas3>; };
+const EndCard2: React.FC<ShotProps> = ({ start }) => { const f = useCurrentFrame(); const g = start + f;
+  return <AbsoluteFill>
+    <Canvas3><Rig p={[0, 2.6, 9.2]} l={[0, 1.9, 0]} p2={[0, 2.6, 8.4]} len={90} /><Compound g={g} />
+      <Person look={DAVIDO} pose={{ ...base(g), armL: [0.05, 0.6, -1.9], armR: [0.05, 0.6, -1.9], mood: "smile", brow: 0.8, head: [0, Math.sin(g * 0.06) * 0.15, 0.1] }} pos={[0, 0, 0.6]} />
+      {FRIENDS.slice(0, 3).map((l, i) => <Person key={i} look={l} pose={{ ...base(g, i * 9), armL: [0.05, 0.6, -1.9], armR: [0.05, 0.6, -1.9], mood: "smile", head: [0, -0.3 + i * 0.3, 0] }} pos={[[-1.9, 1.9, -3.1][i], 0, [-0.4, -0.4, -1.4][i]]} rot={[0.4, -0.4, 0.5][i]} />)}</Canvas3>
+    <div style={{ ...strokeText, position: "absolute", top: 180, left: 40, right: 40, textAlign: "center", fontSize: 112, lineHeight: 1.05, color: "#fff", transform: `scale(${interpolate(f, [0, 8], [0.7, 1], clamp)})` }}>What do you<br /><span style={{ color: "#ffe23b" }}>think?</span></div>
+    <Pill text="COMMENT BELOW 👇" at={start + 12} top={1300} />
+  </AbsoluteFill>; };
+
+export const FULL_END = 1640;
+export const FULL_FRAMES = FULL_END + 90;
+export const DavidoFull: React.FC = () => {
+  W = WORDS12; setVoiceEnv(VOICE_ENV);
+  const f = useCurrentFrame();
+  const SHOTS: { a: number; b: number; C: React.FC<ShotProps>; ui?: React.ReactNode }[] = [
+    { a: 0, b: F(7) - 2, C: Hook3D },
+    { a: F(7) - 2, b: F(18) - 2, C: WalkIn, ui: <Pill text="DAVIDO" at={F(7)} /> },
+    { a: F(18) - 2, b: F(24) - 2, C: SameShot, ui: <><Pill text="SAME TALENT ✓" at={F(19)} /><Pill text="SAME CONFIDENCE ✓" at={F(21)} top={228} bg="#7a5cc6" /><Pill text="SAME ENERGY ✓" at={F(23)} top={306} bg="#e58a2b" /></> },
+    { a: F(24) - 2, b: F(32) - 2, C: FallShot, ui: <Pill text="NO BILLIONAIRE DAD" at={F(26)} bg="#e5484d" /> },
+    { a: F(32) - 2, b: F(37) - 2, C: Flashback, ui: <Pill text="OMO BABA OLOWO · 2012" at={F(33)} bg="#c8a227" /> },
+    { a: F(37) - 2, b: F(58) - 2, C: Intro, ui: <><Pill text="BIG DREAM" at={F(51)} bg="#7a5cc6" /><Pill text="VERY SMALL BUDGET" at={F(55)} top={228} bg="#e5484d" /></> },
+    { a: F(58) - 2, b: F(65) - 2, C: DamiDuro, ui: <Pill text="DAMI DURO · 2011" at={F(61)} /> },
+    { a: F(65) - 2, b: F(73) - 2, C: Closet, ui: <Pill text="A DIFFERENT STORY" at={F(70)} bg="#7a5cc6" /> },
+    { a: F(73) - 2, b: F(84) - 2, C: PayUp, ui: <><Pill text="STUDIO RAT" at={F(76)} /><Pill text="PAY FIRST" at={F(79)} top={228} bg="#e5484d" /></> },
+    { a: F(84) - 2, b: F(105) - 2, C: DadScene, ui: <><Pill text="DAD SAYS NO" at={F(85)} bg="#e5484d" /><Pill text="OSUN STATE UNI ✓" at={F(100)} top={228} /><Pill text="BABCOCK ✗" at={F(103)} top={306} bg="#e5484d" /></> },
+    { a: F(105) - 2, b: F(118) - 2, C: Grind2, ui: <Pill text="WORK ETHIC" at={F(107)} /> },
+    { a: F(118) - 2, b: F(124) - 2, C: Stronger, ui: <Pill text="EVEN STRONGER" at={F(121)} bg="#e58a2b" /> },
+    { a: F(124) - 2, b: F(137) - 2, C: Party, ui: <><Pill text="CONSISTENCY" at={F(125)} /><Pill text="ENERGY" at={F(127)} top={228} bg="#e58a2b" /><Pill text="PEOPLE" at={F(131)} top={306} bg="#7a5cc6" /></> },
+    { a: F(137) - 2, b: F(147) - 2, C: Superstar2, ui: <Pill text="SUPERSTAR" at={F(146)} bg="#e5b82b" /> },
+    { a: F(147) - 2, b: F(162) - 2, C: Road, ui: <><Pill text="DIFFERENT ROUTE" at={F(150)} bg="#7a5cc6" /><Pill text="SAME DAVIDO" at={F(155)} top={228} /></> },
+    { a: F(162) - 2, b: FULL_END, C: QuestionShot, ui: <Pill text="OMO BABA OLOWO?" at={F(173)} bg="#e5484d" /> },
+    { a: FULL_END, b: FULL_FRAMES, C: EndCard2 },
+  ];
+  const beats = [F(5), F(19), F(21), F(23), F(29), F(52), F(56), F(85), F(104), F(122), F(146)];
+  const punch = 1 + Math.max(0, ...beats.map((b) => hit(f, b, 8))) * 0.045;
+  const talking = (x: number) => W.some((w) => x >= w.at - 3 && x < w.end + 3);
+  const music = (x: number) => { let d = 0; for (let k = -6; k <= 6; k += 3) d += talking(x + k) ? 1 : 0;
+    return (0.36 - 0.08 * (d / 5)) * Math.min(1, x / 6) * (x > FULL_END ? 1.2 : 1) * (x > FULL_FRAMES - 30 ? Math.max(0, (FULL_FRAMES - x) / 30) : 1); };
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <AbsoluteFill style={{ transform: `scale(${punch})` }}>
+      {SHOTS.map((s, i) => <Sequence key={i} from={s.a} durationInFrames={s.b - s.a} layout="none"><AbsoluteFill><s.C start={s.a} len={s.b - s.a} /></AbsoluteFill></Sequence>)}
+    </AbsoluteFill>
+    {SHOTS.map((s, i) => (f >= s.a && f < s.b ? <React.Fragment key={`u${i}`}>{s.ui}</React.Fragment> : null))}
+    {f < F(7) - 2 ? <Hook /> : null}
+    <Caption until={FULL_END} />
+    <Audio src={staticFile("media/voice.mp3")} />
+    <Audio src={staticFile("music.wav")} volume={(x) => music(x)} />
+  </AbsoluteFill>;
+};
