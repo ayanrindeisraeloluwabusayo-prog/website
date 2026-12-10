@@ -175,3 +175,10 @@ shutdown message from mediapipe; check that the output file exists.
 
 Before making any psychology video, read `video-styles/OWNER-VIDEO-RECIPE.md` (voice, stock clips, 3D shot, music level,
 thumbnail and delivery settings agreed in chat).
+
+## What If cartoon videos (what-if-cartoon skill)
+
+The owner's approved format for "What if…?" story videos is "What if Davido was a Lapo baby?" v2
+(`videos/what-if-davido`, composition `DavidoFull`). Follow the `what-if-cartoon` skill for every new What If
+script: cartoon characters act out every line in detailed, moving sets; graphics only as small extras; 1.2x
+Michael + Onyx voice; -14 LUFS. Only the script changes; keep the detail and quality.

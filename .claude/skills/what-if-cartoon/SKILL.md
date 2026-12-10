@@ -1,0 +1,79 @@
+---
+name: what-if-cartoon
+description: Makes the owner's "What if…?" cartoon story videos (vertical 9:16, about 60 s) in the approved format of "What if Davido was a Lapo baby?" (videos/what-if-davido, v2) - rounded low-poly toon characters acting out every line in detailed, living 3D sets (Lagos compound, parlour, tiny studio, stage, mansion), our Michael + Onyx voice at 1.2x, yellow "What if" hook, small yellow outlined captions, label pills, music under the voice, -14 LUFS. Use whenever the owner sends a "What if…" script or topic, asks for "the Davido format", "the cartoon What If video", or a story video "like the last one".
+---
+
+# What If cartoon video (the approved format)
+
+The master copy is **`videos/what-if-davido/`**, composition `DavidoFull` in `src/Davido2.tsx`
+(delivered as `preview/what-if-davido-v2.mp4`). The owner approved it as THE format for future videos:
+"how well detailed it is, the quality, and how there's more going on in the background. It's not just still."
+Only the script changes; keep the quality, detail and storytelling.
+
+## What makes it (keep all of these)
+
+1. **Cartoon first.** The characters act out every line. Motion graphics are small extras on top
+   (label pills, a phone screen at most once or twice), never the main picture. The owner rejected a version
+   that leaned on cards ("stale", "not well detailed").
+2. **Living backgrounds.** Every set has something moving: generator smoke, clothes swaying on the line,
+   a kid rolling a tyre, a woman frying akara, a neighbour reading the paper, a swinging bulb, confetti,
+   crowd bouncing, cash rain. Never a still room with one person in it.
+3. **Real acting.** Characters walk (legs bend, arms swing), dance (step-touch), sit on chairs and sofas, fall,
+   point, flex, shrug, hand over cash, wag a finger, carry a bucket on the head. Eyebrows lift, eyes look,
+   mouths talk with the voice (`lip(g)`), blink. Every move eases in and out: no snapping, no glitching.
+4. **Story beats as gags.** Turn each line into a visual joke where possible ("fall back on" = he literally
+   falls; "small budget" = pockets turned out; "Lapo baby" = hard cut from mansion to compound).
+5. **Camera.** A slow push or drift in every shot, quick cuts inside a line for lists ("same talent / same
+   confidence / same energy" = 3 angles), a small zoom punch on key words (`beats` list), shake on impacts.
+6. **Look.** Pastel, warm, bright even light, soft shadows. Faceted round heads (16x12 sphere), ball nose,
+   dot eyes with a highlight, ball hands. Nigerian settings and details (face-me-I-face-you block with
+   burglar bars, danfo, plastic chairs, water drums, generator, palm tree, parlour with a red sofa).
+7. **Famous people** (owner's choice): a respectful caricature from their signature look (hair, beard, glasses,
+   chains, clothes) plus a green name pill (e.g. "DAVIDO"). No logos, no claims of endorsement.
+
+## Text on screen
+- **Hook (first ~2 s, also the thumbnail frame):** "What if" in yellow, the name huge in white, the rest of the
+  question at the bottom with the key words in yellow. Poppins 900 italic, thick black outline (`strokeText`).
+- **Captions:** small yellow Poppins 800 at chest height (top 1170), black outline 8px, 1-5 words per phrase,
+  a small pop on each new phrase.
+- **Label pills:** top of frame, green / purple / red / orange / gold, stacked up to three (150, 228, 306).
+- **End card:** "What do you **think?**" (think in yellow) with the cast shrugging, plus "COMMENT BELOW 👇".
+
+## Sound
+- **Voice:** Kokoro, 70% `am_michael` + 30% `am_onyx`, speed **1.28** (the owner's "1.2x"; they tried 2x and
+  chose 1.2x), sentence gap 0.10 s, paragraph gap 0.18 s (`scripts/paced.py`), then
+  `highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9`.
+  Write a separate spoken text with phonetic spellings for names and Yoruba/Pidgin words (Davido → Dahveedo,
+  Omo Baba Olowo → Awmaw Bahbah Awlawwaw, Osun → Awshoon) and keep the real spelling for captions.
+- **Music:** choose by feel from `sound-library/` (CLAUDE.md). Fit it so its last big hit lands on the end card:
+  `scripts/fitcut.py` (shortens a long track with a beat-matched jump) or `scripts/fitpp.py` (lengthens).
+  Music sits under the voice with a gentle duck while words play.
+- **Loudness:** the final file must be **-14 LUFS, peak about -1 dB** (TikTok / Shorts standard; the owner said
+  the earlier -19 LUFS was too quiet). `scripts/loudness.sh in.mp4 out.mp4` does it and the under-30 MB encode.
+
+## Steps for a new script
+1. Read the owner's script. Tidy grammar and flow only, keep their jokes and wording. Fact-check every real
+   claim (CLAUDE.md) and list the checks in `SCRIPT.md`.
+2. New project folder `videos/what-if-<topic>/`: copy `package.json`, `package-lock.json`, `tsconfig.json`,
+   `remotion.config.ts`, `.gitignore`, `scripts/` and `src/index.ts` from `videos/what-if-davido`; symlink
+   `node_modules` to `../what-if-internet/node_modules` (or run `npm ci`). Copy `src/kit.tsx` (people + sets),
+   and the parts of `Davido.tsx` / `Davido2.tsx` you need (Stage, Crowd, TinyStudio, Parlour, Compound, Mansion,
+   props, helpers `base`, `lip`, `walk`, `step`, `SIT`, `hit`, camera `Rig`). Keep each project separate.
+3. Voice: `voice/display.txt` (captions) and `voice/spoken.txt` (phonetic), then
+   `kvenv/bin/python scripts/paced.py <kokoro-dir> voice/spoken.txt raw.wav 1.28 0.10 0.18`, clean with the
+   chain above, check it with `tools/free-voice/hear.py small.en voice.wav --json`, then
+   `python3 scripts/align2.py voice/display.txt voice.wav.words.json src/speech.ts` and
+   `python scripts/voiceenv.py voice.wav src/voiceEnv.ts`.
+4. Storyboard: one shot per line or two, cut on word times `F(i)`. For each shot write the set, who acts,
+   the action, what moves in the background, the camera move, and any pill. Reuse and extend the sets;
+   add new detailed sets when the story needs them (market, classroom, church, office, bus stop…).
+5. Check stills of every shot at scale 0.4 (`scripts/stills.mjs`) and fix framing (people cut off, someone
+   blocking the hero, props through bodies) before the full render.
+6. Render (`GL=swangle node scripts/render-full.mjs out/full.mp4 0 <last> 1 4 <Comp>`, about 0.27 s a frame),
+   then `scripts/loudness.sh`. Send the one under-30 MB file. Then offer 4 thumbnails (CLAUDE.md).
+
+## Tools setup (cloud session)
+- Kokoro: a Python 3.12 venv with `kokoro-onnx soundfile librosa faster-whisper`; model files
+  `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx GitHub release "model-files-v1.0"
+  (github.com/thewh1teagle/kokoro-onnx/releases). Keep them in the scratchpad, not in git.
+- Rendering: Remotion 4 + `@remotion/three` with the pre-installed headless Chromium and `GL=swangle`.
