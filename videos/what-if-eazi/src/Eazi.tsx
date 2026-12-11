@@ -437,7 +437,7 @@ const YearCount: React.FC<{ from: number; to: number }> = ({ from, to }) => { co
   return <Pill text={`YEAR ${y} OF 4 😩`} at={from} top={306} bg={y > 4 ? "#e5484d" : "#7a5cc6"} />; };
 
 // ---------------- timeline ----------------
-export const END_CARD = 2462;
+export const END_CARD = 2442;
 export const EAZI_FRAMES = END_CARD + 90;
 const SHOTS: { a: number; b: number; C: React.FC<SP>; ui?: React.ReactNode }[] = [
   { a: 0, b: F(9) - 2, C: Hook3D },
@@ -469,11 +469,23 @@ const SHOTS: { a: number; b: number; C: React.FC<SP>; ui?: React.ReactNode }[] =
   { a: F(239) - 2, b: END_CARD, C: TikTok, ui: <Pill text="FRA-ING ON TIKTOK" at={F(246)} bg="#7a5cc6" /> },
   { a: END_CARD, b: EAZI_FRAMES, C: EndCard },
 ];
+// sound design: whoosh into every cut, booms on the hard hits, comic womps on fails, risers into reveals
+const SFX: [number, string, number][] = [
+  ...SHOTS.slice(1).map((s) => [s.a - 15, "whoosh", 0.3] as [number, string, number]),
+  ...[F(47), F(83), F(110), F(128), F(155)].map((a) => [a, "boom", 0.55] as [number, string, number]),
+  [F(56) + 4, "womp", 0.45], [F(237) + 6, "womp", 0.5],
+  [F(60) - 36, "riser", 0.35], [F(203) - 36, "riser", 0.35], [F(219) - 36, "riser", 0.3],
+  [F(60), "ding", 0.4], [F(194), "ding", 0.35], [F(203), "ding", 0.35], [F(52), "pop", 0.5], [F(95), "pop", 0.4],
+];
 const BEATS = [F(5), F(16), F(47) + 6, F(52), F(56), F(61), F(84), F(95), F(110), F(121) + 16, F(134), F(155), F(194), F(203), F(220), F(237)];
 const talking = (x: number) => W.some((w) => x >= w.at - 3 && x < w.end + 3);
 const music = (x: number) => { let d = 0; for (let k = -6; k <= 6; k += 3) d += talking(x + k) ? 1 : 0;
   let v = (0.36 - 0.08 * (d / 5)) * Math.min(1, x / 6) * (x > END_CARD ? 1.2 : 1) * (x > EAZI_FRAMES - 30 ? Math.max(0, (EAZI_FRAMES - x) / 30) : 1);
   if (x >= F(237) - 2 && x < F(239) - 4) v *= 0.05; // music drops under "No fuel."
+  if (x >= F(233) - 2 && x < F(237) - 2) v *= 0.4; // tension while he turns the key
+  if (x >= F(20) - 2 && x < F(21)) v *= 0.35; // "But..."
+  if (x >= F(83) - 2 && x < F(85) - 4) v *= 0.15; // "No job."
+  if (x >= F(110) - 2 && x < F(110) + 24) v *= 0.3; // NEPA takes light
   return v; };
 export const EaziFull: React.FC = () => {
   const f = useCurrentFrame();
@@ -487,6 +499,7 @@ export const EaziFull: React.FC = () => {
     <Caption until={END_CARD} />
     <Audio src={staticFile("media/voice.mp3")} />
     <Audio src={staticFile("music.wav")} volume={(x) => music(x)} />
+    {SFX.map(([at, name, vol], i) => <Sequence key={`fx${i}`} from={Math.max(0, at)} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} /></Sequence>)}
   </AbsoluteFill>;
 };
 export const _keep = { ease, Car, Chair, Palm, useMemo };

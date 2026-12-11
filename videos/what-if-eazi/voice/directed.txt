@@ -1,0 +1,66 @@
+# speed | pause after (s) | gain dB | spoken line   (the narrator's direction, one breath per line)
+1.33|0.14|0|What if...
+1.27|0.18|1|life was not easy...
+1.39|0.32|1|for Mister Easy?
+1.51|0.09|0|The king of Bahnkoo Music.
+1.45|0.32|1|The most frah man in Afrobeats!
+1.45|0.26|-1|But...
+1.33|0.11|0|what if life never gave him...
+1.21|0.40|1|one easy day?
+1.45|0.18|0|In this universe, he's not a superstar.
+1.55|0.34|0|He's just Tohsin, from Port Harcot.
+1.51|0.11|0|And from day one...
+1.21|0.38|1|nothing works.
+1.55|0.07|0|He writes Jamb.
+1.33|0.23|2|Fails.
+1.55|0.07|0|Writes it again.
+1.27|0.29|2|Fails again.
+1.51|0.32|0|Fourth attempt?
+1.45|0.32|3|He passes!
+1.55|0.09|0|He gets into university to study engineering.
+1.45|0.26|0|A four-year course.
+1.55|0.11|0|Ahsoo strike.
+1.55|0.20|0|Another Ahsoo strike.
+1.27|0.14|0|Seven years later...
+1.39|0.34|1|he finally graduates.
+1.14|0.46|1|No job.
+1.55|0.06|0|He queues for fuel at three A M.
+1.51|0.14|0|The pump runs dry...
+1.45|0.38|1|just as he reaches the front.
+1.55|0.14|1|Neepa brings light!
+1.55|0.20|0|He plugs in his phone.
+1.21|0.40|2|Neepa takes light.
+1.55|0.09|0|He plays one game of football.
+1.51|0.14|0|One simple leg over.
+1.45|0.11|0|Somehow...
+1.33|0.38|1|he ends up with a broken leg.
+1.55|0.11|0|He buys new jeans.
+1.33|0.20|1|Skin-tight.
+1.51|0.06|0|At this point, taking those jeans off...
+1.33|0.40|1|requires a family meeting.
+1.39|0.14|0|Eventually...
+1.51|0.23|0|the internet discovers him.
+1.45|0.09|0|They call him...
+1.27|0.38|2|the unluckiest man in Nigeria.
+1.55|0.14|0|Scientists fly in to study him.
+1.55|0.06|0|Even his village people are probably wondering
+1.51|0.11|0|why he is suffering this much,
+1.39|0.46|1|for someone named Mister Easy.
+1.27|0.14|-1|Then, one night...
+1.39|0.18|-1|in a small studio...
+1.27|0.34|0|he sings one song.
+1.39|0.18|1|One take.
+1.39|0.18|1|First try.
+1.33|0.34|1|No stress.
+1.45|0.11|1|The song goes number one...
+1.45|0.38|2|in twelve countries!
+1.39|0.11|0|After years of struggle...
+1.27|0.34|0|something is finally easy.
+1.33|0.11|0|Tohsin...
+1.33|0.40|2|is now Mister Easy.
+1.55|0.06|0|He gets into his new car,
+1.55|0.23|0|ready to drive home and celebrate.
+1.27|0.58|0|He turns the key.
+1.14|0.52|1|No fuel.
+1.45|0.14|0|Life is never easy for Mister Easy.
+1.51|0.11|1|That's why he's frahing on TikTok!
