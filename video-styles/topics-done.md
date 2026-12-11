@@ -66,3 +66,4 @@ Adwa/Ethiopia, Liberia's founding, straight African borders.
 
 - Made (10 Dec 2026): Mansa Musa map story (16:9, ~5.5 min, map-story-collage kit, Kokoro voice; new era test).
 - Offered (11 Dec 2026, Afrobeat what-if shorts): Burna Boy African Giant as a real giant; Rema calm-down power; Mr Eazi nothing easy; Fireboy real fire service; Adekunle Gold made of gold; Starboy astronaut; Wizkid & Davido never rivals. See video-styles/afrobeat-what-if.md.
+- Offered (11 Dec 2026, long-form curiosity + psychology channel): never sleep again hour by hour (drafted, videos/no-sleep), survive without each thing, stop eating hour by hour (Minnesota experiment), every level of fear (patient S.M.), every level of consciousness, every level of dopamine, remember everything, alone in a cave (Siffre).
