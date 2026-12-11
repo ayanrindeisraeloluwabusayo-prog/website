@@ -437,7 +437,7 @@ const YearCount: React.FC<{ from: number; to: number }> = ({ from, to }) => { co
   return <Pill text={`YEAR ${y} OF 4 😩`} at={from} top={306} bg={y > 4 ? "#e5484d" : "#7a5cc6"} />; };
 
 // ---------------- timeline ----------------
-export const END_CARD = 2440;
+export const END_CARD = 2186;
 export const EAZI_FRAMES = END_CARD + 90;
 const SHOTS: { a: number; b: number; C: React.FC<SP>; ui?: React.ReactNode }[] = [
   { a: 0, b: F(9) - 2, C: Hook3D },
