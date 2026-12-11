@@ -65,3 +65,4 @@ the Louisiana Purchase and Haiti (22M last year), the Berlin Conference (2.8M la
 Adwa/Ethiopia, Liberia's founding, straight African borders.
 
 - Made (10 Dec 2026): Mansa Musa map story (16:9, ~5.5 min, map-story-collage kit, Kokoro voice; new era test).
+- Offered (11 Dec 2026, Afrobeat what-if shorts): Burna Boy African Giant as a real giant; Rema calm-down power; Mr Eazi nothing easy; Fireboy real fire service; Adekunle Gold made of gold; Starboy astronaut; Wizkid & Davido never rivals. See video-styles/afrobeat-what-if.md.
