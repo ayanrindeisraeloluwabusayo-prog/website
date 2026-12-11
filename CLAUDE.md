@@ -180,5 +180,5 @@ thumbnail and delivery settings agreed in chat).
 
 The owner's approved format for "What if…?" story videos is "What if Davido was a Lapo baby?" v2
 (`videos/what-if-davido`, composition `DavidoFull`). Follow the `what-if-cartoon` skill for every new What If
-script: cartoon characters act out every line in detailed, moving sets; graphics only as small extras; 1.2x
-Michael + Onyx voice; -14 LUFS. Only the script changes; keep the detail and quality.
+script: cartoon characters act out every line in detailed, moving sets; graphics only as small extras; Fenrir voice
+(plain read, 1.2x); sound design; the title frame as the thumbnail; -14 LUFS. Only the script changes; keep the detail and quality.

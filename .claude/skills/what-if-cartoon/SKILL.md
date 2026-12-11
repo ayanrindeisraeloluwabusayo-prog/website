@@ -40,11 +40,17 @@ Only the script changes; keep the quality, detail and storytelling.
 - **End card:** "What do you **think?**" (think in yellow) with the cast shrugging, plus "COMMENT BELOW 👇".
 
 ## Sound
-- **Voice:** Kokoro, 70% `am_michael` + 30% `am_onyx`, speed **1.28** (the owner's "1.2x"; they tried 2x and
-  chose 1.2x), sentence gap 0.10 s, paragraph gap 0.18 s (`scripts/paced.py`), then
-  `highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9`.
+- **Voice (changed 2026-12-11 on the Mr Eazi video):** Kokoro **`am_fenrir`** (the owner's "voice B, bold"), a plain
+  natural read like the Human Nature videos: `scripts/natural.py <kokoro-dir> voice/spoken.txt raw.wav am_fenrir 1.25 0.22`
+  (speed 1.25 = the owner's "1.2x"), then `tools/free-voice/tighten.py raw.wav raw.wav.words.json out.wav 0.4 0.3`
+  (transcribe raw.wav first), then `highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=9`.
+  **No dramatic pauses**: the owner tried a directed read (`scripts/perform.py`) and disliked it ("it sounds like it's
+  cracking"). The old Michael + Onyx blend (`scripts/paced.py`, speed 1.28) was replaced.
   Write a separate spoken text with phonetic spellings for names and Yoruba/Pidgin words (Davido → Dahveedo,
-  Omo Baba Olowo → Awmaw Bahbah Awlawwaw, Osun → Awshoon) and keep the real spelling for captions.
+  Omo Baba Olowo → Awmaw Bahbah Awlawwaw, Osun → Awshoon, Mr Eazi → Mister Easy, ASUU → Ahsoo, NEPA → Neepa,
+  fra → frah) and keep the real spelling for captions. Check with `k.tokenizer.phonemize(text, "en-us")`.
+- **Sound design:** whoosh into every cut, a low boom on hard hits, a comic womp on fails, a riser and ding into
+  reveals (`scripts/make_sfx.py public/sfx`), and the music dipping on tense lines (see `SFX` in `videos/what-if-eazi/src/Eazi.tsx`).
 - **Music:** choose by feel from `sound-library/` (CLAUDE.md). Fit it so its last big hit lands on the end card:
   `scripts/fitcut.py` (shortens a long track with a beat-matched jump) or `scripts/fitpp.py` (lengthens).
   Music sits under the voice with a gentle duck while words play.
@@ -69,8 +75,10 @@ Only the script changes; keep the quality, detail and storytelling.
    add new detailed sets when the story needs them (market, classroom, church, office, bus stop…).
 5. Check stills of every shot at scale 0.4 (`scripts/stills.mjs`) and fix framing (people cut off, someone
    blocking the hero, props through bodies) before the full render.
-6. Render (`GL=swangle node scripts/render-full.mjs out/full.mp4 0 <last> 1 4 <Comp>`, about 0.27 s a frame),
-   then `scripts/loudness.sh`. Send the one under-30 MB file. Then offer 4 thumbnails (CLAUDE.md).
+6. Send a 30-second preview first when the voice or look changes. Render (`GL=swangle node scripts/render-full.mjs out/full.mp4 0 <last> 1 4 <Comp>`,
+   about 0.25 s a frame). **Thumbnail = the hook frame** (the owner's choice): take the frame where the whole "What if…"
+   title is on screen, save it as `final/<name>-thumbnail.jpg`, put it in as the first 2 frames (audio delayed 67 ms), then
+   `scripts/loudness.sh` (-14 LUFS). Send the one under-30 MB file plus the thumbnail.
 
 ## Tools setup (cloud session)
 - Kokoro: a Python 3.12 venv with `kokoro-onnx soundfile librosa faster-whisper`; model files
