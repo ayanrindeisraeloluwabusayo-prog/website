@@ -109,3 +109,38 @@ For more Afrobeat what-ifs, follow.
 - Mr Eazi: Oluwatosin Ajibade, founder of "banku" music; "Leg Over" (2016).
 - Sources: grammy.com/awards/categories/best-global-music-album/2021; guardian.ng (Grammy win);
   digitalmusicnews.com/2023/09/12 (Calm Down 1bn); okayafrica.com (Calm Down success); en.wikipedia.org/wiki/Mr_Eazi.
+
+## Script 3: "What if nothing was easy for Mr Eazi?" (~170 words, ~62 s)
+
+| Line (voice) | On screen (label / picture) |
+|---|---|
+| What if nothing was easy for Mr Eazi? | Title: "What if Mr Eazi..." over a cartoon man in a deck chair |
+| King of banku music. The most relaxed man in Afrobeats. | Him on a stage, lights, crowd |
+| But what if life never gave him one easy day? | Lights go out |
+| In this world, he's not a star. He's just Tosin from Port Harcourt. | Plain street, "NOT FAMOUS" |
+| And from day one, nothing works. | Baby crying in a cot |
+| He writes JAMB. Fails. Writes again. Fails. | "ATTEMPT 1", "ATTEMPT 2", red F |
+| Fourth time, he passes. | "ATTEMPT 4" |
+| He studies engineering. A four-year course. | Campus gate |
+| ASUU strike. Another ASUU strike. Seven years. | Calendar flipping, "7 YEARS" |
+| He graduates. No job. | Certificate, empty office |
+| He queues for fuel at 3 a.m. | Clock "3:00 AM", long queue |
+| The pump finishes when he reaches the front. | Pump screen "0.00" |
+| NEPA brings light. He plugs in his phone. NEPA takes light. | Bulb on, 1% battery, bulb off |
+| He plays one game of football. Leg over the ball. Broken leg. | Wink: "Leg Over" |
+| He buys new jeans. Skin tight. They never come off. | Wink: "Skin Tight" |
+| The internet finds him. "Unluckiest man in Nigeria." | Phone: "TRENDING #1" |
+| Scientists fly in to study him. | Lab coats, clipboards |
+| Then one night, in a small studio, he sings one song. | Small room, one mic |
+| One take. First try. Easy. | "TAKE 1" |
+| Number one in twelve countries. | "#1 IN 12 COUNTRIES" |
+| After thirty years, something is finally easy. | Him smiling |
+| Tosin is finally Mr Eazi. | Name card "MR EAZI" |
+| He drives home to celebrate. | Car on road |
+| No fuel. | Car stops, pump "0.00" |
+| For more Afrobeat what-ifs, follow. | Sign-off |
+
+Hidden winks for fans: banku music, his real first name Tosin, Port Harcourt (where he was born), engineering (he studied
+mechanical engineering at KNUST in Kumasi; this world swaps in a Nigerian school with ASUU strikes), "Leg Over" (2016) and
+"Skin Tight" (2015, with Efya). "Twelve countries" is made up for the story world.
+Sources: en.wikipedia.org/wiki/Mr_Eazi; alumni.knust.edu.gh/node/203.
