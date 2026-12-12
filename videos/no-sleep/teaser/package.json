@@ -1,0 +1,5 @@
+{
+  "name": "no-sleep-teaser",
+  "private": true,
+  "scripts": { "dev": "remotion studio" }
+}
