@@ -30,8 +30,8 @@ function road(S) {
     L.position.x = -5.2; lamps.push(L); }
   const wrap = (z, L) => ((z % L) + L) % L;
   S.tick(t => { const run = t * SPEED;
-    dashes.forEach((d, i) => { d.position.z = 60 - wrap(i * 6 - run, 240); });
-    lamps.forEach((L, i) => { L.position.z = 60 - wrap(i * 24 - run, 240); }); });
+    dashes.forEach((d, i) => { d.position.z = 60 - wrap(i * 6 + run, 240); });
+    lamps.forEach((L, i) => { L.position.z = 60 - wrap(i * 24 + run, 240); }); });
   return g;
 }
 
@@ -80,7 +80,7 @@ shot({ t0: 0, trans: 'cut', build(S) {
 shot({ t0: T.hands - .1, trans: 'cut', build(S) {
   road(S); const st = car(S);
   S.camera([{ t: S.t0, p: [.9, 1.45, 1.35], l: [.38, 1.02, .4], fov: 34 }, { t: T.sister, p: [.8, 1.4, 1.15], l: [.38, 1.02, .4], fov: 34 }]);
-  S.over(tag(s => s.proj(st.wheel.getWorldPosition(V(0, 0, 0))), 'HANDS ON THE WHEEL', 'ten and two', { t0: T.hands + .2, line: true, dx: 160, dy: -150 }));
+  S.over(tag(s => s.proj(st.wheel.getWorldPosition(V(0, 0, 0))), 'HANDS ON THE WHEEL', 'ten and two', { t0: T.hands + .2, line: true, dx: 380, dy: -300 }));
   return st;
 } });
 
@@ -96,7 +96,7 @@ shot({ t0: T.sister - .5, trans: 'cut', build(S) {
 shot({ t0: T.slept - .3, trans: 'cut', build(S) {
   road(S); const st = car(S);
   S.camera([{ t: S.t0, p: [1.6, 1.7, 2.6], l: [.38, 1.1, -.05], fov: 30 }, { t: T.fine, p: [1.4, 1.6, 2.2], l: [.38, 1.1, -.05], fov: 30 }]);
-  S.over(big(t => t < cue('forty', 6.5) ? '' : '48', 'HOURS AWAKE', { x: 1500, y: 300, t0: cue('forty', 6.5) }));
+  S.over(big(t => t < cue('48', 6.4) ? '' : '48', 'HOURS AWAKE', { x: 1500, y: 300, t0: cue('48', 6.4) }));
   return st;
 } });
 
@@ -145,7 +145,7 @@ shot({ t0: T.idea - .7, trans: 'cut', build(S) {
 shot({ t0: T.what - .4, trans: 'cut', build(S) {
   road(S); const st = car(S);
   S.camera([{ t: S.t0, p: [3, 3, 7], l: [0, .8, 0], fov: 34 }, { t: T.what + 2.2, p: [9, 11, 22], l: [0, .5, -4], fov: 34 }]);
-  S.over(headline('So what if you could never sleep again?', { t0: T.what - .1, t1: T.what + 1.9, size: 64 }));
+  S.over(headline('So what if you could never sleep again?', { t0: T.what - .1, t1: T.what + 1.9, size: 84, y: 230, color: '#1d1f22' }));
   return st;
 } });
 
