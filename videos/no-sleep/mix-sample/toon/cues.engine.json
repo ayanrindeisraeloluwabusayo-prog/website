@@ -1,0 +1,80 @@
+[
+ {
+  "t": 0.35,
+  "sfx": "tick",
+  "gain": -6,
+  "was": "tick"
+ },
+ {
+  "t": 1.45,
+  "sfx": "ding",
+  "gain": -6,
+  "was": "ding"
+ },
+ {
+  "t": 2.6,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "pop"
+ },
+ {
+  "t": 5.14,
+  "sfx": "click",
+  "gain": -6,
+  "was": "click"
+ },
+ {
+  "t": 9.02,
+  "sfx": "tick",
+  "gain": -14,
+  "was": "tick"
+ },
+ {
+  "t": 12.04,
+  "sfx": "tick",
+  "gain": -8,
+  "was": "tick"
+ },
+ {
+  "t": 12.62,
+  "sfx": "tick",
+  "gain": -8,
+  "was": "tick"
+ },
+ {
+  "t": 13.68,
+  "sfx": "tick",
+  "gain": -8,
+  "was": "tick"
+ },
+ {
+  "t": 15.18,
+  "sfx": "pop",
+  "gain": -10,
+  "was": "alarm"
+ },
+ {
+  "t": 18.21,
+  "sfx": "whoosh",
+  "gain": -14,
+  "was": "swish"
+ },
+ {
+  "t": 25.62,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "squeak"
+ },
+ {
+  "t": 29.63,
+  "sfx": "thud",
+  "gain": -8,
+  "was": "paper"
+ },
+ {
+  "t": 31.42,
+  "sfx": "ding",
+  "gain": -14,
+  "was": "chime"
+ }
+]

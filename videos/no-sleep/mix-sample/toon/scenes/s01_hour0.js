@@ -34,8 +34,8 @@ function kitchen(S, o = {}) {
 // ---- 1: the counter rolls back, HOUR 48 -> HOUR 0, in the dark ----
 shot({ t0: 0, dof: false, build(S) {
   S.sky(['#000000', '#000000']); S.light('studio', { ki: .4, fi: .2, shadows: false });
-  const led = S.info('led', { from: 48, to: 0, t0: .35, t1: 1.45, pre: 'HOUR ', style: 'seg', color: '#ff4a3a', mount: 'none', at: [0, 0, 0], cells: 7 });
-  S.camera('creep', { on: led, frame: 'cu', yaw: 0, height: 2, creep: .03 });
+  const led = S.info('led', { from: 48, to: 0, t0: .35, t1: 1.45, pre: 'HOUR ', style: 'dots', color: '#ff4a3a', mount: 'none', at: [0, 0, 0] });
+  S.camera('creep', { on: led, frame: 'ms', yaw: 0, height: 2, creep: .03 });
   S.sfx('tick', .35, { dur: 1.1, gain: -6 }); S.sfx('ding', 1.45, { gain: -6 });
   S.at('back', { near: .6 });
   return { led };
@@ -65,16 +65,17 @@ shot({ say: 'lights off', build(S) {
   return { you };
 } });
 
-// ---- 4: phone down. Well... mostly down ----
+// ---- 4: phone down. Well... mostly down (the phone glows on the nightstand; he can't stop glancing at it) ----
 shot({ say: 'phone down', build(S) {
-  const { you } = bedroom(S, { face: 'calm' });
-  const phone = S.prop('smartphone', { app: 'video' });
-  you.hold(phone, 'R', S.t0 - 1, 99, { orient: 'hand' });
-  you.pose('phone', S.t0 - .5);
-  const tDown = S.at('down'), tWell = S.at('well'), tMost = S.at('mostly');
-  you.pose({ armR: 'rest' }, tDown - .15, { dur: 6 * F }); you.pose('phone', tMost, { dur: 5 * F });
-  you.face('smug', tMost); you.look(phone, tMost + .1);
-  S.camera('creep', { on: you, frame: 'mcu', side: 20 });
+  const { P, you } = bedroom(S, { face: 'calm' });
+  const ns = P.props.nightstand; ns.updateMatrixWorld(true);
+  const n = new THREE.Vector3().setFromMatrixPosition(ns.matrixWorld);
+  const phone = S.prop('smartphone', { on: ns, at: [n.x + .05, n.z + .12], flat: true, app: 'notify', ry: .4 });
+  const tDown = S.at('down'), tMost = S.at('mostly');
+  you.look(1, -.3, tDown - .3); you.look(0, 0, tDown + .3);
+  you.look(1, -.3, tMost - .1); you.face('smug', tMost);
+  S.fx('glow', { at: [n.x + .05, (ns.userData.top ?? .55) + .05, n.z + .12], size: .25, color: '#9fd0ff', intensity: .8 });
+  S.camera('creep', { on: you, frame: 'ms', side: -25 });
   S.subject = you;
   return { you, phone };
 } });
@@ -95,7 +96,7 @@ shot({ say: 'Not tired', build(S) {
   const { P, you } = bedroom(S, { face: 'bored' });
   const clock = alarmClock(S, P, { from: '11:00', to: '5:59', t0: S.t0 + .1, t1: S.t1 - .1 });
   you.lids(0, S.t0); you.look(clock, S.t0);
-  S.camera('creep', { on: clock, frame: 'ms', side: -30, offset: [0, .1, 0] });
+  S.camera('creep', { on: clock, frame: 'ms', side: 40, height: 22 });
   S.subject = clock;
   for (const w of ['tired', 'sleepy', 'yawn']) S.sfx('tick', S.at(w), { gain: -8 });
   return { you, clock };
@@ -108,7 +109,7 @@ shot({ say: 'At six', build(S) {
   const clock = alarmClock(S, P, { time: '6:00', ring: { t0: tAl, t1: S.t1 } });
   you.look(clock, S.t0); you.lids(.15, S.t0);
   S.grade(t => ({ tint: [1.08, 1.02, .92], bright: 1.06 }));
-  S.camera('creep', { on: you, frame: 'mcu', side: -55, place: [.25, 0] });
+  S.camera('creep', { on: you, frame: 'mcu', side: 15 });
   S.sfx('alarm', tAl, { dur: 1.6, gain: -10 });
   return { you, clock };
 } });
@@ -128,8 +129,8 @@ shot({ say: 'Your little sister', trans: 'black', build(S) {
 shot({ say: 'You look weird', build(S) {
   const { zara, you } = kitchen(S, { zaraFace: 'skeptical' });
   zara.pose('eat', S.t0 - 1); zara.headTo(you, S.t0 - .5); zara.look(you, S.t0);
-  S.info('speech', { text: 'You look weird.', to: zara, side: 1, in: S.at('You') - .05, out: S.t1 });
-  S.camera('creep', { on: zara, frame: 'mcu', side: 40 });
+  S.info('speech', { text: 'You look weird.', to: zara, side: 1, offset: [.2, .02], size: .06, in: S.at('You') - .05, out: S.t1 });
+  S.camera('creep', { on: zara, frame: 'ms', side: 40, place: [-.3, 0] });
   return { zara };
 } });
 
@@ -160,21 +161,23 @@ shot({ say: 'Can I use', build(S) {
   zara.pose('rest', S.t0 - .4); zara.headTo(you, S.t0 - .5); zara.look(you, S.t0);
   zara.face('scheming', S.at('Can'));
   zara.gesture('rub', S.at('science'));
-  S.info('speech', { text: 'Can I use you for my\nscience project?', to: zara, side: 1, in: S.at('Can') - .05, out: S.t1 });
-  S.camera('creep', { on: zara, frame: 'mcu', side: 30 });
+  S.info('speech', { text: 'Can I use you for my\nscience project?', to: zara, side: 1, offset: [.3, .02], size: .055, in: S.at('Can') - .05, out: S.t1 });
+  S.camera('creep', { on: zara, frame: 'ms', side: 30, place: [-.3, 0] });
   return { zara };
 } });
 
-// ---- 13: she opens a brand-new notebook. Remember that notebook ----
+// ---- 13: she opens a brand-new notebook. Remember that notebook (top-down on the kitchen table) ----
 shot({ say: 'She opens', build(S) {
-  S.room({ w: 5, d: 4, h: 3, wall: '#e9dcc4', floorKind: 'wood' }); S.light('interior');
+  const P = S.place('kitchen', { seed: 3, mood: 'day' });
+  const table = P.tops.table; table.updateMatrixWorld(true);
+  const c = new THREE.Vector3().setFromMatrixPosition(table.matrixWorld);
   const tOpen = S.at('opens');
-  const book = S.info('book', { at: [0, .75, 0], w: .9, d: .6, color: '#2f63b8',
-    left: { title: 'SCIENCE PROJECT:\nSLEEP' },
-    right: { text: 'Hour 0.\nTest subject:\nmy brother.' },
-    turn: { t: tOpen + .2, left: { title: 'SCIENCE PROJECT:\nSLEEP' }, right: { text: 'Hour 0.\nTest subject:\nmy brother.' } } });
-  const desk = S.prop('dining_table', { at: [0, 0] });
-  S.camera('push', { on: book, from: 'ms', to: 'mcu', height: 55, dur: S.t1 - S.t0 });
+  const book = S.info('book', { on: table, at: [c.x, c.z], ry: Math.PI / 2, w: .5, d: .34, color: '#2f63b8',
+    left: { title: 'SCIENCE PROJECT:\nSLEEP' }, right: { text: 'Hour 0.\nTest subject:\nmy brother.' } });
+  const top = new THREE.Box3().setFromObject(book).max.y;
+  S.camera('keys', { keys: [{ t: S.t0, p: [c.x + .62, top + .78, c.z], l: [c.x, top, c.z], fov: 36 },
+    { t: S.t1, p: [c.x + .36, top + .5, c.z], l: [c.x, top, c.z], fov: 34 }], ease: 'inOutSine' });
+  S.subject = book;
   S.sfx('paper', tOpen + .15, { gain: -8 });
   S.sfx('chime', S.at('Remember'), { gain: -14 });
   return { book };
