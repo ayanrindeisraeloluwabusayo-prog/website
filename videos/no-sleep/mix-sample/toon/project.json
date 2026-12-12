@@ -1,0 +1,7 @@
+{
+  "engine": "toon",
+  "title": "What if you could never sleep again: Hour 0 (mix sample, cartoon part)",
+  "scenes": ["s01_hour0"],
+  "end": 33.6,
+  "settings": { "format": "landscape", "look": "cinema", "captions": { "size": 0.72, "y": 0.885 } }
+}

@@ -1,0 +1,20 @@
+{
+ "note": "Fast Blender sample: the same 28.5 s cold open as blender-test, made from a few sharp Blender stills that move in the edit, plus two short clips at 12 pictures a second. Times are video seconds; frame = round(t*30)+1 in the Blender scene.",
+ "still": {"scale": 1.5, "samples": 8},
+ "clip": {"scale": 1.0, "samples": 4, "step": 2},
+ "segments": [
+  {"kind": "still", "t0": 0.0,   "t1": 1.36,  "frame": 22,  "zoom": [1.0, 1.06], "pan": [0.0, 0.0]},
+  {"kind": "still", "t0": 1.36,  "t1": 2.75,  "frame": 61,  "zoom": [1.04, 1.10], "pan": [0.0, 0.01]},
+  {"kind": "still", "t0": 2.75,  "t1": 5.45,  "frame": 121, "zoom": [1.0, 1.08], "pan": [-0.015, 0.0]},
+  {"kind": "still", "t0": 5.45,  "t1": 7.35,  "frame": 193, "zoom": [1.02, 1.10], "pan": [0.0, -0.01]},
+  {"kind": "still", "t0": 7.35,  "t1": 9.05,  "frame": 253, "zoom": [1.08, 1.0], "pan": [0.0, 0.0]},
+  {"kind": "clip",  "t0": 9.05,  "t1": 10.5,  "frames": [273, 316], "fade_out": 0.9},
+  {"kind": "black", "t0": 10.5,  "t1": 13.7},
+  {"kind": "clip",  "t0": 13.7,  "t1": 16.0,  "frames": [412, 481], "flash_in": 0.45, "shake": [13.7, 14.6]},
+  {"kind": "still", "t0": 16.0,  "t1": 17.65, "frame": 505, "zoom": [1.0, 1.07], "pan": [0.01, 0.0]},
+  {"kind": "still", "t0": 17.65, "t1": 19.7,  "frame": 547, "zoom": [1.12, 1.0], "pan": [0.0, 0.0]},
+  {"kind": "still", "t0": 19.7,  "t1": 24.0,  "frame": 646, "zoom": [1.0, 1.12], "pan": [-0.01, 0.0]},
+  {"kind": "still", "t0": 24.0,  "t1": 25.65, "frame": 736, "zoom": [1.0, 1.06], "pan": [0.0, 0.0]},
+  {"kind": "still", "t0": 25.65, "t1": 28.5,  "frame": 820, "zoom": [1.04, 1.14], "pan": [0.0, -0.01]}
+ ]
+}
