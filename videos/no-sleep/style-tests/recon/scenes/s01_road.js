@@ -52,7 +52,7 @@ function car(S, drift = () => 0) {
     const w = new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, .22, 24), MAT.dark); w.rotation.z = Math.PI / 2; w.position.set(x, .33, z); g.add(w);
   }
   const you = figure('main', { parent: g, name: 'you' });
-  const zara = figure('witness', { parent: g, name: 'Zara', scale: .92 });
+  const zara = figure('witness', { parent: g, name: 'Zara', height: 1.58 });
   sitOn(S, you, { at: DRIVER, face: 0 }); sitOn(S, zara, { at: PASS, face: 0 });
   const wl = V(WHEEL.x + .15, WHEEL.y + .03, WHEEL.z - .04), wr = V(WHEEL.x - .15, WHEEL.y + .03, WHEEL.z - .04);
   S.tick(t => {
@@ -64,13 +64,14 @@ function car(S, drift = () => 0) {
   S.collide = { bodies: () => [{ name: 'you', caps: you.caps() }, { name: 'Zara', caps: zara.caps() }], solids: [] };
   return { g, you, zara, wheel };
 }
-const head = f => f.getWorldPosition ? f.getWorldPosition(V(0, 0, 0)).add(V(0, 1.15, 0)) : V(0, 1.2, 0);
+const head = f => { let b = null; try { b = f.bone('head') || f.bone('Head'); } catch (e) { b = null; }
+  return b ? b.getWorldPosition(V(0, 0, 0)) : f.root.getWorldPosition(V(0, 0, 0)).add(V(0, .75, 0)); };
 
 // ---- 1. three a.m.: the car on the empty road ----
 shot({ t0: 0, trans: 'cut', build(S) {
   road(S); const st = car(S);
   S.camera([{ t: 0, p: [6, 3.2, 9], l: [0, .8, 0], fov: 34 }, { t: T.hands, p: [5, 2.6, 7.2], l: [0, .9, 0], fov: 34 }]);
-  S.over(chapter('Reconstruction', 'Hour 48', { t0: .1, t1: 1.3 }));
+  S.over(chapter('Tonight', 'Hour 48', { t0: .1, t1: 1.3 }));
   S.over(timecard('3:00 AM', 'An empty road', { t0: .2 }));
   S.subject = st.g; return st;
 } });

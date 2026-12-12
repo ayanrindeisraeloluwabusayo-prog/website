@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.5,
+  "sfx": "whoosh",
+  "gain": -14,
+  "was": "whoosh"
+ },
+ {
+  "t": 5.56,
+  "sfx": "pop",
+  "gain": -8,
+  "was": "pop"
+ },
+ {
+  "t": 10.62,
+  "sfx": "pop",
+  "gain": -10,
+  "was": "heartbeat"
+ },
+ {
+  "t": 13.633,
+  "sfx": "pop",
+  "gain": -4,
+  "was": "horn"
+ },
+ {
+  "t": 15.873,
+  "sfx": "pop",
+  "gain": -8,
+  "was": "skid"
+ },
+ {
+  "t": 17.84,
+  "sfx": "pop",
+  "gain": -8,
+  "was": "boom"
+ },
+ {
+  "t": 25.76,
+  "sfx": "ding",
+  "gain": -14,
+  "was": "chime"
+ }
+]

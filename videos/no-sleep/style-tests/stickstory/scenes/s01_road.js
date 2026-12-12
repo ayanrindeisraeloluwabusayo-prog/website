@@ -4,10 +4,13 @@ import { shot } from '../engine.js';
 const F = 1 / 24;
 const ZARA = 'pip@teen';                 // the little sister (14 in the story)
 
-function inCar(S, view) {
+// who: 'both' (default), 'you' or 'zara'. In the side view the passenger seat sits right behind the driver, so the
+// sister is moved half a seat back to stay visible in two-shots; her close-ups leave the driver out.
+function inCar(S, view, who = 'both') {
   const P = S.place('carInterior', { mood: 'night', color: '#b3262a', outside: 'trees', ...(view ? { view } : {}) });
-  const you = S.char('main', { sit: 'driver', face: 'tired' });
-  const zara = S.char(ZARA, { sit: 'passenger', face: 'calm' });
+  if (view !== 'front' && P.spots && P.spots.passenger) P.spots.passenger.x = -.72;
+  const you = who !== 'zara' ? S.char('main', { sit: 'driver', face: 'neutral' }) : null;
+  const zara = who !== 'you' && view !== 'front' ? S.char(ZARA, { sit: 'passenger', face: 'calm' }) : null;
   return { P, you, zara };
 }
 
@@ -26,13 +29,14 @@ shot({ t0: 0, build(S) {
 shot({ say: 'Your hands are', build(S) {
   const { P, you, zara } = inCar(S, 'front');
   you.face('neutral', S.t0);
-  S.camera('static', { on: S.spot('wheel'), frame: { h: .9 } });
+  S.camera('static', P.cam.wide);
   return { you, zara };
 } });
 
 // ---- 3: your little sister is asleep in the passenger seat ----
 shot({ say: 'Your little sister', build(S) {
-  const { P, you, zara } = inCar(S);
+  const { P, you, zara } = inCar(S, null, 'zara');
+  zara.face('sleepy', S.t0);
   S.camera('static', { on: zara, frame: 'cu' });
   S.pill('ZARA · ASLEEP', { word: 'asleep', theme: 'neutral' });
   return { you, zara };
@@ -40,7 +44,8 @@ shot({ say: 'Your little sister', build(S) {
 
 // ---- 4: you haven't slept in forty-eight hours ----
 shot({ say: "You haven't slept", build(S) {
-  const { P, you, zara } = inCar(S);
+  const { P, you, zara } = inCar(S, null, 'you');
+  you.face('tired', S.t0);
   S.camera('static', { on: you, frame: 'cu' });
   S.pill('48 HOURS AWAKE', { word: 'forty', theme: 'danger' });
   S.sfx('pop', S.at('forty'), { gain: -8 });
@@ -51,7 +56,7 @@ shot({ say: "You haven't slept", build(S) {
 shot({ say: 'And you feel', build(S) {
   const { P, you, zara } = inCar(S);
   you.face('smile', S.at('fine'));
-  S.camera('auto', P.cam.wide);
+  S.camera('static', { on: [-.42, 1.18, -.5], frame: { h: 1.35 } });
   return { you, zara };
 } });
 
@@ -61,7 +66,7 @@ shot({ say: 'Then the road', build(S) {
   const tGo = S.at('disappears');
   you.face('sleepy', S.t0); you.face('calm', tGo);
   S.grade(t => ({ fade: Math.min(1, Math.max(0, (t - tGo) / .6)) }));
-  S.camera('push', { on: you, from: 'ms', to: 'cu', dur: S.t1 - S.t0 });
+  S.camera('push', { on: you, from: 'ms', to: 'mcu', dur: S.t1 - S.t0 });
   return { you, zara };
 } });
 
@@ -77,7 +82,7 @@ shot({ say: 'One second', dark: true, hud: false, build(S) {
 shot({ say: 'You were asleep', trans: 'flash', build(S) {
   const { P, you, zara } = inCar(S, 'front');
   you.face('shock', S.t0);
-  S.camera('static', { on: you, frame: 'cu' });
+  S.camera('static', { on: you, frame: 'mcu' });
   S.pill('EYES OPEN', { word: 'eyes', theme: 'danger' });
   S.sfx('horn', S.t0, { gain: -4 });
   return { you, zara };
@@ -107,13 +112,13 @@ shot({ say: 'So what if', trans: 'black', hud: false, build(S) {
 shot({ say: 'Before this is', build(S) {
   const { P, you, zara } = inCar(S);
   you.face('worried', S.t0);
-  S.camera('auto', P.cam.wide);
+  S.camera('push', { on: [-.42, 1.18, -.5], frame: { h: 1.35 } });
   return { you, zara };
 } });
 
 // ---- 12: you'll find out you were wrong about one thing ----
 shot({ say: "you'll find out", build(S) {
-  const { P, you, zara } = inCar(S);
+  const { P, you, zara } = inCar(S, null, 'you');
   you.face('worried', S.t0); you.face('thinking', S.at('wrong'));
   S.camera('static', { on: you, frame: 'cu' });
   S.pill('WRONG ABOUT ONE THING', { word: 'wrong', theme: 'predict' });
@@ -122,9 +127,8 @@ shot({ say: "you'll find out", build(S) {
 
 // ---- 13: and your sister will be the one who proves it (her eyes open) ----
 shot({ say: 'And your sister', build(S) {
-  const { P, you, zara } = inCar(S);
-  zara.face('calm', S.t0); zara.face('smug', S.at('proves'));
-  zara.look(you, S.at('proves'));
+  const { P, you, zara } = inCar(S, null, 'zara');
+  zara.face('sleepy', S.t0); zara.face('smug', S.at('proves'));
   S.camera('push', { on: zara, from: 'mcu', to: 'cu', dur: S.t1 - S.t0 });
   S.sfx('chime', S.at('proves'), { gain: -14 });
   return { you, zara };
