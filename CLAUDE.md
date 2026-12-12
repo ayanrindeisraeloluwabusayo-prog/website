@@ -217,4 +217,5 @@ package instead: `pip install bpy` (5.3, needs Python 3.13, in a venv) plus a sm
 libgl1-mesa-dri mesa-vulkan-drivers`. Register with `node tools/blender-engine.mjs setup <pack>` and set `BORIS_BLENDER` to the
 stand-in. EEVEE then takes ~12 s a frame at 960x540, 4 samples (`CZ_JITTER=0`), upscaled to 1080p. Blender crashes every few
 frames in long runs, so build once with `run.py ... --save out/scene.blend`, then render from the .blend in a loop that skips
-finished frames and restarts after a crash. Two processes at once are no faster on this 4-core machine.
+finished frames and restarts after a crash. Two processes at once are only about a quarter faster on this 4-core machine
+(~12 s a frame together), and nothing else heavy should run beside them.
