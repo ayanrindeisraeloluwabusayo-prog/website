@@ -1,4 +1,4 @@
-"""Voice for the 30 s teaser: one Kokoro clip per line (am_michael, 1.04), joined with set pauses.
+"""Voice for the 30 s teaser: one Kokoro clip per line (VOICE env, default am_fenrir; SPEED env, default 1.0), joined with set pauses.
 Writes public/vo.wav and public/lines.json (start/end seconds per line). usage: python3 -I make_voice.py <kokoro_model_dir>"""
 import os, sys, json
 import numpy as np, soundfile as sf
@@ -21,12 +21,14 @@ LINES = [  # (text, pause after in seconds)
     ("And your sister will be the one who proves it.", 0.6),
 ]
 k = Kokoro(os.path.join(sys.argv[1], "kokoro-v1.0.onnx"), os.path.join(sys.argv[1], "voices-v1.0.bin"))
+VOICE = os.environ.get("VOICE", "am_fenrir"); SPEED = float(os.environ.get("SPEED", "1.0"))
+OUT = os.environ.get("OUT", os.path.join(HERE, "public"))
 sr = 24000; t = 0.3; parts = [np.zeros(int(0.3 * sr), np.float32)]; meta = []
 for text, pause in LINES:
-    a, sr = k.create(text, voice="am_michael", speed=1.04, lang="en-us")
+    a, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us")
     nz = np.nonzero(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - 240): nz[-1] + 1200]  # trim silence
     meta.append(dict(text=text, start=round(t, 3), end=round(t + len(a) / sr, 3)))
     parts += [a, np.zeros(int(pause * sr), np.float32)]; t += len(a) / sr + pause
-vo = np.concatenate(parts); sf.write(os.path.join(HERE, "public", "vo_raw.wav"), vo, sr)
-json.dump(dict(lines=meta, duration=round(t, 3)), open(os.path.join(HERE, "public", "lines.json"), "w"), indent=1)
+vo = np.concatenate(parts); sf.write(os.path.join(OUT, "vo_raw.wav"), vo, sr)
+json.dump(dict(lines=meta, duration=round(t, 3)), open(os.path.join(OUT, "lines.json"), "w"), indent=1)
 print(round(t, 2), "s"); [print(m) for m in meta]
