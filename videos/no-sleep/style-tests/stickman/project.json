@@ -1,0 +1,15 @@
+{
+ "engine": "stickman",
+ "title": "What if you could never sleep again (MS Paint stick figures test)",
+ "scenes": [
+  "s01_road"
+ ],
+ "end": 28.5,
+ "settings": {
+  "format": "landscape",
+  "detail": false,
+  "web": {
+   "on": false
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "engine": "recon",
+ "title": "What if you could never sleep again (3D reconstruction test)",
+ "scenes": [
+  "s01_road"
+ ],
+ "end": 28.5,
+ "settings": {
+  "format": "landscape",
+  "quality": {
+   "ss": 1
+  },
+  "figures": {
+   "main": {
+    "body": "male",
+    "finish": "matte",
+    "color": "#2f5d8a"
+   },
+   "roles": {
+    "witness": {
+     "body": "female",
+     "finish": "matte",
+     "color": "#e8a33a"
+    }
+   }
+  }
+ }
+}

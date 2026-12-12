@@ -1,0 +1,12 @@
+{
+ "engine": "stickstory",
+ "title": "What if you could never sleep again (stick stories test)",
+ "scenes": [
+  "s01_road"
+ ],
+ "end": 28.5,
+ "settings": {
+  "format": "landscape",
+  "look": "story"
+ }
+}
