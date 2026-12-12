@@ -81,3 +81,14 @@ Most likely reasons, from how YouTube works:
 - Take these tools: cold open at the climax, the spoken promise, rules with real facts, plus/minus phase, a person close to
   "you" who pays the cost, calendar beats, plants and payoffs, a twist, back to the opening, a real-study landing,
   a comment question, story-titled chapters, a picture change every 2-3 s, ~165-175 words per minute, 5-word sentences.
+
+## Take / change / leave (for our channel, agreed plan 12 Dec 2026)
+Plan: study Miko, then Fossil, then Darwin's Lab; combine what works into our own recipe; then build our first video.
+- **Take:** cold open at the strongest moment; the spoken promise ("before this is over..."); a real fact about every
+  minute; 5-word sentences at ~165-175 wpm; a picture change every 2-3 s; plants that pay off later; ending back at the
+  opening; a comment question; subscribe line written into the story; story-teaser chapter names.
+- **Change:** our videos stay science + psychology first; story is the vehicle, not a full drama. Shorter story
+  (one main person close to "you", not a cast). Our own character, colours and flat 2D style; facts always sourced in
+  the description.
+- **Leave:** daily posting; anime/celebrity what-ifs and parodies; their mascot, plots, lines and look; adult topics
+  (body count) that can limit ads on a new channel.
