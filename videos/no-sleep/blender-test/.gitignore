@@ -1,0 +1,6 @@
+out/
+frames/
+__pycache__/
+faces/
+out_*.log
+audio/vo_raw.wav

@@ -1,0 +1,10 @@
+[
+ {"t": 0.0, "sfx": "audio/road.wav", "gain": -16},
+ {"t": 0.7, "sfx": "tick", "gain": -8},
+ {"t": 2.74, "sfx": "whoosh", "gain": -16},
+ {"t": 6.4, "sfx": "pop", "gain": -10},
+ {"t": 10.96, "sfx": "thud", "gain": -16},
+ {"t": 12.22, "sfx": "thud", "gain": -16},
+ {"t": 13.24, "sfx": "thud", "gain": -14},
+ {"t": 14.45, "sfx": "audio/horn.wav", "gain": -4}
+]

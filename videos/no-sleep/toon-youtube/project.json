@@ -1,0 +1,16 @@
+{
+  "engine": "toon",
+  "title": "What if you could never sleep again: cold open (YouTube 16:9)",
+  "scenes": [
+    "s01_road"
+  ],
+  "end": 15.0,
+  "settings": {
+    "format": "landscape",
+    "look": "cinema",
+    "captions": {
+      "size": 0.72,
+      "y": 0.885
+    }
+  }
+}

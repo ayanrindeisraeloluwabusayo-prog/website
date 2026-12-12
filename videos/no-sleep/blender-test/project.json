@@ -1,0 +1,7 @@
+{
+  "engine": "toon-blender",
+  "title": "What if you could never sleep again (Blender test)",
+  "scenes": ["s01"],
+  "end": 28.5,
+  "settings": { "format": "landscape" }
+}

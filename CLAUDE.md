@@ -58,7 +58,7 @@ write a Python script and run it headless (`blender -b --python scene.py -- args
 Setup in a cloud session: `apt-get update && apt-get install -y --no-install-recommends blender python3-numpy`
 (Blender 4.0; numpy is needed by its FBX importer). That build has no denoiser and no graphics card, so renders use
 Cycles on the processor: about 25 s for a 540x960 frame at 48 samples, so plan short shots (a 2 s move at 720x1280 is
-about 40 minutes). The owner compared both on the door-check video and chose the current three.js man ("A") for every video: do not use
+about 40 minutes). (Blender 5 also runs now through the bpy package: see the Boris 3D section.) The owner compared both on the door-check video and chose the current three.js man ("A") for every video: do not use
 Blender in the owner's videos. Keep it only for a separate animation project if the owner asks for it by name.
 Clear the FBX's stored animation (`animation_data_clear()`) before posing the man.
 
@@ -206,5 +206,15 @@ The tools need a headless browser: install `puppeteer-core@23` (with `PUPPETEER_
 `BORIS_HOME`, and export `BORIS_HOME`, `BORIS_CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` and
 `NODE_PATH=$BORIS_HOME/node_modules` on every command. `tools/lib.mjs` was changed to launch the browser with no time limit
 (long films take minutes per step on the processor). Use the kit's engines with the owner's own characters, colours and sets,
-never a real channel's look. Its Blender pack needs Blender 5 (only 4.0 installs here), so it is not set up.
-First uses: `videos/casino-clocks` (low poly, Moody look) and `videos/no-sleep/toon-test` (3D cartoon cold-open test).
+never a real channel's look.
+First uses: `videos/casino-clocks` (low poly, Moody look) and `videos/no-sleep/toon-test` (3D cartoon cold-open test);
+`videos/no-sleep/toon-youtube` is the same cold open in 16:9 for YouTube (`settings.format: "landscape"`, captions lowered).
+
+Its Blender pack (`toon-blender`, in the ZIP's `boris-3d-blender-pack`) needs Blender 5. The owner asked to try it on 12 Dec 2026
+(`videos/no-sleep/blender-test`, 28.5 s, 16:9). The Blender download site is blocked here, so it runs on Blender's official Python
+package instead: `pip install bpy` (5.3, needs Python 3.13, in a venv) plus a small stand-in `blender` script that runs
+`blender -b -P script -- args` through it, and software graphics: `apt-get install -y libegl1 libgles2 libgl1 libegl-mesa0
+libgl1-mesa-dri mesa-vulkan-drivers`. Register with `node tools/blender-engine.mjs setup <pack>` and set `BORIS_BLENDER` to the
+stand-in. EEVEE then takes ~12 s a frame at 960x540, 4 samples (`CZ_JITTER=0`), upscaled to 1080p. Blender crashes every few
+frames in long runs, so build once with `run.py ... --save out/scene.blend`, then render from the .blend in a loop that skips
+finished frames and restarts after a crash. Two processes at once are no faster on this 4-core machine.
