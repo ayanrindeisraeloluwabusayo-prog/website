@@ -1,0 +1,7 @@
+{
+  "engine": "lowpoly",
+  "title": "Why casinos have no clocks",
+  "scenes": ["s01_floor", "s02_designer", "s03_flashback", "s04_today"],
+  "end": 43.4,
+  "settings": { "format": "vertical", "look": "moody" }
+}

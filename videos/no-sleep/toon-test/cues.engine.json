@@ -1,0 +1,26 @@
+[
+ {
+  "t": 0.7,
+  "sfx": "tick",
+  "gain": -8,
+  "was": "tick"
+ },
+ {
+  "t": 2.79,
+  "sfx": "whoosh",
+  "gain": -12,
+  "was": "swish"
+ },
+ {
+  "t": 6.4,
+  "sfx": "pop",
+  "gain": -8,
+  "was": "pop"
+ },
+ {
+  "t": 14.45,
+  "sfx": "pop",
+  "gain": -2,
+  "was": "honk"
+ }
+]

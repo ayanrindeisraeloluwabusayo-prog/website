@@ -1,0 +1,188 @@
+[
+ {
+  "t": 2.94,
+  "sfx": "thud",
+  "gain": -6,
+  "was": "thud"
+ },
+ {
+  "t": 3.58,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 3.86,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "pop"
+ },
+ {
+  "t": 4.62,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "pop"
+ },
+ {
+  "t": 5.26,
+  "sfx": "pop",
+  "gain": -8,
+  "was": "slot"
+ },
+ {
+  "t": 6.71,
+  "sfx": "pop",
+  "gain": -8,
+  "was": "glitch"
+ },
+ {
+  "t": 7.72,
+  "sfx": "tick",
+  "gain": -12,
+  "was": "tick"
+ },
+ {
+  "t": 8.28,
+  "sfx": "tick",
+  "gain": -12,
+  "was": "tick"
+ },
+ {
+  "t": 10.06,
+  "sfx": "click",
+  "gain": -12,
+  "was": "click"
+ },
+ {
+  "t": 10.28,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 10.51,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 12.7,
+  "sfx": "pop",
+  "gain": -10,
+  "was": "slot"
+ },
+ {
+  "t": 14.28,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "chips"
+ },
+ {
+  "t": 14.98,
+  "sfx": "pop",
+  "gain": -4,
+  "was": "chips"
+ },
+ {
+  "t": 15.27,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 15.72,
+  "sfx": "tick",
+  "gain": -8,
+  "was": "typing"
+ },
+ {
+  "t": 17.94,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 18.92,
+  "sfx": "thud",
+  "gain": -12,
+  "was": "thud"
+ },
+ {
+  "t": 20.23,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "pop"
+ },
+ {
+  "t": 22.16,
+  "sfx": "ding",
+  "gain": -12,
+  "was": "ding"
+ },
+ {
+  "t": 23.87,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 29.38,
+  "sfx": "tick",
+  "gain": -12,
+  "was": "tick"
+ },
+ {
+  "t": 29.4,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 31.36,
+  "sfx": "tick",
+  "gain": -4,
+  "was": "tick"
+ },
+ {
+  "t": 32.36,
+  "sfx": "tick",
+  "gain": -4,
+  "was": "tick"
+ },
+ {
+  "t": 33.52,
+  "sfx": "pop",
+  "gain": -6,
+  "was": "chips"
+ },
+ {
+  "t": 35.1,
+  "sfx": "thud",
+  "gain": -8,
+  "was": "impact"
+ },
+ {
+  "t": 38.5,
+  "sfx": "pop",
+  "gain": -6,
+  "was": "phone"
+ },
+ {
+  "t": 41.3,
+  "sfx": "pop",
+  "gain": -12,
+  "was": "pop"
+ },
+ {
+  "t": 41.74,
+  "sfx": "whoosh",
+  "gain": -8,
+  "was": "whoosh"
+ },
+ {
+  "t": 41.97,
+  "sfx": "thud",
+  "gain": -4,
+  "was": "thud"
+ }
+]

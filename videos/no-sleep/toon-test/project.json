@@ -1,0 +1,7 @@
+{
+  "engine": "toon",
+  "title": "What if you could never sleep again: cold open test",
+  "scenes": ["s01_road"],
+  "end": 15.0,
+  "settings": { "format": "vertical", "look": "cinema" }
+}

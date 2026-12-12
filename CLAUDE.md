@@ -195,3 +195,16 @@ blue serif explainer. Learn from its Alaska example but make the owner's own sto
 owner which of their standing video rules apply to this style (Kokoro voice, thumbnails, under-30 MB delivery, SaaS treatment).
 Setup in a cloud session: `pip install opencv-python-headless` (numpy and Pillow are already there); fonts and Natural Earth map
 data download from raw.githubusercontent.com, which works here.
+
+## Boris 3D kit (boris-3d skill)
+
+The `boris-3d` skill (the "Boris x Claude" kit the owner uploaded on 12 Dec 2026, reviewed before install: nothing is sent anywhere)
+makes animated shorts in 15 code-built styles (`/boris-3d <request>`). Its engines pack is big, so it lives in
+`.claude/skills/boris-3d/pack/` and is kept out of git: in a new session, unzip the owner's `boris-3d (1).zip` again, move its
+`pack` folder there, and register it with `node .claude/skills/boris-3d/tools/engine.mjs setup .claude/skills/boris-3d/pack`.
+The tools need a headless browser: install `puppeteer-core@23` (with `PUPPETEER_SKIP_DOWNLOAD=1`) into a folder named by
+`BORIS_HOME`, and export `BORIS_HOME`, `BORIS_CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` and
+`NODE_PATH=$BORIS_HOME/node_modules` on every command. `tools/lib.mjs` was changed to launch the browser with no time limit
+(long films take minutes per step on the processor). Use the kit's engines with the owner's own characters, colours and sets,
+never a real channel's look. Its Blender pack needs Blender 5 (only 4.0 installs here), so it is not set up.
+First uses: `videos/casino-clocks` (low poly, Moody look) and `videos/no-sleep/toon-test` (3D cartoon cold-open test).
