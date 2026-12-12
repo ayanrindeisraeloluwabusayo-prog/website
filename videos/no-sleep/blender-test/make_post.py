@@ -60,14 +60,15 @@ nblack = fw - fb
 fade_st = 9.6
 cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
        '-framerate', '30', '-start_number', '1', '-i', 'out/frames/%04d.png',
+       '-framerate', '30', '-start_number', str(fw), '-i', 'out/frames/%04d.png',
        '-f', 'lavfi', '-i', f'color=black:s=960x540:r=30:d={nblack / FPS:.4f}',
        '-i', 'out/mix_norm.wav',
        '-filter_complex',
-       f'[0:v]trim=start_frame=0:end_frame={fb - 1},setpts=PTS-STARTPTS,fade=t=out:st={fade_st}:d={BLACK - fade_st - 0.05:.2f}[a];'
-       f'[0:v]trim=start_frame={fw - 1}:end_frame=856,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.45:color=white[c];'
-       f'[a][1:v][c]concat=n=3:v=1:a=0,format=yuv420p,'
+       f'[0:v]trim=start_frame=0:end_frame={fb - 1},setpts=PTS-STARTPTS,setsar=1,fade=t=out:st={fade_st}:d={BLACK - fade_st - 0.05:.2f}[a];'
+       f'[1:v]trim=start_frame=0:end_frame={857 - fw},setpts=PTS-STARTPTS,setsar=1,fade=t=in:st=0:d=0.45:color=white[c];'
+       f'[2:v]setsar=1[b];[a][b][c]concat=n=3:v=1:a=0,format=yuv420p,'
        f'scale=1920:1080:flags=lanczos,unsharp=5:5:0.6,ass=out/overlay.ass,fade=t=out:st={END - 0.6}:d=0.6[v]',
-       '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+       '-map', '[v]', '-map', '3:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
        '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/final.mp4']
 print(' '.join(cmd[-30:-20]))
 subprocess.run(cmd, check=True)
