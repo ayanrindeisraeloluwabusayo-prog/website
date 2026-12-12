@@ -17,7 +17,7 @@ sleep). Accent: night blue. Corner counter shows the level.
 | 8 | Mystery level | Zara's notebook: the teen who stayed awake 11 days in 1964 for a science fair, the last record in 1986, and why Guinness stopped in 1997. She found a doctor. | Gardner; McDonald; Guinness |
 | 9 | The clinic | Brain scan, wires on your head. The twist: you never stopped sleeping. Your brain has been falling asleep for seconds, hundreds of times a day. You just stopped noticing. Zara's notebook times match the scan. | microsleeps; sleep pressure |
 | 10 | Day 11 | Treatment works; first real sleep (14 hours, like the 1964 teen). The world is normal again. Zara gets an A. | Gardner slept ~14 h |
-| 11 | The level you're on | Back to the car, but Zara is driving you (years later? or her bike) / you on your phone at 1 a.m. The real study: 6 hours a night for 2 weeks = as impaired as up to 2 nights awake, and people barely noticed. "The most dangerous level is the one that feels fine." | Van Dongen et al. 2003 |
+| 11 | The level you're on | Months later, back in bed at 1 a.m., phone glowing: Zara's notebook has one last page. The real study: 6 hours a night for 2 weeks = as impaired as up to 2 nights awake, and people barely noticed. "The most dangerous level is the one that feels fine." | Van Dongen et al. 2003 |
 | 12 | Goodnight | Question: "What's the longest you've ever stayed awake, and what did you see?" Subscribe line in the story: "If it's 2 a.m. where you are, go to sleep. If it isn't, subscribe." | |
 
 Safety: the story says clearly this is a what-if; no dares; the doctor scene shows that getting help is the right move.
