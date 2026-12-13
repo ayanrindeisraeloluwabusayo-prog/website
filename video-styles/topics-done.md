@@ -71,3 +71,7 @@ Adwa/Ethiopia, Liberia's founding, straight African borders.
   Randy Gardner 1964), two months alone in a cave (Siffre 1962), remember everything (Parker, Cahill & McGaugh 2006, Neurocase).
   3 min: a woman who feels no fear (Feinstein et al. 2011, Current Biology, patient S.M.), 15 minutes alone or an electric shock
   (Wilson et al. 2014, Science: 12 of 18 men, 6 of 24 women).
+- Offered (13 Dec 2026, owner not feeling the no-sleep story; 5-min story pitches with twists): no fear, then panic from one
+  breath of CO2 (Feinstein et al. 2011 Current Biology; Feinstein et al. 2013 Nature Neuroscience); two months in a cave, 25 days
+  lost (Siffre 1962); remember every day yet still fooled by false memories (Parker et al. 2006; Patihis et al. 2013 PNAS);
+  forget everything every few minutes yet the hands keep learning (H.M., Milner mirror tracing).
