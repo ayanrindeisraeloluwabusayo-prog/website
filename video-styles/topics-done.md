@@ -67,3 +67,7 @@ Adwa/Ethiopia, Liberia's founding, straight African borders.
 - Made (10 Dec 2026): Mansa Musa map story (16:9, ~5.5 min, map-story-collage kit, Kokoro voice; new era test).
 - Offered (11 Dec 2026, Afrobeat what-if shorts): Burna Boy African Giant as a real giant; Rema calm-down power; Mr Eazi nothing easy; Fireboy real fire service; Adekunle Gold made of gold; Starboy astronaut; Wizkid & Davido never rivals. See video-styles/afrobeat-what-if.md.
 - Offered (11 Dec 2026, long-form curiosity + psychology channel): never sleep again hour by hour (drafted, videos/no-sleep), survive without each thing, stop eating hour by hour (Minnesota experiment), every level of fear (patient S.M.), every level of consciousness, every level of dopamine, remember everything, alone in a cave (Siffre).
+- Offered (13 Dec 2026, shorter mix-style cartoon episodes, 3 and 5 min): 5 min: never sleep again (recut of videos/no-sleep,
+  Randy Gardner 1964), two months alone in a cave (Siffre 1962), remember everything (Parker, Cahill & McGaugh 2006, Neurocase).
+  3 min: a woman who feels no fear (Feinstein et al. 2011, Current Biology, patient S.M.), 15 minutes alone or an electric shock
+  (Wilson et al. 2014, Science: 12 of 18 men, 6 of 24 women).
