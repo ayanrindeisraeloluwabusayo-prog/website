@@ -22,11 +22,11 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 const ramp = (f: number, a: number, b: number) => ease(interpolate(f, [a, b], [0, 1], clamp));
 const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length - 1, Math.round(f)))] ?? 0;
 
-let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
+export let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
 // real Mixamo movements the owner downloaded (same skeleton as Aj: played directly, no transfer)
-const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around"];
+const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around", "Sitting_Talking", "Sitting_Laughing"];
 const mxClips = new Map<string, THREE.AnimationClip>();
-const loadAj = () => (ajP ??= Promise.all([
+export const loadAj = () => (ajP ??= Promise.all([
   new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }),
   ...MX.map((n) => new FBXLoader().loadAsync(staticFile(`models/anims/${n}.fbx`)).then((g) => { const c = g.animations[0]; if (c) { c.name = n; mxClips.set(n, c); } })),
 ]).then(() => undefined));
@@ -46,7 +46,7 @@ const aim = (bones: THREE.Object3D[], child: THREE.Object3D, dir: THREE.Vector3,
   rotateWorld(bones, new THREE.Quaternion().slerp(dq, k));
 };
 type Face = "talk" | "smile" | "shock" | "sad" | "flat";
-type Act = {
+export type Act = {
   clip: string; t0: number; prev?: { clip: string; t0: number };
   pos: V3; rot: number;
   phone?: number;            // 0..1 hold the phone up in front of the face (right hand)
@@ -60,7 +60,7 @@ type Act = {
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
 
-const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }) => {
+export const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }) => {
   const f = start + useCurrentFrame(); // absolute video frame
   const o = useMemo(() => {
     const r = skClone(aj!) as THREE.Object3D; let eyes: THREE.Texture | null = null, mouth: THREE.Texture | null = null;
