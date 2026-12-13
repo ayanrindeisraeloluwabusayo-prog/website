@@ -1,9 +1,20 @@
 ---
 name: what-if-cartoon
-description: Makes the owner's "What if…?" cartoon story videos (vertical 9:16, about 60 s) in the approved format of "What if Davido was a Lapo baby?" (videos/what-if-davido, v2) - rounded low-poly toon characters acting out every line in detailed, living 3D sets (Lagos compound, parlour, tiny studio, stage, mansion), our Michael + Onyx voice at 1.2x, yellow "What if" hook, small yellow outlined captions, label pills, music under the voice, -14 LUFS. Use whenever the owner sends a "What if…" script or topic, asks for "the Davido format", "the cartoon What If video", or a story video "like the last one".
+description: The owner's "What If Police video" method (the owner's own name for it; voice notes may spell it "What If Polyps", "What If Police" or similar - all mean this). Makes "What if…?" cartoon story videos (vertical 9:16, about 75-90 s) exactly like the masters "What if life was not easy for Mr Eazi?" (videos/what-if-eazi, Dec 11 2026) and "What if Fireboy was an actual fire boy?" (videos/what-if-fireboy, Dec 12 2026) - rounded low-poly toon characters acting out every line in detailed, moving 3D sets, the Fenrir voice read straight at 1.2x, sound design, yellow "What if" hook that is also the cover frame, small yellow outlined captions, label pills, -14 LUFS. Use whenever the owner says "What if", "What If Police video", sends a "What if…" script or topic, or asks for a video "like the last one".
 ---
 
-# What If cartoon video (the approved format)
+# What If Police video (the owner's saved method)
+
+**Name:** the owner calls this the **"What If Police video" method** (said by voice; may be written "What If Polyps").
+Whenever the owner says "What if…" or names this method, use everything below without asking again. Small changes
+the owner asks for on one video are fine; the stored format stays the same.
+
+**Masters to copy (newest first):**
+- `videos/what-if-fireboy` (composition `FireboyFull`, delivered `final/what-if-fireboy-FINAL.mp4`), Dec 12 2026.
+- `videos/what-if-eazi` (composition `EaziFull`, delivered `final/what-if-eazi-FINAL.mp4`), Dec 11 2026.
+  Start a new video by copying the newest master's project files (`kit.tsx`, `sets1.tsx`, `sets2.tsx`, `lib3.tsx`,
+  scripts, `public/sfx`) and its shot structure; only the script, cast and sets change.
+- Origin of the look: `videos/what-if-davido` v2 (`DavidoFull`).
 
 The master copy is **`videos/what-if-davido/`**, composition `DavidoFull` in `src/Davido2.tsx`
 (delivered as `preview/what-if-davido-v2.mp4`). The owner approved it as THE format for future videos:
