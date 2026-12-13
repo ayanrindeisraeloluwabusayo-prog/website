@@ -1,0 +1,101 @@
+# The owner's one-time movement library (videos/MIXAMO-LIBRARY-TODO.md, Step 3) as Mixamo searches.
+idle
+happy idle
+sad idle
+bored
+talking
+arguing
+explaining
+whisper
+laughing
+waving
+pointing
+surprised
+head nod yes
+shaking head no
+annoyed head shake
+thinking
+looking around
+shrugging
+defeated
+angry
+crying
+terrified
+facepalm
+clapping
+cheering
+relieved sigh
+embarrassed
+texting
+sitting texting
+talking on phone
+phone call
+selfie
+typing
+watching tv
+stand to sit
+sitting idle
+sitting talking
+sitting laughing
+sitting disapproval
+sit to stand
+sitting on ground
+lying down
+sleeping idle
+waking up
+getting up
+sitting eating
+sitting thinking
+walking
+sad walk
+happy walk
+swagger walk
+sneak walk
+running
+jogging
+jump
+turn
+climbing stairs
+opening door
+knocking
+walk to stop
+picking up
+putting down
+carrying
+giving
+receiving
+counting
+searching pockets
+drinking
+eating
+cooking
+sweeping
+writing
+reading
+driving
+soccer pass
+soccer header
+goalkeeper
+hip hop dancing
+silly dancing
+samba dancing
+celebration
+push up
+stretching
+high five
+slip
+falling back
+hit reaction
+stumble
+pleading
+bowing
+praying
+pushed
+female walk
+female standing
+female idle
+female sitting
+female talking
+female dance
+female laughing
+catwalk

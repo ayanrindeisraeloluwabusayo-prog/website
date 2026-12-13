@@ -1,4 +1,10 @@
-# Automatic Mixamo downloads (for the next session)
+# Automatic Mixamo downloads
+
+**Working (13 Dec 2026).** The owner saved the pass as a network secret (Bearer, www.mixamo.com) and it works in
+sessions on the "website" environment. Run: `python3 -I tools/mixamo/mixamo_dl.py assets-private/mixamo/anims
+tools/mixamo/library-list.txt Aj` (skips files already there; add searches to the list to get more). Then copy the
+files a video needs into its `public/models/anims/`.
+
 
 The owner wants all movements in `videos/MIXAMO-LIBRARY-TODO.md` (Step 3, about 90, male AND female versions where
 Mixamo has both) downloaded automatically, instead of by hand.
