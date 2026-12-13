@@ -20,6 +20,8 @@ Send every file and screenshot to me in the chat, in any order. Duplicates are f
 3. Send them all. I reply with the exact names to download for each role below.
 
 
+## Status 13 Dec 2026: ALL 19 characters downloaded ✓ (only the movements in Step 3 are left)
+
 ## Step 2 picks (from your screenshots, 13 Dec 2026): type each name in the Characters search box
 Aj's look is a cartoon (big eyes, smooth face), so the cast is mostly the other cartoon characters, so everyone
 matches. I'll darken skin tones and restyle clothes so the cast feels Nigerian.

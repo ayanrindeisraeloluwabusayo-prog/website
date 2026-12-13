@@ -9,7 +9,7 @@ import { loadUAL, Retarget, MIXAMO_MAP } from "./ual";
 import { Living } from "./sets";
 import { FONT } from "./cards";
 
-export const CAST = ["Abe", "Sporty_Granny", "The_Boss", "Elizabeth", "Joe", "Chad", "Pete", "Big_Vegas", "Aj", "Michelle", "Ty", "Jackie", "Claire", "Kaya", "Timmy", "Amy"];
+export const CAST = ["Abe", "Sporty_Granny", "The_Boss", "Elizabeth", "Joe", "Chad", "Pete", "Big_Vegas", "Aj", "Michelle", "Ty", "Jackie", "Claire", "Kaya", "Timmy", "Amy", "Lewis", "Megan", "David"];
 const models = new Map<string, THREE.Group>(); let p: Promise<void> | null = null;
 const loadAll = () => (p ??= Promise.all(CAST.map((n) => new FBXLoader().loadAsync(staticFile(`models/${n}.fbx`)).then((g) => { models.set(n, g); }))).then(() => undefined));
 
