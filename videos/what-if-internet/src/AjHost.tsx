@@ -24,7 +24,7 @@ const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length
 
 export let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
 // real Mixamo movements the owner downloaded (same skeleton as Aj: played directly, no transfer)
-const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around", "Sitting_Talking", "Sitting_Laughing"];
+const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around", "Sitting_Talking", "Sitting_Laughing", "Terrified"];
 const mxClips = new Map<string, THREE.AnimationClip>();
 export const loadAj = () => (ajP ??= Promise.all([
   new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }),
