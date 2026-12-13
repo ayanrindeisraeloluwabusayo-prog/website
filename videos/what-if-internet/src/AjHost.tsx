@@ -24,7 +24,7 @@ const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length
 
 let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
 // real Mixamo movements the owner downloaded (same skeleton as Aj: played directly, no transfer)
-const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing"];
+const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around"];
 const mxClips = new Map<string, THREE.AnimationClip>();
 const loadAj = () => (ajP ??= Promise.all([
   new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }),
@@ -51,7 +51,8 @@ type Act = {
   pos: V3; rot: number;
   phone?: number;            // 0..1 hold the phone up in front of the face (right hand)
   phoneHigh?: number;        // 0..1 phone held up high, searching for signal
-  phoneEar?: boolean;        // phone shown in the hand only (the movement itself holds it to the ear)
+  phoneEar?: boolean;
+  once?: boolean;            // play a Mixamo movement once and hold its last pose (no loop)        // phone shown in the hand only (the movement itself holds it to the ear)
   look?: number;             // extra head pitch (+ = look down)
   face?: Face; blinkOff?: number;
 };
@@ -87,7 +88,7 @@ const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }
   const w = a.prev ? Math.max(0, 1 - (f - a.t0) / 10) : 0;
   if (a.clip.startsWith("mx:")) { // a real Mixamo movement
     const c = mxClips.get(a.clip.slice(3))!; o.mixer.stopAllAction(); const ac = o.mixer.clipAction(c); ac.reset(); ac.play();
-    o.mixer.setTime((Math.max(0, f - a.t0) / 30) % c.duration); o.r.updateMatrixWorld(true); o.rt.syncDups();
+    const tt = Math.max(0, f - a.t0) / 30; o.mixer.setTime(a.once ? Math.min(tt, c.duration - 0.02) : tt % c.duration); o.r.updateMatrixWorld(true); o.rt.syncDups();
   } else {
     const same = a.prev && !a.prev.clip.startsWith("mx:");
     o.rt.apply(a.clip, Math.max(0, f - a.t0) / 30, true, same && a.prev && w > 0 ? { name: a.prev.clip, t: (f - a.prev.t0) / 30, loop: true, w } : undefined);
@@ -140,36 +141,45 @@ const Hook3D: React.FC<SP> = ({ start, len }) => (
     <Aj start={start} act={() => ({ clip: "mx:Talking", t0: start, pos: [0, 0, 0], rot: 0.1, face: "talk" })} /></Canvas3>
 );
 const WakeUp: React.FC<SP> = ({ start, len }) => {
-  const up = F(11); const phoneAt = F(15);
-  return <Canvas3><Rig p={[-1.5, 3.4, 9.5]} l={[-4.6, 1.6, 0]} p2={[-3.6, 3.3, 6.6]} l2={[-5.4, 2.8, 0]} len={len} /><Bedroom />
-    <Aj start={start} act={(g) => { const ph = ramp(g, phoneAt, phoneAt + 10); const gone = g >= F(24);
-      if (g < phoneAt) return { clip: "LayToIdle", t0: g < up ? g : up, pos: [-5.6, 0, 0.2], rot: 0.5, face: g < up ? "flat" : "flat", blinkOff: g < up ? 50 : 0, look: 0 };
-      return { clip: "mx:Neutral_Idle", t0: phoneAt, pos: [-5.6, 0, 0.2], rot: 0.5, phone: ph, face: gone ? "shock" : "flat" }; }} /></Canvas3>;
+  const up = F(11) + 6; const phoneAt = F(15); const gone = F(24);
+  return <Canvas3><Rig p={[-1.5, 3.4, 9.5]} l={[-4.6, 1.6, 0]} p2={[-3.6, 3.3, 6.6]} l2={[-5.4, 2.6, 0]} len={len} /><Bedroom />
+    <Aj start={start} act={(g) => {
+      const P: V3 = [-5.6, 0, 0.2];
+      if (g < up) return { clip: "mx:Sleeping_Idle", t0: start, pos: P, rot: 0.5, face: "flat", blinkOff: 50 };
+      if (g < phoneAt) return { clip: "mx:Getting_Up", t0: up, once: true, pos: P, rot: 0.5, face: "flat" };
+      if (g < gone) return { clip: "mx:Texting", t0: phoneAt, pos: P, rot: 0.5, phoneEar: true, face: "flat" };
+      return { clip: "mx:Surprised", t0: gone, once: true, pos: P, rot: 0.5, face: "shock" }; }} /></Canvas3>;
 };
 const NotSlow: React.FC<SP> = ({ start, len }) => {
   const week = F(34);
-  return <Canvas3><Rig p={[0.6, 3.3, 7.4]} l={[0, 2.8, 0]} p2={[0.3, 3.2, 6.2]} len={len} /><Living tv="static" />
+  return <Canvas3><Rig p={[0.6, 3.3, 8.4]} l={[0, 2.6, 0]} p2={[0.3, 3.2, 7.0]} len={len} /><Living tv="static" />
     <Aj start={start} act={(g) => {
-      if (g < week) return { clip: "mx:Talking_Phone_Pacing", t0: start, pos: [0, 0, 0], rot: 0.15, phoneEar: true, face: g >= F(32) ? "shock" : "talk" };
-      return { clip: "mx:Sad_Idle", t0: week, pos: [0, 0, 0], rot: 0.15, face: "sad" }; }} /></Canvas3>;
+      if (g < week) return { clip: "mx:Shaking_Head_No", t0: start, pos: [0, 0, 0], rot: 0.15, face: g >= F(32) ? "shock" : "talk" };
+      return { clip: "mx:Defeated", t0: week, once: true, pos: [0, 0, 0], rot: 0.15, face: "sad" }; }} /></Canvas3>;
 };
+const SEAT: V3 = [0, 0.55, -2.75];
 const Couch: React.FC<SP> = ({ start, len }) => (
-  <Canvas3><Rig p={[1.0, 3.2, 5.4]} l={[0, 2.6, -3.4]} p2={[0.5, 3.1, 4.4]} len={len} /><Living />
-    <Aj start={start} act={(g) => { const sat = start + 30; const fr = g > F(60);
-      if (g < sat) return { clip: "Sitting_Enter", t0: start, pos: [0, 0.95, -2.85], rot: 0, face: "smile" };
-      return { clip: "Sitting_Idle_Loop", t0: sat, prev: { clip: "Sitting_Enter", t0: start }, pos: [0, 0.95, -2.85], rot: 0, phone: ramp(g, sat, sat + 10), face: fr ? "flat" : "smile", look: 0.1 * Math.sin(g * 0.3) }; }} /></Canvas3>
+  <Canvas3><Rig p={[1.0, 3.2, 7.4]} l={[0, 2.3, -3.0]} p2={[0.5, 3.0, 6.0]} len={len} /><Living />
+    <Aj start={start} act={(g) => { const sat = start + 40;
+      if (g < sat) return { clip: "mx:Stand_To_Sit", t0: start, once: true, pos: SEAT, rot: 0, face: "smile" };
+      if (g < F(60)) return { clip: "mx:Sitting_Idle", t0: sat, pos: SEAT, rot: 0, phone: ramp(g, sat, sat + 10), look: -0.28, face: "smile" };
+      return { clip: "mx:Sitting_Idle", t0: F(60), pos: SEAT, rot: 0, phone: 0.8, look: -0.28, face: "flat" }; }} /></Canvas3>
 );
 const Follow: React.FC<{ x: (f: number) => number }> = ({ x }) => { const f = useCurrentFrame(); const { camera } = useThree(); const X = x(f);
   camera.position.set(X + 1.8, 3.2, 8.4 - Math.min(1, f / 150) * 1.6); camera.lookAt(X, 2.5, 0); return null; };
-const Offline: React.FC<SP> = ({ start, len }) => (
-  <Canvas3><Follow x={(f) => -3 + Math.min(f, F(78) - start) * 0.045} /><Street />
-    <Aj start={start} act={(g) => { const stop = F(78); const x = -3 + Math.min(g, stop) - start;
-      if (g < stop) return { clip: "Walk_Loop", t0: start, pos: [-3 + (g - start) * 0.045, 0, 0], rot: Math.PI / 2, phoneHigh: 1, face: "flat" };
-      return { clip: "mx:Idle", t0: stop, pos: [-3 + (stop - start) * 0.045, 0, 0], rot: Math.PI / 2 - 1.2 * ramp(g, stop, stop + 12), phoneHigh: 1 - ramp(g, stop, stop + 10), face: "shock", look: -0.1 + x * 0 }; }} /></Canvas3>
-);
+const Offline: React.FC<SP> = ({ start, len }) => {
+  const stop = F(78); const X = (g: number) => -3 + (Math.min(g, stop) - start) * 0.04;
+  return <Canvas3><Follow x={(f) => X(start + f)} /><Street />
+    <Aj start={start} act={(g) => {
+      if (g < stop) return { clip: "mx:Walking", t0: start, pos: [X(g), 0, 0], rot: Math.PI / 2, phoneHigh: 1, face: "flat" };
+      if (g < stop + 40) return { clip: "mx:Surprised", t0: stop, once: true, pos: [X(g), 0, 0], rot: Math.PI / 2 - 1.2 * ramp(g, stop, stop + 12), face: "shock" };
+      return { clip: "mx:Looking_Around", t0: stop + 40, pos: [X(g), 0, 0], rot: Math.PI / 2 - 1.2, face: "shock" }; }} /></Canvas3>;
+};
 const Silent: React.FC<SP> = ({ start, len }) => (
-  <Canvas3><Rig p={[0.4, 3.4, 4.6]} l={[0, 3.0, -3.4]} p2={[0.2, 3.3, 3.8]} len={len} /><Living />
-    <Aj start={start} act={(g) => { return { clip: "Sitting_Idle_Loop", t0: start, pos: [0, 0.95, -2.85], rot: 0, phone: 1, face: g > F(94) ? "sad" : "flat", look: 0.05 }; }} /></Canvas3>
+  <Canvas3><Rig p={[0.4, 3.0, 6.2]} l={[0, 2.4, -3.0]} p2={[0.2, 2.9, 5.0]} len={len} /><Living />
+    <Aj start={start} act={(g) => g < F(94)
+      ? { clip: "mx:Sitting_Idle", t0: start, pos: SEAT, rot: 0, phone: 1, look: -0.28, face: "flat" }
+      : { clip: "mx:Sitting_Idle", t0: start, pos: SEAT, rot: 0, phone: 0.8, look: -0.28, face: "sad" }} /></Canvas3>
 );
 
 // ---------------- 2D ----------------
