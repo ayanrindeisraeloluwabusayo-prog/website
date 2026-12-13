@@ -176,10 +176,10 @@ shutdown message from mediapipe; check that the output file exists.
 Before making any psychology video, read `video-styles/OWNER-VIDEO-RECIPE.md` (voice, stock clips, 3D shot, music level,
 thumbnail and delivery settings agreed in chat).
 
-## What If Police videos (what-if-cartoon skill)
+## What If Polyps videos (what-if-cartoon skill)
 
-The owner's saved method for "What if…?" story videos is called the **"What If Police video"** (voice notes may write
-it "What If Polyps"). The masters are "What if life was not easy for Mr Eazi?" (`videos/what-if-eazi`) and "What if
+The owner's saved method for "What if…?" story videos is called the **"What If Polyps video"** (spelled "Polyps", confirmed
+by the owner; a voice note may come through as "Police"). The masters are "What if life was not easy for Mr Eazi?" (`videos/what-if-eazi`) and "What if
 Fireboy was an actual fire boy?" (`videos/what-if-fireboy`). Whenever the owner says "What if" or names the method,
 follow the `what-if-cartoon` skill: cartoon characters act out every line in detailed, moving sets; graphics only as
 small extras; Fenrir voice (plain read, 1.2x); sound design; the title frame as the thumbnail; -14 LUFS. Only the script

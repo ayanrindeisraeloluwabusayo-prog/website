@@ -1,11 +1,12 @@
 ---
 name: what-if-cartoon
-description: The owner's "What If Police video" method (the owner's own name for it; voice notes may spell it "What If Polyps", "What If Police" or similar - all mean this). Makes "What if…?" cartoon story videos (vertical 9:16, about 75-90 s) exactly like the masters "What if life was not easy for Mr Eazi?" (videos/what-if-eazi, Dec 11 2026) and "What if Fireboy was an actual fire boy?" (videos/what-if-fireboy, Dec 12 2026) - rounded low-poly toon characters acting out every line in detailed, moving 3D sets, the Fenrir voice read straight at 1.2x, sound design, yellow "What if" hook that is also the cover frame, small yellow outlined captions, label pills, -14 LUFS. Use whenever the owner says "What if", "What If Police video", sends a "What if…" script or topic, or asks for a video "like the last one".
+description: The owner's "What If Polyps video" method (the owner's own name for it, spelled "Polyps"; a voice note may come through as "Police" or similar - it means this). Makes "What if…?" cartoon story videos (vertical 9:16, about 75-90 s) exactly like the masters "What if life was not easy for Mr Eazi?" (videos/what-if-eazi, Dec 11 2026) and "What if Fireboy was an actual fire boy?" (videos/what-if-fireboy, Dec 12 2026) - rounded low-poly toon characters acting out every line in detailed, moving 3D sets, the Fenrir voice read straight at 1.2x, sound design, yellow "What if" hook that is also the cover frame, small yellow outlined captions, label pills, -14 LUFS. Use whenever the owner says "What if", "What If Polyps video", sends a "What if…" script or topic, or asks for a video "like the last one".
 ---
 
-# What If Police video (the owner's saved method)
+# What If Polyps video (the owner's saved method)
 
-**Name:** the owner calls this the **"What If Police video" method** (said by voice; may be written "What If Polyps").
+**Name:** the owner calls this the **"What If Polyps video" method** (spelled "Polyps", confirmed by the owner; a voice
+note may come through as "Police").
 Whenever the owner says "What if…" or names this method, use everything below without asking again. Small changes
 the owner asks for on one video are fine; the stored format stays the same.
 
