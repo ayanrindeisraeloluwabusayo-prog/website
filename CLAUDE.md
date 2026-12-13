@@ -126,6 +126,12 @@ only, never the source footage, wording or branding). `blue-serif-explainer.md` 
 Send the owner one file per finished video: the under-30 MB copy only (about 2.5-2.8 Mb/s video, AAC audio). Do not
 send or keep a separate full-quality copy unless the owner asks for one.
 
+**Long-form YouTube videos (owner's rule, 13 Dec 2026):** send the **full-quality file** (1920x1080, 24 fps, about 8 Mb/s
+H.264 + 192k AAC, -14 LUFS; roughly 250-500 MB for 10 minutes) as a **download link**, not through the chat: upload it as
+an asset of a GitHub Release on this repository (`gh api` REST: create a release, then upload the asset to its
+`upload_url`; release files can be up to 2 GB and are not stored in git), and give the owner the release link. Render
+long videos in chapters (1-2 minutes each) and join them at the end. Shorts keep the under-30 MB rule above.
+
 ## Thumbnails
 
 Every video gets a thumbnail in the video's own look (blue serif explainer style), chosen by the owner from 4
