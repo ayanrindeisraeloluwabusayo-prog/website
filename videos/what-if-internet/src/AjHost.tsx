@@ -23,7 +23,13 @@ const ramp = (f: number, a: number, b: number) => ease(interpolate(f, [a, b], [0
 const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length - 1, Math.round(f)))] ?? 0;
 
 let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
-const loadAj = () => (ajP ??= new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }));
+// real Mixamo movements the owner downloaded (same skeleton as Aj: played directly, no transfer)
+const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing"];
+const mxClips = new Map<string, THREE.AnimationClip>();
+const loadAj = () => (ajP ??= Promise.all([
+  new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }),
+  ...MX.map((n) => new FBXLoader().loadAsync(staticFile(`models/anims/${n}.fbx`)).then((g) => { const c = g.animations[0]; if (c) { c.name = n; mxClips.set(n, c); } })),
+]).then(() => undefined));
 
 // ---------------- Aj rig helpers ----------------
 const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3();
@@ -45,6 +51,7 @@ type Act = {
   pos: V3; rot: number;
   phone?: number;            // 0..1 hold the phone up in front of the face (right hand)
   phoneHigh?: number;        // 0..1 phone held up high, searching for signal
+  phoneEar?: boolean;        // phone shown in the hand only (the movement itself holds it to the ear)
   look?: number;             // extra head pitch (+ = look down)
   face?: Face; blinkOff?: number;
 };
@@ -72,12 +79,19 @@ const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }
     const body = new THREE.Mesh(new THREE.BoxGeometry(18, 36, 2.2), new THREE.MeshStandardMaterial({ color: "#17171c", roughness: 0.3 }));
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(16, 33), new THREE.MeshBasicMaterial({ color: "#9fd8ff" })); scr.position.z = 1.15;
     phone.add(body, scr); phone.position.set(0, 22, 9); phone.rotation.set(0.15, Math.PI, 0); if (B.hand[0]) B.hand[0].add(phone);
-    return { g, r, rt, B, phone, scr, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+    const mixer = new THREE.AnimationMixer(r);
+    return { g, r, rt, B, phone, scr, mixer, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
   o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.updateMatrixWorld(true);
   const w = a.prev ? Math.max(0, 1 - (f - a.t0) / 10) : 0;
-  o.rt.apply(a.clip, Math.max(0, f - a.t0) / 30, true, a.prev && w > 0 ? { name: a.prev.clip, t: (f - a.prev.t0) / 30, loop: true, w } : undefined);
+  if (a.clip.startsWith("mx:")) { // a real Mixamo movement
+    const c = mxClips.get(a.clip.slice(3))!; o.mixer.stopAllAction(); const ac = o.mixer.clipAction(c); ac.reset(); ac.play();
+    o.mixer.setTime((Math.max(0, f - a.t0) / 30) % c.duration); o.r.updateMatrixWorld(true); o.rt.syncDups();
+  } else {
+    const same = a.prev && !a.prev.clip.startsWith("mx:");
+    o.rt.apply(a.clip, Math.max(0, f - a.t0) / 30, true, same && a.prev && w > 0 ? { name: a.prev.clip, t: (f - a.prev.t0) / 30, loop: true, w } : undefined);
+  }
   o.r.updateMatrixWorld(true);
   // arm aiming in Aj's own space (x = his left, y = up, z = forward)
   const C = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyQuaternion(o.g.quaternion);
@@ -92,7 +106,7 @@ const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }
   }
   const look = (a.look ?? 0) + 0.32 * ph - 0.15 * hi;
   if (look) rotateWorld(o.B.head, new THREE.Quaternion().setFromAxisAngle(C(1, 0, 0).normalize(), look));
-  o.phone.visible = ph > 0.05 || hi > 0.05;
+  o.phone.visible = ph > 0.05 || hi > 0.05 || !!a.phoneEar;
   (o.scr.material as THREE.MeshBasicMaterial).color.set(a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff");
   // face: blink, talk with the voice, expressions
   const p = (f + (a.blinkOff ?? 0)) % 97; const blink = p < 4;
@@ -123,21 +137,21 @@ type SP = { start: number; len: number };
 const S = (i: number) => F(i) - 2;
 const Hook3D: React.FC<SP> = ({ start, len }) => (
   <Canvas3><Rig p={[0.4, 3.2, 10.5]} l={[0, 2.6, 0]} p2={[0.2, 3.1, 8.2]} len={len} /><Living />
-    <Aj start={start} act={() => ({ clip: "Idle_Talking_Loop", t0: start, pos: [0, 0, 0], rot: 0.1, face: "talk" })} /></Canvas3>
+    <Aj start={start} act={() => ({ clip: "mx:Talking", t0: start, pos: [0, 0, 0], rot: 0.1, face: "talk" })} /></Canvas3>
 );
 const WakeUp: React.FC<SP> = ({ start, len }) => {
   const up = F(11); const phoneAt = F(15);
   return <Canvas3><Rig p={[-1.5, 3.4, 9.5]} l={[-4.6, 1.6, 0]} p2={[-3.6, 3.3, 6.6]} l2={[-5.4, 2.8, 0]} len={len} /><Bedroom />
     <Aj start={start} act={(g) => { const ph = ramp(g, phoneAt, phoneAt + 10); const gone = g >= F(24);
       if (g < phoneAt) return { clip: "LayToIdle", t0: g < up ? g : up, pos: [-5.6, 0, 0.2], rot: 0.5, face: g < up ? "flat" : "flat", blinkOff: g < up ? 50 : 0, look: 0 };
-      return { clip: "Idle_Loop", t0: phoneAt, prev: { clip: "LayToIdle", t0: up }, pos: [-5.6, 0, 0.2], rot: 0.5, phone: ph, face: gone ? "shock" : "flat" }; }} /></Canvas3>;
+      return { clip: "mx:Neutral_Idle", t0: phoneAt, pos: [-5.6, 0, 0.2], rot: 0.5, phone: ph, face: gone ? "shock" : "flat" }; }} /></Canvas3>;
 };
 const NotSlow: React.FC<SP> = ({ start, len }) => {
   const week = F(34);
   return <Canvas3><Rig p={[0.6, 3.3, 7.4]} l={[0, 2.8, 0]} p2={[0.3, 3.2, 6.2]} len={len} /><Living tv="static" />
     <Aj start={start} act={(g) => {
-      if (g < week) return { clip: "Idle_No_Loop", t0: start, pos: [0, 0, 0], rot: 0.15, phone: 0.9, look: -0.25, face: g >= F(32) ? "shock" : "talk" };
-      return { clip: "Idle_FoldArms_Loop", t0: week, prev: { clip: "Idle_No_Loop", t0: start }, pos: [0, 0, 0], rot: 0.15, face: "sad" }; }} /></Canvas3>;
+      if (g < week) return { clip: "mx:Talking_Phone_Pacing", t0: start, pos: [0, 0, 0], rot: 0.15, phoneEar: true, face: g >= F(32) ? "shock" : "talk" };
+      return { clip: "mx:Sad_Idle", t0: week, pos: [0, 0, 0], rot: 0.15, face: "sad" }; }} /></Canvas3>;
 };
 const Couch: React.FC<SP> = ({ start, len }) => (
   <Canvas3><Rig p={[1.0, 3.2, 5.4]} l={[0, 2.6, -3.4]} p2={[0.5, 3.1, 4.4]} len={len} /><Living />
@@ -151,7 +165,7 @@ const Offline: React.FC<SP> = ({ start, len }) => (
   <Canvas3><Follow x={(f) => -3 + Math.min(f, F(78) - start) * 0.045} /><Street />
     <Aj start={start} act={(g) => { const stop = F(78); const x = -3 + Math.min(g, stop) - start;
       if (g < stop) return { clip: "Walk_Loop", t0: start, pos: [-3 + (g - start) * 0.045, 0, 0], rot: Math.PI / 2, phoneHigh: 1, face: "flat" };
-      return { clip: "Idle_Loop", t0: stop, prev: { clip: "Walk_Loop", t0: start }, pos: [-3 + (stop - start) * 0.045, 0, 0], rot: Math.PI / 2 - 1.2 * ramp(g, stop, stop + 12), phoneHigh: 1 - ramp(g, stop, stop + 10), face: "shock", look: -0.1 + x * 0 }; }} /></Canvas3>
+      return { clip: "mx:Idle", t0: stop, pos: [-3 + (stop - start) * 0.045, 0, 0], rot: Math.PI / 2 - 1.2 * ramp(g, stop, stop + 12), phoneHigh: 1 - ramp(g, stop, stop + 10), face: "shock", look: -0.1 + x * 0 }; }} /></Canvas3>
 );
 const Silent: React.FC<SP> = ({ start, len }) => (
   <Canvas3><Rig p={[0.4, 3.4, 4.6]} l={[0, 3.0, -3.4]} p2={[0.2, 3.3, 3.8]} len={len} /><Living />

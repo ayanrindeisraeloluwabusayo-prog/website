@@ -116,4 +116,15 @@ export class Retarget {
     void rootQ;
     return true;
   }
+  /** after something else (e.g. a Mixamo AnimationMixer) moved the main bones: make the duplicate copies follow */
+  syncDups() {
+    if (!Object.keys(this.dups).length) return;
+    this.target.updateMatrixWorld(true);
+    for (let pass = 0; pass < 2; pass++) for (const [k, ds] of Object.entries(this.dups)) {
+      const p = this.tb[k]; if (!p) continue;
+      for (const d of ds) { if (!d.parent) continue; d.parent.updateWorldMatrix(true, false);
+        const m = new THREE.Matrix4().copy(d.parent.matrixWorld).invert().multiply(p.matrixWorld);
+        m.decompose(d.position, d.quaternion, d.scale); d.updateMatrixWorld(true); }
+    }
+  }
 }
