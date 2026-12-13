@@ -39,14 +39,14 @@ def frame_at(t):
         k = (t - items[i]['t']) / XF; a = a * k + render(items[i - 1], t) * (1 - k)
     return a
 rng = np.random.default_rng(7)
-grain = [rng.normal(0, 3.0, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for _ in range(6)]
+grain = [rng.normal(0, 1.2, (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1) for _ in range(6)]
 out = os.path.join(HERE, 'out', 'final.mp4' if len(sys.argv) < 3 else 'test.mp4')
 dur = T1 - T0
 ff = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
     '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
     '-ss', str(T0), '-t', str(dur), '-i', os.path.join(HERE, 'out', 'mix.m4a'),
     '-vf', f"fade=t=in:st=0:d={0.8 if T0 == 0 else 0.01},fade=t=out:st={dur - 2.2}:d=2.2,format=yuv420p",
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-tune', 'animation', '-c:a', 'aac', '-b:a', '192k', '-shortest',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-tune', 'animation', '-c:a', 'aac', '-b:a', '192k', '-shortest',
     '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 nf = round(dur * FPS)
 for f in range(nf):
