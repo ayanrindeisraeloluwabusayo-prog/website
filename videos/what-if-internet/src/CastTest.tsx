@@ -9,7 +9,7 @@ import { loadUAL, Retarget, MIXAMO_MAP } from "./ual";
 import { Living } from "./sets";
 import { FONT } from "./cards";
 
-export const CAST = ["Abe", "The_Boss", "Elizabeth", "Sporty_Granny", "Big_Vegas", "Aj", "Michelle", "Ty", "Jackie", "Timmy", "Amy"];
+export const CAST = ["Abe", "Sporty_Granny", "The_Boss", "Elizabeth", "Joe", "Chad", "Pete", "Big_Vegas", "Aj", "Michelle", "Ty", "Jackie", "Claire", "Kaya", "Timmy", "Amy"];
 const models = new Map<string, THREE.Group>(); let p: Promise<void> | null = null;
 const loadAll = () => (p ??= Promise.all(CAST.map((n) => new FBXLoader().loadAsync(staticFile(`models/${n}.fbx`)).then((g) => { models.set(n, g); }))).then(() => undefined));
 
@@ -31,7 +31,7 @@ const One: React.FC<{ name: string; x: number }> = ({ name, x }) => {
   o.rt.apply("Idle_Loop", f / 30 + x, true);
   return <primitive object={o.g} />;
 };
-const Cam: React.FC = () => { const { camera } = useThree(); camera.position.set(0, 3.0, 25); camera.lookAt(0, 1.9, 0); return null; };
+const Cam: React.FC = () => { const { camera } = useThree(); camera.position.set(0, 3.0, 31); camera.lookAt(0, 1.9, 0); return null; };
 export const CastTest: React.FC = () => {
   const [ok, setOk] = useState(models.size === CAST.length);
   const [h] = useState(() => (ok ? null : delayRender("cast")));
@@ -41,8 +41,8 @@ export const CastTest: React.FC = () => {
   return <AbsoluteFill style={{ background: "#000" }}>
     <ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.1, far: 300 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
       <Cam /><Living /><directionalLight position={[2.5, 5, 6]} intensity={1.1} color="#ffe2c4" />
-      {CAST.map((n, i) => <One key={n} name={n} x={(i - (CAST.length - 1) / 2) * 1.75} />)}
+      {CAST.map((n, i) => <One key={n} name={n} x={(i - (CAST.length - 1) / 2) * 1.6} />)}
     </ThreeCanvas>
-    <div style={{ position: "absolute", bottom: 40, left: 0, right: 0, display: "flex", justifyContent: "space-around", padding: "0 60px", fontFamily: FONT, fontWeight: 800, fontSize: 22, color: "#fff" }}>{CAST.map((n) => <span key={n}>{n}</span>)}</div>
+    <div style={{ position: "absolute", bottom: 40, left: 0, right: 0, display: "flex", justifyContent: "space-around", padding: "0 40px", fontFamily: FONT, fontWeight: 800, fontSize: 17, color: "#fff" }}>{CAST.map((n) => <span key={n}>{n}</span>)}</div>
   </AbsoluteFill>;
 };
