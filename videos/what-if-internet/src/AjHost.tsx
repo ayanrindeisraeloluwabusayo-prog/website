@@ -1,0 +1,206 @@
+// 30 s test: "What if the internet went off for a whole week?" with the Mixamo character Aj as the host and centre of
+// every shot. Free library movements (UAL) moved onto Aj, plus hand-aimed arms for the phone, blinking, talking mouths
+// and shock faces from Aj's own face sheet. Voice B (Fenrir, plain read at 1.2x).
+import React, { useEffect, useMemo, useState } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
+import { clone as skClone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { loadUAL, Retarget, MIXAMO_MAP } from "./ual";
+import { Bedroom, Living, Street } from "./sets";
+import { FONT } from "./cards";
+import { WORDS_B } from "./speechB";
+import { VOICE_ENV_B } from "./voiceEnvB";
+
+const W = WORDS_B;
+const F = (i: number) => W[i].at;
+type V3 = [number, number, number];
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const ease = (t: number) => t * t * (3 - 2 * t);
+const ramp = (f: number, a: number, b: number) => ease(interpolate(f, [a, b], [0, 1], clamp));
+const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length - 1, Math.round(f)))] ?? 0;
+
+let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
+const loadAj = () => (ajP ??= new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }));
+
+// ---------------- Aj rig helpers ----------------
+const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3();
+/** rotate the main bone in world space, then make its duplicate copies (Aj has several) match it exactly */
+const rotateWorld = (bones: THREE.Object3D[], dq: THREE.Quaternion) => {
+  const b = bones[0]; if (!b) return; b.parent!.getWorldQuaternion(qa); b.getWorldQuaternion(qb);
+  b.quaternion.copy(qa.invert().multiply(dq.clone().multiply(qb))); b.updateMatrixWorld(true);
+  const target = new THREE.Quaternion(); b.getWorldQuaternion(target);
+  for (const d of bones.slice(1)) { d.parent!.getWorldQuaternion(qa); d.quaternion.copy(qa.invert().multiply(target)); d.updateMatrixWorld(true); }
+};
+const aim = (bones: THREE.Object3D[], child: THREE.Object3D, dir: THREE.Vector3, k = 1) => {
+  if (!bones.length || k <= 0) return; bones[0].getWorldPosition(va); child.getWorldPosition(vb);
+  const cur = vb.sub(va).normalize(); const dq = new THREE.Quaternion().setFromUnitVectors(cur, dir.clone().normalize());
+  rotateWorld(bones, new THREE.Quaternion().slerp(dq, k));
+};
+type Face = "talk" | "smile" | "shock" | "sad" | "flat";
+type Act = {
+  clip: string; t0: number; prev?: { clip: string; t0: number };
+  pos: V3; rot: number;
+  phone?: number;            // 0..1 hold the phone up in front of the face (right hand)
+  phoneHigh?: number;        // 0..1 phone held up high, searching for signal
+  look?: number;             // extra head pitch (+ = look down)
+  face?: Face; blinkOff?: number;
+};
+// face sheet cells (column, row) on Aj's 10 x 10 facial map
+const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
+const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
+
+const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }) => {
+  const f = start + useCurrentFrame(); // absolute video frame
+  const o = useMemo(() => {
+    const r = skClone(aj!) as THREE.Object3D; let eyes: THREE.Texture | null = null, mouth: THREE.Texture | null = null;
+    r.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+      const mats = ([] as THREE.Material[]).concat(m.material).map((mt) => mt.clone());
+      mats.forEach((mt) => { const s = mt as THREE.MeshPhongMaterial;
+        if (s.map) { s.map = s.map.clone(); s.map.colorSpace = THREE.SRGBColorSpace; s.map.anisotropy = 8; s.map.needsUpdate = true; }
+        if (s.color) s.color.set("#ffffff"); if ("shininess" in s) { s.shininess = 12; s.specular?.set("#333333"); }
+        if (/Eyes|Brows|Mouth/.test(mt.name)) { s.alphaMap = null; s.transparent = true; s.alphaTest = 0.35; s.depthWrite = false; s.polygonOffset = true; s.polygonOffsetFactor = -6; s.polygonOffsetUnits = -6; m.renderOrder = 10; }
+        if (/Eyes/.test(mt.name) && s.map) eyes = s.map; if (/Mouth/.test(mt.name) && s.map) mouth = s.map; s.needsUpdate = true; });
+      m.material = Array.isArray(m.material) ? mats : mats[0]; });
+    r.scale.setScalar(0.02); const g = new THREE.Group(); g.add(r); r.updateMatrixWorld(true);
+    const rt = new Retarget(r, undefined, { map: MIXAMO_MAP, srcRef: "A_TPose", hips: "mixamorigHips" });
+    const by = (n: string) => { const a: THREE.Object3D[] = []; r.traverse((x) => { if (x.name === n) a.push(x); }); return a; };
+    const B = { ua: by("mixamorigRightArm"), fa: by("mixamorigRightForeArm"), hand: by("mixamorigRightHand"), fing: by("mixamorigRightHandMiddle1"), head: by("mixamorigHead"), neck: by("mixamorigNeck") };
+    const phone = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(18, 36, 2.2), new THREE.MeshStandardMaterial({ color: "#17171c", roughness: 0.3 }));
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(16, 33), new THREE.MeshBasicMaterial({ color: "#9fd8ff" })); scr.position.z = 1.15;
+    phone.add(body, scr); phone.position.set(0, 22, 9); phone.rotation.set(0.15, Math.PI, 0); if (B.hand[0]) B.hand[0].add(phone);
+    return { g, r, rt, B, phone, scr, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+  }, []);
+  const a = act(f);
+  o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.updateMatrixWorld(true);
+  const w = a.prev ? Math.max(0, 1 - (f - a.t0) / 10) : 0;
+  o.rt.apply(a.clip, Math.max(0, f - a.t0) / 30, true, a.prev && w > 0 ? { name: a.prev.clip, t: (f - a.prev.t0) / 30, loop: true, w } : undefined);
+  o.r.updateMatrixWorld(true);
+  // arm aiming in Aj's own space (x = his left, y = up, z = forward)
+  const C = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyQuaternion(o.g.quaternion);
+  const ph = a.phone ?? 0, hi = a.phoneHigh ?? 0;
+  if (ph > 0 && o.B.fa[0] && o.B.hand[0]) {
+    aim(o.B.ua, o.B.fa[0], C(-0.18, -0.9, 0.4), ph); aim(o.B.fa, o.B.hand[0], C(0.35, 0.05, 0.94), ph);
+    if (o.B.fing[0]) aim(o.B.hand, o.B.fing[0], C(0.15, 0.85, 0.35), ph);
+  }
+  if (hi > 0 && o.B.fa[0] && o.B.hand[0]) {
+    aim(o.B.ua, o.B.fa[0], C(-0.25, 0.9, 0.25), hi); aim(o.B.fa, o.B.hand[0], C(-0.05, 1, 0.15), hi);
+    if (o.B.fing[0]) aim(o.B.hand, o.B.fing[0], C(0, 1, 0.2), hi);
+  }
+  const look = (a.look ?? 0) + 0.32 * ph - 0.15 * hi;
+  if (look) rotateWorld(o.B.head, new THREE.Quaternion().setFromAxisAngle(C(1, 0, 0).normalize(), look));
+  o.phone.visible = ph > 0.05 || hi > 0.05;
+  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff");
+  // face: blink, talk with the voice, expressions
+  const p = (f + (a.blinkOff ?? 0)) % 97; const blink = p < 4;
+  const face = a.face ?? "talk"; const v = voice(f);
+  const e = face === "shock" ? EYES.shock : blink ? EYES.blink : face === "smile" ? (f % 200 < 100 ? EYES.open : EYES.open) : EYES.open;
+  const m = face === "shock" ? MOUTH.o : face === "sad" ? MOUTH.sad : face === "smile" ? MOUTH.smile : face === "flat" ? MOUTH.closed
+    : v < 0.12 ? MOUTH.closed : v < 0.38 ? MOUTH.small : v < 0.7 ? MOUTH.mid : MOUTH.wide;
+  if (o.eyes) o.eyes.offset.set(e[0] * 0.1, -e[1] * 0.1);
+  if (o.mouth) o.mouth.offset.set(m[0] * 0.1, -m[1] * 0.1);
+  return <primitive object={o.g} />;
+};
+
+// ---------------- camera ----------------
+const Rig: React.FC<{ p: V3; l: V3; p2?: V3; l2?: V3; len: number }> = ({ p, l, p2, l2, len }) => {
+  const f = useCurrentFrame(); const { camera } = useThree(); const t = ease(Math.min(1, f / len));
+  camera.position.copy(new THREE.Vector3(...p).lerp(new THREE.Vector3(...(p2 ?? p)), t)); camera.lookAt(new THREE.Vector3(...l).lerp(new THREE.Vector3(...(l2 ?? l)), t)); return null;
+};
+const Canvas3: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 30, near: 0.1, far: 300 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+    {children}
+    <directionalLight position={[2.5, 5, 6]} intensity={1.1} color="#ffe2c4" />
+    <pointLight position={[-2.5, 4, 3]} intensity={6} distance={12} color="#9ff3ff" />
+  </ThreeCanvas>
+);
+
+// ---------------- shots (Aj is in every one) ----------------
+type SP = { start: number; len: number };
+const S = (i: number) => F(i) - 2;
+const Hook3D: React.FC<SP> = ({ start, len }) => (
+  <Canvas3><Rig p={[0.4, 3.2, 10.5]} l={[0, 2.6, 0]} p2={[0.2, 3.1, 8.2]} len={len} /><Living />
+    <Aj start={start} act={() => ({ clip: "Idle_Talking_Loop", t0: start, pos: [0, 0, 0], rot: 0.1, face: "talk" })} /></Canvas3>
+);
+const WakeUp: React.FC<SP> = ({ start, len }) => {
+  const up = F(11); const phoneAt = F(15);
+  return <Canvas3><Rig p={[-1.5, 3.4, 9.5]} l={[-4.6, 1.6, 0]} p2={[-3.6, 3.3, 6.6]} l2={[-5.4, 2.8, 0]} len={len} /><Bedroom />
+    <Aj start={start} act={(g) => { const ph = ramp(g, phoneAt, phoneAt + 10); const gone = g >= F(24);
+      if (g < phoneAt) return { clip: "LayToIdle", t0: g < up ? g : up, pos: [-5.6, 0, 0.2], rot: 0.5, face: g < up ? "flat" : "flat", blinkOff: g < up ? 50 : 0, look: 0 };
+      return { clip: "Idle_Loop", t0: phoneAt, prev: { clip: "LayToIdle", t0: up }, pos: [-5.6, 0, 0.2], rot: 0.5, phone: ph, face: gone ? "shock" : "flat" }; }} /></Canvas3>;
+};
+const NotSlow: React.FC<SP> = ({ start, len }) => {
+  const week = F(34);
+  return <Canvas3><Rig p={[0.6, 3.3, 7.4]} l={[0, 2.8, 0]} p2={[0.3, 3.2, 6.2]} len={len} /><Living tv="static" />
+    <Aj start={start} act={(g) => {
+      if (g < week) return { clip: "Idle_No_Loop", t0: start, pos: [0, 0, 0], rot: 0.15, phone: 0.9, look: -0.25, face: g >= F(32) ? "shock" : "talk" };
+      return { clip: "Idle_FoldArms_Loop", t0: week, prev: { clip: "Idle_No_Loop", t0: start }, pos: [0, 0, 0], rot: 0.15, face: "sad" }; }} /></Canvas3>;
+};
+const Couch: React.FC<SP> = ({ start, len }) => (
+  <Canvas3><Rig p={[1.0, 3.2, 5.4]} l={[0, 2.6, -3.4]} p2={[0.5, 3.1, 4.4]} len={len} /><Living />
+    <Aj start={start} act={(g) => { const sat = start + 30; const fr = g > F(60);
+      if (g < sat) return { clip: "Sitting_Enter", t0: start, pos: [0, 0.95, -2.85], rot: 0, face: "smile" };
+      return { clip: "Sitting_Idle_Loop", t0: sat, prev: { clip: "Sitting_Enter", t0: start }, pos: [0, 0.95, -2.85], rot: 0, phone: ramp(g, sat, sat + 10), face: fr ? "flat" : "smile", look: 0.1 * Math.sin(g * 0.3) }; }} /></Canvas3>
+);
+const Follow: React.FC<{ x: (f: number) => number }> = ({ x }) => { const f = useCurrentFrame(); const { camera } = useThree(); const X = x(f);
+  camera.position.set(X + 1.8, 3.2, 8.4 - Math.min(1, f / 150) * 1.6); camera.lookAt(X, 2.5, 0); return null; };
+const Offline: React.FC<SP> = ({ start, len }) => (
+  <Canvas3><Follow x={(f) => -3 + Math.min(f, F(78) - start) * 0.045} /><Street />
+    <Aj start={start} act={(g) => { const stop = F(78); const x = -3 + Math.min(g, stop) - start;
+      if (g < stop) return { clip: "Walk_Loop", t0: start, pos: [-3 + (g - start) * 0.045, 0, 0], rot: Math.PI / 2, phoneHigh: 1, face: "flat" };
+      return { clip: "Idle_Loop", t0: stop, prev: { clip: "Walk_Loop", t0: start }, pos: [-3 + (stop - start) * 0.045, 0, 0], rot: Math.PI / 2 - 1.2 * ramp(g, stop, stop + 12), phoneHigh: 1 - ramp(g, stop, stop + 10), face: "shock", look: -0.1 + x * 0 }; }} /></Canvas3>
+);
+const Silent: React.FC<SP> = ({ start, len }) => (
+  <Canvas3><Rig p={[0.4, 3.4, 4.6]} l={[0, 3.0, -3.4]} p2={[0.2, 3.3, 3.8]} len={len} /><Living />
+    <Aj start={start} act={(g) => { return { clip: "Sitting_Idle_Loop", t0: start, pos: [0, 0.95, -2.85], rot: 0, phone: 1, face: g > F(94) ? "sad" : "flat", look: 0.05 }; }} /></Canvas3>
+);
+
+// ---------------- 2D ----------------
+const stroke: React.CSSProperties = { fontFamily: FONT, fontWeight: 900, fontStyle: "italic", letterSpacing: -1, paintOrder: "stroke fill", WebkitTextStroke: "16px #0d0d10", filter: "drop-shadow(0 6px 0 rgba(0,0,0,0.25))" } as React.CSSProperties;
+const Hook: React.FC = () => { const f = useCurrentFrame();
+  const w = (i: number): React.CSSProperties => ({ opacity: f >= W[i].at - 1 ? 1 : 0, display: "inline-block", marginRight: 18, transform: `scale(${interpolate(f, [W[i].at - 1, W[i].at + 4], [0.6, 1], clamp)})` });
+  return <>
+    <div style={{ ...stroke, position: "absolute", top: 110, left: 0, right: 0, textAlign: "center", fontSize: 110, color: "#ffe23b" }}><span style={w(0)}>What</span><span style={w(1)}>if</span></div>
+    <div style={{ ...stroke, position: "absolute", top: 235, left: 0, right: 0, textAlign: "center", fontSize: 112, color: "#fff" }}><span style={w(2)}>the</span><span style={w(3)}>internet</span></div>
+    <div style={{ ...stroke, position: "absolute", top: 1170, left: 40, right: 40, textAlign: "center", fontSize: 92, lineHeight: 1.05, color: "#fff" }}>
+      {[4, 5, 6, 7].map((i) => <span key={i} style={w(i)}>{W[i].w}</span>)}<span style={{ ...w(8), color: "#ffe23b" }}>whole</span><span style={{ ...w(9), color: "#ffe23b" }}>week?</span></div></>; };
+const FIRST = 10;
+const PHR: { a: number; b: number }[] = (() => { const o: { a: number; b: number }[] = []; let a = FIRST; for (let i = FIRST; i < W.length; i++) { if (/[.,?!:;"]$|\.\.\.$/.test(W[i].w) || i - a >= 4) { o.push({ a, b: i }); a = i + 1; } } return o; })();
+const Caption: React.FC = () => { const f = useCurrentFrame(); if (f < F(FIRST) - 2) return null;
+  const ph = PHR.find((p, i) => f >= W[p.a].at - 2 && (i + 1 >= PHR.length || f < W[PHR[i + 1].a].at - 2)); if (!ph) return null;
+  return <div style={{ position: "absolute", left: 90, right: 90, top: 1170, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 56, lineHeight: 1.18, color: "#ffe23b", transform: `scale(${interpolate(f, [W[ph.a].at - 2, W[ph.a].at + 3], [0.85, 1], clamp)})`,
+    WebkitTextStroke: "8px #141414", paintOrder: "stroke fill", textShadow: "0 4px 0 rgba(0,0,0,0.55)" } as React.CSSProperties}>{W.slice(ph.a, ph.b + 1).map((x) => x.w).join(" ")}</div>; };
+const Pill: React.FC<{ text: string; at: number; top?: number; bg?: string }> = ({ text, at, top = 150, bg = "#2f9e6a" }) => { const f = useCurrentFrame(); const k = ramp(f, at, at + 8);
+  return <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: k }}>
+    <div style={{ background: bg, color: "#fff", fontFamily: FONT, fontWeight: 800, fontSize: 42, padding: "12px 30px", borderRadius: 12, border: "3px solid rgba(255,255,255,0.75)", transform: `scale(${0.8 + 0.2 * k})` }}>{text}</div></div>; };
+
+export const AJ_FRAMES = 900;
+const SHOTS: { a: number; b: number; C: React.FC<SP>; ui?: React.ReactNode }[] = [
+  { a: 0, b: S(10), C: Hook3D },
+  { a: S(10), b: S(26), C: WakeUp, ui: <Pill text="NO INTERNET ✗" at={F(24)} bg="#e5484d" /> },
+  { a: S(26), b: S(43), C: NotSlow, ui: <><Pill text="NOT SLOW" at={F(26)} /><Pill text="NOT THE NETWORK" at={F(28)} top={228} bg="#7a5cc6" /><Pill text="COMPLETELY GONE" at={F(32)} top={306} bg="#e5484d" /></> },
+  { a: S(43), b: S(70), C: Couch, ui: <><Pill text="RESTART 🔄" at={F(51)} /><Pill text="DATA OFF / ON" at={F(54)} top={228} bg="#7a5cc6" /><Pill text="SIM OUT, SIM IN" at={F(62)} top={306} bg="#e58a2b" /></> },
+  { a: S(70), b: S(90), C: Offline, ui: <Pill text="THE WHOLE WORLD IS OFFLINE" at={F(78)} bg="#e5484d" /> },
+  { a: S(90), b: AJ_FRAMES, C: Silent, ui: <Pill text="WHATSAPP: SILENT" at={F(92)} /> },
+];
+export const AjHost: React.FC = () => {
+  const f = useCurrentFrame();
+  const [ok, setOk] = useState(!!aj);
+  const [h] = useState(() => (aj ? null : delayRender("aj")));
+  useEffect(() => { if (!ok) Promise.all([loadAj(), loadUAL()]).then(() => setOk(true)); }, [ok]);
+  useEffect(() => { if (ok && h !== null) { const id = requestAnimationFrame(() => requestAnimationFrame(() => continueRender(h))); return () => cancelAnimationFrame(id); } }, [ok, h]);
+  if (!ok) return null;
+  return <AbsoluteFill style={{ background: "#000" }}>
+    {SHOTS.map((s, i) => <Sequence key={i} from={s.a} durationInFrames={s.b - s.a} layout="none"><AbsoluteFill><s.C start={s.a} len={s.b - s.a} /></AbsoluteFill></Sequence>)}
+    {SHOTS.map((s, i) => (f >= s.a && f < s.b ? <React.Fragment key={`u${i}`}>{s.ui}</React.Fragment> : null))}
+    {f < S(10) ? <Hook /> : null}
+    <Caption />
+    <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [AJ_FRAMES - 12, AJ_FRAMES], [0, 1], clamp) }} />
+    <Audio src={staticFile("media/voiceB.mp3")} volume={(x) => (x > AJ_FRAMES - 12 ? Math.max(0, (AJ_FRAMES - x) / 12) : 1)} />
+    <Audio src={staticFile("music_ponpon.wav")} volume={(x) => 0.3 * Math.min(1, x / 6) * (x > AJ_FRAMES - 12 ? Math.max(0, (AJ_FRAMES - x) / 12) : 1)} />
+    {SHOTS.slice(1).map((s, i) => <Sequence key={`w${i}`} from={s.a - 15} layout="none"><Audio src={staticFile("sfx/whoosh.wav")} volume={0.3} /></Sequence>)}
+  </AbsoluteFill>;
+};

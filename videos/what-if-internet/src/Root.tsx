@@ -9,6 +9,7 @@ import { Film30, CUT_FRAMES } from "./Film2";
 import { UalTest } from "./UalTest";
 import { MotionSample } from "./MotionSample";
 import { AjTest } from "./AjTest";
+import { AjHost, AJ_FRAMES } from "./AjHost";
 import { PodcastPreview, PREVIEW_FRAMES } from "./Podcast";
 import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="Toon" component={ToonPreview} width={1080} height={1920} fps={30} durationInFrames={TOON_FRAMES} />
     <Composition id="Podcast" component={PodcastPreview} width={1080} height={1920} fps={30} durationInFrames={PREVIEW_FRAMES} />
+    <Composition id="AjHost" component={AjHost} width={1080} height={1920} fps={30} durationInFrames={AJ_FRAMES} />
     <Composition id="AjTest" component={AjTest} width={1080} height={1920} fps={30} durationInFrames={240} />
     <Composition id="MotionSample" component={MotionSample} width={1080} height={1920} fps={30} durationInFrames={180} />
     <Composition id="UalTest" component={UalTest} width={1080} height={1920} fps={30} durationInFrames={150} />
