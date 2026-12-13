@@ -19,7 +19,34 @@ Send every file and screenshot to me in the chat, in any order. Duplicates are f
 2. Screenshot **every page**, scrolling to the bottom of each page, then page 2, 3… to the last one.
 3. Send them all. I reply with the exact names to download for each role below.
 
-## Step 2: the cast (16 characters), download once
+
+## Step 2 picks (from your screenshots, 13 Dec 2026): type each name in the Characters search box
+Aj's look is a cartoon (big eyes, smooth face), so the cast is mostly the other cartoon characters, so everyone
+matches. I'll darken skin tones and restyle clothes so the cast feels Nigerian.
+
+| # | Role | Download this Mixamo character |
+|---|---|---|
+| 1 | Host | **Aj** (done ✓) |
+| 2 | Best friend (young man) | **Ty** |
+| 3 | Comic friend / trader | **Big Vegas** |
+| 4 | Female friend / sister | **Michelle** |
+| 5 | Second young woman | **Jackie** |
+| 6 | Mum | **Elizabeth** |
+| 7 | Dad / big man | **The Boss** |
+| 8 | Grandpa / elder | **Abe** |
+| 9 | Grandma | search **Granny** (download "Sporty Granny" if it appears) |
+| 10 | Boy | **Timmy** |
+| 11 | Girl | **Amy** |
+| 12 | Teen / student | **Kaya** |
+| 13 | Office boss (suit) | **Joe** |
+| 14 | Uniform (security, worker, fire service) | **Pete** |
+| 15 | Doctor / nurse | **Chad** |
+| 16 | Extra adults for crowds and family | **David**, **Megan**, **Lewis** |
+
+Also send me the **name** of the cartoon girl in the red dress and the cartoon mouse at the bottom of page 1 (the
+names were cut off in the screenshots). Download the girl too (spare teen / little sister).
+
+## Step 2 (roles): the cast (16 characters), download once
 I'll match each role to a real Mixamo character from your screenshots, choosing friendly, cartoon-style faces, and
 Black or brown skin where possible so the stories feel Nigerian.
 
