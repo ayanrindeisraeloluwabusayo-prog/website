@@ -1,0 +1,7 @@
+{
+  "engine": "toon",
+  "title": "What If You Could Never Feel Fear Again? (moving stills)",
+  "scenes": ["s01_knife", "s02_list", "s04_fearless", "s06_faces", "s08_real", "s11_breath"],
+  "end": 400,
+  "settings": { "format": "landscape", "look": "cinema", "captions": { "on": false } }
+}

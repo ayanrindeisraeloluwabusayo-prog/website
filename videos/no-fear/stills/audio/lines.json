@@ -1,0 +1,1338 @@
+[
+ {
+  "i": 0,
+  "sec": 1,
+  "who": "narrator",
+  "text": "It's eleven at night, and NEPA has taken light again.",
+  "start": 0.4,
+  "end": 3.522
+ },
+ {
+  "i": 1,
+  "sec": 1,
+  "who": "narrator",
+  "text": "The whole street is dark.",
+  "start": 3.972,
+  "end": 5.313
+ },
+ {
+  "i": 2,
+  "sec": 1,
+  "who": "narrator",
+  "text": "You're walking home from the shop with bread and a cold bottle of Coke.",
+  "start": 5.763,
+  "end": 9.776
+ },
+ {
+  "i": 3,
+  "sec": 1,
+  "who": "narrator",
+  "text": "Then a man steps out from behind a parked danfo.",
+  "start": 10.226,
+  "end": 13.161
+ },
+ {
+  "i": 4,
+  "sec": 1,
+  "who": "narrator",
+  "text": "He has a knife.",
+  "start": 13.611,
+  "end": 14.49
+ },
+ {
+  "i": 5,
+  "sec": 1,
+  "who": "narrator",
+  "text": "\"Phone. Now.\"",
+  "start": 14.94,
+  "end": 15.873
+ },
+ {
+  "i": 6,
+  "sec": 1,
+  "who": "narrator",
+  "text": "Your heart should be pounding. Your legs should be shaking. Your mouth should be dry.",
+  "start": 16.423,
+  "end": 21.07
+ },
+ {
+  "i": 7,
+  "sec": 1,
+  "who": "narrator",
+  "text": "But you just look at him... and you're annoyed.",
+  "start": 21.52,
+  "end": 23.65
+ },
+ {
+  "i": 8,
+  "sec": 1,
+  "who": "narrator",
+  "text": "Because your bread is getting cold.",
+  "start": 24.1,
+  "end": 25.85
+ },
+ {
+  "i": 9,
+  "sec": 1,
+  "who": "narrator",
+  "text": "\"Bros, you're blocking my road.\"",
+  "start": 26.3,
+  "end": 27.935
+ },
+ {
+  "i": 10,
+  "sec": 1,
+  "who": "narrator",
+  "text": "He stares at you. He's done this many times. People beg. People cry. People run.",
+  "start": 28.385,
+  "end": 33.575
+ },
+ {
+  "i": 11,
+  "sec": 1,
+  "who": "narrator",
+  "text": "Nobody has ever looked at his knife like it's a spoon.",
+  "start": 34.025,
+  "end": 36.99
+ },
+ {
+  "i": 12,
+  "sec": 1,
+  "who": "narrator",
+  "text": "He lowers it... and walks away.",
+  "start": 37.44,
+  "end": 39.207
+ },
+ {
+  "i": 13,
+  "sec": 1,
+  "who": "narrator",
+  "text": "At the gate, your little sister Zara saw everything.",
+  "start": 39.657,
+  "end": 42.545
+ },
+ {
+  "i": 14,
+  "sec": 1,
+  "who": "narrator",
+  "text": "She's shaking.",
+  "start": 42.995,
+  "end": 43.936
+ },
+ {
+  "i": 15,
+  "sec": 1,
+  "who": "narrator",
+  "text": "You're not.",
+  "start": 44.486,
+  "end": 45.206
+ },
+ {
+  "i": 16,
+  "sec": 1,
+  "who": "narrator",
+  "text": "And that's the problem.",
+  "start": 45.756,
+  "end": 46.897
+ },
+ {
+  "i": 17,
+  "sec": 2,
+  "who": "narrator",
+  "text": "Three weeks ago, you were scared of everything.",
+  "start": 48.297,
+  "end": 50.626
+ },
+ {
+  "i": 18,
+  "sec": 2,
+  "who": "narrator",
+  "text": "Cockroaches. The dark. Injections. Thunder. Your father's voice when he calls your full name.",
+  "start": 51.076,
+  "end": 56.784
+ },
+ {
+  "i": 19,
+  "sec": 2,
+  "who": "narrator",
+  "text": "The night before it happened, a cockroach flew at you in the bathroom, and you screamed so loud the neighbours knocked.",
+  "start": 57.233,
+  "end": 63.928
+ },
+ {
+  "i": 20,
+  "sec": 2,
+  "who": "narrator",
+  "text": "Then you went to bed.",
+  "start": 64.379,
+  "end": 65.402
+ },
+ {
+  "i": 21,
+  "sec": 2,
+  "who": "narrator",
+  "text": "And in the morning, it was gone.",
+  "start": 65.852,
+  "end": 67.295
+ },
+ {
+  "i": 22,
+  "sec": 2,
+  "who": "narrator",
+  "text": "Not smaller. Not quieter. Gone.",
+  "start": 67.745,
+  "end": 69.671
+ },
+ {
+  "i": 23,
+  "sec": 2,
+  "who": "narrator",
+  "text": "You find a cockroach crawling across your hand, and you just... watch it.",
+  "start": 70.121,
+  "end": 74.524
+ },
+ {
+  "i": 24,
+  "sec": 2,
+  "who": "narrator",
+  "text": "You flick it off and go and brush your teeth.",
+  "start": 74.974,
+  "end": 77.207
+ },
+ {
+  "i": 25,
+  "sec": 2,
+  "who": "narrator",
+  "text": "At breakfast, you tell Zara.",
+  "start": 77.657,
+  "end": 79.226
+ },
+ {
+  "i": 26,
+  "sec": 2,
+  "who": "narrator",
+  "text": "She laughs. Then she sees you're serious.",
+  "start": 79.676,
+  "end": 81.599
+ },
+ {
+  "i": 27,
+  "sec": 2,
+  "who": "zara",
+  "text": "Prove it.",
+  "start": 82.049,
+  "end": 82.649
+ },
+ {
+  "i": 28,
+  "sec": 3,
+  "who": "narrator",
+  "text": "So Zara makes a list.",
+  "start": 84.049,
+  "end": 85.388
+ },
+ {
+  "i": 29,
+  "sec": 3,
+  "who": "narrator",
+  "text": "She writes it on the back of her maths notebook: \"Things My Brother Is Scared Of.\"",
+  "start": 85.838,
+  "end": 90.404
+ },
+ {
+  "i": 30,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Then she starts testing you. One by one.",
+  "start": 90.854,
+  "end": 93.34
+ },
+ {
+  "i": 31,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Saturday. The market.",
+  "start": 93.79,
+  "end": 95.012
+ },
+ {
+  "i": 32,
+  "sec": 3,
+  "who": "narrator",
+  "text": "There's a man selling snakes in a basket, and everyone is keeping three steps away.",
+  "start": 95.562,
+  "end": 100.741
+ },
+ {
+  "i": 33,
+  "sec": 3,
+  "who": "narrator",
+  "text": "You've always hated snakes.",
+  "start": 101.191,
+  "end": 102.711
+ },
+ {
+  "i": 34,
+  "sec": 3,
+  "who": "narrator",
+  "text": "You still hate them.",
+  "start": 103.161,
+  "end": 104.277
+ },
+ {
+  "i": 35,
+  "sec": 3,
+  "who": "narrator",
+  "text": "But you walk straight up, pick one up, and touch its tongue. You just want to see what it feels like.",
+  "start": 104.727,
+  "end": 110.267
+ },
+ {
+  "i": 36,
+  "sec": 3,
+  "who": "narrator",
+  "text": "The man selling it looks more scared than you.",
+  "start": 110.717,
+  "end": 112.951
+ },
+ {
+  "i": 37,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Crossed off.",
+  "start": 113.401,
+  "end": 114.184
+ },
+ {
+  "i": 38,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Sunday. The fun fair. The haunted house.",
+  "start": 114.734,
+  "end": 116.887
+ },
+ {
+  "i": 39,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Masks in the dark. Screams from speakers. Something grabs your ankle.",
+  "start": 117.337,
+  "end": 121.438
+ },
+ {
+  "i": 40,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Everyone else runs out the exit shouting.",
+  "start": 121.888,
+  "end": 124.033
+ },
+ {
+  "i": 41,
+  "sec": 3,
+  "who": "narrator",
+  "text": "You come out and ask to go round again.",
+  "start": 124.483,
+  "end": 126.475
+ },
+ {
+  "i": 42,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Crossed off.",
+  "start": 126.925,
+  "end": 127.707
+ },
+ {
+  "i": 43,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Monday. The roof.",
+  "start": 128.257,
+  "end": 129.307
+ },
+ {
+  "i": 44,
+  "sec": 3,
+  "who": "narrator",
+  "text": "You walk to the edge of your building and look down at the street like you're checking the weather.",
+  "start": 129.857,
+  "end": 134.591
+ },
+ {
+  "i": 45,
+  "sec": 3,
+  "who": "narrator",
+  "text": "Zara grabs the back of your shirt and pulls you back.",
+  "start": 135.041,
+  "end": 137.848
+ },
+ {
+  "i": 46,
+  "sec": 3,
+  "who": "narrator",
+  "text": "She doesn't cross that one off.",
+  "start": 138.298,
+  "end": 139.8
+ },
+ {
+  "i": 47,
+  "sec": 3,
+  "who": "narrator",
+  "text": "She just looks at you for a long time.",
+  "start": 140.25,
+  "end": 142.187
+ },
+ {
+  "i": 48,
+  "sec": 4,
+  "who": "narrator",
+  "text": "And for a while... it's the best thing that ever happened to you.",
+  "start": 143.587,
+  "end": 146.733
+ },
+ {
+  "i": 49,
+  "sec": 4,
+  "who": "narrator",
+  "text": "Exams? You walk in calm and walk out early.",
+  "start": 147.183,
+  "end": 149.74
+ },
+ {
+  "i": 50,
+  "sec": 4,
+  "who": "narrator",
+  "text": "School assembly? You stand in front of eight hundred people and talk like you're chatting with a friend.",
+  "start": 150.19,
+  "end": 155.691
+ },
+ {
+  "i": 51,
+  "sec": 4,
+  "who": "narrator",
+  "text": "The girl you've liked since JSS2? You just walk up and ask her out.",
+  "start": 156.141,
+  "end": 160.848
+ },
+ {
+  "i": 52,
+  "sec": 4,
+  "who": "narrator",
+  "text": "She says yes.",
+  "start": 161.298,
+  "end": 162.192
+ },
+ {
+  "i": 53,
+  "sec": 4,
+  "who": "narrator",
+  "text": "Even your father's voice doesn't work anymore. He calls your full name. You say, \"Sir?\" and keep eating.",
+  "start": 162.742,
+  "end": 168.981
+ },
+ {
+  "i": 54,
+  "sec": 4,
+  "who": "narrator",
+  "text": "At school, they start calling you \"Fearless.\"",
+  "start": 169.431,
+  "end": 171.552
+ },
+ {
+  "i": 55,
+  "sec": 4,
+  "who": "narrator",
+  "text": "And Zara keeps crossing things off.",
+  "start": 172.002,
+  "end": 173.907
+ },
+ {
+  "i": 56,
+  "sec": 4,
+  "who": "narrator",
+  "text": "Dogs. Crossed off. Heights. Crossed off. The dentist. Crossed off.",
+  "start": 174.357,
+  "end": 177.959
+ },
+ {
+  "i": 57,
+  "sec": 4,
+  "who": "narrator",
+  "text": "The list is almost empty.",
+  "start": 178.409,
+  "end": 179.953
+ },
+ {
+  "i": 58,
+  "sec": 4,
+  "who": "narrator",
+  "text": "But Zara isn't smiling.",
+  "start": 180.403,
+  "end": 181.805
+ },
+ {
+  "i": 59,
+  "sec": 5,
+  "who": "narrator",
+  "text": "Because small things start going wrong.",
+  "start": 183.205,
+  "end": 185.133
+ },
+ {
+  "i": 60,
+  "sec": 5,
+  "who": "narrator",
+  "text": "You stand too close to people.",
+  "start": 185.583,
+  "end": 187.224
+ },
+ {
+  "i": 61,
+  "sec": 5,
+  "who": "narrator",
+  "text": "When you talk to someone, you step in, nose to nose.",
+  "start": 187.674,
+  "end": 190.572
+ },
+ {
+  "i": 62,
+  "sec": 5,
+  "who": "narrator",
+  "text": "They step back. You step forward.",
+  "start": 191.022,
+  "end": 192.862
+ },
+ {
+  "i": 63,
+  "sec": 5,
+  "who": "narrator",
+  "text": "They step back again. You don't notice.",
+  "start": 193.312,
+  "end": 195.377
+ },
+ {
+  "i": 64,
+  "sec": 5,
+  "who": "narrator",
+  "text": "Your friends start leaving gaps when you sit down.",
+  "start": 195.827,
+  "end": 198.336
+ },
+ {
+  "i": 65,
+  "sec": 5,
+  "who": "narrator",
+  "text": "Then there's the road.",
+  "start": 198.786,
+  "end": 199.866
+ },
+ {
+  "i": 66,
+  "sec": 5,
+  "who": "narrator",
+  "text": "You cross without looking, because why would you look?",
+  "start": 200.316,
+  "end": 202.997
+ },
+ {
+  "i": 67,
+  "sec": 5,
+  "who": "narrator",
+  "text": "A danfo misses you by this much. The driver curses your whole family. You wave at him.",
+  "start": 203.497,
+  "end": 209.289
+ },
+ {
+  "i": 68,
+  "sec": 5,
+  "who": "narrator",
+  "text": "And then there's the message.",
+  "start": 209.739,
+  "end": 210.998
+ },
+ {
+  "i": 69,
+  "sec": 5,
+  "who": "narrator",
+  "text": "A stranger online. Kind words. A nice photo. A business deal: double your money in one week.",
+  "start": 211.448,
+  "end": 217.733
+ },
+ {
+  "i": 70,
+  "sec": 5,
+  "who": "narrator",
+  "text": "Everyone else has a little voice that says, \"Something is not right about this face.\"",
+  "start": 218.183,
+  "end": 223.21
+ },
+ {
+  "i": 71,
+  "sec": 5,
+  "who": "narrator",
+  "text": "You look at his photo... and he looks fine to you.",
+  "start": 223.66,
+  "end": 226.106
+ },
+ {
+  "i": 72,
+  "sec": 5,
+  "who": "narrator",
+  "text": "You send him your savings.",
+  "start": 226.556,
+  "end": 227.831
+ },
+ {
+  "i": 73,
+  "sec": 5,
+  "who": "narrator",
+  "text": "All of it.",
+  "start": 228.281,
+  "end": 228.996
+ },
+ {
+  "i": 74,
+  "sec": 5,
+  "who": "narrator",
+  "text": "He blocks you.",
+  "start": 229.546,
+  "end": 230.482
+ },
+ {
+  "i": 75,
+  "sec": 6,
+  "who": "narrator",
+  "text": "That night, Zara sits you down at the kitchen table.",
+  "start": 231.882,
+  "end": 234.675
+ },
+ {
+  "i": 76,
+  "sec": 6,
+  "who": "narrator",
+  "text": "She's been reading. She wants to try something.",
+  "start": 235.125,
+  "end": 237.498
+ },
+ {
+  "i": 77,
+  "sec": 6,
+  "who": "narrator",
+  "text": "She pulls faces, and you have to name them.",
+  "start": 237.948,
+  "end": 240.149
+ },
+ {
+  "i": 78,
+  "sec": 6,
+  "who": "narrator",
+  "text": "She smiles. \"Happy.\" Easy.",
+  "start": 240.599,
+  "end": 242.48
+ },
+ {
+  "i": 79,
+  "sec": 6,
+  "who": "narrator",
+  "text": "She frowns. \"Angry.\"",
+  "start": 242.93,
+  "end": 244.277
+ },
+ {
+  "i": 80,
+  "sec": 6,
+  "who": "narrator",
+  "text": "Her lips wobble. \"Sad.\"",
+  "start": 244.827,
+  "end": 246.275
+ },
+ {
+  "i": 81,
+  "sec": 6,
+  "who": "narrator",
+  "text": "Then she opens her eyes wide, pulls her mouth tight, and raises her eyebrows.",
+  "start": 246.725,
+  "end": 251.776
+ },
+ {
+  "i": 82,
+  "sec": 6,
+  "who": "narrator",
+  "text": "You stare at her.",
+  "start": 252.226,
+  "end": 253.139
+ },
+ {
+  "i": 83,
+  "sec": 6,
+  "who": "narrator",
+  "text": "You know you've seen this face before. On people. On films. On her, by the gate.",
+  "start": 253.589,
+  "end": 258.57
+ },
+ {
+  "i": 84,
+  "sec": 6,
+  "who": "narrator",
+  "text": "But you can't name it.",
+  "start": 259.02,
+  "end": 260.158
+ },
+ {
+  "i": 85,
+  "sec": 6,
+  "who": "zara",
+  "text": "It's scared. That's what scared looks like.",
+  "start": 260.608,
+  "end": 262.622
+ },
+ {
+  "i": 86,
+  "sec": 6,
+  "who": "narrator",
+  "text": "You look at her face again.",
+  "start": 263.072,
+  "end": 264.373
+ },
+ {
+  "i": 87,
+  "sec": 6,
+  "who": "narrator",
+  "text": "It means nothing to you.",
+  "start": 264.823,
+  "end": 266.139
+ },
+ {
+  "i": 88,
+  "sec": 7,
+  "who": "narrator",
+  "text": "And the night after the knife, you go back.",
+  "start": 267.539,
+  "end": 269.561
+ },
+ {
+  "i": 89,
+  "sec": 7,
+  "who": "narrator",
+  "text": "Same street. Same time. Same shop.",
+  "start": 270.011,
+  "end": 272.197
+ },
+ {
+  "i": 90,
+  "sec": 7,
+  "who": "narrator",
+  "text": "NEPA still hasn't brought light.",
+  "start": 272.647,
+  "end": 274.404
+ },
+ {
+  "i": 91,
+  "sec": 7,
+  "who": "narrator",
+  "text": "You know exactly what happened there.",
+  "start": 274.854,
+  "end": 276.621
+ },
+ {
+  "i": 92,
+  "sec": 7,
+  "who": "narrator",
+  "text": "You just don't feel anything about it.",
+  "start": 277.071,
+  "end": 278.959
+ },
+ {
+  "i": 93,
+  "sec": 7,
+  "who": "narrator",
+  "text": "Zara runs after you in her slippers, crying.",
+  "start": 279.409,
+  "end": 281.868
+ },
+ {
+  "i": 94,
+  "sec": 7,
+  "who": "zara",
+  "text": "Normal people don't go back!",
+  "start": 282.318,
+  "end": 283.851
+ },
+ {
+  "i": 95,
+  "sec": 7,
+  "who": "narrator",
+  "text": "She's right.",
+  "start": 284.301,
+  "end": 285.058
+ },
+ {
+  "i": 96,
+  "sec": 7,
+  "who": "narrator",
+  "text": "Fear isn't weakness.",
+  "start": 285.608,
+  "end": 286.742
+ },
+ {
+  "i": 97,
+  "sec": 7,
+  "who": "narrator",
+  "text": "Fear is what stops you walking back into the dark.",
+  "start": 287.292,
+  "end": 290.064
+ },
+ {
+  "i": 98,
+  "sec": 8,
+  "who": "narrator",
+  "text": "This sounds like a story.",
+  "start": 291.464,
+  "end": 292.751
+ },
+ {
+  "i": 99,
+  "sec": 8,
+  "who": "narrator",
+  "text": "But everything strange that happened to you... happened to a real woman.",
+  "start": 293.201,
+  "end": 297.274
+ },
+ {
+  "i": 100,
+  "sec": 8,
+  "who": "narrator",
+  "text": "Scientists call her S.M.",
+  "start": 297.724,
+  "end": 299.698
+ },
+ {
+  "i": 101,
+  "sec": 8,
+  "who": "narrator",
+  "text": "They took her to a pet shop. She told them she hated snakes. Then she went straight to them, picked one up, and touched its tongue. She said she was just curious.",
+  "start": 300.148,
+  "end": 309.727
+ },
+ {
+  "i": 102,
+  "sec": 8,
+  "who": "narrator",
+  "text": "They took her through a haunted building in Kentucky, one of the most famous \"haunted\" places in America. Other people screamed. Her fear never went above two out of ten.",
+  "start": 310.177,
+  "end": 321.303
+ },
+ {
+  "i": 103,
+  "sec": 8,
+  "who": "narrator",
+  "text": "One night, a man held a knife to her in a park. She said she felt annoyed, not afraid.",
+  "start": 321.753,
+  "end": 327.416
+ },
+ {
+  "i": 104,
+  "sec": 8,
+  "who": "narrator",
+  "text": "She's had a gun pointed at her too.",
+  "start": 327.866,
+  "end": 329.568
+ },
+ {
+  "i": 105,
+  "sec": 8,
+  "who": "narrator",
+  "text": "And the night after the knife... she walked through that same park again.",
+  "start": 330.018,
+  "end": 333.831
+ },
+ {
+  "i": 106,
+  "sec": 8,
+  "who": "narrator",
+  "text": "For three months, scientists checked in with her through the day to ask how she felt.",
+  "start": 334.281,
+  "end": 338.892
+ },
+ {
+  "i": 107,
+  "sec": 8,
+  "who": "narrator",
+  "text": "Fear almost never showed up.",
+  "start": 339.342,
+  "end": 340.818
+ },
+ {
+  "i": 108,
+  "sec": 9,
+  "who": "narrator",
+  "text": "And the strange little things? Those are real too.",
+  "start": 342.218,
+  "end": 344.983
+ },
+ {
+  "i": 109,
+  "sec": 9,
+  "who": "narrator",
+  "text": "In one test, people walked towards her until she felt uncomfortable.",
+  "start": 345.433,
+  "end": 349.444
+ },
+ {
+  "i": 110,
+  "sec": 9,
+  "who": "narrator",
+  "text": "Most people want about two arm-lengths of space.",
+  "start": 349.894,
+  "end": 352.63
+ },
+ {
+  "i": 111,
+  "sec": 9,
+  "who": "narrator",
+  "text": "S.M. let them get about twice as close: around one foot from her face.",
+  "start": 353.08,
+  "end": 357.872
+ },
+ {
+  "i": 112,
+  "sec": 9,
+  "who": "narrator",
+  "text": "She also struggles to read a scared face. Happy, sad, angry, she knows. Scared doesn't register.",
+  "start": 358.322,
+  "end": 365.066
+ },
+ {
+  "i": 113,
+  "sec": 9,
+  "who": "narrator",
+  "text": "And in another study, people with the same brain damage looked at photos of strangers.",
+  "start": 365.516,
+  "end": 370.835
+ },
+ {
+  "i": 114,
+  "sec": 9,
+  "who": "narrator",
+  "text": "The faces everyone else found shady... looked fine to them.",
+  "start": 371.285,
+  "end": 374.778
+ },
+ {
+  "i": 115,
+  "sec": 10,
+  "who": "narrator",
+  "text": "You see, deep inside your brain are two tiny pieces shaped like almonds.",
+  "start": 376.178,
+  "end": 380.635
+ },
+ {
+  "i": 116,
+  "sec": 10,
+  "who": "narrator",
+  "text": "They're called the amygdala.",
+  "start": 381.085,
+  "end": 382.49
+ },
+ {
+  "i": 117,
+  "sec": 10,
+  "who": "narrator",
+  "text": "Think of them as a security guard who never sleeps.",
+  "start": 382.94,
+  "end": 385.834
+ },
+ {
+  "i": 118,
+  "sec": 10,
+  "who": "narrator",
+  "text": "When danger comes close, the guard hits the alarm before you even have time to think.",
+  "start": 386.284,
+  "end": 391.495
+ },
+ {
+  "i": 119,
+  "sec": 10,
+  "who": "narrator",
+  "text": "Your heart races. Your muscles get ready. Your feet want to run.",
+  "start": 391.945,
+  "end": 395.748
+ },
+ {
+  "i": 120,
+  "sec": 10,
+  "who": "narrator",
+  "text": "In S.M.'s brain, a rare disease called Urbach-Wiethe slowly turned those two almonds hard, like little stones.",
+  "start": 396.198,
+  "end": 404.175
+ },
+ {
+  "i": 121,
+  "sec": 10,
+  "who": "narrator",
+  "text": "Only a few hundred people in the world have ever been diagnosed with it.",
+  "start": 404.625,
+  "end": 408.926
+ },
+ {
+  "i": 122,
+  "sec": 10,
+  "who": "narrator",
+  "text": "In her, the guard is gone.",
+  "start": 409.376,
+  "end": 410.706
+ },
+ {
+  "i": 123,
+  "sec": 10,
+  "who": "narrator",
+  "text": "So the alarm never rings.",
+  "start": 411.156,
+  "end": 412.65
+ },
+ {
+  "i": 124,
+  "sec": 10,
+  "who": "narrator",
+  "text": "Not for snakes. Not for strangers. Not for knives.",
+  "start": 413.1,
+  "end": 416.447
+ },
+ {
+  "i": 125,
+  "sec": 11,
+  "who": "narrator",
+  "text": "Zara drags you to a clinic.",
+  "start": 417.847,
+  "end": 419.425
+ },
+ {
+  "i": 126,
+  "sec": 11,
+  "who": "narrator",
+  "text": "The doctor listens to the whole story: the snake, the roof, the knife, the money.",
+  "start": 419.875,
+  "end": 424.379
+ },
+ {
+  "i": 127,
+  "sec": 11,
+  "who": "narrator",
+  "text": "She nods slowly. Then she takes out a mask.",
+  "start": 424.829,
+  "end": 427.413
+ },
+ {
+  "i": 128,
+  "sec": 11,
+  "who": "narrator",
+  "text": "\"I want you to take one deep breath,\" she says.",
+  "start": 427.863,
+  "end": 430.472
+ },
+ {
+  "i": 129,
+  "sec": 11,
+  "who": "narrator",
+  "text": "It's just air, with extra carbon dioxide in it. The same gas you breathe out.",
+  "start": 430.922,
+  "end": 436.005
+ },
+ {
+  "i": 130,
+  "sec": 11,
+  "who": "narrator",
+  "text": "You laugh.",
+  "start": 436.455,
+  "end": 437.112
+ },
+ {
+  "i": 131,
+  "sec": 11,
+  "who": "narrator",
+  "text": "You've held a snake. You've stood on a roof edge. You've faced a knife.",
+  "start": 437.662,
+  "end": 441.5
+ },
+ {
+  "i": 132,
+  "sec": 11,
+  "who": "narrator",
+  "text": "This is a mask.",
+  "start": 441.95,
+  "end": 442.967
+ },
+ {
+  "i": 133,
+  "sec": 11,
+  "who": "narrator",
+  "text": "You breathe in.",
+  "start": 443.417,
+  "end": 444.311
+ },
+ {
+  "i": 134,
+  "sec": 11,
+  "who": "narrator",
+  "text": "And your chest locks.",
+  "start": 444.861,
+  "end": 445.971
+ },
+ {
+  "i": 135,
+  "sec": 11,
+  "who": "narrator",
+  "text": "Your throat feels like it's closing. Your heart is hammering. Your hands are wet.",
+  "start": 446.421,
+  "end": 451.276
+ },
+ {
+  "i": 136,
+  "sec": 11,
+  "who": "narrator",
+  "text": "You rip the mask off your face, gasping, and grab Zara's hand so hard it hurts.",
+  "start": 451.726,
+  "end": 456.832
+ },
+ {
+  "i": 137,
+  "sec": 11,
+  "who": "narrator",
+  "text": "\"I can't breathe. I can't breathe.\"",
+  "start": 457.282,
+  "end": 459.119
+ },
+ {
+  "i": 138,
+  "sec": 11,
+  "who": "narrator",
+  "text": "For the first time in three weeks... you're terrified.",
+  "start": 459.569,
+  "end": 462.371
+ },
+ {
+  "i": 139,
+  "sec": 12,
+  "who": "narrator",
+  "text": "But here's the twist:",
+  "start": 463.771,
+  "end": 464.947
+ },
+ {
+  "i": 140,
+  "sec": 12,
+  "who": "narrator",
+  "text": "this really happened to S.M.",
+  "start": 465.447,
+  "end": 467.314
+ },
+ {
+  "i": 141,
+  "sec": 12,
+  "who": "narrator",
+  "text": "In 2013, in a lab, with doctors watching, scientists asked her to take one breath of air with extra carbon dioxide.",
+  "start": 467.764,
+  "end": 476.725
+ },
+ {
+  "i": 142,
+  "sec": 12,
+  "who": "narrator",
+  "text": "And she panicked.",
+  "start": 477.175,
+  "end": 478.089
+ },
+ {
+  "i": 143,
+  "sec": 12,
+  "who": "narrator",
+  "text": "Seconds after breathing in, she started gasping, waving at the mask and crying, \"Help me!\"",
+  "start": 478.639,
+  "end": 484.173
+ },
+ {
+  "i": 144,
+  "sec": 12,
+  "who": "narrator",
+  "text": "It was the first time she had felt fear since she was a child.",
+  "start": 484.623,
+  "end": 487.926
+ },
+ {
+  "i": 145,
+  "sec": 12,
+  "who": "narrator",
+  "text": "Two other patients with the same damage panicked too.",
+  "start": 488.376,
+  "end": 491.304
+ },
+ {
+  "i": 146,
+  "sec": 12,
+  "who": "narrator",
+  "text": "Most of the healthy people in the study didn't.",
+  "start": 491.754,
+  "end": 494.113
+ },
+ {
+  "i": 147,
+  "sec": 12,
+  "who": "narrator",
+  "text": "Think about that.",
+  "start": 494.563,
+  "end": 495.556
+ },
+ {
+  "i": 148,
+  "sec": 12,
+  "who": "narrator",
+  "text": "A man with a knife couldn't scare her.",
+  "start": 496.106,
+  "end": 497.748
+ },
+ {
+  "i": 149,
+  "sec": 12,
+  "who": "narrator",
+  "text": "One breath of air could.",
+  "start": 498.198,
+  "end": 499.451
+ },
+ {
+  "i": 150,
+  "sec": 13,
+  "who": "narrator",
+  "text": "Because your brain doesn't have just one alarm.",
+  "start": 500.851,
+  "end": 503.343
+ },
+ {
+  "i": 151,
+  "sec": 13,
+  "who": "narrator",
+  "text": "The guard watches the world outside you: knives, snakes, strangers, edges.",
+  "start": 503.793,
+  "end": 508.525
+ },
+ {
+  "i": 152,
+  "sec": 13,
+  "who": "narrator",
+  "text": "But deeper down, an older alarm watches something even more basic: the air inside you.",
+  "start": 508.975,
+  "end": 514.916
+ },
+ {
+  "i": 153,
+  "sec": 13,
+  "who": "narrator",
+  "text": "When carbon dioxide builds up, it means you might be suffocating.",
+  "start": 515.366,
+  "end": 519.606
+ },
+ {
+  "i": 154,
+  "sec": 13,
+  "who": "narrator",
+  "text": "And that alarm doesn't need the guard to ring it.",
+  "start": 520.056,
+  "end": 522.574
+ },
+ {
+  "i": 155,
+  "sec": 13,
+  "who": "narrator",
+  "text": "Scientists even think the guard normally helps keep that inner alarm calm.",
+  "start": 523.024,
+  "end": 527.668
+ },
+ {
+  "i": 156,
+  "sec": 13,
+  "who": "narrator",
+  "text": "So without the guard... the panic hit even harder.",
+  "start": 528.118,
+  "end": 530.92
+ },
+ {
+  "i": 157,
+  "sec": 13,
+  "who": "narrator",
+  "text": "It was a small study: only three patients. But it changed how scientists think about fear.",
+  "start": 531.37,
+  "end": 537.286
+ },
+ {
+  "i": 158,
+  "sec": 14,
+  "who": "narrator",
+  "text": "That night, Zara opens her list one more time.",
+  "start": 538.686,
+  "end": 541.467
+ },
+ {
+  "i": 159,
+  "sec": 14,
+  "who": "narrator",
+  "text": "Snakes. Crossed off. Heights. Crossed off. Strangers. Crossed off. Knives. Crossed off.",
+  "start": 541.917,
+  "end": 546.982
+ },
+ {
+  "i": 160,
+  "sec": 14,
+  "who": "narrator",
+  "text": "At the bottom, under everything, she writes one new line:",
+  "start": 547.432,
+  "end": 550.591
+ },
+ {
+  "i": 161,
+  "sec": 14,
+  "who": "narrator",
+  "text": "\"Not breathing.\"",
+  "start": 551.091,
+  "end": 552.136
+ },
+ {
+  "i": 162,
+  "sec": 14,
+  "who": "narrator",
+  "text": "She doesn't cross it off.",
+  "start": 552.686,
+  "end": 553.977
+ },
+ {
+  "i": 163,
+  "sec": 14,
+  "who": "narrator",
+  "text": "A man with a knife, and you were annoyed.",
+  "start": 554.427,
+  "end": 556.414
+ },
+ {
+  "i": 164,
+  "sec": 14,
+  "who": "narrator",
+  "text": "One breath of air, and you were terrified.",
+  "start": 556.864,
+  "end": 559.074
+ },
+ {
+  "i": 165,
+  "sec": 14,
+  "who": "narrator",
+  "text": "You can lose your fear of the world.",
+  "start": 559.524,
+  "end": 561.321
+ },
+ {
+  "i": 166,
+  "sec": 14,
+  "who": "narrator",
+  "text": "But your body keeps one fear for itself.",
+  "start": 561.771,
+  "end": 564.067
+ }
+]
