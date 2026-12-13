@@ -184,3 +184,38 @@ Fireboy was an actual fire boy?" (`videos/what-if-fireboy`). Whenever the owner 
 follow the `what-if-cartoon` skill: cartoon characters act out every line in detailed, moving sets; graphics only as
 small extras; Fenrir voice (plain read, 1.2x); sound design; the title frame as the thumbnail; -14 LUFS. Only the script
 changes; keep the detail and quality.
+
+## Map story videos (map-story-collage skill)
+
+The `map-story-collage` skill (from Bruce, @bruceisrich on X, "Map Story Kit", ZIP uploaded by the owner on 10 Dec 2026, code
+reviewed before install) makes collage-style map story videos drawn fully in code: one engraved paper map, a flying camera,
+halftone paper cut-outs, marker ink, one yellow accent and ransom-note letters. Use it only when the owner asks for a map story
+(history or geography that moves across a map). It is its own look (cream paper, ink and yellow, never blue), separate from the
+blue serif explainer. Learn from its Alaska example but make the owner's own stories. Before the first map video, confirm with the
+owner which of their standing video rules apply to this style (Kokoro voice, thumbnails, under-30 MB delivery, SaaS treatment).
+Setup in a cloud session: `pip install opencv-python-headless` (numpy and Pillow are already there); fonts and Natural Earth map
+data download from raw.githubusercontent.com, which works here.
+
+## Boris 3D kit (boris-3d skill)
+
+The `boris-3d` skill (the "Boris x Claude" kit the owner uploaded on 12 Dec 2026, reviewed before install: nothing is sent anywhere)
+makes animated shorts in 15 code-built styles (`/boris-3d <request>`). Its engines pack is big, so it lives in
+`.claude/skills/boris-3d/pack/` and is kept out of git: in a new session, unzip the owner's `boris-3d (1).zip` again, move its
+`pack` folder there, and register it with `node .claude/skills/boris-3d/tools/engine.mjs setup .claude/skills/boris-3d/pack`.
+The tools need a headless browser: install `puppeteer-core@23` (with `PUPPETEER_SKIP_DOWNLOAD=1`) into a folder named by
+`BORIS_HOME`, and export `BORIS_HOME`, `BORIS_CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` and
+`NODE_PATH=$BORIS_HOME/node_modules` on every command. `tools/lib.mjs` was changed to launch the browser with no time limit
+(long films take minutes per step on the processor). Use the kit's engines with the owner's own characters, colours and sets,
+never a real channel's look.
+First uses: `videos/casino-clocks` (low poly, Moody look) and `videos/no-sleep/toon-test` (3D cartoon cold-open test);
+`videos/no-sleep/toon-youtube` is the same cold open in 16:9 for YouTube (`settings.format: "landscape"`, captions lowered).
+
+Its Blender pack (`toon-blender`, in the ZIP's `boris-3d-blender-pack`) needs Blender 5. The owner asked to try it on 12 Dec 2026
+(`videos/no-sleep/blender-test`, 28.5 s, 16:9). The Blender download site is blocked here, so it runs on Blender's official Python
+package instead: `pip install bpy` (5.3, needs Python 3.13, in a venv) plus a small stand-in `blender` script that runs
+`blender -b -P script -- args` through it, and software graphics: `apt-get install -y libegl1 libgles2 libgl1 libegl-mesa0
+libgl1-mesa-dri mesa-vulkan-drivers`. Register with `node tools/blender-engine.mjs setup <pack>` and set `BORIS_BLENDER` to the
+stand-in. EEVEE then takes ~12 s a frame at 960x540, 4 samples (`CZ_JITTER=0`), upscaled to 1080p. Blender crashes every few
+frames in long runs, so build once with `run.py ... --save out/scene.blend`, then render from the .blend in a loop that skips
+finished frames and restarts after a crash. Two processes at once are only about a quarter faster on this 4-core machine
+(~12 s a frame together), and nothing else heavy should run beside them.
