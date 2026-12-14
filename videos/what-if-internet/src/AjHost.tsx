@@ -25,7 +25,14 @@ const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length
 export let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
 // real Mixamo movements the owner downloaded (same skeleton as Aj: played directly, no transfer)
 const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around", "Sitting_Talking", "Sitting_Laughing", "Terrified",
-  "Lying_Down", "Knocked_Unconscious", "Push_Up", "Treading_Water", "Drinking", "Writing", "Searching_Pockets", "Picking_Up", "Relieved_Sigh", "Crying", "Sad_Walk", "Sneak_Walk", "Nervously_Look_Around", "Thinking", "Waving", "Sitting_Yell", "Sit_To_Stand", "Stunned", "Carrying", "Praying", "Walk_To_Stop", "Edge_Slip", "Putting_Down", "Waking"];
+  "Lying_Down", "Knocked_Unconscious", "Push_Up", "Treading_Water", "Drinking", "Writing", "Searching_Pockets", "Picking_Up", "Relieved_Sigh", "Crying", "Sad_Walk", "Sneak_Walk", "Nervously_Look_Around", "Thinking", "Waving", "Sitting_Yell", "Sit_To_Stand", "Stunned", "Carrying", "Praying", "Walk_To_Stop", "Edge_Slip", "Putting_Down", "Waking",
+  // cave film v2 (acting with props)
+  "Crawling", "Low_Crawl", "Kneeling_Down", "Kneel", "Kneeling", "Crouching_Idle", "Rummaging", "Lifting", "Injured_Walk", "Dizzy_Idle", "Old_Man_Walk",
+  "Holding_Idle", "Holding_Walk", "Injured_Hurting_Idle", "Falling_Down", "Ducking", "Injured_Wave_Idle", "Climbing_Up_Wall", "Hanging_Idle",
+  "Sitting_Rubbing_Arm", "Sitting_Disbelief", "Yawn", "Breathing_Idle", "Opening_A_Lid", "Picking_Up_Object", "Pointing_Forward", "Standing_Up",
+  "Look_Over_Shoulder", "Running", "Plant_A_Plant", "Crawl_Backwards", "Push", "Standing_Thumbs_Up", "Jogging_Stumble", "Counting", "Hit_Reaction",
+  "Pointing", "Shrugging", "Head_Nod_Yes", "Driving", "Reaction", "Turning", "Looking_Right", "Cheering", "Clapping", "Jogging"];
+const OPTIONAL = new Set(MX.slice(MX.indexOf("Crawling")));
 /** frames per second of the video Aj is drawn in (movements play at real speed either way) */
 export let AJ_FPS = 30; export const setAjFps = (n: number) => { AJ_FPS = n; };
 /** optional per-frame narration loudness for the talking mouth */
@@ -33,7 +40,7 @@ let ENV: number[] | null = null; export const setAjVoice = (e: number[] | null) 
 const mxClips = new Map<string, THREE.AnimationClip>();
 export const loadAj = () => (ajP ??= Promise.all([
   new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }),
-  ...MX.map((n) => new FBXLoader().loadAsync(staticFile(`models/anims/${n}.fbx`)).then((g) => { const c = g.animations[0]; if (c) { c.name = n; mxClips.set(n, c); } })),
+  ...MX.map((n) => new FBXLoader().loadAsync(staticFile(`models/anims/${n}.fbx`)).then((g) => { const c = g.animations[0]; if (c) { c.name = n; mxClips.set(n, c); } }).catch((e) => { if (!OPTIONAL.has(n)) throw e; })),
 ]).then(() => undefined));
 
 /** another Mixamo character from public/models (plays the same movements) */
@@ -64,12 +71,18 @@ export type Act = {
   once?: boolean;            // play a Mixamo movement once and hold its last pose (no loop)        // phone shown in the hand only (the movement itself holds it to the ear)
   look?: number;             // extra head pitch (+ = look down)
   face?: Face; blinkOff?: number;
+  hold?: Prop; holdL?: Prop;  // things in the right / left hand
+  pack?: boolean;            // small backpack on his back
+  drape?: boolean;           // the spare hoodie wrapped round his shoulders
+  torch?: number;            // 0..1 torch beam on (needs hold or holdL "torch")
+  bottle?: number;           // water left in the bottle 0..1
 };
+export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
 
-export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group }> = ({ act, start, model }) => {
+export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group; ghost?: number }> = ({ act, start, model, ghost }) => {
   const f = start + useCurrentFrame(); // absolute video frame
   const o = useMemo(() => {
     const r = skClone(model ?? aj!) as THREE.Object3D; let eyes: THREE.Texture | null = null, mouth: THREE.Texture | null = null;
@@ -88,9 +101,12 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     const phone = new THREE.Group();
     const body = new THREE.Mesh(new THREE.BoxGeometry(18, 36, 2.2), new THREE.MeshStandardMaterial({ color: "#17171c", roughness: 0.3 }));
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(16, 33), new THREE.MeshBasicMaterial({ color: "#9fd8ff" })); scr.position.z = 1.15;
-    phone.add(body, scr); phone.position.set(0, 22, 9); phone.rotation.set(0.15, Math.PI, 0); if (B.hand[0]) B.hand[0].add(phone);
+    phone.add(body, scr); phone.scale.setScalar(0.62); phone.position.set(0, 16, 7); phone.rotation.set(0.15, Math.PI, 0); if (B.hand[0]) B.hand[0].add(phone);
     const mixer = new THREE.AnimationMixer(r);
-    return { g, r, rt, B, phone, scr, mixer, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+    const lhand = by("mixamorigLeftHand"), spine = by("mixamorigSpine2");
+    const R = makeProps(), L = makeProps(); if (B.hand[0]) B.hand[0].add(R.root); if (lhand[0]) lhand[0].add(L.root);
+    const pack = makePack(); const drape = makeDrape(); if (spine[0]) { spine[0].add(pack); spine[0].add(drape); }
+    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
   o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.updateMatrixWorld(true);
@@ -116,7 +132,9 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
   }
   const look = (a.look ?? 0) + 0.32 * ph - 0.15 * hi;
   if (look) rotateWorld(o.B.head, new THREE.Quaternion().setFromAxisAngle(C(1, 0, 0).normalize(), look));
-  o.phone.visible = ph > 0.05 || hi > 0.05 || !!a.phoneEar;
+  o.phone.visible = (ph > 0.05 || hi > 0.05 || !!a.phoneEar || a.hold === "phone") && (!a.hold || a.hold === "phone");
+  showProp(o.R, a.hold === "phone" ? undefined : a.hold, a); showProp(o.L, a.holdL, a);
+  o.pack.visible = !!a.pack; o.drape.visible = !!a.drape;
   (o.scr.material as THREE.MeshBasicMaterial).color.set(a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff");
   // face: blink, talk with the voice, expressions
   const p = (f + (a.blinkOff ?? 0)) % Math.round(97 * AJ_FPS / 30); const blink = p < 4;
@@ -126,7 +144,59 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     : v < 0.12 ? MOUTH.closed : v < 0.38 ? MOUTH.small : v < 0.7 ? MOUTH.mid : MOUTH.wide;
   if (o.eyes) o.eyes.offset.set(e[0] * 0.1, -e[1] * 0.1);
   if (o.mouth) o.mouth.offset.set(m[0] * 0.1, -m[1] * 0.1);
+  if (ghost !== undefined) o.r.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; m.castShadow = false;
+    ([] as THREE.Material[]).concat(m.material).forEach((mt) => { const s = mt as THREE.MeshPhongMaterial; s.transparent = true; s.opacity = ghost; s.depthWrite = false; if (s.emissive) s.emissive.set("#5f86c8"); }); });
   return <primitive object={o.g} />;
+};
+
+// ---------------- props (sizes in hand-bone units; the phone above is 36 tall) ----------------
+const std = (c: string, r = 0.6, m = 0, e?: string) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...(e ? { emissive: e, emissiveIntensity: 1 } : {}) });
+type Props = { root: THREE.Group; items: Record<Prop, THREE.Object3D>; beam: THREE.SpotLight; cone: THREE.Mesh; water: THREE.Mesh; lens: THREE.Mesh };
+const makeProps = (): Props => {
+  const root = new THREE.Group(); const items = {} as Record<Prop, THREE.Object3D>;
+  const add = (k: Prop, o: THREE.Object3D) => { o.visible = false; root.add(o); items[k] = o; o.traverse((x) => { (x as THREE.Mesh).castShadow = true; }); };
+  // torch: along the hand's length, pointing out past the fingers
+  const t = new THREE.Group(); const tb = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 3.4, 34, 14), std("#2a2d33", 0.35, 0.6)); t.add(tb);
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 4.2, 9, 14), std("#3a3e46", 0.3, 0.7)); head.position.y = 20; t.add(head);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(5, 16), new THREE.MeshBasicMaterial({ color: "#fffbe8" })); lens.rotation.x = -Math.PI / 2; lens.position.y = 24.6; t.add(lens);
+  const beam = new THREE.SpotLight("#fff2d2", 0, 30, 0.42, 0.55, 1.1); beam.position.y = 25; const tgt = new THREE.Object3D(); tgt.position.y = 400; t.add(beam, tgt); beam.target = tgt; 
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(70, 260, 24, 1, true), new THREE.MeshBasicMaterial({ color: "#fff3d0", transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+  cone.rotation.x = Math.PI; cone.position.y = 25 + 130; t.add(cone); cone.castShadow = false;
+  t.position.set(-1, 8, 3); add("torch", t);
+  // water bottle (clear, with a water level)
+  const b = new THREE.Group(); const glass = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 44, 16), new THREE.MeshStandardMaterial({ color: "#cfe8ff", transparent: true, opacity: 0.35, roughness: 0.1 })); b.add(glass);
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.4, 1, 16), new THREE.MeshStandardMaterial({ color: "#5fb0e8", transparent: true, opacity: 0.8, roughness: 0.1 })); b.add(water);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 6, 12), std("#2f7de1", 0.4)); cap.position.y = 25; b.add(cap);
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(7.15, 7.15, 12, 16, 1, true), std("#ffffff", 0.7)); label.position.y = -2; b.add(label);
+  b.position.set(0, 10, 4); add("bottle", b);
+  // granola bar
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(9, 28, 3), std("#e2a33a", 0.5)); bar.position.set(0, 10, 4); add("bar", bar);
+  // rock for scratching the wall
+  const rock = new THREE.Mesh(new THREE.IcosahedronGeometry(6, 0), std("#8a8378", 0.95)); (rock.material as THREE.MeshStandardMaterial).flatShading = true; rock.position.set(0, 9, 4); add("rock", rock);
+  // folded hoodie
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(30, 22, 9), std("#c0392b", 0.9)); hd.position.set(0, 12, 6); add("hoodie", hd);
+  // small bag held by the strap
+  const bg = new THREE.Group(); const bb = new THREE.Mesh(new THREE.BoxGeometry(30, 36, 16), std("#2e5d4b", 0.8)); bb.position.y = 26; bg.add(bb);
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(6, 1.4, 6, 12), std("#1e3b30", 0.8)); strap.position.y = 6; bg.add(strap); add("bag", bg);
+  // folded paper note
+  const note = new THREE.Mesh(new THREE.BoxGeometry(18, 24, 0.6), std("#f4efe2", 0.9)); note.position.set(0, 12, 4); add("note", note);
+  add("phone", new THREE.Group());
+  return { root, items, beam, cone, water, lens };
+};
+const makePack = () => { const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(30, 36, 16), std("#2e5d4b", 0.8)); g.add(body);
+  const pocket = new THREE.Mesh(new THREE.BoxGeometry(22, 14, 4), std("#24493b", 0.8)); pocket.position.set(0, -8, -9); g.add(pocket);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(31, 6, 17), std("#24493b", 0.8)); lid.position.y = 18; g.add(lid);
+  g.traverse((x) => { (x as THREE.Mesh).castShadow = true; }); g.position.set(0, 2, -13); g.scale.setScalar(0.55); g.visible = false; return g; };
+const makeDrape = () => { const g = new THREE.Group();
+  const m = std("#c0392b", 0.95); const back = new THREE.Mesh(new THREE.CylinderGeometry(15, 17, 26, 16, 1, true, Math.PI * 0.55, Math.PI * 0.9), m); back.material.side = THREE.DoubleSide; back.position.set(0, 8, 0);
+  const hood = new THREE.Mesh(new THREE.SphereGeometry(9, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), m); hood.position.set(0, 18, -12); hood.rotation.x = -1.1;
+  g.add(back, hood); g.traverse((x) => { (x as THREE.Mesh).castShadow = true; }); g.visible = false; return g; };
+const showProp = (P: Props, k: Prop | undefined, a: Act) => {
+  (Object.keys(P.items) as Prop[]).forEach((n) => { P.items[n].visible = n === k; });
+  const on = k === "torch" ? (a.torch ?? 0) : 0; P.beam.intensity = 400 * on; P.cone.visible = on > 0.05; (P.cone.material as THREE.MeshBasicMaterial).opacity = 0.06 * on;
+  (P.lens.material as THREE.MeshBasicMaterial).color.set(on > 0.3 ? "#fffbe8" : "#555"); P.beam.castShadow = false;
+  const lvl = Math.max(0.02, Math.min(1, a.bottle ?? 0.5)); P.water.scale.y = 40 * lvl; P.water.position.y = -21 + 20 * lvl; P.water.visible = (a.bottle ?? 0.5) > 0.01;
 };
 
 // ---------------- camera ----------------

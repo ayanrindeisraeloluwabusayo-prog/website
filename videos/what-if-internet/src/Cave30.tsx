@@ -16,19 +16,19 @@ type V3 = [number, number, number];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (t: number) => t * t * (3 - 2 * t);
 const ramp = (f: number, a: number, b: number) => ease(interpolate(f, [a, b], [0, 1], clamp));
-const YEL = "#ffcf5a";
+export const YEL = "#ffcf5a";
 
 // ---------------- timeline ----------------
 export const HOOK = 84;              // opening title (also the thumbnail frame)
-const CARD = 60;                     // section title card before the voice
-const TAIL = 16;                     // breath after each section
+export const CARD = 60;                     // section title card before the voice
+export const TAIL = 16;                     // breath after each section
 export const END = 150;              // end card
-const secStart: number[] = []; const voiceAt: number[] = [];
+export const secStart: number[] = []; export const voiceAt: number[] = [];
 { let t = HOOK; SECS.forEach((s, i) => { secStart.push(t); const v = i === 0 ? t : t + CARD; voiceAt.push(v); t = v + s.dur + TAIL; }); secStart.push(t); }
 export const CAVE30_FRAMES = secStart[SECS.length] + END;
 /** absolute frame of word k of paragraph p in section i */
-const WA = SECS.map((s, i) => s.words.map(([w, a, e, p]) => ({ w, at: a + voiceAt[i], end: e + voiceAt[i], p })));
-const P = (i: number, p: number, k = 0) => { const ws = WA[i].filter((x) => x.p === p); return (ws[Math.min(k, ws.length - 1)] ?? ws[0]).at; };
+export const WA = SECS.map((s, i) => s.words.map(([w, a, e, p]) => ({ w, at: a + voiceAt[i], end: e + voiceAt[i], p })));
+export const P = (i: number, p: number, k = 0) => { const ws = WA[i].filter((x) => x.p === p); return (ws[Math.min(k, ws.length - 1)] ?? ws[0]).at; };
 export const CHAPTERS = SECS.map((s, i) => ({ t: i === 0 ? 0 : secStart[i], name: s.day ? `${s.day} - ${s.title[0]}${s.title.slice(1).toLowerCase()}` : s.title === "COLD OPEN" ? "Intro" : "What would you do?" }));
 
 // ---------------- backgrounds (Blender stills, same cameras) ----------------
@@ -246,49 +246,49 @@ const Torch: React.FC<{ kind: Fx["torch"]; s: number; at: V3; to: V3 }> = ({ kin
 };
 
 // ---------------- 2D overlays ----------------
-const Sparks: React.FC = () => { const f = useCurrentFrame();
+export const Sparks: React.FC = () => { const f = useCurrentFrame();
   return <AbsoluteFill style={{ mixBlendMode: "screen" }}>{Array.from({ length: 40 }, (_, i) => { const ph = (f + i * 23) % 90; const a = Math.sin((ph / 90) * Math.PI) * 0.55;
     const x = (i * 137) % 1920, y = (i * 271) % 1080; const c = ["#7fa8ff", "#c79bff", "#7fffd4", "#ffd27f"][i % 4];
     return <div key={i} style={{ position: "absolute", left: x, top: y, width: 60 + (i % 5) * 30, height: 60 + (i % 5) * 30, borderRadius: "50%", background: `radial-gradient(circle, ${c} 0%, transparent 65%)`, opacity: a, filter: "blur(6px)" }} />; })}</AbsoluteFill>; };
-const Dust: React.FC<{ s: number }> = ({ s }) => { const f = useCurrentFrame() - s;
+export const Dust: React.FC<{ s: number }> = ({ s }) => { const f = useCurrentFrame() - s;
   return <AbsoluteFill style={{ background: "radial-gradient(ellipse at 60% 40%, rgba(196,170,130,0.85), rgba(120,98,70,0.55))", opacity: interpolate(f, [0, 6, 50, 110], [0, 0.9, 0.55, 0.15], clamp) }} />; };
-const Rain: React.FC = () => { const f = useCurrentFrame();
+export const Rain: React.FC = () => { const f = useCurrentFrame();
   return <AbsoluteFill style={{ background: "rgba(20,28,40,0.35)" }}>{Array.from({ length: 140 }, (_, i) => { const x = (i * 97) % 1960; const y = ((i * 211 + f * 46) % 1200) - 120;
     return <div key={i} style={{ position: "absolute", left: x - y * 0.15, top: y, width: 2, height: 70, background: "rgba(200,215,235,0.45)", transform: "rotate(9deg)" }} />; })}
     <AbsoluteFill style={{ background: "#fff", opacity: (f % 150) > 60 && (f % 150) < 64 ? 0.5 : 0 }} /></AbsoluteFill>; };
-const Breeze: React.FC = () => { const f = useCurrentFrame();
+export const Breeze: React.FC = () => { const f = useCurrentFrame();
   return <AbsoluteFill>{Array.from({ length: 30 }, (_, i) => { const x = ((i * 173 + f * (3 + (i % 3))) % 2100) - 100; const y = 300 + ((i * 89) % 600) + Math.sin((f + i * 10) / 14) * 30;
     return <div key={i} style={{ position: "absolute", left: x, top: y, width: 4, height: 4, borderRadius: 2, background: "#c8d4ff", opacity: 0.35 }} />; })}</AbsoluteFill>; };
-const RescueLight: React.FC<{ s: number }> = ({ s }) => { const f = useCurrentFrame() - s;
+export const RescueLight: React.FC<{ s: number }> = ({ s }) => { const f = useCurrentFrame() - s;
   const k = interpolate(f, [0, 30], [0, 1], clamp) * (0.85 + 0.15 * Math.sin(f * 0.9) * Math.sin(f * 0.37));
   return <AbsoluteFill style={{ background: `radial-gradient(circle at ${55 + 3 * Math.sin(f / 7)}% ${52 + 2 * Math.cos(f / 5)}%, rgba(255,255,245,${0.75 * k}) 0%, rgba(255,250,230,${0.25 * k}) 18%, transparent 45%)`, mixBlendMode: "screen" }} />; };
 
 // cards
-const glass: React.CSSProperties = { background: "rgba(10,14,22,0.72)", border: "1.5px solid rgba(255,255,255,0.14)", borderRadius: 22, boxShadow: "0 30px 70px rgba(0,0,0,0.55)", backdropFilter: "blur(8px)", color: "#fff", fontFamily: FONT };
-const pop = (f: number, a: number) => { const k = ramp(f, a, a + 9); return { opacity: k, transform: `translateY(${(1 - k) * 24}px) scale(${0.96 + 0.04 * k})` }; };
-const Outro = (f: number, len: number) => interpolate(f, [len - 10, len], [1, 0], clamp);
+export const glass: React.CSSProperties = { background: "rgba(10,14,22,0.72)", border: "1.5px solid rgba(255,255,255,0.14)", borderRadius: 22, boxShadow: "0 30px 70px rgba(0,0,0,0.55)", backdropFilter: "blur(8px)", color: "#fff", fontFamily: FONT };
+export const pop = (f: number, a: number) => { const k = ramp(f, a, a + 9); return { opacity: k, transform: `translateY(${(1 - k) * 24}px) scale(${0.96 + 0.04 * k})` }; };
+export const Outro = (f: number, len: number) => interpolate(f, [len - 10, len], [1, 0], clamp);
 type CardRow = [string, string?, string?];
-const InfoCard: React.FC<{ title: string; rows: CardRow[]; len: number; side?: "r" | "l"; step?: number }> = ({ title, rows, len, side = "r", step = 14 }) => {
+export const InfoCard: React.FC<{ title: string; rows: CardRow[]; len: number; side?: "r" | "l"; step?: number }> = ({ title, rows, len, side = "r", step = 14 }) => {
   const f = useCurrentFrame();
   return <div style={{ position: "absolute", top: 120, [side === "r" ? "right" : "left"]: 90, width: 560, padding: "30px 36px", ...glass, ...pop(f, 0), opacity: pop(f, 0).opacity * Outro(f, len) } as React.CSSProperties}>
     <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: 5, color: YEL, marginBottom: 14 }}>{title}</div>
     {rows.map(([a, b, c], i) => <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "10px 0", borderTop: i ? "1px solid rgba(255,255,255,0.1)" : "none", ...pop(f, 8 + i * step) }}>
       <span style={{ fontSize: 34, fontWeight: 700 }}>{a}</span>{b && <span style={{ fontSize: 34, fontWeight: 800, color: c ?? "#fff" }}>{b}</span>}</div>)}
   </div>; };
-const FactCard: React.FC<{ place: string; year: string; lines: string[]; len: number }> = ({ place, year, lines, len }) => {
+export const FactCard: React.FC<{ place: string; year: string; lines: string[]; len: number }> = ({ place, year, lines, len }) => {
   const f = useCurrentFrame();
   return <div style={{ position: "absolute", top: 110, right: 90, width: 640, padding: "30px 38px", ...glass, borderLeft: `8px solid ${YEL}`, ...pop(f, 0), opacity: pop(f, 0).opacity * Outro(f, len) } as React.CSSProperties}>
     <div style={{ display: "inline-block", background: YEL, color: "#111", fontWeight: 800, fontSize: 22, letterSpacing: 4, padding: "6px 14px", borderRadius: 8 }}>TRUE STORY · {year}</div>
     <div style={{ fontSize: 48, fontWeight: 800, marginTop: 16, lineHeight: 1.1 }}>{place}</div>
     {lines.map((l, i) => <div key={i} style={{ fontSize: 31, fontWeight: 500, marginTop: 14, color: "#dfe6f2", display: "flex", gap: 14, ...pop(f, 14 + i * 16) }}><span style={{ color: YEL, fontWeight: 800 }}>—</span>{l}</div>)}
   </div>; };
-const Battery: React.FC<{ pct: number; note?: string; len: number; from?: number }> = ({ pct, note, len, from }) => {
+export const Battery: React.FC<{ pct: number; note?: string; len: number; from?: number }> = ({ pct, note, len, from }) => {
   const f = useCurrentFrame(); const v = Math.round(interpolate(f, [6, 26], [from ?? pct, pct], clamp)); const c = v <= 15 ? "#ff5a52" : v <= 30 ? YEL : "#5ee08a";
   return <div style={{ position: "absolute", top: 120, right: 90, padding: "24px 32px", ...glass, display: "flex", alignItems: "center", gap: 26, ...pop(f, 0), opacity: pop(f, 0).opacity * Outro(f, len) } as React.CSSProperties}>
     <div style={{ width: 120, height: 56, border: "5px solid #fff", borderRadius: 12, position: "relative", padding: 5 }}>
       <div style={{ width: `${v}%`, height: "100%", background: c, borderRadius: 5 }} /><div style={{ position: "absolute", right: -14, top: 14, width: 8, height: 18, background: "#fff", borderRadius: 3 }} /></div>
     <div><div style={{ fontSize: 60, fontWeight: 800, lineHeight: 1 }}>{v}%</div>{note && <div style={{ fontSize: 24, fontWeight: 600, color: "#aab4c8", letterSpacing: 3, marginTop: 6 }}>{note}</div>}</div></div>; };
-const Tally: React.FC<{ n: number; from?: number; len: number; mark?: number }> = ({ n, from = 0, len, mark }) => {
+export const Tally: React.FC<{ n: number; from?: number; len: number; mark?: number }> = ({ n, from = 0, len, mark }) => {
   const f = useCurrentFrame(); const shown = Math.round(interpolate(f, [4, 4 + Math.min(60, (n - from) * 4)], [from, n], clamp));
   return <div style={{ position: "absolute", left: 90, bottom: 210, padding: "22px 30px", ...glass, ...pop(f, 0), opacity: pop(f, 0).opacity * Outro(f, len) } as React.CSSProperties}>
     <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 5, color: YEL, marginBottom: 12 }}>LINES ON THE WALL</div>
@@ -298,44 +298,44 @@ const Tally: React.FC<{ n: number; from?: number; len: number; mark?: number }> 
           const col = mark !== undefined && idx >= mark ? "#ff6b5e" : "#e9e2d4";
           return <div key={k} style={{ position: "absolute", left: isX ? -4 : 6 + k * 14, top: isX ? 28 : 2, width: isX ? 74 : 5, height: isX ? 5 : 56, background: col, borderRadius: 3, transform: isX ? "rotate(-28deg)" : `rotate(${(k % 2 ? 3 : -2)}deg)` }} />; })}</div>)}
       <div style={{ fontSize: 46, fontWeight: 800, marginLeft: 8 }}>{shown}</div></div></div>; };
-const BigLine: React.FC<{ a: string; b?: string; len: number; color?: string; size?: number }> = ({ a, b, len, color = YEL, size = 120 }) => { const f = useCurrentFrame();
+export const BigLine: React.FC<{ a: string; b?: string; len: number; color?: string; size?: number }> = ({ a, b, len, color = YEL, size = 120 }) => { const f = useCurrentFrame();
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${0.45 * ramp(f, 0, 8) * Outro(f, len)})` }}>
     <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff", ...pop(f, 0), opacity: Outro(f, len) * pop(f, 0).opacity }}>
       <div style={{ fontSize: size, fontWeight: 800, color, maxWidth: 1500, textShadow: "0 8px 40px rgba(0,0,0,0.7)", letterSpacing: 2 }}>{a}</div>
       {b && <div style={{ fontSize: 44, fontWeight: 600, marginTop: 6, ...pop(f, 12) }}>{b}</div>}</div></AbsoluteFill>; };
-const Count: React.FC<{ from: number; to: number; unit: string; len: number; at: number }> = ({ from, to, unit, len, at }) => { const f = useCurrentFrame();
+export const Count: React.FC<{ from: number; to: number; unit: string; len: number; at: number }> = ({ from, to, unit, len, at }) => { const f = useCurrentFrame();
   const v = Math.round(interpolate(f, [at, at + 30], [from, to], clamp)); const hit = f > at + 30;
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${0.55 * ramp(f, 0, 8) * Outro(f, len)})` }}>
     <div style={{ textAlign: "center", fontFamily: FONT, ...pop(f, 0), opacity: Outro(f, len) }}>
       <div style={{ fontSize: 210, fontWeight: 900, color: hit ? "#ff6b5e" : "#fff", lineHeight: 1, transform: `scale(${hit ? 1 + 0.08 * Math.max(0, 1 - (f - at - 30) / 8) : 1})` }}>{v}</div>
       <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: 10, color: "#fff" }}>{unit}</div></div></AbsoluteFill>; };
-const Morse: React.FC<{ len: number }> = ({ len }) => { const f = useCurrentFrame(); const marks = ["•", "•", "•", "—", "—", "—", "•", "•", "•"];
+export const Morse: React.FC<{ len: number }> = ({ len }) => { const f = useCurrentFrame(); const marks = ["•", "•", "•", "—", "—", "—", "•", "•", "•"];
   return <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", fontFamily: FONT, opacity: Outro(f, len) }}>
     <div style={{ display: "inline-flex", gap: 22, ...glass, padding: "18px 40px", alignItems: "center" }}>
       {marks.map((m, i) => <span key={i} style={{ fontSize: 70, fontWeight: 900, color: YEL, ...pop(f, 4 + i * 6), marginLeft: i % 3 === 0 && i ? 26 : 0 }}>{m}</span>)}
       <span style={{ fontSize: 50, fontWeight: 800, marginLeft: 30, ...pop(f, 64) }}>S O S</span></div></div>; };
-const Bubble: React.FC<{ text: string; len: number }> = ({ text, len }) => { const f = useCurrentFrame();
+export const Bubble: React.FC<{ text: string; len: number }> = ({ text, len }) => { const f = useCurrentFrame();
   return <div style={{ position: "absolute", top: 140, right: 110, width: 520, fontFamily: FONT, opacity: Outro(f, len) }}>
     <div style={{ background: "#2f7cf6", color: "#fff", fontSize: 34, fontWeight: 500, padding: "20px 28px", borderRadius: "28px 28px 6px 28px", ...pop(f, 0) }}>{text}</div>
     <div style={{ textAlign: "right", color: "#ff6b5e", fontSize: 26, fontWeight: 700, marginTop: 10, ...pop(f, 30) }}>⚠ Not delivered · No signal</div></div>; };
 
 // section title card + day tag
-const TitleCard: React.FC<{ day: string; title: string }> = ({ day, title }) => { const f = useCurrentFrame(); const k = ramp(f, 0, 10), out = 1 - ramp(f, CARD - 6, CARD + 8);
+export const TitleCard: React.FC<{ day: string; title: string }> = ({ day, title }) => { const f = useCurrentFrame(); const k = ramp(f, 0, 10), out = 1 - ramp(f, CARD - 6, CARD + 8);
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${0.65 * out})` }}>
     <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff", opacity: k * out, transform: `scale(${0.94 + 0.06 * k})` }}>
       <div style={{ fontSize: 150, fontWeight: 800, letterSpacing: 18, lineHeight: 1, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>{day}</div>
       <div style={{ margin: "18px auto", width: 300 * ramp(f, 4, 18), height: 5, background: YEL }} />
       <div style={{ fontSize: 48, fontWeight: 700, letterSpacing: 12 }}>{title}</div></div></AbsoluteFill>; };
-const DayTag: React.FC<{ day: string }> = ({ day }) => { const f = useCurrentFrame(); const k = ramp(f, CARD - 4, CARD + 8);
+export const DayTag: React.FC<{ day: string }> = ({ day }) => { const f = useCurrentFrame(); const k = ramp(f, CARD - 4, CARD + 8);
   return <div style={{ position: "absolute", left: 60, top: 50, opacity: k, fontFamily: FONT, fontWeight: 800, fontSize: 40, letterSpacing: 8, color: "#fff", textShadow: "0 3px 12px rgba(0,0,0,0.8)" }}>
     {day}<span style={{ display: "block", width: 70, height: 3, background: YEL, marginTop: 6 }} /></div>; };
-const Hook: React.FC = () => { const f = useCurrentFrame(); const out = 1 - ramp(f, HOOK - 12, HOOK);
+export const Hook: React.FC = () => { const f = useCurrentFrame(); const out = 1 - ramp(f, HOOK - 12, HOOK);
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 70, background: `linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0) 55%)`, opacity: out }}>
     <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff", fontWeight: 900, lineHeight: 1.02, textShadow: "0 8px 40px rgba(0,0,0,0.9)" }}>
       <div style={{ fontSize: 78, letterSpacing: 4 }}>WHAT IF YOU WERE</div>
       <div style={{ fontSize: 112, letterSpacing: 2 }}>TRAPPED IN A CAVE</div>
       <div style={{ fontSize: 150, color: YEL, letterSpacing: 4 }}>FOR 30 DAYS?</div></div></AbsoluteFill>; };
-const EndCard: React.FC = () => { const f = useCurrentFrame();
+export const EndCard: React.FC = () => { const f = useCurrentFrame();
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: "radial-gradient(ellipse at center, #10233a, #03060b)" }}>
     <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff" }}>
       <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: 8, color: YEL, ...pop(f, 0) }}>NEXT</div>
@@ -346,7 +346,7 @@ const EndCard: React.FC = () => { const f = useCurrentFrame();
 const KEY = /^(darkness|voice|thirty|tons|rock|signal|forty-one|cold|water|drip|nobody|lines|dies|breeze|stuck|panic|bats|wings|ribs|muscle|roar|rising|ledge|mum|nothing|alive|daylight|S,|O,|S\.|six|weeks|forty-three|anyone)/i;
 const PHR = WA.map((ws) => { const o: { a: number; b: number }[] = []; let a = 0; for (let i = 0; i < ws.length; i++) { const brk = /[.,?!:"]$/.test(ws[i].w) || i - a >= 5 || (i + 1 < ws.length && ws[i + 1].p !== ws[i].p);
   if (brk) { o.push({ a, b: i }); a = i + 1; } } return o; });
-const Caption: React.FC = () => { const f = useCurrentFrame();
+export const Caption: React.FC = () => { const f = useCurrentFrame();
   let sec = -1; for (let i = 0; i < WA.length; i++) if (f >= voiceAt[i] - 2 && f < voiceAt[i] + SECS[i].dur + 6) sec = i; if (sec < 0) return null;
   const ws = WA[sec]; const ph = PHR[sec].find((x) => f >= ws[x.a].at - 2 && f < (PHR[sec][PHR[sec].indexOf(x) + 1] ? ws[PHR[sec][PHR[sec].indexOf(x) + 1].a].at - 2 : ws[x.b].end + 8)); if (!ph) return null;
   return <div style={{ position: "absolute", left: 220, right: 220, bottom: 70, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 54, color: "#fff", WebkitTextStroke: "8px #111", paintOrder: "stroke fill",
@@ -354,7 +354,7 @@ const Caption: React.FC = () => { const f = useCurrentFrame();
     {ws.slice(ph.a, ph.b + 1).map((x, i) => <span key={i} style={{ color: KEY.test(x.w) ? YEL : "#fff", opacity: f >= x.at - 1 ? 1 : 0.5 }}>{x.w.replace(/^S,$/, "S").replace(/^O,$/, "O")} </span>)}</div>; };
 
 // cards placed on the timeline: [section, paragraph, word, length frames, node]
-const CARDS: [number, number, number, number, React.ReactNode][] = [
+export const CARDS: [number, number, number, number, React.ReactNode][] = [
   [0, 1, 0, 110, <Tally n={30} len={110} />],
   [1, 4, 6, 120, <Battery pct={41} note="NO SIGNAL" len={120} />],
   [1, 5, 4, 260, <InfoCard title="WHAT YOU HAVE" len={260} step={22} rows={[["Flashlight", "1"], ["Water", "½ bottle"], ["Granola bars", "2"], ["Hoodie", "1"], ["Phone", "41%", YEL]]} />],
@@ -386,9 +386,9 @@ const CARDS: [number, number, number, number, React.ReactNode][] = [
 ];
 
 // ---------------- sound ----------------
-const fs = (n: string) => staticFile(`sfx/fs/${n}.mp3`);
-type Sfx = [number, string, number, number?, boolean?];      // [absolute frame, file, volume, startFrom (s), loop]
-const SFX: Sfx[] = [
+export const fs = (n: string) => staticFile(`sfx/fs/${n}.mp3`);
+export type Sfx = [number, string, number, number?, boolean?];      // [absolute frame, file, volume, startFrom (s), loop]
+export const SFX: Sfx[] = [
   [6, "749465_Sound_Design_Elements_Impact_SFX_PS_001", 0.3],
   [P(0, 3, 6) - 4, "360702_Large_crowd_far_away_stereo_wav", 0.18, 2],
   [P(0, 6), "742833_Woosh_Metal_tea_strainer_4_slowed_down", 0.35],
@@ -429,7 +429,7 @@ const SFX: Sfx[] = [
   [secStart[12], "749465_Sound_Design_Elements_Impact_SFX_PS_001", 0.35],
 ];
 // ambience beds: [from, to, file, volume, startFrom (s)]
-const BEDS: [number, number, string, number, number?][] = [
+export const BEDS: [number, number, string, number, number?][] = [
   [0, secStart[1], "714699_Enchanted_cave", 0.6, 2],
   [secStart[1], P(1, 1), "689573_Birds_in_the_forest_2_wav", 0.55],
   [P(1, 1), secStart[5], "714699_Enchanted_cave", 0.6, 4],
@@ -444,10 +444,10 @@ const SPEAKING = (() => { const n = CAVE30_FRAMES + 10; const a = new Float32Arr
   const o = new Float32Array(n); let v = 0; for (let g = 0; g < n; g++) { v = a[g] > v ? Math.min(1, v + 0.34) : v * 0.93; o[g] = v; } return o; })();
 const duck = (g: number) => 1 - 0.8 * (SPEAKING[Math.max(0, Math.min(SPEAKING.length - 1, g))] ?? 0);
 const LEVEL = 1.8; // effects trim (measured: effects ~24 LU under the voice)
-const Sounds: React.FC = () => <>
-  {SFX.map(([at, n, v, st = 0, loop], i) => <Sequence key={`s${i}`} from={Math.max(0, Math.round(at))} durationInFrames={loop ? 160 : undefined} layout="none">
+export const Sounds: React.FC<{ sfx?: Sfx[]; beds?: typeof BEDS }> = ({ sfx = SFX, beds = BEDS }) => <>
+  {sfx.map(([at, n, v, st = 0, loop], i) => <Sequence key={`s${i}`} from={Math.max(0, Math.round(at))} durationInFrames={loop ? 160 : undefined} layout="none">
     <Audio src={fs(n)} startFrom={Math.round(st * 24)} loop={loop} volume={(x) => LEVEL * v * duck(Math.round(at) + x) * (loop ? interpolate(x, [0, 120, 160], [1, 1, 0], clamp) : 1)} /></Sequence>)}
-  {BEDS.map(([a, b, n, v, st = 0], i) => <Sequence key={`b${i}`} from={Math.round(a)} durationInFrames={Math.max(1, Math.round(b - a))} layout="none">
+  {beds.map(([a, b, n, v, st = 0], i) => <Sequence key={`b${i}`} from={Math.round(a)} durationInFrames={Math.max(1, Math.round(b - a))} layout="none">
     <Audio src={fs(n)} loop startFrom={Math.round(st * 24)} volume={(x) => LEVEL * 0.55 * v * duck(Math.round(a) + x) * interpolate(x, [0, 24, b - a - 24, b - a], [0, 1, 1, 0], clamp)} /></Sequence>)}
   {/* music bed: eerie loop for the cave, twinkling bed from the flood on; drops out under the twist */}
   <Sequence from={0} durationInFrames={secStart[7]} layout="none"><Audio src={staticFile("music/spooky.mp3")} loop endAt={55 * 24} volume={(x) => 0.2 * (0.45 + 0.55 * duck(x)) * interpolate(x, [0, 48, secStart[7] - 48, secStart[7]], [0, 1, 1, 0], clamp)} /></Sequence>
