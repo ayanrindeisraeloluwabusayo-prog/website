@@ -250,3 +250,77 @@ export const Entrance: React.FC = () => <group>
   <directionalLight position={[0, 4, 14]} intensity={2.2} color="#ffe3bc" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
   <pointLight position={[0, 2.5, 2]} intensity={14} distance={10} decay={1.3} color="#ffe6c4" />
 </group>;
+
+// ---------------- the stream cavern (after the squeeze) ----------------
+// Stream runs along x at z ≈ -3. Bank where he stays: z 0..3. Ledge high on the back-left wall (top at y 3.2).
+// Grey daylight patch far up the back-right wall. The squeeze comes in from the left (x ≈ -10).
+export const SC = { bank: [0.8, 0, 1.2] as V3, ledgeTop: [-5.6, 3.25, -6.2] as V3, patch: [5.5, 10.5, -9.6] as V3, squeeze: [-10, 0, 0.5] as V3 };
+const Ripples: React.FC<{ y: number; w: number; d: number; z: number; col?: string; flow?: number }> = ({ y, w, d, z, col = "#3d7f97", flow = 1 }) => {
+  const f = useCurrentFrame();
+  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d")!; x.fillStyle = "#808080"; x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(255,255,255,${0.15 + 0.3 * rand(i)})`; x.lineWidth = 2 + 3 * rand(i + 1); x.beginPath(); const yy = rand(i + 2) * 256, xx = rand(i + 3) * 256; x.moveTo(xx, yy); x.quadraticCurveTo(xx + 20, yy + 6, xx + 40 + 30 * rand(i + 4), yy); x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / 6, d / 6); return t; }, [w, d]);
+  tex.offset.set(f * 0.004 * flow, f * 0.0015); 
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, z]} receiveShadow><planeGeometry args={[w, d]} /><meshStandardMaterial color={col} map={tex} transparent opacity={0.88} roughness={0.12} metalness={0.25} /></mesh>;
+};
+export const StreamCave: React.FC<{ water?: number; patch?: number; dark?: boolean }> = ({ water, patch = 0, dark }) => <group>
+  <Shell p={[0, 3, -3]} s={[13, 11, 9.5]} seed={11} flat={-3} />
+  <Floor p={[0, 0, -2]} w={28} d={20} seed={12} amp={0.2} />
+  {/* stream bed + flowing water */}
+  <Ripples y={water ?? 0.06} w={30} d={water !== undefined && water > 0.3 ? 20 : 2.8} z={water !== undefined && water > 0.3 ? -2 : -3} flow={water !== undefined && water > 0.3 ? 2.5 : 1} col={water !== undefined && water > 0.3 ? "#4f6f5a" : "#3d7f97"} />
+  {[[-3, 0.2, -3.9], [2.5, 0.15, -2.2], [6, 0.2, -3.7], [-7, 0.2, -2.4]].map(([x, y, z], i) => <Boulder key={"s" + i} seed={500 + i} p={[x, y, z]} s={0.35} />)}
+  {/* the ledge: a shelf of rock up on the back-left wall */}
+  <Boulder seed={520} p={[-5.6, 1.6, -7.2]} s={[2.6, 1.7, 1.6]} />
+  <mesh position={[-5.6, 3.15, -6.3]} receiveShadow castShadow><boxGeometry args={[3.2, 0.2, 1.3]} /><meshStandardMaterial color="#8a8072" roughness={0.95} /></mesh>
+  {[[-8, 1.0, -6.5, 1.4], [-3, 0.8, -7.4, 1.2], [7, 1.2, -6.5, 1.6], [9, 0.6, 1.5, 1.0], [-9, 0.5, 3, 0.9], [4, 0.4, 3.6, 0.6]].map(([x, y, z, s], i) => <Boulder key={"r" + i} seed={530 + i} p={[x, y, z]} s={s} />)}
+  <Stalactites n={34} c={[0, 0, -3]} r={9} y={12.5} seed={9} />
+  {/* grey daylight patch, far up */}
+  {patch > 0 && <><mesh position={SC.patch} rotation={[0, -0.4, 0]}><circleGeometry args={[0.55, 20]} /><meshBasicMaterial color="#c9d3db" transparent opacity={patch} /></mesh>
+    <sprite position={SC.patch} scale={[3, 3, 3]}><spriteMaterial map={softTex()} color="#b8c6d2" transparent opacity={0.5 * patch} depthWrite={false} /></sprite></>}
+  {!dark && <><pointLight position={[0, 6, 5]} intensity={22} distance={22} decay={1.2} color="#9fb7e6" /><pointLight position={[-6, 4, -3]} intensity={10} distance={14} decay={1.2} color="#7fa2d8" /></>}
+</group>;
+/** bats flapping across, high up */
+export const Bats: React.FC<{ n?: number; y?: number; z?: number }> = ({ n = 16, y = 8, z = -6 }) => { const f = useCurrentFrame();
+  return <>{Array.from({ length: n }, (_, i) => { const sp = 0.05 + rand(i) * 0.05; const x = ((f * sp + rand(i + 1) * 30) % 30) - 15; const flap = Math.sin(f * 1.5 + i * 2) * 0.9;
+    return <group key={i} position={[x, y + rand(i + 2) * 3 + Math.sin((f + i * 20) / 9) * 0.3, z + rand(i + 3) * 5]} rotation={[0, Math.PI / 2, 0]}>
+      {[1, -1].map((sd) => <mesh key={sd} position={[0, 0, sd * 0.22]} rotation={[sd * flap, 0, 0]}><planeGeometry args={[0.16, 0.44]} /><meshBasicMaterial color="#0c0c0e" side={THREE.DoubleSide} /></mesh>)}
+      <mesh><sphereGeometry args={[0.09, 8, 6]} /><meshBasicMaterial color="#0c0c0e" /></mesh></group>; })}</>; };
+/** the squeeze: a low, narrow crawl tunnel along -z (dark, a little blue) */
+export const Squeeze: React.FC = () => <group scale={[0.62, 0.42, 1]}><Tunnel len={50} /></group>;
+
+// ---------------- flashback sets ----------------
+/** Tham Luang 2018: a flooded chamber, a muddy slope/ledge where the boys waited, brown water */
+export const ThaiCave: React.FC<{ divers?: number }> = () => <group>
+  <Shell p={[0, 2.5, -3]} s={[12, 8, 9]} seed={41} flat={-2.5} cols={["#6d5d48", "#8f7c62"]} />
+  <Floor p={[0, 0, -2]} w={26} d={20} seed={42} amp={0.15} cols={["#6a5a44", "#7f6c54"]} />
+  <Boulder seed={600} p={[0, 0.6, -5.4]} s={[6, 1.6, 2.4]} cols={["#7a6a52", "#94816a"]} />
+  <mesh position={[0, 1.05, -4.4]} receiveShadow><boxGeometry args={[9, 0.2, 2.6]} /><meshStandardMaterial color="#7d6a50" roughness={1} /></mesh>
+  <Ripples y={0.7} w={30} d={9} z={1.5} col="#6b5a3a" flow={0.4} />
+</group>;
+/** Siffre 1962: a camp in a cave - tent, folding table, lamp, notebook, field telephone */
+export const SiffreCamp: React.FC = () => <group>
+  <Shell p={[0, 2.5, -3]} s={[12, 8, 9]} seed={51} flat={-2.5} />
+  <Floor p={[0, 0, -2]} w={26} d={20} seed={52} amp={0.15} />
+  <mesh position={[-3, 1.4, -3]} castShadow receiveShadow rotation={[0, 0.3, 0]}><coneGeometry args={[2.4, 2.8, 4]} /><meshStandardMaterial color="#d9c08a" roughness={0.9} flatShading /></mesh>
+  <mesh position={[1.6, 1.1, -1.6]} castShadow receiveShadow><boxGeometry args={[2.2, 0.1, 1.2]} /><meshStandardMaterial color="#8b6a44" /></mesh>
+  {[[0.6, -2.1], [2.6, -2.1], [0.6, -1.1], [2.6, -1.1]].map(([x, z], i) => <mesh key={i} position={[x, 0.55, z]}><boxGeometry args={[0.08, 1.1, 0.08]} /><meshStandardMaterial color="#5b4630" /></mesh>)}
+  <mesh position={[1.2, 1.2, -1.5]} rotation={[-Math.PI / 2, 0, 0.2]}><planeGeometry args={[0.6, 0.45]} /><meshStandardMaterial color="#f1e9d6" /></mesh>
+  <mesh position={[2.4, 1.3, -1.7]} castShadow><boxGeometry args={[0.45, 0.3, 0.35]} /><meshStandardMaterial color="#2b2b2b" /></mesh>
+  <mesh position={[2.1, 1.35, -1.3]}><sphereGeometry args={[0.16, 12, 10]} /><meshBasicMaterial color="#ffd27a" /></mesh>
+  <pointLight position={[2.1, 1.6, -1.3]} intensity={30} distance={12} decay={1.4} color="#ffc070" castShadow />
+</group>;
+/** Chile 2010: a mine tunnel with timber frames, a work lamp, and the drill coming through the roof */
+export const Mine: React.FC<{ drill?: number }> = ({ drill = 0 }) => { const f = useCurrentFrame();
+  return <group>
+    <Tunnel len={40} />
+    {[2, -3, -8, -13].map((z) => <group key={z} position={[0, 0, z]}>{[-2.2, 2.2].map((x) => <mesh key={x} position={[x, 2, 0]} castShadow><boxGeometry args={[0.25, 4, 0.25]} /><meshStandardMaterial color="#6b4b2a" roughness={0.9} /></mesh>)}
+      <mesh position={[0, 4, 0]} castShadow><boxGeometry args={[4.8, 0.25, 0.25]} /><meshStandardMaterial color="#6b4b2a" roughness={0.9} /></mesh></group>)}
+    <pointLight position={[1.5, 3.2, -1]} intensity={22} distance={14} decay={1.3} color="#ffcf8a" />
+    {drill > 0 && <group position={[0.4, 5.6 - 2.2 * drill, -5.5]}><mesh rotation={[0, f * 0.6, 0]} castShadow><cylinderGeometry args={[0.28, 0.28, 3, 12]} /><meshStandardMaterial color="#9aa0a8" metalness={0.8} roughness={0.3} /></mesh>
+      <mesh position={[0, -1.6, 0]} rotation={[0, f * 0.6, 0]}><coneGeometry args={[0.34, 0.5, 8]} /><meshStandardMaterial color="#c9a03a" metalness={0.8} roughness={0.3} /></mesh></group>}
+  </group>; };
+/** a rescue stretcher (orange) */
+export const Stretcher: React.FC<{ p: V3; rot: number }> = ({ p, rot }) => <group position={p} rotation={[0, rot, 0]}>
+  <mesh castShadow><boxGeometry args={[1.0, 0.12, 4.0]} /><meshStandardMaterial color="#e8692a" roughness={0.6} /></mesh>
+  {[0.5, -0.5].map((x) => <mesh key={x} position={[x, 0.05, 0]} castShadow><boxGeometry args={[0.08, 0.08, 4.8]} /><meshStandardMaterial color="#888" metalness={0.6} /></mesh>)}
+</group>;

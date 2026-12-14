@@ -9,8 +9,8 @@ import { useThree } from "@react-three/fiber";
 import { Act, Aj, aj, loadAj, loadModel, setAjFps, Prop } from "./AjHost";
 import { SECS } from "./cave30Words";
 import { FONT } from "./cards";
-import { Entrance, Breath, Chamber, CH, DustCloud, GroundItem, LightBeam, OUT, Outside, RedCar, Rockfall, TallyMarks, Tunnel } from "./caveSets";
-import { voiceAt, CARD, Caption, DayTag, EndCard, Hook, InfoCard, P, Sfx, Sounds, TitleCard, YEL, glass, pop, Outro, secStart, BEDS, BigLine } from "./Cave30";
+import { Boulder, StreamCave, SC, Bats, Squeeze, ThaiCave, SiffreCamp, Mine, Stretcher, Spot, softTex, Entrance, Breath, Chamber, CH, DustCloud, GroundItem, LightBeam, OUT, Outside, RedCar, Rockfall, TallyMarks, Tunnel } from "./caveSets";
+import { SFX, CAVE30_FRAMES, Sparks, Breeze, Rain, RescueLight, Battery, Tally, Count, Morse, Bubble, voiceAt, CARD, Caption, DayTag, EndCard, Hook, InfoCard, P, Sfx, Sounds, TitleCard, YEL, glass, pop, Outro, secStart, BEDS, BigLine } from "./Cave30";
 
 setAjFps(24);
 type V3 = [number, number, number];
@@ -18,7 +18,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (t: number) => t * t * (3 - 2 * t);
 const ramp = (f: number, a: number, b: number) => ease(interpolate(f, [a, b], [0, 1], clamp));
 const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-export const V2_END = secStart[2]; // the sample: cold open + day 1
+export const V2_END = CAVE30_FRAMES; // the whole film
 
 // ---------------- acting helpers ----------------
 type ActFn = (g: number, s: number) => Act;
@@ -63,7 +63,8 @@ const Lights: React.FC<{ look: Look }> = ({ look }) => {
 };
 
 // ---------------- shots ----------------
-type Shot = { at: number; set: (s: number, e: number) => React.ReactNode; look?: Look; cam: CamK; aj?: ActFn; ajGhost?: boolean; ui?: (s: number, e: number) => React.ReactNode; fx?: (s: number, e: number) => React.ReactNode; tint?: string };
+type CastM = { m: string; act: ActFn; ghost?: number };
+type Shot = { cast?: CastM[]; at: number; set: (s: number, e: number) => React.ReactNode; look?: Look; cam: CamK; aj?: ActFn; ajGhost?: boolean; ui?: (s: number, e: number) => React.ReactNode; fx?: (s: number, e: number) => React.ReactNode; tint?: string };
 const S: Shot[] = [];
 const add = (sh: Shot) => S.push(sh);
 
@@ -238,6 +239,299 @@ add({ at: s1(10), set: (s) => <><Chamber rubble beam={0} /><Items upTo={() => 6}
   aj: seq(ON_BAG, 0.5, [["Sitting_Idle", 0, { drape: true, phone: 0.9, look: -0.25, face: "sad" }]]),
   ui: (s, e) => <Sequence from={10} layout="none"><Batt pct={41} note="SWITCHED OFF" len={e - s - 10} /></Sequence> });
 
+// ======================================================================
+// DAYS 2 - 30 and the outro (same style: he acts every line, props, many places)
+// ======================================================================
+const rand = (i: number) => { const x = Math.sin(i * 127.1 + i * 0.37 * 311.7 + i * 1.91 * 74.7) * 43758.5453; return x - Math.floor(x); };
+const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
+const c = (m: string, act: ActFn, ghost?: number): CastM => ({ m, act, ghost });
+const THIN = 0.84;
+const DRIP_BOT: V3 = [CH.drip[0] + 0.15, 0.02, CH.drip[2] + 0.1];
+const BigStal: React.FC = () => <mesh position={[CH.drip[0], 6.6, CH.drip[2]]} rotation={[Math.PI, 0, 0]} castShadow><coneGeometry args={[0.35, 2.2, 7]} /><meshStandardMaterial color="#a0968a" roughness={0.7} flatShading /></mesh>;
+const nightCh = (marks = 0, extra?: (s: number) => React.ReactNode) => (s: number) => <><Chamber beam={0} marks={marks} /><BigStal />{extra?.(s)}</>;
+const WALL_AT: V3 = [5.0, 0, -1.4];
+// ===== DAY 2 =====
+const s2 = (p: number, k = 0) => P(2, p, k);
+add({ at: secStart[2], set: nightCh(), look: "cold", cam: { p: [3.8, 2.4, 5.6], l: [0.8, 1.0, 0.8], p2: [3.2, 2.2, 4.8] },
+  aj: seq([0.8, 0, 0.9], 0.4, [["Sleeping_Idle", 0, { drape: true }], ["Waking", 70, { drape: true, once: true }], ["Looking_Around", 150, { drape: true }]]) });
+add({ at: s2(0, 10), set: nightCh(), look: "cold", cam: { p: [1.6, 1.8, 3.4], l: [1.0, 2.2, 0.2], p2: [1.4, 1.4, 2.8], l2: [2.2, 7.4, -3.1] }, aj: seq([1.0, 0, 0.6], 0.2, [["Looking_Around", 0, { drape: true }]]) });
+add({ at: s2(0, 22), set: nightCh(), look: "cold", cam: { p: [3.0, 2.6, 4.4], l: [1.0, 2.2, 0.6] }, aj: seq([1.0, 0, 0.6], 0.4, [["Shrugging", 0, { drape: true, face: "sad" }]]) });
+add({ at: s2(1), set: nightCh(), look: "cold", cam: { p: [2.6, 2.2, 4.6], l: [0.6, 1.6, 0.9], p2: [2.2, 2.1, 4.0] }, aj: seq([0.6, 0, 0.9], 0.3, [["Kneeling", 0, { drape: true, hold: "bottle", bottle: 0.07, phone: 0.85, look: -0.15, face: "sad" }]]) });
+add({ at: s2(2), set: nightCh(), look: "dark", cam: { p: [2.4, 1.9, 3.6], l: [0.6, 1.5, 0.8], p2: [1.7, 1.8, 2.6] }, aj: seq(SIT, 0.6, [["Sitting_Idle", 0, { drape: true }]]), ui: () => <Vignette k={0.7} /> });
+add({ at: s2(3), set: nightCh(0, (s) => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [-1.8, 0.5, -2.6], l: [-2.6, 0.2, -4.4], hand: 0.01 } });
+add({ at: s2(4), set: nightCh(0, () => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [1.4, 2.4, 2.4], l: [-0.6, 2.0, -0.6] }, aj: seq(SIT, 0.6, [["Look_Over_Shoulder", 0, { drape: true, face: "shock" }]]) });
+add({ at: s2(5), set: nightCh(0, () => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [0.6, 1.0, 0.6], l: [-2.6, 0.4, -4.4], p2: [0.2, 1.6, 0.0], l2: [-2.6, 6.2, -4.4] },
+  aj: path([[-0.6, 0, -0.4], [-1.9, 0, -3.2]], 70, { drape: true }, "Sneak_Walk", "Neutral_Idle") });
+add({ at: s2(6), set: nightCh(0, (s) => <><Drip s={0} at={CH.drip} /><Live s={s} r={(g) => g > s2(6) + 40 ? <GroundItem kind="bottle" p={DRIP_BOT} water={0.06} /> : null} /></>), look: "cold",
+  cam: { p: [-0.4, 1.4, -1.6], l: [-2.4, 0.6, -4.2], p2: [-0.8, 1.2, -2.2] }, aj: seq([-1.8, 0, -3.3], -2.6, [["Kneeling_Down", 0, { drape: true, once: true, hold: "bottle", bottle: 0.06 }], ["Putting_Down", 30, { drape: true, once: true }], ["Kneeling", 70, { drape: true }]]) });
+add({ at: s2(6, 6), set: nightCh(0, (s) => <><Drip s={0} at={CH.drip} /><Live s={s} r={(g) => <GroundItem kind="bottle" p={DRIP_BOT} water={0.06 + 0.3 * ramp(g, s2(6, 6), s2(6, 14))} />} /></>), look: "cold",
+  cam: { p: [-1.0, 1.1, -2.2], l: [-2.6, 0.4, -4.3] }, aj: seq([-1.2, 0, -2.2], -2.3, [["Sleeping_Idle", 0, { drape: true }]]), ui: (s, e) => <TimeLapse len={e - s} hours={7} /> });
+add({ at: s2(6, 14), set: nightCh(0, () => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [0.8, 2.2, 0.6], l: [-1.6, 1.8, -2.6] },
+  aj: seq([-1.4, 0, -2.4], -2.4, [["Drinking", 0, { drape: true, hold: "bottle", bottle: 0.3, face: "smile" }]]) });
+// Thailand 2018
+const BOYS: [V3, number, string][] = [[-3.4, 1.15, -4.4], [-2.2, 1.15, -4.6], [-1.0, 1.15, -4.3], [0.4, 1.15, -4.5], [1.6, 1.15, -4.3], [2.8, 1.15, -4.6], [3.9, 1.15, -4.4]].map((p, i) => [p as V3, 0.1 * (i % 3) - 0.1, i === 3 ? "The_Boss" : "Ty"]);
+const boys = (clip = "Sitting_Idle", o: Partial<Act> = {}) => BOYS.map(([p, r, m], i) => c(m, seq(p, r, [[clip, -i * 7, { face: "sad", ...o }]])));
+const DIVER = (from: V3, to: V3, s: number): CastM => c("Big_Vegas", (g) => { const t = ramp(g, s, s + 70); return { clip: t < 1 ? "mx:Walking" : "mx:Waving", t0: s, pos: lerp3(from, to, t), rot: Math.PI, face: "smile", hat: "lamp" }; });
+add({ at: s2(7), set: () => <ThaiCave />, look: "cave", tint: "memory", cam: { p: [0, 4.2, 10], l: [0, 1.4, -4], p2: [0.5, 3.4, 7.5] }, cast: boys(), ui: () => <Label top="TRUE STORY" text="THAM LUANG CAVE, THAILAND · 2018" /> });
+add({ at: s2(7, 9), set: () => <ThaiCave />, look: "cave", tint: "memory", cam: { p: [-4.5, 2.8, 0.5], l: [-1.5, 1.9, -4.4], p2: [3.5, 2.8, 0.5], l2: [2.5, 1.9, -4.4] }, cast: boys(), ui: () => <Label top="TRUE STORY" text="12 BOYS + THEIR COACH" /> });
+add({ at: s2(7, 25), set: () => <ThaiCave />, look: "cave", tint: "memory", cam: { p: [1.8, 3.0, 6.5], l: [0, 1.8, -3.8] },
+  cast: [...boys("Waving", { face: "smile" }), DIVER([0.6, 0, 4], [0.4, 0, -1.6], s2(7, 25))], ui: () => <Label top="DAY 10" text="FOUND BY TWO DIVERS, ON A LEDGE" /> });
+add({ at: s2(7, 35), set: (s) => <><ThaiCave /><Drip s={0} at={[2.6, 0, -6.2]} /></>, look: "cave", tint: "memory", cam: { p: [4.4, 2.6, -1.4], l: [2.4, 1.6, -5.6] },
+  cast: [c("Ty", seq([2.2, 1.15, -4.6], 3.0, [["Drinking", 0]]))] });
+add({ at: s2(8), set: nightCh(0, () => <GroundItem kind="bottle" p={[0.2, 0, 1.4]} water={0.3} />), look: "cold", cam: { p: [3.4, 2.4, 5.2], l: [0, 1.6, 0.4], p2: [2.8, 2.3, 4.4] },
+  aj: seq(SIT, 0.2, [["Sitting_Idle", 0, { drape: true }]]) });
+add({ at: s2(9), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: carW([6, 3, 6]), l: carW([0, 1.4, 0]), p2: carW([4.6, 2.6, 4.6]) },
+  ui: () => <Label top="MEANWHILE" text="THE CAR, ALONE AT THE TRAIL" /> });
+// ===== DAY 3 =====
+const s3 = (p: number, k = 0) => P(3, p, k);
+add({ at: secStart[3], set: nightCh(0), look: "cold", cam: { p: [3.0, 2.2, 4.6], l: [0.4, 1.4, 0.4], p2: [2.6, 2.0, 3.8] }, aj: seq(SIT, 0.5, [["Sitting_Disbelief", 0, { drape: true, face: "sad", thin: 0.96 }]]) });
+add({ at: s3(0, 7), set: nightCh(0), look: "cold", cam: { p: [1.4, 2.0, 2.6], l: [0.0, 1.6, 0.2] }, aj: seq([0.2, 0, 0.6], 0.6, [["Kneeling", 0, { drape: true, hold: "bar", phone: 0.85, look: -0.1, face: "sad", thin: 0.96 }]]),
+  ui: () => <Label top="FOOD LEFT" text="TWO EMPTY WRAPPERS" /> });
+add({ at: s3(1), set: nightCh(0), look: "dark", cam: { p: [3.0, 1.8, 3.6], l: [0.8, 0.6, 0.8], p2: [2.6, 1.6, 3.0] }, aj: seq([0.8, 0, 0.9], 0.4, [["Sleeping_Idle", 0, { drape: true }], ["Waking", 40, { drape: true, once: true, face: "shock" }]]),
+  ui: (s, e) => <SpinClock len={e - s} text={["2 HOURS?", "10?"]} /> });
+// Siffre 1962
+const SIF = "The_Boss";
+add({ at: s3(2), set: () => <SiffreCamp />, look: "dark", tint: "old", cam: { p: [5.5, 3.2, 6], l: [0, 1.4, -2], p2: [4.2, 2.8, 4.6] }, cast: [c(SIF, seq([1.6, 0, -0.5], Math.PI, [["Writing", 0]]))],
+  ui: () => <Label top="TRUE STORY · 1962" text="MICHEL SIFFRE, FRENCH SCIENTIST" /> });
+add({ at: s3(2, 19), set: () => <SiffreCamp />, look: "dark", tint: "old", cam: { p: [-1.0, 1.6, 1.8], l: [-2.6, 0.6, -2.2] }, cast: [c(SIF, seq([-2.2, 0.05, -1.4], 1.9, [["Sleeping_Idle", 0]]))],
+  ui: () => <Label top="FOR 2 MONTHS" text="NO CLOCK · NO SUNLIGHT · ON PURPOSE" /> });
+add({ at: s3(2, 27), set: () => <SiffreCamp />, look: "dark", tint: "old", cam: { p: [4.2, 2.6, 2.8], l: [2.0, 2.2, -1.2] },
+  cast: [c(SIF, seq([2.4, 0, -0.6], -2.6, [["Talking_Phone_Pacing", 0, { phoneEar: true }], ["Surprised", 50, { once: true, face: "shock" }]]))] });
+add({ at: s3(2, 40), set: () => <SiffreCamp />, look: "dark", tint: "old", cam: { p: [3.8, 2.4, 2.4], l: [2.0, 2.2, -1.0] }, cast: [c(SIF, seq([2.4, 0, -0.6], -2.6, [["Sitting_Disbelief", -1, { face: "shock" }], ["Shaking_Head_No", 0, { face: "shock" }]]))],
+  ui: (s, e) => <DateCard len={e - s} /> });
+add({ at: s3(3), set: nightCh(0), look: "dark", cam: { p: [2.6, 3.2, 3.4], l: [0.8, 0.6, 0.6], p2: [2.2, 2.8, 3.0] },
+  aj: (g, s) => { const k = Math.floor((g - s) / 50) % 2; return { clip: k ? "mx:Waking" : "mx:Sleeping_Idle", t0: s + Math.floor((g - s) / 50) * 50, pos: [0.8, 0, 0.9], rot: 0.4, face: "flat", drape: true, once: !!k }; },
+  ui: (s, e) => <SpinClock len={e - s} text={["DAY?", "NIGHT?"]} broken /> });
+add({ at: s3(4), set: nightCh(0), look: "cold", cam: { p: [2.2, 2.6, 3.4], l: [3.4, 1.4, -0.6] },
+  aj: (g, s) => g < s + 40 ? { clip: "mx:Picking_Up_Object", t0: s, pos: [2.4, 0, 0.2], rot: 1.2, face: "flat", drape: true, hold: "rock", once: true }
+    : path([[2.4, 0, 0.2], WALL_AT], 50, { drape: true, hold: "rock" }, "Walking", "Writing", { rot: Math.PI / 2 })(g, s + 40) });
+add({ at: s3(4, 12), set: (s) => <><Chamber beam={0} /><Live s={s} r={(g) => <TallyMarks n={Math.min(3, 1 + Math.floor((g - s3(4, 12)) / 30))} at={[6.15, 2.4, -1.8]} rotY={-Math.PI / 2 + 0.15} />} /></>, look: "cold",
+  cam: { p: [3.2, 2.6, 0.6], l: [6.1, 2.2, -1.8], p2: [3.6, 2.5, 0.2] }, aj: seq(WALL_AT, Math.PI / 2, [["Writing", 0, { drape: true, hold: "rock" }]]) });
+add({ at: s3(5), set: () => <><Chamber beam={0} marks={3} /></>, look: "cold", cam: { p: [4.4, 2.5, -0.6], l: [6.1, 2.3, -1.8], p2: [4.9, 2.4, -1.0], hand: 0.01 } });
+add({ at: s3(6), set: () => <><Chamber beam={0} marks={3} /></>, look: "dark", cam: { p: [3.0, 2.4, 1.0], l: [6.1, 2.3, -1.8], p2: [4.6, 2.4, -0.8] }, aj: seq([3.6, 0, 0.4], 2.2, [["Sad_Idle", 0, { drape: true }]]), ui: () => <Vignette k={0.8} /> });
+// ===== DAY 5 =====
+const s4 = (p: number, k = 0) => P(4, p, k);
+const flick = (g: number, s: number) => { const f = g - s; return f < 24 ? 1 : f < 70 ? (Math.sin(f * 2.3) > 0.1 || f % 11 < 3 ? 0.55 : 0.08) : f < 84 ? 0.12 : 0; };
+add({ at: secStart[4], set: () => <Chamber beam={0} marks={5} />, look: "dark", cam: { p: [2.6, 2.6, 2.2], l: [5.6, 2.0, -1.4], p2: [3.0, 2.4, 1.6] },
+  aj: (g, s) => ({ clip: "mx:Neutral_Idle", t0: s, pos: WALL_AT, rot: 1.75, face: "flat", drape: true, hold: "torch", torch: g < s4(0, 9) ? 1 : flick(g, s4(0, 9)) }) });
+add({ at: s4(0, 12), set: () => <Chamber beam={0} marks={5} />, look: "dark", cam: { p: [6.4, 2.6, 2.6], l: [5.0, 2.4, -1.2] },
+  aj: (g, s) => ({ clip: "mx:Lifting", t0: s, pos: WALL_AT, rot: 1.75, face: "shock", drape: true, hold: "torch", torch: flick(g, s4(0, 12) - 30) }) });
+add({ at: s4(1), set: () => <Chamber beam={0} marks={0} />, look: "none", cam: { p: [2.0, 2.6, 2.2], l: [0.8, 2.6, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, phone: 0.0 }]]),
+  fx: () => <><ambientLight intensity={0.02} /><pointLight position={[1.4, 3, 2]} intensity={0.8} distance={4} color="#5b6fb0" /></>, ui: () => <BlackOut k={0.75} /> });
+add({ at: s4(2), set: () => <Chamber beam={0} marks={0} />, look: "none", cam: { p: [2.4, 2.4, 3.4], l: [0.8, 2.2, 0.2], p2: [2.0, 2.4, 2.6] }, aj: seq([0.8, 0, 0.3], 0.4, [["Looking_Around", 0, { drape: true, face: "shock" }]]),
+  fx: () => <Live s={0} r={(f) => <>{[0, 1, 2].map((k) => <pointLight key={k} position={[0.8 + 2 * Math.sin(f / 30 + k * 2), 2.6 + Math.cos(f / 23 + k), 1.4]} intensity={3} distance={6} color={["#7fa8ff", "#c79bff", "#7fffd4"][k]} />)}</>} />,
+  ui: () => <><BlackOut k={0.4} /><Sparks /></> });
+add({ at: s4(3), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [1.6, 2.9, 1.4], l: [0.8, 2.9, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, face: "flat" }]]), ui: (s) => <Blinks s={s} /> });
+add({ at: s4(4), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [1.5, 3.0, 1.3], l: [0.8, 2.9, 0.2], p2: [1.3, 3.0, 1.0] }, aj: seq([0.8, 0, 0.3], 0.4, [["Stunned", 0, { drape: true, face: "shock" }]]) });
+add({ at: s4(5), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [2.4, 2.8, 2.0], l: [0.8, 2.6, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, face: "smile" }]]), ui: () => <Breeze /> });
+add({ at: s4(6), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [3.6, 2.4, 3.8], l: [-1.4, 1.8, -3.4], p2: [3.0, 2.4, 3.0] },
+  aj: (g, s) => ({ clip: "mx:Neutral_Idle", t0: s, pos: [0.8, 0, 0.3], rot: 0.4 + (Math.PI + 0.3) * ramp(g, s, s + 40), face: "flat", drape: true }), ui: () => <Breeze /> });
+add({ at: s4(7), set: () => <Chamber beam={0} />, look: "dark", cam: { follow: (g) => { const q = path([[0.8, 0, 0.3], [-2.4, 0, -3.4], [-4.0, 0, -5.4]], 140)(g, s4(7)).pos; return { p: [q[0] + 2.4, 2.6, q[2] + 4.4], l: [q[0] - 1.6, 1.6, q[2] - 3] }; } },
+  aj: path([[0.8, 0, 0.3], [-2.4, 0, -3.4], [-4.0, 0, -5.4]], 140, { drape: true }, "Sneak_Walk", "Neutral_Idle"), ui: () => <Breeze /> });
+add({ at: s4(8), set: () => <><Chamber beam={0} /><mesh position={[-5.6, 0.7, -6.6]} rotation={[0, 0.7, 0]}><circleGeometry args={[0.9, 16]} /><meshBasicMaterial color="#000" /></mesh></>, look: "dark",
+  cam: { p: [-2.2, 1.8, -2.6], l: [-5.4, 0.8, -6.4] }, aj: seq([-4.4, 0, -5.4], -2.4, [["Kneeling_Down", 0, { drape: true, once: true }], ["Kneeling", 36, { drape: true }]]), ui: () => <Breeze /> });
+// ===== DAY 7 =====
+const s5 = (p: number, k = 0) => P(5, p, k);
+const CR = (z0: number, z1: number, dur: number, clip = "Crawling", o: Partial<Act> = {}): ActFn => (g, s) => ({ clip: "mx:" + clip, t0: s, pos: [0, 0, z0 + (z1 - z0) * Math.min(1, (g - s) / dur)], rot: Math.PI, face: "flat", drape: true, ...o });
+add({ at: secStart[5], set: () => <Tunnel />, look: "dark", cam: { follow: (g) => { const z = -2 - (g - secStart[5]) * 0.018; return { p: [1.2, 2.0, z + 4.4], l: [0, 0.6, z - 4] }; } }, aj: CR(-2, -2 - 0.018 * 700, 700), ui: () => <Breeze /> });
+add({ at: s5(1), set: () => <Squeeze />, look: "dark", cam: { follow: (g) => { const z = -4 - (g - s5(1)) * 0.012; return { p: [0.5, 0.9, z + 3.2], l: [0, 0.3, z - 3] }; } },
+  aj: CR(-4, -4 - 0.012 * 400, 400, "Low_Crawl"), fx: (s) => <Live s={s} r={(g) => <GroundItem kind="bag" p={[0, 0, -5.4 - (g - s5(1)) * 0.012]} rot={0.2} />} /> });
+const STUCK_Z = -9.0;
+add({ at: s5(2), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [0.6, 0.8, STUCK_Z - 2.2], l: [0, 0.4, STUCK_Z], shake: 0.03 }, aj: (g, s) => ({ clip: "mx:Low_Crawl", t0: s - 6 - ((g - s) % 4 < 2 ? 0 : 1), pos: [0, 0, STUCK_Z], rot: Math.PI, face: "shock", drape: true }) });
+add({ at: s5(3), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [1.0, 1.2, STUCK_Z + 2.6], l: [0, 0.4, STUCK_Z - 0.5], p2: [0.8, 1.0, STUCK_Z + 1.6], hand: 0.05 },
+  aj: (g, s) => ({ clip: "mx:Low_Crawl", t0: s - ((g - s) % 10 < 5 ? (g - s) % 10 : 10 - (g - s) % 10), pos: [0, 0, STUCK_Z], rot: Math.PI, face: "shock", drape: true }), ui: () => <Vignette k={0.6} /> });
+add({ at: s5(4), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [0.6, 0.8, STUCK_Z - 2.2], l: [0, 0.4, STUCK_Z], p2: [0.5, 0.7, STUCK_Z - 3.4], l2: [0, 0.4, STUCK_Z - 1.4] },
+  aj: (g, s) => g < s5(4, 12) ? { clip: "mx:Low_Crawl", t0: s, pos: [0, 0, STUCK_Z], rot: Math.PI, face: "flat", drape: true } : CR(STUCK_Z, STUCK_Z - 2.4, 160, "Low_Crawl")(g, s5(4, 12)),
+  fx: () => <Breath at={[0.2, 0.55, STUCK_Z - 0.9]} every={60} /> });
+// out into the stream cavern (the voice pauses for the reveal)
+add({ at: s5(5) - 40, set: () => <StreamCave />, look: "cold", cam: { p: [-6.5, 1.6, 5.0], l: [-9.6, 0.8, 0.4], p2: [-4.0, 4.2, 8.5], l2: [-2, 2.4, -3] },
+  aj: (g, s) => g < s + 40 ? { clip: "mx:Low_Crawl", t0: s, pos: [-10 + (g - s) * 0.03, 0, 0.5], rot: Math.PI / 2, face: "flat", drape: true } : { clip: "mx:Standing_Up", t0: s + 40, pos: [-8.8, 0, 0.5], rot: 1.2, face: "shock", drape: true, once: true } });
+add({ at: s5(5, 7), set: () => <StreamCave />, look: "cold", cam: { p: [-4.8, 2.9, 4.2], l: [-8.4, 2.4, 0.2] }, aj: seq([-8.6, 0, 0.6], 1.3, [["Looking_Around", 0, { drape: true, face: "smile" }]]) });
+add({ at: s5(6), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 3.6, 4.6], l: [-1, 0.4, -3], p2: [1.4, 2.6, 2.4] }, aj: path([[-8.6, 0, 0.6], [-3, 0, -1.4], [-1.2, 0, -1.7]], 90, { drape: true }, "Walking", "Kneel", { rot: Math.PI, face: "smile" }) });
+add({ at: s5(6, 10), set: () => <StreamCave />, look: "cold", cam: { p: [0.4, 1.3, 0.8], l: [-1.2, 1.0, -2.2] }, aj: seq([-1.2, 0, -1.7], Math.PI, [["Drinking", 0, { drape: true, face: "smile" }]]) });
+add({ at: s5(7), set: () => <StreamCave />, look: "cold", cam: { p: [0.8, 2.0, 2.0], l: [-1.2, 2.4, -1.6], p2: [0.4, 1.6, 1.4], l2: [-1, 8, -4] }, aj: seq([-1.2, 0, -1.7], 0.2, [["Look_Over_Shoulder", 0, { drape: true, face: "shock" }]]) });
+add({ at: s5(8), set: () => <><StreamCave /><Bats n={22} /></>, look: "cold", cam: { p: [0, 1.2, 4], l: [0, 8.5, -6], fov: 38 } });
+add({ at: s5(9), set: () => <><StreamCave /><Bats n={18} /></>, look: "cold", cam: { p: [3.0, 2.6, 4.6], l: [-0.8, 3.4, -2.6] }, aj: seq([-1.2, 0, -1.4], 0.3, [["Pointing_Forward", 0, { drape: true, face: "smile" }]]) });
+add({ at: s5(10), set: () => <><StreamCave /><Bats n={10} y={9} /></>, look: "cold", cam: { p: [1, 2, 4], l: [4, 9, -8], p2: [2.2, 4, 0], l2: [5, 10, -9.4] } });
+// ===== DAY 10 =====
+const s6 = (p: number, k = 0) => P(6, p, k);
+add({ at: secStart[6], set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.6, 4.6], l: [0.6, 2.0, 0.8], p2: [2.0, 2.5, 3.6] }, aj: seq(SC.bank, 0.3, [["Sad_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: s6(1), set: () => <StreamCave />, look: "cold", cam: { p: [5.0, 2.6, 4.4], l: [0.6, 1.6, 0.4] }, aj: seq([0.6, 0, 0.6], 1.0, [["Old_Man_Walk", 0, { drape: true, thin: THIN }]]) });
+add({ at: s6(1, 26), set: () => <><StreamCave /><Boulder seed={777} p={[2.2, 0.4, 1.8]} s={[1.0, 0.8, 0.9]} /></>, look: "cold", cam: { p: [4.8, 2.4, 5.2], l: [2.0, 1.6, 1.4] },
+  aj: seq([1.2, 0, 1.6], 1.4, [["Climbing_Up_Wall", 0, { drape: true, thin: THIN, once: true }], ["Dizzy_Idle", 40, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: s6(2), set: () => <StreamCave />, look: "cold", cam: { p: [2.4, 2.2, 4.0], l: [0.4, 1.8, 0.6], p2: [2.0, 2.1, 3.3] }, aj: seq([0.4, 0.62, 0.6], 0.4, [["Sitting_Idle", 0, { drape: true, thin: THIN, phone: 1, look: -0.25 }]]), ui: (s) => <PhoneUI s={s} pct={23} mode="nosignal" /> });
+add({ at: s6(3), set: () => <ThaiCave />, look: "cave", tint: "memory", cam: { p: [1.2, 3, 6], l: [0, 1.8, -3.6] }, cast: [...boys("Waving", { face: "smile" }), DIVER([0.6, 0, 4], [0.4, 0, -1.6], s6(3) - 30)] });
+add({ at: s6(4), set: () => <StreamCave />, look: "cold", cam: { p: [2.2, 2.4, 3.2], l: [0.4, 1.8, 0.6], p2: [6, 11, 12], l2: [0, 0.6, -1] }, aj: seq([0.4, 0.62, 0.6], 0.4, [["Sitting_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+// ===== DAY 14 =====
+const s7 = (p: number, k = 0) => P(7, p, k);
+add({ at: secStart[7], set: () => <StreamCave water={0.15} />, look: "cold", cam: { p: [3.0, 2.0, 4.4], l: [0.6, 0.8, 0.8], shake: 0.05 }, aj: seq(SC.bank, 0.3, [["Sleeping_Idle", 0, { drape: true, thin: THIN }], ["Waking", 50, { drape: true, thin: THIN, once: true, face: "shock" }]]) });
+add({ at: s7(1), set: () => <><Outside storm /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: [6, 3.2, 2], l: [0, 2.4, -15], p2: [3, 2.8, -4] }, ui: () => <Rain /> });
+add({ at: s7(2), set: (s) => <Live s={s} r={(g) => <StreamCave water={0.2 + 1.6 * ramp(g, s7(2), s7(3))} />} />, look: "cold", cam: { p: [2.4, 1.6, 4.2], l: [0.6, 1.0, 0.8], hand: 0.04 },
+  aj: seq(SC.bank, 0.3, [["Terrified", 0, { drape: true, thin: THIN, face: "shock" }]]) });
+const LEDGE_SIT: V3 = [-5.6, 3.25, -6.1];
+add({ at: s7(3), set: () => <StreamCave water={1.8} />, look: "cold", cam: { p: [-2.2, 3.0, 0.4], l: [-5.6, 2.2, -6.6] },
+  aj: (g, s) => ({ clip: "mx:Climbing_Up_Wall", t0: s, pos: [-5.6, 0.2 + 3.0 * ramp(g, s, s + 110), -5.0 - 1.0 * ramp(g, s, s + 110)], rot: Math.PI, face: "shock", drape: true, thin: THIN }) });
+add({ at: s7(3, 22), set: () => <ThaiCave />, look: "cave", tint: "memory", cam: { p: [-2, 2.6, 3], l: [0, 1.6, -4.4], p2: [2, 2.6, 3] }, cast: boys() });
+add({ at: s7(3, 32), set: () => <StreamCave water={2.0} />, look: "cold", cam: { p: [-3.0, 3.8, -1.0], l: [-5.6, 3.6, -6.2] }, aj: seq(LEDGE_SIT, 0.2, [["Sitting_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: s7(4), set: (s) => <Live s={s} r={(g) => <StreamCave water={2.0 + 0.4 * ramp(g, s7(4), s7(5))} />} />, look: "dark", cam: { p: [0, 4.6, 3], l: [-5.6, 3.2, -6.2], p2: [-2.4, 4.0, 2.0] },
+  aj: seq(LEDGE_SIT, 0.2, [["Sitting_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: s7(5), set: () => <StreamCave water={2.4} />, look: "cold", cam: { p: [-3.4, 3.9, -2.0], l: [-5.6, 3.8, -6.2] }, aj: seq(LEDGE_SIT, 0.2, [["Sitting_Idle", 0, { drape: true, thin: THIN, face: "flat" }]]) });
+// ===== DAY 17 =====
+const s8 = (p: number, k = 0) => P(8, p, k);
+add({ at: secStart[8], set: (s) => <Live s={s} r={(g) => <StreamCave water={Math.max(0.06, 1.2 - 1.2 * ramp(g, secStart[8], s8(1)))} />} />, look: "cold", cam: { p: [3.0, 2.0, 4.4], l: [0.6, 0.6, 0.8] },
+  aj: seq([0.8, 0.05, 1.4], 1.9, [["Sleeping_Idle", 0, { drape: true, thin: THIN }]]) });
+add({ at: s8(1), set: () => <StreamCave />, look: "cold", cam: { p: [-5.0, 2.2, 3.8], l: [-9.6, 1.6, 0.4] }, cast: [c("Elizabeth", seq([-9.4, 0, 0.6], 1.6, [["Waving", 0, { face: "smile" }]]), 0.45)] });
+add({ at: s8(2), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.0, 3.8], l: [0.4, 1.6, 0.6] }, aj: seq([0.4, 0.05, 0.9], -1.4, [["Sitting_Yell", 0, { drape: true, thin: THIN, face: "shock" }]]) });
+add({ at: s8(3), set: () => <StreamCave />, look: "dark", cam: { p: [-5.0, 2.2, 3.8], l: [-9.6, 1.6, 0.4], p2: [-6.0, 2.0, 2.8] } });
+add({ at: s8(4), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.6, 4.2], l: [0.4, 1.4, 0.6] }, aj: seq([0.4, 0.05, 0.9], -1.4, [["Defeated", 0, { drape: true, thin: THIN, face: "sad", once: true }]]) });
+// Chile 2010
+const MINERS = (clip: string, o: Partial<Act> = {}): CastM[] => [c("Big_Vegas", seq([-1.2, 0, -4.2], 0.3, [[clip, 0, { hat: "helmet", ...o }]])), c("Ty", seq([0.4, 0, -3.4], -0.2, [[clip, -9, { hat: "helmet", ...o }]])), c("The_Boss", seq([1.6, 0, -4.6], -0.5, [[clip, -17, { hat: "helmet", ...o }]]))];
+add({ at: s8(5), set: () => <Mine />, look: "tunnel", tint: "memory", cam: { p: [1.4, 2.6, 4], l: [0, 1.8, -4], p2: [0.8, 2.4, 2.4] }, cast: MINERS("Sad_Idle", { face: "sad" }), ui: () => <Label top="TRUE STORY · 2010" text="SAN JOSÉ MINE, CHILE · 33 MINERS" /> });
+add({ at: s8(5, 13), set: (s) => <Live s={s} r={(g) => <Mine drill={ramp(g, s8(5, 13), s8(5, 20))} />} />, look: "tunnel", tint: "memory", cam: { p: [2.6, 1.6, 0.4], l: [0.4, 3.6, -5.5], shake: 0.06 },
+  cast: MINERS("Surprised", { face: "shock", once: true }), ui: () => <Label top="DAY 17" text="A DRILL BREAKS THROUGH" /> });
+add({ at: s8(5, 20), set: () => <Mine drill={1} />, look: "tunnel", tint: "memory", cam: { p: [1.8, 2.4, -1.6], l: [0.4, 2.8, -5.2] },
+  cast: [...MINERS("Cheering", { face: "smile" }).slice(0, 2), c("The_Boss", seq([0.9, 0, -4.4], 0.4, [["Lifting", 0, { hat: "helmet", hold: "note", face: "smile" }]]))], ui: (s, e) => <NoteCard len={e - s} /> });
+add({ at: s8(5, 30), set: () => <><Outside /></>, look: "none", tint: "memory", cam: { p: [6, 3, 10], l: [0, 3, -8] }, ui: (s, e) => <StatCard len={e - s} big="69" small="DAYS UNDERGROUND · ALL 33 MADE IT" /> });
+add({ at: s8(6), set: () => <StreamCave />, look: "cold", cam: { p: [2.8, 2.6, 4.6], l: [0.4, 2.2, 0.6], p2: [1.8, 2.6, 3.0] }, aj: seq([0.4, 0, 0.9], 0.4, [["Sit_To_Stand", 0, { drape: true, thin: THIN, once: true }], ["Head_Nod_Yes", 50, { drape: true, thin: THIN, face: "smile" }]]) });
+// ===== DAY 21 =====
+const s9 = (p: number, k = 0) => P(9, p, k);
+const SWALL: V3 = [7.4, 0, 0.6];
+const scMarks = (n: number) => <TallyMarks n={n} at={[8.6, 2.6, 0.2]} rotY={-Math.PI / 2 + 0.25} />;
+add({ at: secStart[9], set: () => <><StreamCave />{scMarks(21)}</>, look: "cold", cam: { p: [4.8, 2.8, 3.4], l: [8.4, 2.4, 0.2], p2: [5.4, 2.7, 2.6] }, aj: seq(SWALL, 1.4, [["Writing", 0, { drape: true, thin: THIN, hold: "rock" }]]) });
+add({ at: s9(1), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.4, 4.0], l: [0.4, 2.0, 0.6] }, aj: seq([0.4, 0, 0.9], 0.4, [["Sad_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: s9(2), set: () => <><StreamCave /><Bats n={14} /></>, look: "cold", cam: { p: [3.0, 2.6, 4.6], l: [0.4, 3.0, -1.0] }, aj: seq([0.4, 0, 0.9], 0.4, [["Thinking", 0, { drape: true, thin: THIN }]]) });
+add({ at: s9(3), set: () => <><StreamCave /><Bats n={14} y={9} /></>, look: "cold", cam: { p: [0, 2, 4], l: [2, 6, -6], p2: [1, 3, 1], l2: [5, 10, -9.4] } });
+add({ at: s9(4), set: (s) => <Live s={s} r={(g) => <StreamCave patch={ramp(g, s9(4, 12), s9(4, 20))} />} />, look: "dark", cam: { p: [0.6, 2.2, 3.6], l: [2.4, 6.4, -6], p2: [0.4, 2.0, 2.8], l2: [5.4, 10.2, -9.4] }, aj: seq([0.4, 0, 0.9], -0.3, [["Neutral_Idle", 0, { drape: true, thin: THIN }]]) });
+add({ at: s9(5), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [3.4, 8.4, -5.6], l: [5.5, 10.4, -9.6] } });
+add({ at: s9(6), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [2.6, 2.4, 4.4], l: [2.0, 3.0, -2.0] },
+  aj: seq([2.4, 0, -1.6], 0.2, [["Climbing_Up_Wall", 0, { drape: true, thin: THIN, once: true }], ["Falling_Down", 30, { drape: true, thin: THIN, once: true, face: "sad" }]]) });
+const SOSL: React.FC<{ s: number }> = ({ s }) => <Live s={0} r={(f) => { const on = SOSon(f + 0); return on ? <><Spot from={[0.7, 3.6, 0.6]} to={SC.patch} angle={0.08} intensity={300} distance={20} color="#ffffff" shadow={false} /><LightBeam from={[0.7, 3.6, 0.6]} to={SC.patch} r={0.7} k={0.9} color="#fffbe6" /></> : null; }} />;
+add({ at: s9(7), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [2.4, 2.4, 3.4], l: [0.6, 2.8, 0.6] }, aj: seq([0.6, 0, 0.8], -0.4, [["Neutral_Idle", 0, { drape: true, thin: THIN, phone: 1, look: -0.2 }]]), ui: (s) => <PhoneUI s={s} pct={12} mode="nosignal" /> });
+add({ at: s9(7, 11), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [-1.4, 2.0, 4.4], l: [2.4, 5.2, -4] }, aj: seq([0.6, 0, 0.8], 0.4, [["Neutral_Idle", 0, { drape: true, thin: THIN, phoneHigh: 1 }]]), fx: (s) => <SOSL s={s} /> });
+add({ at: s9(8), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [5.0, 9.8, -8.6], l: [0.6, 1.6, 0.8] }, aj: seq([0.6, 0, 0.8], 0.4, [["Neutral_Idle", 0, { drape: true, thin: THIN, phoneHigh: 1 }]]), fx: (s) => <SOSL s={s} /> });
+add({ at: s9(9), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [2.8, 2.2, 4.2], l: [0.6, 1.4, 0.6] }, aj: seq([0.6, 0.62, 0.8], 0.4, [["Sitting_Idle", 0, { drape: true, thin: THIN, phone: 0.8, look: -0.25, face: "sad" }]]), ui: (s, e) => <TimeLapse len={e - s} hours={9} /> });
+// ===== DAY 30 =====
+const s10 = (p: number, k = 0) => P(10, p, k);
+
+add({ at: secStart[10], set: (s) => <><StreamCave /><Live s={s} r={(g) => scMarks(g < s10(0, 4) ? 29 : 30)} /></>, look: "dark", cam: { p: [4.8, 2.6, 3.4], l: [8.4, 2.4, 0.2], p2: [4.2, 2.4, 4.2], l2: [6.8, 0.8, 1.4] },
+  aj: seq(SWALL, 1.4, [["Writing", 0, { drape: true, thin: THIN, hold: "rock" }], ["Lying_Down", 120, { drape: true, thin: THIN, once: true }]]) });
+add({ at: s10(1), set: () => <><StreamCave />{scMarks(30)}</>, look: "dark", cam: { p: [5.4, 2.4, 4.0], l: [7.2, 0.6, 1.2] }, aj: seq([7.4, 0.05, 0.9], 2.6, [["Sleeping_Idle", 0, { drape: true, thin: THIN, face: "shock" }]]),
+  fx: () => <Live s={0} r={(f) => <pointLight position={[2 + Math.sin(f / 9) * 2, 8, -6]} intensity={4 + 3 * Math.sin(f / 4)} distance={14} color="#fff6e0" />} /> });
+add({ at: s10(2), set: () => <><StreamCave />{scMarks(30)}</>, look: "dark", cam: { p: [6.2, 1.6, 3.2], l: [7.4, 0.5, 1.0] }, aj: seq([7.4, 0.05, 0.9], 2.6, [["Sleeping_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+const RESC: V3 = [5.6, 0, 2.6];
+add({ at: s10(3), set: () => <><StreamCave />{scMarks(30)}</>, look: "dark", cam: { p: [7.8, 1.4, 3.2], l: [6.8, 0.8, 1.2], hand: 0.06 }, aj: seq([7.4, 0.05, 0.9], 2.6, [["Sleeping_Idle", 0, { drape: true, thin: THIN, face: "shock" }]]),
+  cast: [c("Big_Vegas", seq(RESC, 0.9, [["Kneeling", 0, { hat: "lamp" }]]))], ui: (s) => <RescueLight s={0} /> });
+add({ at: s10(4), set: () => <><StreamCave />{scMarks(30)}</>, look: "dark", cam: { p: [4.0, 2.2, 5.6], l: [6.4, 1.0, 1.6] }, aj: seq([7.4, 0.05, 0.9], 2.6, [["Sleeping_Idle", 0, { drape: true, thin: THIN, face: "smile" }]]),
+  cast: [c("Big_Vegas", seq(RESC, 0.9, [["Kneeling", 0, { hat: "lamp", face: "talk" }]])), c("Ty", path([[-2, 0, 3], [4.4, 0, 3.4]], 80, { hat: "lamp" }, "Walking", "Neutral_Idle"))] });
+// how they found you
+const DAYS = [3, 9, 16, 24, 33, 40];
+add({ at: s10(5), set: (s) => <Live s={s} r={(g) => { const k = Math.floor((g - s10(5)) / 14); return <><Outside night={k % 2 === 1} /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} />
+  {Array.from({ length: Math.min(30, k * 3) }, (_, i) => <mesh key={i} position={carW([(rand(i) - 0.5) * 2, 2.48, (rand(i + 5) - 0.5) * 3])} rotation={[-Math.PI / 2, 0, rand(i) * 6]}><circleGeometry args={[0.12, 5]} /><meshStandardMaterial color={["#c0702a", "#d9a23a", "#8a4f1f"][i % 3]} /></mesh>)}</>; }} />, look: "none",
+  cam: { p: carW([7, 3.4, 5]), l: carW([0, 1.2, 0]), p2: carW([6, 3.0, 4]) }, ui: (s, e) => <DayCounter s={s} len={e - s} days={DAYS} /> });
+add({ at: s10(5, 23), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: carW([6.6, 3.2, -2.6]), l: carW([2.6, 2.0, 0]) },
+  cast: [c("The_Boss", seq(carW([3.4, 0, -0.6]), CAR_ROT - 2.0, [["Writing", 0, { hat: "ranger" }]]))], ui: () => <Label top="DAY 26" text="A PARK RANGER REPORTS THE CAR" /> });
+add({ at: s10(5, 27), set: () => <Tunnel />, look: "tunnel", cam: { p: [1.2, 2.6, 4], l: [0, 1.8, -10] },
+  cast: [c("Big_Vegas", path([[-0.6, 0, -1], [-0.6, 0, -14]], 260, { hat: "lamp" })), c("Ty", path([[0.8, 0, 0.4], [0.8, 0, -13]], 260, { hat: "lamp" }))], ui: () => <Label top="SEARCHERS" text="THE WRONG PART OF THE CAVE ✕" color="#ff6b5e" /> });
+const HOLE: V3 = [9, 6.4, -24];
+add({ at: s10(5, 40), set: () => <><Outside night /><Live s={0} r={(f) => SOSon(f) ? <><mesh position={HOLE}><sphereGeometry args={[0.14, 10, 8]} /><meshBasicMaterial color="#fffbe0" /></mesh>
+    <sprite position={HOLE} scale={[2.4, 2.4, 2.4]}><spriteMaterial map={softTex()} color="#fff6c8" transparent opacity={0.85} depthWrite={false} /></sprite></> : null} /></>, look: "none",
+  cam: { p: [2, 3.0, 6], l: [8, 5.4, -22], p2: [3.6, 3.6, -4], l2: [9, 6.2, -24] }, cast: [c("Kaya", seq([1.4, 0, 1.4], Math.PI - 0.3, [["Walk_To_Stop", 0, { once: true }], ["Pointing", 40, { face: "shock" }]]))],
+  ui: () => <Label top="A HIKER, AT NIGHT" text="• • •  — — —  • • •" /> });
+// carried out into the light (voice pauses)
+const carry = (g: number, s: number) => -11 + (g - s) * 0.045;
+add({ at: s10(6) - 36, set: () => <><Outside /></>, look: "none", cam: { p: [5, 2.4, -3], l: [0, 1.6, -14] },
+  cast: [c("Big_Vegas", (g, s) => ({ clip: "mx:Holding_Walk", t0: s, pos: [0, 0, carry(g, s) - 2.1 - 1.2], rot: 0, face: "flat", hat: "lamp" })), c("Ty", (g, s) => ({ clip: "mx:Holding_Walk", t0: s, pos: [0, 0, carry(g, s) + 2.1 - 1.2], rot: 0, face: "flat", hat: "lamp" }))],
+  aj: (g, s) => ({ clip: "mx:Sleeping_Idle", t0: s, pos: [0, 2.0, carry(g, s) - 1.2], rot: 0, face: "flat", thin: THIN, blanket: true }),
+  fx: (s) => <Live s={s} r={(g) => <Stretcher p={[0, 1.95, carry(g, s) - 1.2]} rot={0} />} />, ui: (s) => <WhiteBloom s={s} /> });
+const SEAT_O: V3 = [2.2, 0.62, -8.6];
+add({ at: s10(7), set: () => <Outside />, look: "none", cam: { p: [6.4, 2.8, -3.6], l: [2.2, 2.0, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Idle", 0, { blanket: true, thin: THIN }]]),
+  cast: [c("Big_Vegas", seq([3.6, 0, -7.2], -2.2, [["Talking", 0, { hat: "lamp" }]]))] });
+add({ at: s10(8), set: () => <Outside />, look: "none", cam: { p: [0.6, 3.0, -5.6], l: [3.4, 2.8, -7.4] }, cast: [c("Big_Vegas", seq([3.6, 0, -7.2], -2.2, [["Talking", 0, { hat: "lamp", face: "smile" }]]))] });
+add({ at: s10(9), set: () => <Outside />, look: "none", cam: { p: [4.2, 2.6, -5.8], l: [2.2, 2.2, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Disbelief", 0, { blanket: true, thin: THIN, face: "shock" }]]) });
+add({ at: s10(10), set: () => <Outside />, look: "none", cam: { p: [5.4, 2.8, -4.6], l: [2.2, 2.0, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Disbelief", 0, { blanket: true, thin: THIN, face: "shock" }]]) });
+add({ at: s10(11), set: () => <Outside />, look: "none", cam: { p: [6.4, 3.0, -2.6], l: [1.0, 2.4, -12], p2: [4.6, 2.8, -4.4] }, aj: seq(SEAT_O, -0.2, [["Sitting_Idle", 0, { blanket: true, thin: THIN, face: "sad" }]]) });
+// ===== OUTRO: replay the morning, and this time he tells someone =====
+const s11 = (p: number, k = 0) => P(11, p, k);
+add({ at: secStart[11], set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", tint: "rewind", cam: { p: [16, 12, 20], l: [-4, 2, -6], p2: [10, 7, 16], l2: [-5, 2, -4] } });
+add({ at: s11(1), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: carW([6.4, 3.3, 2.8]), l: carW([2.4, 2.2, 0.2]), p2: carW([5.8, 3.2, 2.2]) },
+  aj: seq(DOOR_OUT, CAR_ROT - 2.2, [["Texting", 0, { pack: true, phone: 1, look: -0.2 }]]), ui: (s) => <Notify s={s} from="Mum" text="Where are you off to today? x" seen={s + 999} /> });
+add({ at: s11(1, 21), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: carW([5.0, 3.1, 1.4]), l: carW([2.4, 2.4, 0.2]) },
+  aj: seq(DOOR_OUT, CAR_ROT - 2.2, [["Texting", 0, { pack: true, phone: 1, look: -0.2, face: "smile" }]]), ui: (s) => <Reply s={s} /> });
+add({ at: s11(2), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: [-1.2, 2.9, 6.4], l: [-3.6, 2.1, -0.6] }, aj: seq([-4.2, 0, 0.6], 0.5, [["Pointing", 0, { pack: true, face: "smile" }]]) });
+add({ at: s11(3), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: [-1.2, 2.9, 6.4], l: [-3.6, 2.1, -0.6], p2: [-1.8, 3.2, 8.4] }, aj: seq([-4.2, 0, 0.6], 0.5, [["Waving", 0, { pack: true, face: "smile" }]]) });
+
+// ---------------- cards for days 2-30 ----------------
+const CARDS2: [number, number, number, number, React.ReactNode][] = [
+  [2, 1, 0, 140, <InfoCard title="WATER LEFT" len={140} rows={[["Bottle", "almost empty", "#ff8a7a"], ["Serious in", "≈ 2 days", YEL]]} />],
+  [3, 5, 0, 110, <Tally n={3} len={110} />],
+  [4, 2, 8, 200, <InfoCard title="THE PRISONER'S CINEMA" len={200} rows={[["Lights, colours, sparks"], ["seen in total darkness"], ["by miners and prisoners"]]} />],
+  [5, 3, 6, 250, <InfoCard title="WHY PANIC KILLS" len={250} step={30} rows={[["Panic", "→ breathe faster"], ["Bigger breaths", "→ bigger chest"], ["Bigger chest", "→ more stuck", "#ff8a7a"]]} />],
+  [6, 1, 0, 240, <InfoCard title="WHAT YOUR BODY BURNS" len={240} step={40} rows={[["1. Stored sugar", "days 1-3"], ["2. Fat", "next", YEL], ["3. Muscle", "last", "#ff8a7a"]]} />],
+  [6, 2, 18, 150, <Bubble text="Mum, Dad. I'm in the cave by the trail. I'm OK. Please come." len={150} />],
+  [6, 3, 12, 100, <BigLine a="DAY 10" b="the day the Thai boys were found" len={100} />],
+  [9, 0, 0, 110, <Tally n={21} from={3} len={110} />],
+  [9, 8, 0, 120, <Morse len={120} />],
+  [9, 9, 4, 80, <Battery pct={0} from={12} note="DEAD" len={80} />],
+  [10, 0, 0, 120, <Tally n={30} from={21} len={120} />],
+  [10, 9, 0, 60, <BigLine a="SIX WEEKS?" len={60} color="#ff6b5e" />],
+  [10, 10, 0, P(10, 11) - P(10, 10), <Count from={30} to={43} unit="DAYS" at={14} len={P(10, 11) - P(10, 10)} />],
+  [10, 11, 2, 170, <Tally n={43} from={30} mark={30} len={170} />],
+  [11, 1, 30, 200, <InfoCard title="THE CHEAPEST SURVIVAL TOOL" side="l" len={200} step={20} rows={[["Tell one person"], ["where you're going", "", YEL], ["and when you'll be back", "", YEL]]} />],
+  [11, 2, 0, 140, <BigLine a="HOW MANY DAYS WOULD YOU LAST?" b="tell me in the comments" len={140} color="#fff" size={86} />],
+];
+const SFX3: Sfx[] = [
+  [P(2, 6, 0) + 50, "654242_Taking_a_drink_wav", 0.25], [P(8, 5, 13), "222521_Cracking_Earthquake_cracking_soil_cracki", 0.35],
+  [P(5, 5) - 40, "660319_Crawling_inside_air_vent_wav", 0.3], [P(10, 3, 0), "422856_Footsteps_Cave_01_wav", 0.4], [P(10, 6) - 30, "571952_Footsteps_Gravel_Dirt_4", 0.4],
+];
+const Memory: React.FC = () => <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at center, rgba(255,214,150,0.10) 40%, rgba(40,25,10,0.55) 100%)", mixBlendMode: "multiply" }} />;
+const OldFilm: React.FC = () => { const f = useCurrentFrame();
+  return <AbsoluteFill style={{ pointerEvents: "none" }}><AbsoluteFill style={{ background: "rgba(150,110,60,0.35)", mixBlendMode: "color" }} />
+    <AbsoluteFill style={{ background: `rgba(255,240,200,${0.04 + 0.04 * Math.sin(f * 1.7)})` }} />
+    {Array.from({ length: 3 }, (_, i) => <div key={i} style={{ position: "absolute", left: `${(i * 37 + f * 13) % 100}%`, top: 0, bottom: 0, width: 2, background: "rgba(255,255,255,0.18)" }} />)}
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 50%, rgba(20,10,0,0.6) 100%)" }} /></AbsoluteFill>; };
+// ---------------- extra 2D pieces for days 2-30 ----------------
+const SOS_PAT = (() => { const o: boolean[] = []; const on = (n: number) => { for (let i = 0; i < n; i++) o.push(true); for (let i = 0; i < 6; i++) o.push(false); };
+  [5, 5, 5].forEach(on); o.push(...Array(6).fill(false)); [16, 16, 16].forEach(on); o.push(...Array(6).fill(false)); [5, 5, 5].forEach(on); o.push(...Array(30).fill(false)); return o; })();
+const SOSon = (f: number) => SOS_PAT[((f % SOS_PAT.length) + SOS_PAT.length) % SOS_PAT.length];
+const Label: React.FC<{ top: string; text: string; color?: string }> = ({ top, text, color = YEL }) => { const f = useCurrentFrame(); const k = ramp(f, 4, 14);
+  return <div style={{ position: "absolute", left: 60, top: 120, opacity: k, transform: `translateX(${(1 - k) * -30}px)`, fontFamily: FONT, ...glass, padding: "16px 26px", borderLeft: `6px solid ${color}` } as React.CSSProperties}>
+    <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 5, color }}>{top}</div><div style={{ fontSize: 34, fontWeight: 800, color: "#fff", marginTop: 4 }}>{text}</div></div>; };
+const Vignette: React.FC<{ k: number }> = ({ k }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,${k}) 100%)`, pointerEvents: "none" }} />;
+const BlackOut: React.FC<{ k: number }> = ({ k }) => <AbsoluteFill style={{ background: `rgba(0,0,0,${k})` }} />;
+const Blinks: React.FC<{ s: number }> = () => { const f = useCurrentFrame(); const c = f % 40; const lid = c < 10 ? Math.sin((c / 10) * Math.PI) : 0;
+  return <AbsoluteFill><div style={{ position: "absolute", left: 0, right: 0, top: 0, height: `${50 * lid}%`, background: "#000" }} /><div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: `${50 * lid}%`, background: "#000" }} /><BlackOut k={0.55} /></AbsoluteFill>; };
+const TimeLapse: React.FC<{ len: number; hours: number }> = ({ len, hours }) => { const f = useCurrentFrame(); const h = Math.floor(hours * Math.min(1, f / Math.max(1, len - 10)));
+  return <div style={{ position: "absolute", top: 110, right: 90, ...glass, padding: "18px 28px", fontFamily: FONT, display: "flex", alignItems: "center", gap: 18, opacity: ramp(f, 0, 8) * Outro(f, len) } as React.CSSProperties}>
+    <div style={{ width: 70, height: 70, borderRadius: 35, border: "4px solid #fff", position: "relative" }}><div style={{ position: "absolute", left: 33, top: 8, width: 4, height: 28, background: YEL, transformOrigin: "2px 27px", transform: `rotate(${f * 24}deg)` }} /></div>
+    <div><div style={{ fontSize: 22, letterSpacing: 4, color: YEL, fontWeight: 800 }}>TIME PASSING</div><div style={{ fontSize: 46, fontWeight: 900, color: "#fff" }}>+{h} HOURS</div></div></div>; };
+const SpinClock: React.FC<{ len: number; text: string[]; broken?: boolean }> = ({ len, text, broken }) => { const f = useCurrentFrame();
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: ramp(f, 0, 8) * Outro(f, len) }}>
+    <div style={{ width: 260, height: 260, borderRadius: 130, border: "8px solid rgba(255,255,255,0.85)", position: "relative", background: "rgba(0,0,0,0.35)", transform: broken ? `rotate(${Math.sin(f / 5) * 6}deg)` : undefined }}>
+      {[0, 1].map((k) => <div key={k} style={{ position: "absolute", left: 126, top: k ? 40 : 70, width: 8, height: k ? 90 : 60, background: k ? YEL : "#fff", transformOrigin: `4px ${k ? 90 : 60}px`, transform: `rotate(${f * (k ? 30 : 5) * (broken ? -1.3 : 1)}deg)` }} />)}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#fff", marginTop: 26, textShadow: "0 6px 30px #000" }}>{text[Math.min(text.length - 1, Math.floor(f / 40))]}</div></AbsoluteFill>; };
+const DateCard: React.FC<{ len: number }> = ({ len }) => { const f = useCurrentFrame();
+  return <div style={{ position: "absolute", top: 120, right: 90, width: 600, ...glass, padding: "26px 32px", fontFamily: FONT, opacity: ramp(f, 0, 8) * Outro(f, len) } as React.CSSProperties}>
+    <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 5, color: YEL }}>WHAT DAY WAS IT?</div>
+    <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14, fontSize: 36, fontWeight: 700, color: "#fff", ...pop(f, 8) }}><span>He thought</span><span>20 August</span></div>
+    <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10, fontSize: 36, fontWeight: 800, color: "#ff8a7a", ...pop(f, 30) }}><span>It really was</span><span>17 September</span></div></div>; };
+const NoteCard: React.FC<{ len: number }> = ({ len }) => { const f = useCurrentFrame();
+  return <div style={{ position: "absolute", top: 110, right: 90, width: 560, padding: "28px 34px", background: "#f6f0e2", color: "#1b1b1b", borderRadius: 8, boxShadow: "0 30px 70px rgba(0,0,0,0.5)", transform: `rotate(2deg) ${pop(f, 0).transform}`, opacity: pop(f, 0).opacity * Outro(f, len), fontFamily: "'Comic Sans MS', 'Bradley Hand', cursive" }}>
+    <div style={{ fontSize: 40, fontWeight: 700, color: "#c0392b" }}>Estamos bien en el refugio los 33</div>
+    <div style={{ fontFamily: FONT, fontSize: 24, color: "#555", marginTop: 14, ...pop(f, 24) }}>"We are fine in the shelter, the 33."</div></div>; };
+const StatCard: React.FC<{ len: number; big: string; small: string }> = ({ len, big, small }) => { const f = useCurrentFrame(); const v = Math.round(interpolate(f, [4, 30], [0, Number(big)], clamp));
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${0.5 * ramp(f, 0, 8) * Outro(f, len)})` }}>
+    <div style={{ textAlign: "center", fontFamily: FONT, opacity: Outro(f, len) }}><div style={{ fontSize: 200, fontWeight: 900, color: "#fff", lineHeight: 1 }}>{v}</div>
+      <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: 6, color: YEL }}>{small}</div></div></AbsoluteFill>; };
+const DayCounter: React.FC<{ s: number; len: number; days: number[] }> = ({ len, days }) => { const f = useCurrentFrame(); const k = Math.min(days.length - 1, Math.floor(f / 14));
+  return <div style={{ position: "absolute", top: 120, right: 90, ...glass, padding: "18px 30px", fontFamily: FONT, opacity: Outro(f, len) } as React.CSSProperties}>
+    <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 5, color: YEL }}>CAR PARKED AT THE TRAIL</div><div style={{ fontSize: 64, fontWeight: 900, color: "#fff" }}>DAY {days[k]}</div></div>; };
+const Reply: React.FC<{ s: number }> = () => { const f = useCurrentFrame(); const k = ramp(f, 10, 20);
+  return <div style={{ position: "absolute", top: 80, right: 120, width: 600, fontFamily: FONT, opacity: k }}>
+    <div style={{ background: "rgba(245,245,247,0.95)", color: "#111", borderRadius: 26, padding: "16px 24px", fontSize: 28, width: 420 }}>Where are you off to today? x</div>
+    <div style={{ marginLeft: 120, marginTop: 14, background: "#2f7cf6", color: "#fff", borderRadius: 26, padding: "16px 24px", fontSize: 30, fontWeight: 600, ...pop(f, 26) }}>The cave on the hill trail. Back by 1pm. If I'm not, call someone 👍</div>
+    <div style={{ textAlign: "right", color: "#7fe0a0", fontSize: 24, fontWeight: 700, marginTop: 8, ...pop(f, 50) }}>Delivered ✓</div></div>; };
+const WhiteBloom: React.FC<{ s: number }> = () => { const f = useCurrentFrame(); return <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [20, 40, 90], [0, 0.85, 0.15], clamp), pointerEvents: "none" }} />; };
+
 // ---------------- 2D pieces ----------------
 const SavedCave: React.FC = () => { const f = useCurrentFrame(); const k = ramp(f, 6, 16);
   return <div style={{ position: "absolute", top: 110, right: 100, width: 420, opacity: k * (1 - ramp(f, 150, 162)), transform: `translateY(${(1 - k) * 30}px) rotate(-2deg)`, fontFamily: FONT, background: "#fff", borderRadius: 26, overflow: "hidden", boxShadow: "0 30px 70px rgba(0,0,0,0.45)" }}>
@@ -315,11 +609,13 @@ const BEDS2: typeof BEDS = [
 ];
 
 // ---------------- render ----------------
+S.sort((a, b) => a.at - b.at);
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : V2_END }));
-let mum: THREE.Group | null = null;
+let mum: THREE.Group | null = null; const MODELS: Record<string, THREE.Group> = {};
+const CAST_NAMES = ["Elizabeth", "Ty", "The_Boss", "Kaya", "Big_Vegas"];
 const useReady = () => {
-  const [ok, setOk] = useState(!!aj && !!mum); const [h] = useState(() => (aj && mum ? null : delayRender("cast")));
-  useEffect(() => { if (!ok) Promise.all([loadAj(), loadModel("Elizabeth").then((g) => { mum = g; })]).then(() => setOk(true)); }, [ok]);
+  const [ok, setOk] = useState(!!aj && !!mum); const [h] = useState(() => (aj && mum ? null : delayRender("cast", { timeoutInMilliseconds: 240000 })));
+  useEffect(() => { if (!ok) Promise.all([loadAj(), ...CAST_NAMES.map((n) => loadModel(n).then((g) => { MODELS[n] = g; }))]).then(() => { mum = MODELS.Elizabeth; setOk(true); }); }, [ok]);
   useEffect(() => { if (ok && h !== null) { const id = requestAnimationFrame(() => requestAnimationFrame(() => continueRender(h))); return () => cancelAnimationFrame(id); } }, [ok, h]);
   return ok;
 };
@@ -331,9 +627,11 @@ const ShotView: React.FC<{ s: Shot & { end: number } }> = ({ s }) => {
       {s.set(s.at, s.end)}
       {s.fx?.(s.at, s.end)}
       {s.look === "tunnel" && s.aj && (() => { const q = s.aj!(f, s.at).pos; return <pointLight position={[q[0] + 1.2, 3.2, q[2] + 2]} intensity={10} distance={9} decay={1.3} color="#ffd9a8" />; })()}
+      {s.cast?.map((k, i) => <Aj key={"c" + i} start={s.at} act={(g) => k.act(g, s.at)} model={MODELS[k.m]} ghost={k.ghost !== undefined ? k.ghost * (1 - ramp(f, s.end - 20, s.end)) : undefined} />)}
       {s.aj && <Aj start={s.at} act={(g) => s.aj!(g, s.at)} model={s.ajGhost ? mum! : undefined} ghost={s.ajGhost ? 0.45 * (1 - ramp(f, s.at + 60, s.end)) : undefined} />}
     </ThreeCanvas>
     {s.tint === "rewind" && <Rewind />}
+    {s.tint === "memory" && <Memory />}{s.tint === "old" && <OldFilm />}
     {s.ui?.(s.at, s.end)}
   </AbsoluteFill>;
 };
@@ -342,12 +640,15 @@ export const Cave30v2: React.FC = () => { const f = useCurrentFrame(); const ok 
   return <AbsoluteFill style={{ background: "#000" }}>
     {vis.map((s, i) => <Sequence key={`${s.at}-${i}`} from={s.at} durationInFrames={s.end - s.at} layout="none"><ShotView s={s} /></Sequence>)}
     <Caption />
-    <Sequence from={secStart[1]} durationInFrames={secStart[2] - secStart[1]} layout="none"><TitleCard day={SECS[1].day} title={SECS[1].title} dim={0.28} /><DayTag day={SECS[1].day} /></Sequence>
+    {CARDS2.map(([i, p, k, len, node], j) => { const a = P(i, p, k); return f >= a && f < a + len ? <Sequence key={`c${j}`} from={a} durationInFrames={len} layout="none">{node}</Sequence> : null; })}
+    {SECS.map((sc, i) => i > 0 && i < 11 && f >= secStart[i] && f < secStart[i + 1] ? <Sequence key={`t${i}`} from={secStart[i]} durationInFrames={secStart[i + 1] - secStart[i]} layout="none"><TitleCard day={sc.day} title={sc.title} dim={0.35} /><DayTag day={sc.day} /></Sequence> : null)}
+    <Sequence from={secStart[11]} durationInFrames={CARD + 8} layout="none"><TitleCard day="SO..." title="WHAT WOULD YOU DO?" dim={0.35} /></Sequence>
+    <Sequence from={secStart[12]} layout="none"><EndCard /></Sequence>
     <Sequence from={0} durationInFrames={84} layout="none"><Hook /></Sequence>
     <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [0, 6, V2_END - 20, V2_END], [0.6, 0, 0, 1], clamp), pointerEvents: "none" }} />
-    <Sounds sfx={SFX2} beds={BEDS2} />
+    <Sounds sfx={[...SFX2, ...SFX.filter((x) => x[0] >= secStart[2]), ...SFX3]} beds={[...BEDS2, ...BEDS.filter((x) => x[0] >= secStart[2])]} />
   </AbsoluteFill>; };
-void CARD; void EndCard; void LightBeam; void TallyMarks; void TALLY_AT; void MOUTH; void with_;
+void CARD; void LightBeam; void TallyMarks; void TALLY_AT; void MOUTH; void with_;
 export const TorchTest: React.FC = () => { const ok = useReady(); if (!ok) return null;
   return <AbsoluteFill style={{ background: "#000" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.05, far: 400 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
     <CamRig c={{ p: [9, 4, 6], l: [0, 1.5, -2], hand: 0 }} s={0} e={10} /><Lights look="tunnel" /><Tunnel />

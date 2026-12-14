@@ -25,7 +25,7 @@ export const TAIL = 16;                     // breath after each section
 export const END = 150;              // end card
 export const secStart: number[] = []; export const voiceAt: number[] = [];
 /** silent pauses inserted into the narration (frames) before paragraph p of section i, so the action has room */
-export const GAPS: Record<number, Record<number, number>> = { 1: { 0: 60, 1: 84 } };
+export const GAPS: Record<number, Record<number, number>> = { 1: { 0: 60, 1: 84 }, 5: { 5: 40 }, 10: { 6: 36 } };
 const gapBefore = (i: number, p: number) => Object.entries(GAPS[i] ?? {}).reduce((a, [q, n]) => a + (Number(q) <= p ? n : 0), 0);
 export const gapTotal = (i: number) => Object.values(GAPS[i] ?? {}).reduce((a, n) => a + n, 0);
 { let t = HOOK; SECS.forEach((s, i) => { secStart.push(t); const v = i === 0 ? t : t + CARD; voiceAt.push(v); t = v + s.dur + gapTotal(i) + TAIL; }); secStart.push(t); }
