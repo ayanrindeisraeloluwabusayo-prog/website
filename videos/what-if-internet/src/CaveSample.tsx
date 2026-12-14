@@ -103,3 +103,32 @@ export const CavePictures: React.FC = () => { const f = useCurrentFrame(); const
     <Sequence from={F(14)} layout="none"><Audio src={staticFile("sfx/boom.wav")} volume={0.4} /></Sequence>
   </AbsoluteFill>; };
 export const _unused = { Sound };
+
+// ---------- C: A with real Freesound sounds (CC0) ----------
+const fs = (n: string) => staticFile(`sfx/fs/${n}.mp3`);
+const At: React.FC<{ at: number; src: string; v: number | ((f: number) => number); start?: number; loop?: boolean }> = ({ at, src, v, start = 0, loop }) =>
+  <Sequence from={Math.max(0, Math.round(at))} layout="none"><Audio src={src} volume={v} startFrom={start} loop={loop} /></Sequence>;
+export const CaveSound: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null;
+  const push = interpolate(f, [0, CAVE_FRAMES], [1.0, 1.14]); const panX = interpolate(f, [0, CAVE_FRAMES], [0, -30]);
+  const up = F(3) + 4;
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <AbsoluteFill style={{ transform: `translateX(${panX}px) scale(${push})`, transformOrigin: "52% 55%" }}><Shot act={actA} /></AbsoluteFill>
+    <DayCard /><Caption /><Fade />
+    <Voice />
+    {/* bed: low cave room tone + water dripping somewhere */}
+    <At at={0} src={fs("714699_Enchanted_cave")} v={(x) => interpolate(x, [0, 20, 280, 300], [0, 1.1, 1.1, 0], clamp)} start={60} />
+    <At at={0} src={fs("663021_drops_in_a_cave_mp3")} v={(x) => interpolate(x, [0, 20, 280, 300], [0, 0.45, 0.45, 0], clamp)} />
+    {/* the DAY 1 card lands */}
+    <At at={0} src={fs("749465_Sound_Design_Elements_Impact_SFX_PS_001")} v={0.22} />
+    {/* he wakes and gets up: cloth, gravel under the feet */}
+    <At at={up} src={fs("494789_Jacket_Cloth_Rustle_3")} v={0.5} />
+    <At at={up + 22} src={fs("494789_Jacket_Cloth_Rustle_3")} v={0.35} />
+    <At at={F(8) - 10} src={fs("584323_Abrupt_stopping_on_gravel_road_2_wav")} v={0.4} />
+    <At at={F(8) + 18} src={fs("384878_Right_Gravel_Footstep_4")} v={0.4} />
+    {/* "buried under tons of rock": rocks settle */}
+    <At at={F(14) - 6} src={fs("389303_rockfall2a_wav")} v={(x) => interpolate(x, [0, 90, 130], [0.32, 0.32, 0], clamp)} />
+    <At at={F(14) + 2} src={fs("567249_Bricks_Stones_Rocks_Gravel_Falling")} v={0.12} />
+    {/* the realisation: a sharp breath, then the heartbeat */}
+    <At at={F(29) - 9} src={fs("434550_breath_taken_aback_flac")} v={0.55} />
+    <At at={F(29) - 4} src={fs("877805_Slow_Heartbeat_Deep_Steady_Pulse")} v={(x) => interpolate(x, [0, 10, 50, 62], [0.4, 0.55, 0.55, 0], clamp)} loop />
+  </AbsoluteFill>; };
