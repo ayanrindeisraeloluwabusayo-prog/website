@@ -1,0 +1,13 @@
+chamber_wide chamber 1.5 3.0 9.5 0 2.2 -3
+chamber_close chamber 3.6 2.8 6.4 0.3 1.8 -1.0
+chamber_up chamber 0.5 1.6 6 1.6 7.5 -3.5
+night_wide night 1.5 3.0 9.5 0 2.2 -3
+night_close night 3.6 2.8 6.4 0.3 1.8 -1.0
+night_wall night 1.8 2.4 3.2 5.2 2.0 -4.4
+tunnel tunnel 0 1.1 6 0 0.7 -2
+stream_wide stream 1.5 3.4 10 -0.5 2.2 -5
+stream_ledge stream -1.5 3.6 4 -6.5 2.8 -9
+stream_up stream 1 1.8 6 5 8.5 -10
+outside_wide outside 1 3.6 15 -3 2.2 -8
+outside_mouth outside 5 2.6 -1 1 1.8 -11
+rain_wide rain 1 3.6 15 -3 2.2 -8

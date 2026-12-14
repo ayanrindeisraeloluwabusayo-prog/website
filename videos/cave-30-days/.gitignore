@@ -1,0 +1,4 @@
+voice/*.wav
+blender/out/
+blender/prev/
+blender/render_all.log

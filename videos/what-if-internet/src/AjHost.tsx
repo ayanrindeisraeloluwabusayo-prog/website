@@ -24,12 +24,21 @@ const voice = (f: number) => VOICE_ENV_B[Math.max(0, Math.min(VOICE_ENV_B.length
 
 export let aj: THREE.Group | null = null; let ajP: Promise<void> | null = null;
 // real Mixamo movements the owner downloaded (same skeleton as Aj: played directly, no transfer)
-const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around", "Sitting_Talking", "Sitting_Laughing", "Terrified"];
+const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talking_Phone_Pacing", "Sleeping_Idle", "Getting_Up", "Texting", "Surprised", "Shaking_Head_No", "Defeated", "Stand_To_Sit", "Sitting_Idle", "Sitting_Disapproval", "Walking", "Looking_Around", "Sitting_Talking", "Sitting_Laughing", "Terrified",
+  "Lying_Down", "Knocked_Unconscious", "Push_Up", "Treading_Water", "Drinking", "Writing", "Searching_Pockets", "Picking_Up", "Relieved_Sigh", "Crying", "Sad_Walk", "Sneak_Walk", "Nervously_Look_Around", "Thinking", "Waving", "Sitting_Yell", "Sit_To_Stand", "Stunned", "Carrying", "Praying", "Walk_To_Stop", "Edge_Slip", "Putting_Down", "Waking"];
+/** frames per second of the video Aj is drawn in (movements play at real speed either way) */
+export let AJ_FPS = 30; export const setAjFps = (n: number) => { AJ_FPS = n; };
+/** optional per-frame narration loudness for the talking mouth */
+let ENV: number[] | null = null; export const setAjVoice = (e: number[] | null) => { ENV = e; };
 const mxClips = new Map<string, THREE.AnimationClip>();
 export const loadAj = () => (ajP ??= Promise.all([
   new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { aj = g; }),
   ...MX.map((n) => new FBXLoader().loadAsync(staticFile(`models/anims/${n}.fbx`)).then((g) => { const c = g.animations[0]; if (c) { c.name = n; mxClips.set(n, c); } })),
 ]).then(() => undefined));
+
+/** another Mixamo character from public/models (plays the same movements) */
+const extra = new Map<string, Promise<THREE.Group>>();
+export const loadModel = (name: string) => { if (!extra.has(name)) extra.set(name, new FBXLoader().loadAsync(staticFile(`models/${name}.fbx`)).then((g) => { g.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) ([] as THREE.Material[]).concat(m.material).forEach((mt) => { if (!/Eyes|Brows|Mouth|Lash|Hair/.test(mt.name)) { mt.transparent = false; mt.opacity = 1; } }); if (x.name.startsWith("mixamorig1")) x.name = x.name.replace("mixamorig1", "mixamorig"); }); return g; })); return extra.get(name)!; };
 
 // ---------------- Aj rig helpers ----------------
 const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3();
@@ -60,10 +69,10 @@ export type Act = {
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
 
-export const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, start }) => {
+export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group }> = ({ act, start, model }) => {
   const f = start + useCurrentFrame(); // absolute video frame
   const o = useMemo(() => {
-    const r = skClone(aj!) as THREE.Object3D; let eyes: THREE.Texture | null = null, mouth: THREE.Texture | null = null;
+    const r = skClone(model ?? aj!) as THREE.Object3D; let eyes: THREE.Texture | null = null, mouth: THREE.Texture | null = null;
     r.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
       const mats = ([] as THREE.Material[]).concat(m.material).map((mt) => mt.clone());
       mats.forEach((mt) => { const s = mt as THREE.MeshPhongMaterial;
@@ -88,7 +97,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, 
   const w = a.prev ? Math.max(0, 1 - (f - a.t0) / 10) : 0;
   if (a.clip.startsWith("mx:")) { // a real Mixamo movement
     const c = mxClips.get(a.clip.slice(3))!; o.mixer.stopAllAction(); const ac = o.mixer.clipAction(c); ac.reset(); ac.play();
-    const tt = Math.max(0, f - a.t0) / 30; o.mixer.setTime(a.once ? Math.min(tt, c.duration - 0.02) : tt % c.duration); o.r.updateMatrixWorld(true); o.rt.syncDups();
+    const tt = Math.max(0, f - a.t0) / AJ_FPS; o.mixer.setTime(a.once ? Math.min(tt, c.duration - 0.02) : tt % c.duration); o.r.updateMatrixWorld(true); o.rt.syncDups();
   } else {
     const same = a.prev && !a.prev.clip.startsWith("mx:");
     o.rt.apply(a.clip, Math.max(0, f - a.t0) / 30, true, same && a.prev && w > 0 ? { name: a.prev.clip, t: (f - a.prev.t0) / 30, loop: true, w } : undefined);
@@ -110,8 +119,8 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number }> = ({ act, 
   o.phone.visible = ph > 0.05 || hi > 0.05 || !!a.phoneEar;
   (o.scr.material as THREE.MeshBasicMaterial).color.set(a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff");
   // face: blink, talk with the voice, expressions
-  const p = (f + (a.blinkOff ?? 0)) % 97; const blink = p < 4;
-  const face = a.face ?? "talk"; const v = voice(f);
+  const p = (f + (a.blinkOff ?? 0)) % Math.round(97 * AJ_FPS / 30); const blink = p < 4;
+  const face = a.face ?? "talk"; const v = ENV ? (ENV[Math.max(0, Math.min(ENV.length - 1, f))] ?? 0) : voice(f);
   const e = face === "shock" ? EYES.shock : blink ? EYES.blink : face === "smile" ? (f % 200 < 100 ? EYES.open : EYES.open) : EYES.open;
   const m = face === "shock" ? MOUTH.o : face === "sad" ? MOUTH.sad : face === "smile" ? MOUTH.smile : face === "flat" ? MOUTH.closed
     : v < 0.12 ? MOUTH.closed : v < 0.38 ? MOUTH.small : v < 0.7 ? MOUTH.mid : MOUTH.wide;
