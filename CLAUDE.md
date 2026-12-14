@@ -151,7 +151,7 @@ The owner found the code-made sound effects weak. Use real recordings from **Fre
 secret for `freesound.org` (header `Authorization: Token …`) and `cdn.freesound.org` is allowed. Download with
 `python3 -I tools/freesound/fs_get.py <out_dir> "<search words>" [count] [max seconds]` (CC0 only by default: free for any
 use, no credit; `--cc-by` also allows CC-BY, then credit the author in the description). Choose sounds by feel for each moment,
-keep them well under the narrator, and never let them fight the voice. Licences are logged in `<out_dir>/_sounds.txt`.
+keep them well under the narrator, and never let them fight the voice. Mix rule (owner, 14 Dec 2026): duck every effect under the voice while it speaks (drops about 14 dB, comes back up in the gaps) and keep the effects track about 24 LU quieter than the voice overall; measure it by rendering the effects alone (`CaveSfxOnly` in `videos/what-if-internet/src/CaveSample.tsx` is the pattern). Licences are logged in `<out_dir>/_sounds.txt`.
 
 ## Named script styles
 
