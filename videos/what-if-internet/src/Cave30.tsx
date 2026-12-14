@@ -90,7 +90,7 @@ S[1] = [
   { at: P(1, 1), bg: "chamber_wide", act: chain(AJ, 0.3, [["Walking", 0], ["Stunned", 30, { face: "shock" }]]), fx: { shake: true }, z: [1.05, 1.0] },
   { at: P(1, 2), bg: "chamber_close", act: mx("Terrified", AJ, 0.3, { face: "shock" }), fx: { dust: true, shake: true }, z: [1.0, 1.06] },
   { at: P(1, 3), bg: "chamber_wide", act: (g, s) => ({ clip: "mx:Looking_Around", t0: s, pos: AJ, rot: 0.3 + 1.9 * ramp(g, s, s + 24), face: "shock" }), z: [1.0, 1.1], o: "65% 50%" },
-  { at: P(1, 4), bg: "chamber_close", act: mx("Texting", AJ, 0.3, { phoneHigh: 1 }), z: [1.0, 1.08] },
+  { at: P(1, 4), bg: "chamber_wide", act: mx("Texting", AJ, 0.3, { phoneHigh: 1 }), z: [1.0, 1.1], o: "45% 50%" },
   { at: P(1, 5), bg: "chamber_close", act: mx("Searching_Pockets", AJ, 0.3), z: [1.06, 1.0] },
   { at: P(1, 6), bg: "chamber_wide", act: mx("Thinking", AJ, 0.3), z: [1.0, 1.06], o: "35% 50%" },
   { at: P(1, 7), bg: "chamber_up", act: mx("Neutral_Idle", AJ, 0.3), z: [1.0, 1.1], o: "60% 30%" },
