@@ -145,6 +145,14 @@ Choose each video's music yourself from `sound-library/` by feel (the topic's mo
 against the track's rhythm and beat). Never default to Slow Spooky; vary the tracks. The owner names a track only
 when they want a specific one.
 
+## Sound effects (Freesound)
+
+The owner found the code-made sound effects weak. Use real recordings from **Freesound**: the owner's API key is a network
+secret for `freesound.org` (header `Authorization: Token …`) and `cdn.freesound.org` is allowed. Download with
+`python3 -I tools/freesound/fs_get.py <out_dir> "<search words>" [count] [max seconds]` (CC0 only by default: free for any
+use, no credit; `--cc-by` also allows CC-BY, then credit the author in the description). Choose sounds by feel for each moment,
+keep them well under the narrator, and never let them fight the voice. Licences are logged in `<out_dir>/_sounds.txt`.
+
 ## Named script styles
 
 The owner chooses how a script is written by name: **You First**, **Star Proof**, **Story Flow** or **Full Blend**
