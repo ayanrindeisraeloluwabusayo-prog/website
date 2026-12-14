@@ -9,7 +9,7 @@ import { Film30, CUT_FRAMES } from "./Film2";
 import { UalTest } from "./UalTest";
 import { MotionSample } from "./MotionSample";
 import { AjTest } from "./AjTest";
-import { CaveVideo, CavePictures, CaveSound, CAVE_FRAMES } from "./CaveSample";
+import { CaveVideo, CavePictures, CaveSound, CaveSfxOnly, CAVE_FRAMES } from "./CaveSample";
 import { BlenderCouch, COUCH_FRAMES } from "./BlenderCouch";
 import { CastTest } from "./CastTest";
 import { AjHost, AJ_FRAMES } from "./AjHost";
@@ -27,6 +27,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BlenderCouch" component={BlenderCouch} width={1080} height={1920} fps={30} durationInFrames={COUCH_FRAMES} />
     <Composition id="CaveVideo" component={CaveVideo} width={1920} height={1080} fps={30} durationInFrames={CAVE_FRAMES} />
     <Composition id="CaveSound" component={CaveSound} width={1920} height={1080} fps={30} durationInFrames={CAVE_FRAMES} />
+    <Composition id="CaveSfxOnly" component={CaveSfxOnly} width={320} height={180} fps={30} durationInFrames={CAVE_FRAMES} />
     <Composition id="CavePictures" component={CavePictures} width={1920} height={1080} fps={30} durationInFrames={CAVE_FRAMES} />
     <Composition id="AjTest" component={AjTest} width={1080} height={1920} fps={30} durationInFrames={240} />
     <Composition id="MotionSample" component={MotionSample} width={1080} height={1920} fps={30} durationInFrames={180} />
