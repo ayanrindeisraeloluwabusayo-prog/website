@@ -97,7 +97,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
         if (/Eyes|Brows|Mouth/.test(mt.name)) { s.alphaMap = null; s.transparent = true; s.alphaTest = 0.35; s.depthWrite = false; s.polygonOffset = true; s.polygonOffsetFactor = -6; s.polygonOffsetUnits = -6; m.renderOrder = 10; }
         if (/Eyes/.test(mt.name) && s.map) eyes = s.map; if (/Mouth/.test(mt.name) && s.map) mouth = s.map; s.needsUpdate = true; });
       m.material = Array.isArray(m.material) ? mats : mats[0]; });
-    r.scale.setScalar(0.02); const g = new THREE.Group(); g.add(r); r.updateMatrixWorld(true);
+    r.scale.setScalar(0.02 * ((model?.userData?.fit as number) ?? 1)); const g = new THREE.Group(); g.add(r); r.updateMatrixWorld(true);
     const rt = new Retarget(r, undefined, { map: MIXAMO_MAP, srcRef: "A_TPose", hips: "mixamorigHips" });
     const by = (n: string) => { const a: THREE.Object3D[] = []; r.traverse((x) => { if (x.name === n) a.push(x); }); return a; };
     const B = { ua: by("mixamorigRightArm"), fa: by("mixamorigRightForeArm"), hand: by("mixamorigRightHand"), fing: by("mixamorigRightHandMiddle1"), head: by("mixamorigHead"), neck: by("mixamorigNeck") };

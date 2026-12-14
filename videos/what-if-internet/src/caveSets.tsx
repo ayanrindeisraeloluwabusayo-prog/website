@@ -173,7 +173,7 @@ export const Outside: React.FC<{ night?: boolean; storm?: boolean }> = ({ night,
     {Array.from({ length: 16 }, (_, i) => { const a = Math.PI * (i / 15); return <Boulder key={i} seed={200 + i} p={[Math.cos(a) * 3.9, Math.max(0.2, Math.sin(a) * 3.7 + 0.3), -15.2 + 0.2 * rand(i)]} s={0.55 + 0.4 * rand(i + 3)} cols={["#9a8f7e", "#b8ad9a"]} />; })}
     {[[-14, 0, -8, 1.3], [-11, 0, -14, 1.6], [12, 0, -10, 1.4], [9, 0, -5, 1.1], [-16, 0, 4, 1.5], [15, 0, 2, 1.7], [6, 0, -20, 1.5], [-7, 0, -19, 1.3], [18, 0, -16, 1.8], [-20, 0, -12, 1.9], [8, 0, 12, 1.2], [-18, 0, 22, 1.4]].map(([x, y, z, s], i) => <Tree key={i} p={[x, y, z]} s={s} seed={i} />)}
     {[[-3, 0.2, 1, 0.5], [3, 0.3, -3, 0.7], [-9, 0.2, -3, 0.6], [5, 0.2, 4, 0.4]].map(([x, y, z, s], i) => <Boulder key={"o" + i} seed={300 + i} p={[x, y, z]} s={s} />)}
-    {night ? <><hemisphereLight args={["#2a3f6b", "#0a0f0a", 0.35]} /><directionalLight position={[-10, 20, 10]} intensity={0.35} color="#9fb4ff" /></>
+    {night ? <><hemisphereLight args={["#4a64a0", "#14201a", 1.0]} /><directionalLight position={[-10, 20, 10]} intensity={1.1} color="#9fb4ff" /></>
       : <><hemisphereLight args={[storm ? "#9aa4b0" : "#cfe4ff", "#5b7a3c", storm ? 0.8 : 1.25]} />
         <directionalLight position={storm ? [14, 22, 16] : [-26, 13, 20]} intensity={storm ? 0.6 : 3.0} color={storm ? "#fff1dc" : "#ffdcae"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-bias={-0.0004} /></>}
   </group>;
@@ -254,7 +254,7 @@ export const Entrance: React.FC = () => <group>
 // ---------------- the stream cavern (after the squeeze) ----------------
 // Stream runs along x at z ≈ -3. Bank where he stays: z 0..3. Ledge high on the back-left wall (top at y 3.2).
 // Grey daylight patch far up the back-right wall. The squeeze comes in from the left (x ≈ -10).
-export const SC = { bank: [0.8, 0, 1.2] as V3, ledgeTop: [-5.6, 3.25, -6.2] as V3, patch: [5.5, 10.5, -9.6] as V3, squeeze: [-10, 0, 0.5] as V3 };
+export const SC = { bank: [0.8, 0, 1.2] as V3, ledgeTop: [-5.6, 3.25, -6.2] as V3, patch: [4.5, 9.0, -8.2] as V3, squeeze: [-10, 0, 0.5] as V3 };
 const Ripples: React.FC<{ y: number; w: number; d: number; z: number; col?: string; flow?: number }> = ({ y, w, d, z, col = "#3d7f97", flow = 1 }) => {
   const f = useCurrentFrame();
   const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d")!; x.fillStyle = "#808080"; x.fillRect(0, 0, 256, 256);
@@ -275,8 +275,8 @@ export const StreamCave: React.FC<{ water?: number; patch?: number; dark?: boole
   {[[-8, 1.0, -6.5, 1.4], [-3, 0.8, -7.4, 1.2], [7, 1.2, -6.5, 1.6], [9, 0.6, 1.5, 1.0], [-9, 0.5, 3, 0.9], [4, 0.4, 3.6, 0.6]].map(([x, y, z, s], i) => <Boulder key={"r" + i} seed={530 + i} p={[x, y, z]} s={s} />)}
   <Stalactites n={34} c={[0, 0, -3]} r={9} y={12.5} seed={9} />
   {/* grey daylight patch, far up */}
-  {patch > 0 && <><mesh position={SC.patch} rotation={[0, -0.4, 0]}><circleGeometry args={[0.55, 20]} /><meshBasicMaterial color="#c9d3db" transparent opacity={patch} /></mesh>
-    <sprite position={SC.patch} scale={[3, 3, 3]}><spriteMaterial map={softTex()} color="#b8c6d2" transparent opacity={0.5 * patch} depthWrite={false} /></sprite></>}
+  {patch > 0 && <><sprite position={SC.patch} scale={[2.2, 2.2, 2.2]}><spriteMaterial map={softTex()} color="#ffffff" transparent opacity={patch} depthWrite={false} /></sprite>
+    <sprite position={SC.patch} scale={[6, 6, 6]}><spriteMaterial map={softTex()} color="#cfdbe6" transparent opacity={0.7 * patch} depthWrite={false} /></sprite></>}
   {!dark && <><pointLight position={[0, 6, 5]} intensity={22} distance={22} decay={1.2} color="#9fb7e6" /><pointLight position={[-6, 4, -3]} intensity={10} distance={14} decay={1.2} color="#7fa2d8" /></>}
 </group>;
 /** bats flapping across, high up */

@@ -252,14 +252,14 @@ const nightCh = (marks = 0, extra?: (s: number) => React.ReactNode) => (s: numbe
 const WALL_AT: V3 = [5.0, 0, -1.4];
 // ===== DAY 2 =====
 const s2 = (p: number, k = 0) => P(2, p, k);
-add({ at: secStart[2], set: nightCh(), look: "cold", cam: { p: [3.8, 2.4, 5.6], l: [0.8, 1.0, 0.8], p2: [3.2, 2.2, 4.8] },
+add({ at: secStart[2], set: nightCh(), look: "cold", cam: { p: [4.4, 3.2, 6.4], l: [0.8, 1.9, 0.8], p2: [3.8, 3.1, 5.6] },
   aj: seq([0.8, 0, 0.9], 0.4, [["Sleeping_Idle", 0, { drape: true }], ["Waking", 70, { drape: true, once: true }], ["Looking_Around", 150, { drape: true }]]) });
 add({ at: s2(0, 10), set: nightCh(), look: "cold", cam: { p: [1.6, 1.8, 3.4], l: [1.0, 2.2, 0.2], p2: [1.4, 1.4, 2.8], l2: [2.2, 7.4, -3.1] }, aj: seq([1.0, 0, 0.6], 0.2, [["Looking_Around", 0, { drape: true }]]) });
-add({ at: s2(0, 22), set: nightCh(), look: "cold", cam: { p: [3.0, 2.6, 4.4], l: [1.0, 2.2, 0.6] }, aj: seq([1.0, 0, 0.6], 0.4, [["Shrugging", 0, { drape: true, face: "sad" }]]) });
+add({ at: s2(0, 22), set: nightCh(), look: "cold", cam: { p: [3.6, 3.2, 5.4], l: [1.0, 2.6, 0.6] }, aj: seq([1.0, 0, 0.6], 0.4, [["Shrugging", 0, { drape: true, face: "sad" }]]) });
 add({ at: s2(1), set: nightCh(), look: "cold", cam: { p: [2.6, 2.2, 4.6], l: [0.6, 1.6, 0.9], p2: [2.2, 2.1, 4.0] }, aj: seq([0.6, 0, 0.9], 0.3, [["Kneeling", 0, { drape: true, hold: "bottle", bottle: 0.07, phone: 0.85, look: -0.15, face: "sad" }]]) });
-add({ at: s2(2), set: nightCh(), look: "dark", cam: { p: [2.4, 1.9, 3.6], l: [0.6, 1.5, 0.8], p2: [1.7, 1.8, 2.6] }, aj: seq(SIT, 0.6, [["Sitting_Idle", 0, { drape: true }]]), ui: () => <Vignette k={0.7} /> });
+add({ at: s2(2), set: nightCh(), look: "dark", cam: { p: [2.2, 2.6, 3.0], l: [-0.6, 2.2, -0.6], p2: [1.6, 2.5, 2.2] }, aj: seq(SIT, 0.6, [["Sitting_Idle", 0, { drape: true }]]), ui: () => <Vignette k={0.7} /> });
 add({ at: s2(3), set: nightCh(0, (s) => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [-1.8, 0.5, -2.6], l: [-2.6, 0.2, -4.4], hand: 0.01 } });
-add({ at: s2(4), set: nightCh(0, () => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [1.4, 2.4, 2.4], l: [-0.6, 2.0, -0.6] }, aj: seq(SIT, 0.6, [["Look_Over_Shoulder", 0, { drape: true, face: "shock" }]]) });
+add({ at: s2(4), set: nightCh(0, () => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [1.8, 2.8, 2.8], l: [-0.6, 2.4, -0.6] }, aj: seq(SIT, 0.6, [["Look_Over_Shoulder", 0, { drape: true, face: "shock" }]]) });
 add({ at: s2(5), set: nightCh(0, () => <Drip s={0} at={CH.drip} />), look: "cold", cam: { p: [0.6, 1.0, 0.6], l: [-2.6, 0.4, -4.4], p2: [0.2, 1.6, 0.0], l2: [-2.6, 6.2, -4.4] },
   aj: path([[-0.6, 0, -0.4], [-1.9, 0, -3.2]], 70, { drape: true }, "Sneak_Walk", "Neutral_Idle") });
 add({ at: s2(6), set: nightCh(0, (s) => <><Drip s={0} at={CH.drip} /><Live s={s} r={(g) => g > s2(6) + 40 ? <GroundItem kind="bottle" p={DRIP_BOT} water={0.06} /> : null} /></>), look: "cold",
@@ -284,7 +284,7 @@ add({ at: s2(9), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale
   ui: () => <Label top="MEANWHILE" text="THE CAR, ALONE AT THE TRAIL" /> });
 // ===== DAY 3 =====
 const s3 = (p: number, k = 0) => P(3, p, k);
-add({ at: secStart[3], set: nightCh(0), look: "cold", cam: { p: [3.0, 2.2, 4.6], l: [0.4, 1.4, 0.4], p2: [2.6, 2.0, 3.8] }, aj: seq(SIT, 0.5, [["Sitting_Disbelief", 0, { drape: true, face: "sad", thin: 0.96 }]]) });
+add({ at: secStart[3], set: nightCh(0), look: "cold", cam: { p: [2.2, 2.7, 3.2], l: [-0.6, 2.1, -0.6], p2: [1.8, 2.6, 2.6] }, aj: seq(SIT, 0.5, [["Sitting_Disbelief", 0, { drape: true, face: "sad", thin: 0.96 }]]) });
 add({ at: s3(0, 7), set: nightCh(0), look: "cold", cam: { p: [1.4, 2.0, 2.6], l: [0.0, 1.6, 0.2] }, aj: seq([0.2, 0, 0.6], 0.6, [["Kneeling", 0, { drape: true, hold: "bar", phone: 0.85, look: -0.1, face: "sad", thin: 0.96 }]]),
   ui: () => <Label top="FOOD LEFT" text="TWO EMPTY WRAPPERS" /> });
 add({ at: s3(1), set: nightCh(0), look: "dark", cam: { p: [3.0, 1.8, 3.6], l: [0.8, 0.6, 0.8], p2: [2.6, 1.6, 3.0] }, aj: seq([0.8, 0, 0.9], 0.4, [["Sleeping_Idle", 0, { drape: true }], ["Waking", 40, { drape: true, once: true, face: "shock" }]]),
@@ -302,7 +302,7 @@ add({ at: s3(2, 40), set: () => <SiffreCamp />, look: "dark", tint: "old", cam: 
 add({ at: s3(3), set: nightCh(0), look: "dark", cam: { p: [2.6, 3.2, 3.4], l: [0.8, 0.6, 0.6], p2: [2.2, 2.8, 3.0] },
   aj: (g, s) => { const k = Math.floor((g - s) / 50) % 2; return { clip: k ? "mx:Waking" : "mx:Sleeping_Idle", t0: s + Math.floor((g - s) / 50) * 50, pos: [0.8, 0, 0.9], rot: 0.4, face: "flat", drape: true, once: !!k }; },
   ui: (s, e) => <SpinClock len={e - s} text={["DAY?", "NIGHT?"]} broken /> });
-add({ at: s3(4), set: nightCh(0), look: "cold", cam: { p: [2.2, 2.6, 3.4], l: [3.4, 1.4, -0.6] },
+add({ at: s3(4), set: nightCh(0), look: "cold", cam: { p: [1.4, 3.2, 3.8], l: [3.4, 2.4, -0.6] },
   aj: (g, s) => g < s + 40 ? { clip: "mx:Picking_Up_Object", t0: s, pos: [2.4, 0, 0.2], rot: 1.2, face: "flat", drape: true, hold: "rock", once: true }
     : path([[2.4, 0, 0.2], WALL_AT], 50, { drape: true, hold: "rock" }, "Walking", "Writing", { rot: Math.PI / 2 })(g, s + 40) });
 add({ at: s3(4, 12), set: (s) => <><Chamber beam={0} /><Live s={s} r={(g) => <TallyMarks n={Math.min(3, 1 + Math.floor((g - s3(4, 12)) / 30))} at={[6.15, 2.4, -1.8]} rotY={-Math.PI / 2 + 0.15} />} /></>, look: "cold",
@@ -317,30 +317,30 @@ add({ at: secStart[4], set: () => <Chamber beam={0} marks={5} />, look: "dark", 
 add({ at: s4(0, 12), set: () => <Chamber beam={0} marks={5} />, look: "dark", cam: { p: [6.4, 2.6, 2.6], l: [5.0, 2.4, -1.2] },
   aj: (g, s) => ({ clip: "mx:Lifting", t0: s, pos: WALL_AT, rot: 1.75, face: "shock", drape: true, hold: "torch", torch: flick(g, s4(0, 12) - 30) }) });
 add({ at: s4(1), set: () => <Chamber beam={0} marks={0} />, look: "none", cam: { p: [2.0, 2.6, 2.2], l: [0.8, 2.6, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, phone: 0.0 }]]),
-  fx: () => <><ambientLight intensity={0.02} /><pointLight position={[1.4, 3, 2]} intensity={0.8} distance={4} color="#5b6fb0" /></>, ui: () => <BlackOut k={0.75} /> });
+  fx: () => <><ambientLight intensity={0.02} /><pointLight position={[1.4, 3, 2]} intensity={0.8} distance={4} color="#5b6fb0" /></>, ui: () => <BlackOut k={0.55} /> });
 add({ at: s4(2), set: () => <Chamber beam={0} marks={0} />, look: "none", cam: { p: [2.4, 2.4, 3.4], l: [0.8, 2.2, 0.2], p2: [2.0, 2.4, 2.6] }, aj: seq([0.8, 0, 0.3], 0.4, [["Looking_Around", 0, { drape: true, face: "shock" }]]),
   fx: () => <Live s={0} r={(f) => <>{[0, 1, 2].map((k) => <pointLight key={k} position={[0.8 + 2 * Math.sin(f / 30 + k * 2), 2.6 + Math.cos(f / 23 + k), 1.4]} intensity={3} distance={6} color={["#7fa8ff", "#c79bff", "#7fffd4"][k]} />)}</>} />,
   ui: () => <><BlackOut k={0.4} /><Sparks /></> });
 add({ at: s4(3), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [1.6, 2.9, 1.4], l: [0.8, 2.9, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, face: "flat" }]]), ui: (s) => <Blinks s={s} /> });
 add({ at: s4(4), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [1.5, 3.0, 1.3], l: [0.8, 2.9, 0.2], p2: [1.3, 3.0, 1.0] }, aj: seq([0.8, 0, 0.3], 0.4, [["Stunned", 0, { drape: true, face: "shock" }]]) });
-add({ at: s4(5), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [2.4, 2.8, 2.0], l: [0.8, 2.6, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, face: "smile" }]]), ui: () => <Breeze /> });
-add({ at: s4(6), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [3.6, 2.4, 3.8], l: [-1.4, 1.8, -3.4], p2: [3.0, 2.4, 3.0] },
+add({ at: s4(5), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [3.0, 3.2, 3.4], l: [0.8, 2.8, 0.2] }, aj: seq([0.8, 0, 0.3], 0.4, [["Neutral_Idle", 0, { drape: true, face: "smile" }]]), ui: () => <Breeze /> });
+add({ at: s4(6), set: () => <Chamber beam={0} />, look: "dark", cam: { p: [4.2, 3.4, 4.6], l: [-0.6, 2.4, -2.0], p2: [3.6, 3.3, 3.8] },
   aj: (g, s) => ({ clip: "mx:Neutral_Idle", t0: s, pos: [0.8, 0, 0.3], rot: 0.4 + (Math.PI + 0.3) * ramp(g, s, s + 40), face: "flat", drape: true }), ui: () => <Breeze /> });
 add({ at: s4(7), set: () => <Chamber beam={0} />, look: "dark", cam: { follow: (g) => { const q = path([[0.8, 0, 0.3], [-2.4, 0, -3.4], [-4.0, 0, -5.4]], 140)(g, s4(7)).pos; return { p: [q[0] + 2.4, 2.6, q[2] + 4.4], l: [q[0] - 1.6, 1.6, q[2] - 3] }; } },
   aj: path([[0.8, 0, 0.3], [-2.4, 0, -3.4], [-4.0, 0, -5.4]], 140, { drape: true }, "Sneak_Walk", "Neutral_Idle"), ui: () => <Breeze /> });
 add({ at: s4(8), set: () => <><Chamber beam={0} /><mesh position={[-5.6, 0.7, -6.6]} rotation={[0, 0.7, 0]}><circleGeometry args={[0.9, 16]} /><meshBasicMaterial color="#000" /></mesh></>, look: "dark",
-  cam: { p: [-2.2, 1.8, -2.6], l: [-5.4, 0.8, -6.4] }, aj: seq([-4.4, 0, -5.4], -2.4, [["Kneeling_Down", 0, { drape: true, once: true }], ["Kneeling", 36, { drape: true }]]), ui: () => <Breeze /> });
+  cam: { p: [-1.6, 2.8, -1.8], l: [-5.0, 1.4, -6.2] }, aj: seq([-4.4, 0, -5.4], -2.4, [["Kneeling_Down", 0, { drape: true, once: true }], ["Kneeling", 36, { drape: true }]]), ui: () => <Breeze /> });
 // ===== DAY 7 =====
 const s5 = (p: number, k = 0) => P(5, p, k);
 const CR = (z0: number, z1: number, dur: number, clip = "Crawling", o: Partial<Act> = {}): ActFn => (g, s) => ({ clip: "mx:" + clip, t0: s, pos: [0, 0, z0 + (z1 - z0) * Math.min(1, (g - s) / dur)], rot: Math.PI, face: "flat", drape: true, ...o });
 add({ at: secStart[5], set: () => <Tunnel />, look: "dark", cam: { follow: (g) => { const z = -2 - (g - secStart[5]) * 0.018; return { p: [1.2, 2.0, z + 4.4], l: [0, 0.6, z - 4] }; } }, aj: CR(-2, -2 - 0.018 * 700, 700), ui: () => <Breeze /> });
-add({ at: s5(1), set: () => <Squeeze />, look: "dark", cam: { follow: (g) => { const z = -4 - (g - s5(1)) * 0.012; return { p: [0.5, 0.9, z + 3.2], l: [0, 0.3, z - 3] }; } },
+add({ at: s5(1), set: () => <Squeeze />, look: "dark", cam: { follow: (g) => { const z = -4 - (g - s5(1)) * 0.012; return { p: [0.6, 1.25, z + 4.6], l: [0, 0.4, z - 3] }; } },
   aj: CR(-4, -4 - 0.012 * 400, 400, "Low_Crawl"), fx: (s) => <Live s={s} r={(g) => <GroundItem kind="bag" p={[0, 0, -5.4 - (g - s5(1)) * 0.012]} rot={0.2} />} /> });
 const STUCK_Z = -9.0;
-add({ at: s5(2), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [0.6, 0.8, STUCK_Z - 2.2], l: [0, 0.4, STUCK_Z], shake: 0.03 }, aj: (g, s) => ({ clip: "mx:Low_Crawl", t0: s - 6 - ((g - s) % 4 < 2 ? 0 : 1), pos: [0, 0, STUCK_Z], rot: Math.PI, face: "shock", drape: true }) });
-add({ at: s5(3), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [1.0, 1.2, STUCK_Z + 2.6], l: [0, 0.4, STUCK_Z - 0.5], p2: [0.8, 1.0, STUCK_Z + 1.6], hand: 0.05 },
+add({ at: s5(2), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [0.9, 1.5, STUCK_Z - 5.2], l: [0, 0.5, STUCK_Z - 0.8], shake: 0.03 }, aj: (g, s) => ({ clip: "mx:Low_Crawl", t0: s - 6 - ((g - s) % 4 < 2 ? 0 : 1), pos: [0, 0, STUCK_Z], rot: Math.PI, face: "shock", drape: true }) });
+add({ at: s5(3), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [1.0, 1.5, STUCK_Z - 5.4], l: [0, 0.5, STUCK_Z - 0.8], p2: [0.8, 1.4, STUCK_Z - 4.6], hand: 0.05 },
   aj: (g, s) => ({ clip: "mx:Low_Crawl", t0: s - ((g - s) % 10 < 5 ? (g - s) % 10 : 10 - (g - s) % 10), pos: [0, 0, STUCK_Z], rot: Math.PI, face: "shock", drape: true }), ui: () => <Vignette k={0.6} /> });
-add({ at: s5(4), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [0.6, 0.8, STUCK_Z - 2.2], l: [0, 0.4, STUCK_Z], p2: [0.5, 0.7, STUCK_Z - 3.4], l2: [0, 0.4, STUCK_Z - 1.4] },
+add({ at: s5(4), set: () => <><Squeeze /><GroundItem kind="bag" p={[0, 0, STUCK_Z - 1.4]} /></>, look: "dark", cam: { p: [0.9, 1.5, STUCK_Z - 5.2], l: [0, 0.5, STUCK_Z - 0.8], p2: [0.8, 1.5, STUCK_Z - 6.6], l2: [0, 0.5, STUCK_Z - 2.4] },
   aj: (g, s) => g < s5(4, 12) ? { clip: "mx:Low_Crawl", t0: s, pos: [0, 0, STUCK_Z], rot: Math.PI, face: "flat", drape: true } : CR(STUCK_Z, STUCK_Z - 2.4, 160, "Low_Crawl")(g, s5(4, 12)),
   fx: () => <Breath at={[0.2, 0.55, STUCK_Z - 0.9]} every={60} /> });
 // out into the stream cavern (the voice pauses for the reveal)
@@ -355,9 +355,9 @@ add({ at: s5(9), set: () => <><StreamCave /><Bats n={18} /></>, look: "cold", ca
 add({ at: s5(10), set: () => <><StreamCave /><Bats n={10} y={9} /></>, look: "cold", cam: { p: [1, 2, 4], l: [4, 9, -8], p2: [2.2, 4, 0], l2: [5, 10, -9.4] } });
 // ===== DAY 10 =====
 const s6 = (p: number, k = 0) => P(6, p, k);
-add({ at: secStart[6], set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.6, 4.6], l: [0.6, 2.0, 0.8], p2: [2.0, 2.5, 3.6] }, aj: seq(SC.bank, 0.3, [["Sad_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: secStart[6], set: () => <StreamCave />, look: "cold", cam: { p: [3.4, 3.2, 5.6], l: [0.8, 2.6, 1.2], p2: [2.8, 3.1, 4.8] }, aj: seq(SC.bank, 0.3, [["Sad_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
 add({ at: s6(1), set: () => <StreamCave />, look: "cold", cam: { p: [5.0, 2.6, 4.4], l: [0.6, 1.6, 0.4] }, aj: seq([0.6, 0, 0.6], 1.0, [["Old_Man_Walk", 0, { drape: true, thin: THIN }]]) });
-add({ at: s6(1, 26), set: () => <><StreamCave /><Boulder seed={777} p={[2.2, 0.4, 1.8]} s={[1.0, 0.8, 0.9]} /></>, look: "cold", cam: { p: [4.8, 2.4, 5.2], l: [2.0, 1.6, 1.4] },
+add({ at: s6(1, 26), set: () => <><StreamCave /><Boulder seed={777} p={[2.2, 0.4, 1.8]} s={[1.0, 0.8, 0.9]} /></>, look: "cold", cam: { p: [5.6, 3.2, 6.4], l: [1.8, 2.4, 1.4] },
   aj: seq([1.2, 0, 1.6], 1.4, [["Climbing_Up_Wall", 0, { drape: true, thin: THIN, once: true }], ["Dizzy_Idle", 40, { drape: true, thin: THIN, face: "sad" }]]) });
 add({ at: s6(2), set: () => <StreamCave />, look: "cold", cam: { p: [2.4, 2.2, 4.0], l: [0.4, 1.8, 0.6], p2: [2.0, 2.1, 3.3] }, aj: seq([0.4, 0.62, 0.6], 0.4, [["Sitting_Idle", 0, { drape: true, thin: THIN, phone: 1, look: -0.25 }]]), ui: (s) => <PhoneUI s={s} pct={23} mode="nosignal" /> });
 add({ at: s6(3), set: () => <ThaiCave />, look: "cave", tint: "memory", cam: { p: [1.2, 3, 6], l: [0, 1.8, -3.6] }, cast: [...boys("Waving", { face: "smile" }), DIVER([0.6, 0, 4], [0.4, 0, -1.6], s6(3) - 30)] });
@@ -366,7 +366,7 @@ add({ at: s6(4), set: () => <StreamCave />, look: "cold", cam: { p: [2.2, 2.4, 3
 const s7 = (p: number, k = 0) => P(7, p, k);
 add({ at: secStart[7], set: () => <StreamCave water={0.15} />, look: "cold", cam: { p: [3.0, 2.0, 4.4], l: [0.6, 0.8, 0.8], shake: 0.05 }, aj: seq(SC.bank, 0.3, [["Sleeping_Idle", 0, { drape: true, thin: THIN }], ["Waking", 50, { drape: true, thin: THIN, once: true, face: "shock" }]]) });
 add({ at: s7(1), set: () => <><Outside storm /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", cam: { p: [6, 3.2, 2], l: [0, 2.4, -15], p2: [3, 2.8, -4] }, ui: () => <Rain /> });
-add({ at: s7(2), set: (s) => <Live s={s} r={(g) => <StreamCave water={0.2 + 1.6 * ramp(g, s7(2), s7(3))} />} />, look: "cold", cam: { p: [2.4, 1.6, 4.2], l: [0.6, 1.0, 0.8], hand: 0.04 },
+add({ at: s7(2), set: (s) => <Live s={s} r={(g) => <StreamCave water={0.2 + 1.6 * ramp(g, s7(2), s7(3))} />} />, look: "cold", cam: { p: [3.4, 2.6, 5.6], l: [0.8, 2.0, 0.8], hand: 0.04 },
   aj: seq(SC.bank, 0.3, [["Terrified", 0, { drape: true, thin: THIN, face: "shock" }]]) });
 const LEDGE_SIT: V3 = [-5.6, 3.25, -6.1];
 add({ at: s7(3), set: () => <StreamCave water={1.8} />, look: "cold", cam: { p: [-2.2, 3.0, 0.4], l: [-5.6, 2.2, -6.6] },
@@ -381,15 +381,15 @@ const s8 = (p: number, k = 0) => P(8, p, k);
 add({ at: secStart[8], set: (s) => <Live s={s} r={(g) => <StreamCave water={Math.max(0.06, 1.2 - 1.2 * ramp(g, secStart[8], s8(1)))} />} />, look: "cold", cam: { p: [3.0, 2.0, 4.4], l: [0.6, 0.6, 0.8] },
   aj: seq([0.8, 0.05, 1.4], 1.9, [["Sleeping_Idle", 0, { drape: true, thin: THIN }]]) });
 add({ at: s8(1), set: () => <StreamCave />, look: "cold", cam: { p: [-5.0, 2.2, 3.8], l: [-9.6, 1.6, 0.4] }, cast: [c("Elizabeth", seq([-9.4, 0, 0.6], 1.6, [["Waving", 0, { face: "smile" }]]), 0.45)] });
-add({ at: s8(2), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.0, 3.8], l: [0.4, 1.6, 0.6] }, aj: seq([0.4, 0.05, 0.9], -1.4, [["Sitting_Yell", 0, { drape: true, thin: THIN, face: "shock" }]]) });
+add({ at: s8(2), set: () => <StreamCave />, look: "cold", cam: { p: [-2.4, 2.4, 2.8], l: [0.4, 1.4, 0.8] }, aj: seq([0.4, 0.05, 0.9], -1.4, [["Sitting_Yell", 0, { drape: true, thin: THIN, face: "shock" }]]) });
 add({ at: s8(3), set: () => <StreamCave />, look: "dark", cam: { p: [-5.0, 2.2, 3.8], l: [-9.6, 1.6, 0.4], p2: [-6.0, 2.0, 2.8] } });
 add({ at: s8(4), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.6, 4.2], l: [0.4, 1.4, 0.6] }, aj: seq([0.4, 0.05, 0.9], -1.4, [["Defeated", 0, { drape: true, thin: THIN, face: "sad", once: true }]]) });
 // Chile 2010
 const MINERS = (clip: string, o: Partial<Act> = {}): CastM[] => [c("Big_Vegas", seq([-1.2, 0, -4.2], 0.3, [[clip, 0, { hat: "helmet", ...o }]])), c("Ty", seq([0.4, 0, -3.4], -0.2, [[clip, -9, { hat: "helmet", ...o }]])), c("The_Boss", seq([1.6, 0, -4.6], -0.5, [[clip, -17, { hat: "helmet", ...o }]]))];
-add({ at: s8(5), set: () => <Mine />, look: "tunnel", tint: "memory", cam: { p: [1.4, 2.6, 4], l: [0, 1.8, -4], p2: [0.8, 2.4, 2.4] }, cast: MINERS("Sad_Idle", { face: "sad" }), ui: () => <Label top="TRUE STORY · 2010" text="SAN JOSÉ MINE, CHILE · 33 MINERS" /> });
-add({ at: s8(5, 13), set: (s) => <Live s={s} r={(g) => <Mine drill={ramp(g, s8(5, 13), s8(5, 20))} />} />, look: "tunnel", tint: "memory", cam: { p: [2.6, 1.6, 0.4], l: [0.4, 3.6, -5.5], shake: 0.06 },
+add({ at: s8(5), set: () => <Mine />, look: "tunnel", tint: "memory", cam: { p: [1.3, 2.8, 1.6], l: [0, 2.0, -4], p2: [1.1, 2.7, 1.0], fov: 56 }, cast: MINERS("Sad_Idle", { face: "sad" }), ui: () => <Label top="TRUE STORY · 2010" text="SAN JOSÉ MINE, CHILE · 33 MINERS" /> });
+add({ at: s8(5, 13), set: (s) => <Live s={s} r={(g) => <Mine drill={ramp(g, s8(5, 13), s8(5, 20))} />} />, look: "tunnel", tint: "memory", cam: { p: [1.6, 2.4, 1.4], l: [0.4, 3.2, -5.2], shake: 0.06, fov: 56 },
   cast: MINERS("Surprised", { face: "shock", once: true }), ui: () => <Label top="DAY 17" text="A DRILL BREAKS THROUGH" /> });
-add({ at: s8(5, 20), set: () => <Mine drill={1} />, look: "tunnel", tint: "memory", cam: { p: [1.8, 2.4, -1.6], l: [0.4, 2.8, -5.2] },
+add({ at: s8(5, 20), set: () => <Mine drill={1} />, look: "tunnel", tint: "memory", cam: { p: [1.8, 2.8, 1.4], l: [0.6, 2.4, -4.4], fov: 50 },
   cast: [...MINERS("Cheering", { face: "smile" }).slice(0, 2), c("The_Boss", seq([0.9, 0, -4.4], 0.4, [["Lifting", 0, { hat: "helmet", hold: "note", face: "smile" }]]))], ui: (s, e) => <NoteCard len={e - s} /> });
 add({ at: s8(5, 30), set: () => <><Outside /></>, look: "none", tint: "memory", cam: { p: [6, 3, 10], l: [0, 3, -8] }, ui: (s, e) => <StatCard len={e - s} big="69" small="DAYS UNDERGROUND · ALL 33 MADE IT" /> });
 add({ at: s8(6), set: () => <StreamCave />, look: "cold", cam: { p: [2.8, 2.6, 4.6], l: [0.4, 2.2, 0.6], p2: [1.8, 2.6, 3.0] }, aj: seq([0.4, 0, 0.9], 0.4, [["Sit_To_Stand", 0, { drape: true, thin: THIN, once: true }], ["Head_Nod_Yes", 50, { drape: true, thin: THIN, face: "smile" }]]) });
@@ -398,18 +398,18 @@ const s9 = (p: number, k = 0) => P(9, p, k);
 const SWALL: V3 = [7.4, 0, 0.6];
 const scMarks = (n: number) => <TallyMarks n={n} at={[8.6, 2.6, 0.2]} rotY={-Math.PI / 2 + 0.25} />;
 add({ at: secStart[9], set: () => <><StreamCave />{scMarks(21)}</>, look: "cold", cam: { p: [4.8, 2.8, 3.4], l: [8.4, 2.4, 0.2], p2: [5.4, 2.7, 2.6] }, aj: seq(SWALL, 1.4, [["Writing", 0, { drape: true, thin: THIN, hold: "rock" }]]) });
-add({ at: s9(1), set: () => <StreamCave />, look: "cold", cam: { p: [2.6, 2.4, 4.0], l: [0.4, 2.0, 0.6] }, aj: seq([0.4, 0, 0.9], 0.4, [["Sad_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
+add({ at: s9(1), set: () => <StreamCave />, look: "cold", cam: { p: [3.2, 3.2, 5.0], l: [0.4, 2.7, 0.6] }, aj: seq([0.4, 0, 0.9], 0.4, [["Sad_Idle", 0, { drape: true, thin: THIN, face: "sad" }]]) });
 add({ at: s9(2), set: () => <><StreamCave /><Bats n={14} /></>, look: "cold", cam: { p: [3.0, 2.6, 4.6], l: [0.4, 3.0, -1.0] }, aj: seq([0.4, 0, 0.9], 0.4, [["Thinking", 0, { drape: true, thin: THIN }]]) });
 add({ at: s9(3), set: () => <><StreamCave /><Bats n={14} y={9} /></>, look: "cold", cam: { p: [0, 2, 4], l: [2, 6, -6], p2: [1, 3, 1], l2: [5, 10, -9.4] } });
-add({ at: s9(4), set: (s) => <Live s={s} r={(g) => <StreamCave patch={ramp(g, s9(4, 12), s9(4, 20))} />} />, look: "dark", cam: { p: [0.6, 2.2, 3.6], l: [2.4, 6.4, -6], p2: [0.4, 2.0, 2.8], l2: [5.4, 10.2, -9.4] }, aj: seq([0.4, 0, 0.9], -0.3, [["Neutral_Idle", 0, { drape: true, thin: THIN }]]) });
-add({ at: s9(5), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [3.4, 8.4, -5.6], l: [5.5, 10.4, -9.6] } });
+add({ at: s9(4), set: (s) => <Live s={s} r={(g) => <StreamCave patch={ramp(g, s9(4, 12), s9(4, 20))} />} />, look: "dark", cam: { p: [-1.6, 2.4, 5.4], l: [2.4, 6.4, -6], p2: [-1.2, 2.2, 4.6], l2: [5.4, 10.2, -9.4] }, aj: seq([0.4, 0, 0.9], -0.3, [["Neutral_Idle", 0, { drape: true, thin: THIN }]]) });
+add({ at: s9(5), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [1.6, 5.4, -0.6], l: [4.5, 9.0, -8.2], p2: [2.2, 6.0, -2.0] } });
 add({ at: s9(6), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [2.6, 2.4, 4.4], l: [2.0, 3.0, -2.0] },
   aj: seq([2.4, 0, -1.6], 0.2, [["Climbing_Up_Wall", 0, { drape: true, thin: THIN, once: true }], ["Falling_Down", 30, { drape: true, thin: THIN, once: true, face: "sad" }]]) });
 const SOSL: React.FC<{ s: number }> = ({ s }) => <Live s={0} r={(f) => { const on = SOSon(f + 0); return on ? <><Spot from={[0.7, 3.6, 0.6]} to={SC.patch} angle={0.08} intensity={300} distance={20} color="#ffffff" shadow={false} /><LightBeam from={[0.7, 3.6, 0.6]} to={SC.patch} r={0.7} k={0.9} color="#fffbe6" /></> : null; }} />;
 add({ at: s9(7), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [2.4, 2.4, 3.4], l: [0.6, 2.8, 0.6] }, aj: seq([0.6, 0, 0.8], -0.4, [["Neutral_Idle", 0, { drape: true, thin: THIN, phone: 1, look: -0.2 }]]), ui: (s) => <PhoneUI s={s} pct={12} mode="nosignal" /> });
 add({ at: s9(7, 11), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [-1.4, 2.0, 4.4], l: [2.4, 5.2, -4] }, aj: seq([0.6, 0, 0.8], 0.4, [["Neutral_Idle", 0, { drape: true, thin: THIN, phoneHigh: 1 }]]), fx: (s) => <SOSL s={s} /> });
 add({ at: s9(8), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [5.0, 9.8, -8.6], l: [0.6, 1.6, 0.8] }, aj: seq([0.6, 0, 0.8], 0.4, [["Neutral_Idle", 0, { drape: true, thin: THIN, phoneHigh: 1 }]]), fx: (s) => <SOSL s={s} /> });
-add({ at: s9(9), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [2.8, 2.2, 4.2], l: [0.6, 1.4, 0.6] }, aj: seq([0.6, 0.62, 0.8], 0.4, [["Sitting_Idle", 0, { drape: true, thin: THIN, phone: 0.8, look: -0.25, face: "sad" }]]), ui: (s, e) => <TimeLapse len={e - s} hours={9} /> });
+add({ at: s9(9), set: () => <StreamCave patch={1} />, look: "dark", cam: { p: [3.2, 2.8, 4.6], l: [0.6, 2.0, 0.8] }, aj: seq([0.6, 0.62, 0.8], 0.4, [["Sitting_Idle", 0, { drape: true, thin: THIN, phone: 0.8, look: -0.25, face: "sad" }]]), ui: (s, e) => <TimeLapse len={e - s} hours={9} /> });
 // ===== DAY 30 =====
 const s10 = (p: number, k = 0) => P(10, p, k);
 
@@ -432,10 +432,10 @@ add({ at: s10(5, 23), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} 
   cast: [c("The_Boss", seq(carW([3.4, 0, -0.6]), CAR_ROT - 2.0, [["Writing", 0, { hat: "ranger" }]]))], ui: () => <Label top="DAY 26" text="A PARK RANGER REPORTS THE CAR" /> });
 add({ at: s10(5, 27), set: () => <Tunnel />, look: "tunnel", cam: { p: [1.2, 2.6, 4], l: [0, 1.8, -10] },
   cast: [c("Big_Vegas", path([[-0.6, 0, -1], [-0.6, 0, -14]], 260, { hat: "lamp" })), c("Ty", path([[0.8, 0, 0.4], [0.8, 0, -13]], 260, { hat: "lamp" }))], ui: () => <Label top="SEARCHERS" text="THE WRONG PART OF THE CAVE ✕" color="#ff6b5e" /> });
-const HOLE: V3 = [9, 6.4, -24];
+const HOLE: V3 = [9.5, 6.9, -23.4];
 add({ at: s10(5, 40), set: () => <><Outside night /><Live s={0} r={(f) => SOSon(f) ? <><mesh position={HOLE}><sphereGeometry args={[0.14, 10, 8]} /><meshBasicMaterial color="#fffbe0" /></mesh>
     <sprite position={HOLE} scale={[2.4, 2.4, 2.4]}><spriteMaterial map={softTex()} color="#fff6c8" transparent opacity={0.85} depthWrite={false} /></sprite></> : null} /></>, look: "none",
-  cam: { p: [2, 3.0, 6], l: [8, 5.4, -22], p2: [3.6, 3.6, -4], l2: [9, 6.2, -24] }, cast: [c("Kaya", seq([1.4, 0, 1.4], Math.PI - 0.3, [["Walk_To_Stop", 0, { once: true }], ["Pointing", 40, { face: "shock" }]]))],
+  fx: () => <pointLight position={[4.0, 4.0, 0.0]} intensity={26} distance={10} decay={1.3} color="#9fb6ff" />, cam: { p: [0.6, 2.4, 7.2], l: [6, 4.4, -18], p2: [1.4, 2.8, 4.0], l2: [9, 6.4, -23], fov: 42 }, cast: [c("Kaya", seq([4.4, 0, -4], 0.4, [["Walk_To_Stop", 0, { once: true }], ["Pointing", 40, { face: "shock" }]]))],
   ui: () => <Label top="A HIKER, AT NIGHT" text="• • •  — — —  • • •" /> });
 // carried out into the light (voice pauses)
 const carry = (g: number, s: number) => -11 + (g - s) * 0.045;
@@ -443,13 +443,13 @@ add({ at: s10(6) - 36, set: () => <><Outside /></>, look: "none", cam: { p: [5, 
   cast: [c("Big_Vegas", (g, s) => ({ clip: "mx:Holding_Walk", t0: s, pos: [0, 0, carry(g, s) - 2.1 - 1.2], rot: 0, face: "flat", hat: "lamp" })), c("Ty", (g, s) => ({ clip: "mx:Holding_Walk", t0: s, pos: [0, 0, carry(g, s) + 2.1 - 1.2], rot: 0, face: "flat", hat: "lamp" }))],
   aj: (g, s) => ({ clip: "mx:Sleeping_Idle", t0: s, pos: [0, 2.0, carry(g, s) - 1.2], rot: 0, face: "flat", thin: THIN, blanket: true }),
   fx: (s) => <Live s={s} r={(g) => <Stretcher p={[0, 1.95, carry(g, s) - 1.2]} rot={0} />} />, ui: (s) => <WhiteBloom s={s} /> });
-const SEAT_O: V3 = [2.2, 0.62, -8.6];
-add({ at: s10(7), set: () => <Outside />, look: "none", cam: { p: [6.4, 2.8, -3.6], l: [2.2, 2.0, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Idle", 0, { blanket: true, thin: THIN }]]),
+const SEAT_O: V3 = [2.2, 0.62, -8.6]; const SeatRock = () => <Boulder seed={901} p={[2.2, 0.25, -8.75]} s={[0.8, 0.45, 0.7]} />;
+add({ at: s10(7), set: () => <><Outside /><SeatRock /></>, look: "none", cam: { p: [-1.6, 3.0, -3.8], l: [2.8, 2.2, -8.0], fov: 36 }, aj: seq(SEAT_O, -0.6, [["Sitting_Idle", 0, { blanket: true, thin: THIN }]]),
   cast: [c("Big_Vegas", seq([3.6, 0, -7.2], -2.2, [["Talking", 0, { hat: "lamp" }]]))] });
 add({ at: s10(8), set: () => <Outside />, look: "none", cam: { p: [0.6, 3.0, -5.6], l: [3.4, 2.8, -7.4] }, cast: [c("Big_Vegas", seq([3.6, 0, -7.2], -2.2, [["Talking", 0, { hat: "lamp", face: "smile" }]]))] });
-add({ at: s10(9), set: () => <Outside />, look: "none", cam: { p: [4.2, 2.6, -5.8], l: [2.2, 2.2, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Disbelief", 0, { blanket: true, thin: THIN, face: "shock" }]]) });
-add({ at: s10(10), set: () => <Outside />, look: "none", cam: { p: [5.4, 2.8, -4.6], l: [2.2, 2.0, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Disbelief", 0, { blanket: true, thin: THIN, face: "shock" }]]) });
-add({ at: s10(11), set: () => <Outside />, look: "none", cam: { p: [6.4, 3.0, -2.6], l: [1.0, 2.4, -12], p2: [4.6, 2.8, -4.4] }, aj: seq(SEAT_O, -0.2, [["Sitting_Idle", 0, { blanket: true, thin: THIN, face: "sad" }]]) });
+add({ at: s10(9), set: () => <><Outside /><SeatRock /></>, look: "none", cam: { p: [4.2, 2.6, -5.8], l: [2.2, 2.2, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Disbelief", 0, { blanket: true, thin: THIN, face: "shock" }]]) });
+add({ at: s10(10), set: () => <><Outside /><SeatRock /></>, look: "none", cam: { p: [5.4, 2.8, -4.6], l: [2.2, 2.0, -8.6] }, aj: seq(SEAT_O, -0.6, [["Sitting_Disbelief", 0, { blanket: true, thin: THIN, face: "shock" }]]) });
+add({ at: s10(11), set: () => <><Outside /><SeatRock /></>, look: "none", cam: { p: [6.4, 3.0, -2.6], l: [1.0, 2.4, -12], p2: [4.6, 2.8, -4.4] }, aj: seq(SEAT_O, -0.2, [["Sitting_Idle", 0, { blanket: true, thin: THIN, face: "sad" }]]) });
 // ===== OUTRO: replay the morning, and this time he tells someone =====
 const s11 = (p: number, k = 0) => P(11, p, k);
 add({ at: secStart[11], set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} scale={CS} /></>, look: "none", tint: "rewind", cam: { p: [16, 12, 20], l: [-4, 2, -6], p2: [10, 7, 16], l2: [-5, 2, -4] } });
@@ -615,7 +615,11 @@ let mum: THREE.Group | null = null; const MODELS: Record<string, THREE.Group> = 
 const CAST_NAMES = ["Elizabeth", "Ty", "The_Boss", "Kaya", "Big_Vegas"];
 const useReady = () => {
   const [ok, setOk] = useState(!!aj && !!mum); const [h] = useState(() => (aj && mum ? null : delayRender("cast", { timeoutInMilliseconds: 240000 })));
-  useEffect(() => { if (!ok) Promise.all([loadAj(), ...CAST_NAMES.map((n) => loadModel(n).then((g) => { MODELS[n] = g; }))]).then(() => { mum = MODELS.Elizabeth; setOk(true); }); }, [ok]);
+  useEffect(() => { if (!ok) Promise.all([loadAj(), ...CAST_NAMES.map((n) => loadModel(n).then((g) => { MODELS[n] = g; }))]).then(() => {
+    const h = (g: THREE.Object3D) => { const b = new THREE.Box3().setFromObject(g); return b.max.y - b.min.y; }; const ha = h(aj!);
+    const want: Record<string, number> = { Ty: 0.86, Kaya: 1.0, Elizabeth: 1.02, The_Boss: 1.08, Big_Vegas: 1.08 };
+    CAST_NAMES.forEach((n) => { MODELS[n].userData.fit = (ha / Math.max(1e-6, h(MODELS[n]))) * (want[n] ?? 1); });
+    mum = MODELS.Elizabeth; setOk(true); }); }, [ok]);
   useEffect(() => { if (ok && h !== null) { const id = requestAnimationFrame(() => requestAnimationFrame(() => continueRender(h))); return () => cancelAnimationFrame(id); } }, [ok, h]);
   return ok;
 };
