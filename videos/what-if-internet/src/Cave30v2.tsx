@@ -664,14 +664,14 @@ export const TorchTest: React.FC = () => { const ok = useReady(); if (!ok) retur
 const TP: { cam: CamK; act: Act; key: V3; keyCol: string }[] = [
   { cam: { p: [0.35, 3.05, 3.0], l: [0.05, 2.95, 0], fov: 32, hand: 0 }, act: { clip: "mx:Surprised", t0: -18, once: true, pos: [0, 0, 0], rot: 0, face: "shock", pack: true }, key: [0.5, 2.3, 1.1], keyCol: "#cfe6ff" },
   { cam: { p: [0.3, 7.0, 1.9], l: [0, 2.7, 0], fov: 30, hand: 0 }, act: { clip: "mx:Neutral_Idle", t0: 0, pos: [0, 0, 0], rot: 0, face: "shock", phoneHigh: 1, look: -0.55, pack: true }, key: [0.6, 4.6, 0.8], keyCol: "#e8f2ff" },
-  { cam: { p: [1.0, 3.0, 4.0], l: [0.1, 3.1, 0], fov: 34, hand: 0 }, act: { clip: "mx:Neutral_Idle", t0: 0, pos: [0, 0, 0], rot: 0.15, face: "shock", phoneHigh: 1, pack: true, drape: true, thin: 0.9 }, key: [0.8, 4.2, 0.9], keyCol: "#e8f2ff" },
+  { cam: { p: [0.15, 2.9, 4.6], l: [0.15, 3.2, 0], fov: 34, hand: 0 }, act: { clip: "mx:Neutral_Idle", t0: 0, pos: [0, 0, 0], rot: 0, face: "shock", phoneHigh: 1, pack: true, drape: true, thin: 0.9 }, key: [0.5, 4.3, 0.7], keyCol: "#eef4ff" },
   { cam: { p: [-1.1, 2.75, 2.3], l: [0.15, 3.05, 0], fov: 30, hand: 0 }, act: { clip: "mx:Surprised", t0: -18, once: true, pos: [0, 0, 0], rot: -0.25, face: "shock", pack: true }, key: [-0.4, 2.2, 1.0], keyCol: "#ff7a4a" },
 ];
 export const ThumbPose: React.FC = () => { const ok = useReady(); const f = useCurrentFrame(); if (!ok) return null; const t = TP[Math.min(3, f)];
   return <AbsoluteFill style={{ background: "#000" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.05, far: 400 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
     <CamRig c={t.cam} s={0} e={1} /><color attach="background" args={["#020204"]} />
     <ambientLight intensity={0.06} color="#5b6fd0" />
-    <pointLight position={t.key} intensity={30} distance={6} decay={1.6} color={t.keyCol} />
+    <pointLight position={t.key} intensity={30} distance={6} decay={1.6} color={t.keyCol} />{f === 2 && <pointLight position={[0.3, 3.3, 2.2]} intensity={9} distance={5} decay={1.5} color="#e6eeff" />}
     <pointLight position={[-2.5, 4.5, -2.5]} intensity={5} distance={9} decay={1.4} color="#ff5a3c" />
     <pointLight position={[2.8, 4, -2]} intensity={4} distance={9} decay={1.4} color="#4f7bff" />
     <group position={[-0.6, 0, -0.4]}><Chamber beam={0} marks={21} /></group>
