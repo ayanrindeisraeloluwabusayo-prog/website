@@ -21,3 +21,12 @@ Format:
 Idea list offered (13 Dec 2026): trapped in a cave 30 days (recommended first), lost in the Sahara, fell off a ship mid-ocean,
 last person on Earth, every era of Africa's history, trapped in a lift 7 days, sun gone for 24 hours, lost in the Amazon,
 woke up 1,000 years later, awake for 30 days (check the other chat's "No-sleep" story first).
+
+## Owner decisions (14 Dec 2026)
+- **Always moving video, never the still-picture version** (sample A won).
+- **No sound effects / sound design** in long-form (the owner finds them weak). Voice plus a quiet music bed only, unless
+  the owner asks for sound effects again.
+- Sections are built into the video (title cards); the owner does not cut anything. Give YouTube chapter timestamps for the
+  description with each finished video.
+- On-screen text beyond captions (title cards, small info cards) must be shown to the owner as a sample before a full render.
+- First script: `videos/cave-30-days/SCRIPT.md` ("What If You Were Trapped in a Cave for 30 Days?").
