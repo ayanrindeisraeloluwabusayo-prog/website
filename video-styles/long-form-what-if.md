@@ -30,3 +30,16 @@ woke up 1,000 years later, awake for 30 days (check the other chat's "No-sleep" 
   description with each finished video.
 - On-screen text beyond captions (title cards, small info cards) must be shown to the owner as a sample before a full render.
 - First script: `videos/cave-30-days/SCRIPT.md` ("What If You Were Trapped in a Cave for 30 Days?").
+
+## v2 method and launch notes (14 Dec 2026, cave video, posted by the owner at 10:05pm Nigeria time)
+- The owner rejected v1 (Aj on one background, no props). v2 (`videos/what-if-internet/src/Cave30v2.tsx`, sets in
+  `caveSets.tsx`) is the standard: Aj acts every line in real 3D sets with props (bottle, torch, bag, phone, hoodie),
+  true-story flashbacks acted by a cast, establish each place before entering it, match the time of day to the script.
+- Voice stays Fenrir (owner tried Puck variants, kept Fenrir). Free tools only: no ElevenLabs or paid voices.
+- Thumbnail: the owner picked a dark close-up with Aj facing the camera, scared, phone light above, big glowing red number
+  on the left (`videos/cave-30-days/thumbs/cfinal.py`, poses from the `ThumbPose` composition). Show 4 versions first.
+- Chat file limit is 400 MiB: the 5 Mb/s copy is what the owner uploads. Offer an H.265 full-quality copy if they want it.
+- Not a proven format yet (owner, 14 Dec): judge it by click rate and average view duration after a few days, not by hours.
+- **Next video: also make 3-4 vertical Shorts cut from it**, each ending "Full story on my channel" (owner agreed).
+- Ideas offered next: lost at sea (recommended), lost in the Amazon, desert island, desert with no water, no sleep for 11
+  days, no light (NEPA) for 30 days.
