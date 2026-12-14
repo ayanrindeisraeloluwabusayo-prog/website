@@ -171,10 +171,13 @@ def outside(storm):
     # rocky hillside with the cave mouth
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1, location=B(0, -4, -26)); h = bpy.context.object; h.scale = (30, 16, 12)
     bpy.ops.object.transform_apply(scale=True); rocky(h, 2.0, 1.8); h.data.materials.append(mat("hill", "#6f6a5c", 0.9, noise=0.5))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=B(0, 1.7, -15.0)); m = bpy.context.object; m.scale = (2.0, 1.2, 2.0); m.data.materials.append(mat("mouth", "#050403", 1.0))
-    for i in range(22):
-        a = random.uniform(0, math.pi); stone((math.cos(a) * 2.6, math.sin(a) * 2.4 + 0.2, -13.6 + random.uniform(-0.3, 0.3)), random.uniform(0.4, 0.9))
-    for i in range(30): stone((random.uniform(-14, 14), 0.2, random.uniform(-16, -9)), random.uniform(0.3, 1.2))
+    # cave mouth: a black opening set into the front of the hill, framed by boulders
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=B(0, 1.2, -11.2)); m = bpy.context.object; m.scale = (2.3, 0.5, 2.1); m.data.materials.append(mat("mouth", "#030202", 1.0))
+    for i in range(26):
+        a = random.uniform(-0.15, math.pi + 0.15); stone((math.cos(a) * 2.9, max(0.2, math.sin(a) * 2.9), -10.9 + random.uniform(-0.3, 0.3)), random.uniform(0.45, 0.95))
+    for i in range(30):
+        x = random.uniform(-14, 14)
+        if abs(x) > 4: stone((x, 0.2, random.uniform(-14, -9)), random.uniform(0.3, 1.2))
     # trees
     trunk = mat("trunk", "#4a3626", 0.9); leaf = mat("leaf", "#2f5a2a", 0.85, noise=0.35)
     for x, z in [(-12, -8), (-15, -2), (11, -6), (14, -11), (-9, -15), (9, -16), (17, -3), (-18, -9), (6, -19), (-5, -20)]:

@@ -77,11 +77,11 @@ const crawl = (z0: number, z1: number, dur: number, stuck = false) => (g: number
 const S: Shot[][] = [];
 // 0 COLD OPEN
 S[0] = [
-  { at: P(0, 0), bg: "dark", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4, { blinkOff: 50 }), z: [1.12, 1.0], o: "50% 60%" },
-  { at: P(0, 1), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4), z: [1.0, 1.08] },
-  { at: P(0, 2), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4), z: [1.04, 1.14], o: "45% 70%" },
-  { at: P(0, 3), bg: "dark", act: chain([0, 0, -0.6], 0.4, [["Sleeping_Idle", 0], ["Waking", 18, { face: "shock" }]]), fx: { rescue: true }, z: [1.0, 1.1] },
-  { at: P(0, 5), bg: "dark_close", act: mx("Sad_Idle", [0, 0, -0.6], 0.4, { face: "sad" }), z: [1.08, 1.0] },
+  { at: P(0, 0), bg: "dark", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6, { blinkOff: 50 }), z: [1.12, 1.0], o: "50% 60%" },
+  { at: P(0, 1), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6), z: [1.0, 1.08] },
+  { at: P(0, 2), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6), z: [1.04, 1.14], o: "45% 70%" },
+  { at: P(0, 3), bg: "dark", act: chain([0, 0, -0.6], 1.6, [["Sleeping_Idle", 0], ["Waking", 18, { face: "shock" }]]), fx: { rescue: true }, z: [1.0, 1.1] },
+  { at: P(0, 5), bg: "dark_close", act: mx("Sad_Idle", [0, 0, -0.6], 1.6, { face: "sad" }), z: [1.08, 1.0] },
   { at: P(0, 6), bg: "night_wide", act: mx("Nervously_Look_Around", AJ, 0.3), z: [1.0, 1.1] },
 ];
 // 1 DAY 1 - THE ROCKFALL
@@ -181,10 +181,10 @@ S[9] = [
 // 10 DAY 30 - THE LAST LINE
 S[10] = [
   { at: secStart[10], bg: "night_wall", act: chain(WALL, Math.PI / 2, [["Writing", 0], ["Lying_Down", 120, { once: true }]]), z: [1.0, 1.06] },
-  { at: P(10, 1), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4, { face: "shock" }), z: [1.0, 1.08] },
-  { at: P(10, 2), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4), z: [1.08, 1.14] },
-  { at: P(10, 3), bg: "dark", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4, { face: "shock" }), fx: { rescue: true }, z: [1.0, 1.08] },
-  { at: P(10, 4), bg: "dark", act: mx("Sleeping_Idle", [0, 0, -0.6], 0.4), fx: { rescue: true, rescuer: true }, z: [1.08, 1.0] },
+  { at: P(10, 1), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6, { face: "shock" }), z: [1.0, 1.08] },
+  { at: P(10, 2), bg: "dark_close", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6), z: [1.08, 1.14] },
+  { at: P(10, 3), bg: "dark", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6, { face: "shock" }), fx: { rescue: true }, z: [1.0, 1.08] },
+  { at: P(10, 4), bg: "dark", act: mx("Sleeping_Idle", [0, 0, -0.6], 1.6), fx: { rescue: true, rescuer: true }, z: [1.08, 1.0] },
   { at: P(10, 5), bg: "outside_wide", z: [1.0, 1.1], o: "30% 70%" },
   { at: P(10, 5, 30), bg: "outside_wide", fx: { torch: "sos" }, z: [1.1, 1.3], o: "50% 50%" },
   { at: P(10, 6), bg: "outside_mouth", act: mx("Sitting_Idle", SEAT_OUT, -0.4, { face: "sad" }), fx: { rescuer: true }, z: [1.0, 1.06] },
@@ -205,6 +205,7 @@ const SHOTS: (Shot & { end: number })[] = (() => {
 
 // ---------------- 3D extras ----------------
 const Cam: React.FC<{ p: V3; l: V3 }> = ({ p, l }) => { const { camera } = useThree(); camera.position.set(...p); camera.lookAt(...l); camera.updateProjectionMatrix(); return null; };
+const Ledge: React.FC = () => <mesh position={[-6.4, 1.05, -8.3]} scale={[2.3, 1.6, 1.4]} castShadow receiveShadow><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#4a4640" roughness={0.95} flatShading /></mesh>;
 const Lights: React.FC<{ kind: Light }> = ({ kind }) => {
   const sh = { castShadow: true, "shadow-mapSize": [2048, 2048], "shadow-bias": -0.0004 } as any;
   if (kind === "day") return <><hemisphereLight args={["#a8b8d8", "#3a2e26", 1.1]} />
@@ -213,14 +214,16 @@ const Lights: React.FC<{ kind: Light }> = ({ kind }) => {
   if (kind === "cold") return <><hemisphereLight args={["#7d93d6", "#1a1c26", 0.8]} />
     <directionalLight position={[-6, 6, 8]} intensity={0.9} color="#a9bcff" {...sh} /><pointLight position={[2, 3, 6]} intensity={5} distance={14} color="#b8c6ff" /></>;
   if (kind === "dark") return <><ambientLight intensity={0.06} color="#6b7fd6" />
-    <directionalLight position={[-1, 4, -6]} intensity={1.6} color="#5b7cff" /><directionalLight position={[3, 3, 6]} intensity={0.18} color="#8fa2ff" /></>;
+    <directionalLight position={[-1, 4, -6]} intensity={2.4} color="#5b7cff" /><directionalLight position={[3, 3, 6]} intensity={0.35} color="#8fa2ff" /></>;
   if (kind === "storm") return <hemisphereLight args={["#7f8a99", "#2c3324", 0.7]} />;
   return <><hemisphereLight args={["#d6e6ff", "#56703f", 1.15]} /><directionalLight position={[12, 20, 14]} intensity={2.4} color="#fff1dc" {...sh} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} /></>;
 };
 const Water: React.FC<{ h: [number, number]; s: number; e: number }> = ({ h, s, e }) => {
   const f = useCurrentFrame(); const y = h[0] + (h[1] - h[0]) * ramp(f, s, e);
-  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y + 0.02 * Math.sin(f / 6), -4]}><planeGeometry args={[60, 40]} />
-    <meshStandardMaterial color="#163f4c" transparent opacity={0.82} roughness={0.15} metalness={0.3} /></mesh>;
+  const fade = useMemo(() => { const d = new Uint8Array(64 * 4); for (let i = 0; i < 64; i++) { const v = Math.round(255 * Math.min(1, ((63 - i) / 63) / 0.45)); d.set([v, v, v, 255], i * 4); }
+    const t = new THREE.DataTexture(d, 1, 64); t.needsUpdate = true; return t; }, []);
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y + 0.02 * Math.sin(f / 6), -1]}><planeGeometry args={[60, 22]} />
+    <meshStandardMaterial color="#2d6a80" transparent opacity={0.78} alphaMap={fade} depthWrite={false} roughness={0.15} metalness={0.3} /></mesh>;
 };
 const Bats: React.FC = () => { const f = useCurrentFrame();
   const bats = useMemo(() => Array.from({ length: 14 }, (_, i) => ({ y: 6.5 + (i % 4) * 0.7, z: -9 + (i % 5) * 1.3, sp: 0.06 + (i % 3) * 0.02, ph: i * 37 })), []);
@@ -467,19 +470,20 @@ const ShotView: React.FC<{ s: Shot & { end: number } }> = ({ s }) => {
   const z = s.z ?? [1, 1.06]; const sc = interpolate(f, [s.at, s.end], z, clamp);
   const sh = fx.shake ? Math.max(0, 1 - (f - s.at) / 50) * 9 : 0; const dx = sh * Math.sin(f * 2.1), dy = sh * Math.cos(f * 2.7);
   const ajPos = s.act ? s.act(f, s.at).pos : AJ;
-  const resc: V3 = s.bg === "outside_mouth" ? [0.3, 0, -8.4] : [-1.4, 0, 0.4];
+  const resc: V3 = s.bg === "outside_mouth" ? [0.2, 0, -10.2] : [1.9, 0, -2.4];
   return <AbsoluteFill style={{ background: "#000" }}>
     <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${sc})`, transformOrigin: s.o ?? "50% 50%" }}>
       {b.img && <Img src={staticFile(`bg/cave30/${b.img}.png`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />}
       <ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.1, far: 300 }} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} style={{ position: "absolute", inset: 0 }}>
         <Cam p={b.p} l={b.l} /><Lights kind={b.light} />
         {b.img && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -2]} receiveShadow><planeGeometry args={[40, 40]} /><shadowMaterial opacity={b.light === "sun" ? 0.35 : 0.45} /></mesh>}
-        {s.bg === "stream_ledge" && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-6.5, 2.62, -9]} receiveShadow><planeGeometry args={[4.2, 2.4]} /><shadowMaterial opacity={0.4} /></mesh>}
+        {s.bg === "stream_ledge" && <Ledge />}
+        {fx.rescue && <spotLight position={[2.5, 5, 2.5]} angle={0.45} penumbra={0.6} intensity={45} distance={20} decay={1.2} color="#fffaf0" />}
         {fx.water && <Water h={fx.water} s={s.at} e={s.end} />}
         {fx.bats && <Bats />}
         {fx.drip && <Drip s={s.at} />}
         {fx.torch && s.bg !== "outside_wide" && <Torch kind={fx.torch} s={s.at} at={fx.torch === "flicker" ? [ajPos[0] + 0.4, 2.2, ajPos[2] + 0.4] : [ajPos[0] + 0.3, 4.1, ajPos[2] + 0.2]} to={fx.torch === "flicker" ? [5, 2, -4] : [6, 9, -10]} />}
-        {s.act && <Aj start={s.at} act={(g) => s.act!(g, s.at)} />}
+        {s.act && !s.bg.endsWith("_up") && <Aj start={s.at} act={(g) => s.act!(g, s.at)} />}
         {fx.rescuer && rescuer && <Aj start={s.at} model={rescuer} act={(g) => ({ clip: s.bg === "outside_mouth" ? "mx:Talking" : "mx:Picking_Up", t0: s.at, pos: resc, rot: Math.atan2(ajPos[0] - resc[0], ajPos[2] - resc[2]), face: "flat" })} />}
       </ThreeCanvas>
       {fx.torch && s.bg === "outside_wide" && torchOn("sos", f - s.at) > 0 && <div style={{ position: "absolute", left: "48.6%", top: "40.5%", width: 26, height: 26, borderRadius: "50%", background: "#fffbe0", boxShadow: "0 0 30px 14px rgba(255,248,210,0.8)" }} />}

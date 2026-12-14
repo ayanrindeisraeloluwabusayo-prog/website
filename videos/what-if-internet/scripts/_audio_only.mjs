@@ -1,0 +1,12 @@
+import { bundle } from "@remotion/bundler";
+import { renderMedia, selectComposition } from "@remotion/renderer";
+import path from "node:path"; import fs from "node:fs";
+const [id, out] = process.argv.slice(2);
+const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+const chromiumOptions = { gl: "swangle" };
+const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
+const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });
+const t0 = Date.now();
+await renderMedia({ composition, serveUrl, codec: "wav", outputLocation: out, browserExecutable, chromiumOptions, concurrency: 2, timeoutInMilliseconds: 300000 });
+fs.rmSync(serveUrl, { recursive: true, force: true });
+console.log("done", ((Date.now() - t0) / 1000).toFixed(0) + "s");
