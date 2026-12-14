@@ -47,3 +47,7 @@
 615309_Bulldozer_Shaking_Rocks_wav.mp3 | "Bulldozer Shaking Rocks .wav" by johnnydekk | http://creativecommons.org/publicdomain/zero/1.0/ | 9.2s | rating 5.0
 319803_Zippo_Lighter_2_Opening.mp3 | "Zippo Lighter 2 - Opening" by zmobie | http://creativecommons.org/publicdomain/zero/1.0/ | 0.2s | rating 5.0
 370890_Flashlight_wav.mp3 | "Flashlight.wav" by morganpurkis | http://creativecommons.org/publicdomain/zero/1.0/ | 0.7s | rating 5.0
+369054_car_idle_ext_loop_wav.mp3 | "car_idle_ext_loop.wav" by AndrewAlexander | http://creativecommons.org/publicdomain/zero/1.0/ | 4.3s | rating 5.0
+422856_Footsteps_Cave_01_wav.mp3 | "Footsteps_Cave_01.wav" by IPaddeh | http://creativecommons.org/publicdomain/zero/1.0/ | 1.5s | rating 4.3
+176215_TRANSPORTATION_CAR_PASS_BY_01_wav.mp3 | "TRANSPORTATION CAR PASS BY 01.wav" by sengjinn | http://creativecommons.org/publicdomain/zero/1.0/ | 13.3s | rating 5.0
+421591_Subway_car_arriving_from_inside.mp3 | "Subway car arriving, from inside" by Vospi | http://creativecommons.org/publicdomain/zero/1.0/ | 24.7s | rating 5.0

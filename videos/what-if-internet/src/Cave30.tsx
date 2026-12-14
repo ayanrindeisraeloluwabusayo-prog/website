@@ -24,10 +24,19 @@ export const CARD = 60;                     // section title card before the voi
 export const TAIL = 16;                     // breath after each section
 export const END = 150;              // end card
 export const secStart: number[] = []; export const voiceAt: number[] = [];
-{ let t = HOOK; SECS.forEach((s, i) => { secStart.push(t); const v = i === 0 ? t : t + CARD; voiceAt.push(v); t = v + s.dur + TAIL; }); secStart.push(t); }
+/** silent pauses inserted into the narration (frames) before paragraph p of section i, so the action has room */
+export const GAPS: Record<number, Record<number, number>> = { 1: { 0: 60, 1: 84 } };
+const gapBefore = (i: number, p: number) => Object.entries(GAPS[i] ?? {}).reduce((a, [q, n]) => a + (Number(q) <= p ? n : 0), 0);
+export const gapTotal = (i: number) => Object.values(GAPS[i] ?? {}).reduce((a, n) => a + n, 0);
+{ let t = HOOK; SECS.forEach((s, i) => { secStart.push(t); const v = i === 0 ? t : t + CARD; voiceAt.push(v); t = v + s.dur + gapTotal(i) + TAIL; }); secStart.push(t); }
 export const CAVE30_FRAMES = secStart[SECS.length] + END;
 /** absolute frame of word k of paragraph p in section i */
-export const WA = SECS.map((s, i) => s.words.map(([w, a, e, p]) => ({ w, at: a + voiceAt[i], end: e + voiceAt[i], p })));
+export const WA = SECS.map((s, i) => s.words.map(([w, a, e, p]) => ({ w, at: a + voiceAt[i] + gapBefore(i, p), end: e + voiceAt[i] + gapBefore(i, p), p })));
+/** the voice file of section i split at the pauses: [file start frame, file end frame, play at] */
+export const VOICE_SEGS = SECS.map((s, i) => { const cuts = Object.keys(GAPS[i] ?? {}).map(Number).filter((p) => p > 0).sort((a, b) => a - b);
+  const at = (p: number) => { const a = s.words.find((w) => w[3] === p)!; const b = [...s.words].reverse().find((w) => w[3] === p - 1)!; return Math.round((a[1] + b[2]) / 2); };
+  const pts = [0, ...cuts.map(at), s.dur + 30]; const ps = [0, ...cuts];
+  return pts.slice(0, -1).map((a, k) => [a, pts[k + 1], voiceAt[i] + a + gapBefore(i, ps[k])] as [number, number, number]); });
 export const P = (i: number, p: number, k = 0) => { const ws = WA[i].filter((x) => x.p === p); return (ws[Math.min(k, ws.length - 1)] ?? ws[0]).at; };
 export const CHAPTERS = SECS.map((s, i) => ({ t: i === 0 ? 0 : secStart[i], name: s.day ? `${s.day} - ${s.title[0]}${s.title.slice(1).toLowerCase()}` : s.title === "COLD OPEN" ? "Intro" : "What would you do?" }));
 
@@ -320,8 +329,8 @@ export const Bubble: React.FC<{ text: string; len: number }> = ({ text, len }) =
     <div style={{ textAlign: "right", color: "#ff6b5e", fontSize: 26, fontWeight: 700, marginTop: 10, ...pop(f, 30) }}>⚠ Not delivered · No signal</div></div>; };
 
 // section title card + day tag
-export const TitleCard: React.FC<{ day: string; title: string }> = ({ day, title }) => { const f = useCurrentFrame(); const k = ramp(f, 0, 10), out = 1 - ramp(f, CARD - 6, CARD + 8);
-  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${0.65 * out})` }}>
+export const TitleCard: React.FC<{ day: string; title: string; dim?: number }> = ({ day, title, dim = 0.65 }) => { const f = useCurrentFrame(); const k = ramp(f, 0, 10), out = 1 - ramp(f, CARD - 6, CARD + 8);
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${dim * out})` }}>
     <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff", opacity: k * out, transform: `scale(${0.94 + 0.06 * k})` }}>
       <div style={{ fontSize: 150, fontWeight: 800, letterSpacing: 18, lineHeight: 1, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>{day}</div>
       <div style={{ margin: "18px auto", width: 300 * ramp(f, 4, 18), height: 5, background: YEL }} />
@@ -347,7 +356,7 @@ const KEY = /^(darkness|voice|thirty|tons|rock|signal|forty-one|cold|water|drip|
 const PHR = WA.map((ws) => { const o: { a: number; b: number }[] = []; let a = 0; for (let i = 0; i < ws.length; i++) { const brk = /[.,?!:"]$/.test(ws[i].w) || i - a >= 5 || (i + 1 < ws.length && ws[i + 1].p !== ws[i].p);
   if (brk) { o.push({ a, b: i }); a = i + 1; } } return o; });
 export const Caption: React.FC = () => { const f = useCurrentFrame();
-  let sec = -1; for (let i = 0; i < WA.length; i++) if (f >= voiceAt[i] - 2 && f < voiceAt[i] + SECS[i].dur + 6) sec = i; if (sec < 0) return null;
+  let sec = -1; for (let i = 0; i < WA.length; i++) if (f >= voiceAt[i] - 2 && f < voiceAt[i] + SECS[i].dur + gapTotal(i) + 6) sec = i; if (sec < 0) return null;
   const ws = WA[sec]; const ph = PHR[sec].find((x) => f >= ws[x.a].at - 2 && f < (PHR[sec][PHR[sec].indexOf(x) + 1] ? ws[PHR[sec][PHR[sec].indexOf(x) + 1].a].at - 2 : ws[x.b].end + 8)); if (!ph) return null;
   return <div style={{ position: "absolute", left: 220, right: 220, bottom: 70, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 54, color: "#fff", WebkitTextStroke: "8px #111", paintOrder: "stroke fill",
     transform: `scale(${interpolate(f, [ws[ph.a].at - 2, ws[ph.a].at + 3], [0.92, 1], clamp)})` } as React.CSSProperties}>
@@ -453,7 +462,7 @@ export const Sounds: React.FC<{ sfx?: Sfx[]; beds?: typeof BEDS }> = ({ sfx = SF
   <Sequence from={0} durationInFrames={secStart[7]} layout="none"><Audio src={staticFile("music/spooky.mp3")} loop endAt={55 * 24} volume={(x) => 0.2 * (0.45 + 0.55 * duck(x)) * interpolate(x, [0, 48, secStart[7] - 48, secStart[7]], [0, 1, 1, 0], clamp)} /></Sequence>
   <Sequence from={secStart[7]} durationInFrames={P(10, 9) - secStart[7]} layout="none"><Audio src={staticFile("music/twinkle.mp3")} loop endAt={58 * 24} volume={(x) => 0.18 * (0.45 + 0.55 * duck(secStart[7] + x)) * interpolate(x, [0, 48, P(10, 9) - secStart[7] - 12, P(10, 9) - secStart[7]], [0, 1, 1, 0], clamp)} /></Sequence>
   <Sequence from={P(10, 11)} layout="none"><Audio src={staticFile("music/twinkle.mp3")} startFrom={39 * 24} volume={(x) => 0.2 * (0.45 + 0.55 * duck(P(10, 11) + x)) * interpolate(x, [0, 36], [0, 1], clamp)} /></Sequence>
-  {SECS.map((s, i) => <Sequence key={`v${i}`} from={voiceAt[i]} layout="none"><Audio src={staticFile(`media/cave30/v${String(i).padStart(2, "0")}.mp3`)} /></Sequence>)}
+  {SECS.map((s, i) => VOICE_SEGS[i].map(([a, b, at], k) => <Sequence key={`v${i}-${k}`} from={at} durationInFrames={b - a} layout="none"><Audio src={staticFile(`media/cave30/v${String(i).padStart(2, "0")}.mp3`)} startFrom={a} endAt={b} /></Sequence>))}
 </>;
 
 // ---------------- the film ----------------

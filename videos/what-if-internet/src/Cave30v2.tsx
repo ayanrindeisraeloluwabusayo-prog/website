@@ -9,8 +9,8 @@ import { useThree } from "@react-three/fiber";
 import { Act, Aj, aj, loadAj, loadModel, setAjFps, Prop } from "./AjHost";
 import { SECS } from "./cave30Words";
 import { FONT } from "./cards";
-import { Breath, Chamber, CH, DustCloud, GroundItem, LightBeam, OUT, Outside, RedCar, Rockfall, TallyMarks, Tunnel } from "./caveSets";
-import { CARD, Caption, DayTag, EndCard, Hook, InfoCard, P, Sfx, Sounds, TitleCard, YEL, glass, pop, Outro, secStart, BEDS, BigLine } from "./Cave30";
+import { Entrance, Breath, Chamber, CH, DustCloud, GroundItem, LightBeam, OUT, Outside, RedCar, Rockfall, TallyMarks, Tunnel } from "./caveSets";
+import { voiceAt, CARD, Caption, DayTag, EndCard, Hook, InfoCard, P, Sfx, Sounds, TitleCard, YEL, glass, pop, Outro, secStart, BEDS, BigLine } from "./Cave30";
 
 setAjFps(24);
 type V3 = [number, number, number];
@@ -72,7 +72,7 @@ const AJ: V3 = [0.6, 0, 0.4];                 // his spot in the chamber
 const TALLY_AT: V3 = [5.6, 0, -1.4];            // in front of the scratch wall
 const LIE: V3 = [4.2, 0.05, 0.4]; const LIE_ROT = 1.9;               // lying near the wall
 const rotY = (v: V3, a: number): V3 => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
-const CAR_ROT = 1.89; const carW = (v: V3): V3 => { const r = rotY(v, CAR_ROT); return [OUT.car[0] + r[0], r[1], OUT.car[2] + r[2]]; };
+const CAR_ROT = 1.89; const CS = 1.45; const carW = (v: V3): V3 => { const r = rotY([v[0] * CS, v[1], v[2] * CS], CAR_ROT); return [OUT.car[0] + r[0], r[1], OUT.car[2] + r[2]]; };
 const ROAD0: V3 = [-40, 0, 14];
 const DOOR_OUT = carW([2.4, 0, 0.2]);           // where he stands after getting out
 const MOUTH: V3 = [0, 0, -14.6];
@@ -91,7 +91,7 @@ add({ at: s0(2), set: chamberDark(), look: "dark", cam: { p: [6.2, 4.4, 4.2], l:
   fx: () => <Breath at={[3.6, 0.65, 0.9]} every={60} /> });
 // a sound above: tilt up to the crack, dust trickling
 add({ at: s0(3), set: chamberDark(), look: "dark", cam: { p: [4.0, 1.4, 4.4], l: [4.2, 0.6, 0.4], p2: [3.4, 2.0, 3.6], l2: [2.4, 7.4, -3.0] },
-  fx: (s) => <><pointLight position={CH.crack} intensity={2} distance={6} color="#fff0d0" /><Rockfall s={s + 20} c={[2.2, 0, -2.8]} spread={1.2} n={8} h={7} /></> });
+  fx: (s) => <><pointLight position={CH.crack} intensity={2} distance={6} color="#fff0d0" /><Rockfall s={0 + 20} c={[2.2, 0, -2.8]} spread={1.2} n={8} h={7} /></> });
 // A voice: his eyes snap open
 add({ at: s0(4), set: chamberDark(), look: "dark", cam: { p: [5.2, 3.0, 2.6], l: [4.0, 0.4, 0.3], p2: [5.0, 2.8, 2.3] }, aj: seq(LIE, LIE_ROT, [["Sleeping_Idle", 0, { face: "shock" }]]) });
 // voices before... the ghost of his mum in the dark tunnel, calling. Then she is gone.
@@ -107,15 +107,20 @@ add({ at: s0(7), set: () => <><Outside /><RedCar p={OUT.car} rot={CAR_ROT} /></>
 
 // ===== DAY 1 - THE ROCKFALL =====
 const s1 = (p: number, k = 0) => P(1, p, k);
-const outside = (car: (g: number) => { p: V3; door?: number; lights?: boolean }) => (s: number) => { const C = () => { const g = useCurrentFrame() + s; const c = car(g); return <RedCar p={c.p} rot={CAR_ROT} door={c.door} lights={c.lights} />; }; return <><Outside /><C /></>; };
+const outside = (car: (g: number) => { p: V3; door?: number; lights?: boolean }) => (s: number) => { const C = () => { const g = useCurrentFrame() + s; const c = car(g); return <RedCar p={c.p} rot={CAR_ROT} door={c.door} lights={c.lights} scale={CS} />; }; return <><Outside /><C /></>; };
 const PARK = s1(0, 11);
 const carAt = (g: number): V3 => { const t = ease(Math.min(1, Math.max(0, (g - secStart[1]) / (PARK - secStart[1])))); return lerp3(ROAD0, OUT.car, 1 - Math.pow(1 - t, 1.6)); };
-// Saturday morning: the red car drives in on the road towards the hill (under the title card)
-add({ at: secStart[1], set: outside((g) => ({ p: carAt(g), lights: true })), look: "none", cam: { follow: (g) => { const c = carAt(g); return { p: [c[0] + 5, 4.5, c[2] + 12], l: [c[0] - 1, 1.4, c[2] - 3] }; } } });
-// wanted to explore it for months: him at the wheel, the cave on the hill ahead
+// Saturday morning: the red car drives in on the road towards the hill, sun low (under the title card)
+const V1 = voiceAt[1];
+add({ at: secStart[1], set: outside((g) => ({ p: carAt(g) })), look: "none", cam: { follow: (g) => { const c = carAt(g); return { p: [c[0] + 3, 3.4, c[2] + 13], l: [c[0] - 4, 4.6, c[2] - 6] }; } } });
+// the cave on the hill: drone over the trees to the dark mouth (pause in the voice, then "It's Saturday morning")
+add({ at: V1 + 22, set: outside((g) => ({ p: carAt(g) })), look: "none", cam: { p: [10, 14, 26], l: [0, 2, -14], p2: [3, 5.5, 2], l2: [0, 2.2, -15], fov: 34 },
+  ui: () => <Pill text="SATURDAY · 9:12 AM" /> });
+// you've wanted to explore this cave for months: him at the wheel, his saved cave on the phone
 add({ at: s1(0, 3), set: outside((g) => ({ p: carAt(g) })), look: "none",
-  cam: { follow: (g) => { const c = carAt(g); const f = rotY([0.4, 2.2, 5.4], CAR_ROT), l = rotY([0.3, 1.9, 0], CAR_ROT); return { p: [c[0] + f[0], f[1], c[2] + f[2]], l: [c[0] + l[0], l[1], c[2] + l[2]] }; } },
-  aj: (g) => { const c = carAt(g); const sp = rotY([0.5, 0.15, -0.35], CAR_ROT); return { clip: "mx:Driving", t0: s1(0, 3), pos: [c[0] + sp[0], sp[1], c[2] + sp[2]], rot: CAR_ROT, face: "smile" }; } });
+  cam: { follow: (g) => { const c = carAt(g); const f = rotY([3.4, 3.7, 8.4], CAR_ROT), l = rotY([0.7, 2.9, -0.4], CAR_ROT); return { p: [c[0] + f[0], f[1], c[2] + f[2]], l: [c[0] + l[0], l[1], c[2] + l[2]] }; } },
+  aj: (g) => { const c = carAt(g); const sp = rotY([0.72, 0.12, -0.5], CAR_ROT); return { clip: "mx:Driving", t0: s1(0, 3), pos: [c[0] + sp[0], sp[1], c[2] + sp[2]], rot: CAR_ROT, face: "smile" }; },
+  ui: () => <SavedCave /> });
 // you park near the trail: door opens, he gets out
 add({ at: s1(0, 11), set: outside((g) => ({ p: OUT.car, door: ramp(g, s1(0, 11), s1(0, 11) + 14) * (1 - ramp(g, s1(0, 17), s1(0, 17) + 8)) })), look: "none",
   cam: { p: carW([7, 2.6, 4]), l: carW([0.5, 1.5, 0]), p2: carW([6.4, 2.5, 2.6]) }, aj: path([carW([1.3, 0, 0.3]), DOOR_OUT], 30, { face: "smile" }, "Walking", "Neutral_Idle") });
@@ -126,27 +131,39 @@ add({ at: s1(0, 18), set: outside(() => ({ p: OUT.car })), look: "none", cam: { 
 add({ at: s1(0, 22), set: outside(() => ({ p: OUT.car })), look: "none", cam: { p: carW([6.4, 3.3, 2.8]), l: carW([2.4, 2.2, 0.2]), p2: carW([5.8, 3.2, 2.2]) },
   aj: seq(DOOR_OUT, CAR_ROT - 2.2, [["Texting", 0, { pack: true, phone: 1, look: -0.2 }], ["Searching_Pockets", 70, { pack: true }]]),
   ui: (s) => <Notify s={s} from="Mum" text="Where are you off to today? x" seen={s + 34} /> });
-// quick trip, right? thumbs up, then off up the trail
-add({ at: s1(0, 30), set: outside(() => ({ p: OUT.car })), look: "none", cam: { p: [-1.4, 2.8, 7.2], l: [-3.4, 2.0, -1], p2: [-1.6, 3.0, 5.4], l2: [-1.5, 2.0, -9] },
-  aj: (g, s) => g < s1(0, 36) ? { clip: "mx:Standing_Thumbs_Up", t0: s, pos: [-4.2, 0, 0.6], rot: 0.5, face: "smile", pack: true }
-    : path([[-4.2, 0, 0.6], [-2.6, 0, -4], [-0.8, 0, -8], [0, 0, -13]], 150, { pack: true, face: "smile" })(g, s1(0, 36)),
-  ui: () => <Pill text="SATURDAY · 9:12 AM" /> });
+// quick trip, right? thumbs up by the trail sign
+add({ at: s1(0, 30), set: outside(() => ({ p: OUT.car })), look: "none", cam: { p: [-1.2, 2.9, 6.4], l: [-3.6, 2.1, -0.6], p2: [-1.6, 2.9, 5.4] },
+  aj: seq([-4.2, 0, 0.6], 0.5, [["Standing_Thumbs_Up", 0, { face: "smile", pack: true }]]) });
+// you'll be back before lunch: up the trail to the cave, camera following
+const TRAIL: V3[] = [[-4.2, 0, 0.6], [-2.6, 0, -4], [-0.8, 0, -8], [0, 0, -12.4]];
+const trailAt = (g: number) => path(TRAIL, 170, { pack: true, face: "smile" })(g, s1(0, 36));
+add({ at: s1(0, 36), set: outside(() => ({ p: OUT.car })), look: "none", cam: { follow: (g) => { const q = trailAt(g).pos; return { p: [q[0] + 2.2, 3.4, q[2] + 7.5], l: [q[0] * 0.5, 2.2, q[2] - 6] }; } },
+  aj: (g) => trailAt(g) });
+// at the mouth: he stops, looks into the dark, clicks the torch on and steps in
+const MOUTH_AT: V3 = [0, 0, -12.4];
+add({ at: s1(0, 40) + 18, set: outside(() => ({ p: OUT.car })), look: "none", cam: { p: [2.2, 2.4, -6.4], l: [0, 2.0, -16], p2: [1.4, 2.3, -8.0] },
+  aj: (g, s) => g < s + 34 ? { clip: "mx:Looking_Around", t0: s, pos: MOUTH_AT, rot: Math.PI, face: "flat", pack: true, hold: "torch", torch: ramp(g, s + 22, s + 26) }
+    : { clip: "mx:Walking", t0: s + 34, pos: [0, 0, -12.4 - (g - s - 34) * 0.045], rot: Math.PI, face: "flat", pack: true, hold: "torch", torch: 1 },
+  fx: () => <pointLight position={[0, 3, -10]} intensity={8} distance={8} color="#ffe2b8" /> });
+// from inside: his shape against the morning light, walking into the dark
+add({ at: s1(1) - 40, set: () => <Entrance />, look: "tunnel", cam: { p: [0.9, 2.3, -10], l: [0, 2.0, 2], p2: [0.7, 2.2, -11] },
+  aj: (g, s) => ({ clip: "mx:Walking", t0: s, pos: [0, 0, 2.6 - (g - s) * 0.07], rot: Math.PI, face: "flat", pack: true, hold: "torch", torch: 1 }) });
 // 200 metres in: torch on, walking deeper
 const TW = (g: number) => -2 - (g - s1(1)) * 0.03;
 add({ at: s1(1), set: () => <Tunnel />, look: "tunnel", cam: { follow: (g) => ({ p: [1.5, 3.0, TW(g) + 5.5], l: [0, 1.4, TW(g) - 6] }) },
   aj: (g, s) => ({ clip: "mx:Walking", t0: s, pos: [0, 0, TW(g)], rot: Math.PI, face: "flat", pack: true, hold: "torch", torch: 1 }), ui: () => <Pill text="200 METRES IN" /> });
 // the ground shakes
-add({ at: s1(1, 4), set: (s) => <><Tunnel /><Rockfall s={s + 4} c={[0, 0, -14]} spread={4} n={10} h={4.5} /></>, look: "tunnel", cam: { p: [1.8, 3.0, -8.6], l: [0, 1.5, -19], shake: 0.12 },
+add({ at: s1(1, 4), set: (s) => <><Tunnel /><Rockfall s={0 + 4} c={[0, 0, -14]} spread={4} n={10} h={4.5} /></>, look: "tunnel", cam: { p: [1.8, 3.0, -8.6], l: [0, 1.5, -19], shake: 0.12 },
   aj: seq([0, 0, -14.2], Math.PI, [["Stunned", 0, { face: "shock", pack: true, hold: "torch", torch: 1 }], ["Nervously_Look_Around", 22, { face: "shock", pack: true, hold: "torch", torch: 1 }]]) });
 // crack like thunder: the roof comes down behind him
-add({ at: s1(2), set: (s) => <><Tunnel /><Rockfall s={s} c={[0, 0, -9]} spread={4.5} n={34} h={5} /></>, look: "tunnel", cam: { p: [2.2, 1.4, -21], l: [0, 2.0, -11], shake: 0.25 },
+add({ at: s1(2), set: (s) => <><Tunnel /><Rockfall s={0} c={[0, 0, -9]} spread={4.5} n={34} h={5} /></>, look: "tunnel", cam: { p: [2.2, 1.4, -21], l: [0, 2.0, -11], shake: 0.25 },
   aj: seq([0, 0, -14.2], 0, [["Ducking", 0, { face: "shock", pack: true, hold: "torch", torch: 1 }]]) });
 // a wave of dust knocks him down, he can't breathe
-add({ at: s1(2, 5), set: (s) => <><Tunnel blocked={-8.5} /><DustCloud s={s} c={[0, 1, -11.6]} dir={[0, 0, -0.6]} /></>, look: "tunnel", cam: { p: [1.4, 2.6, -20.5], l: [0, 1.0, -13.5], shake: 0.2 },
+add({ at: s1(2, 5), set: (s) => <><Tunnel blocked={-8.5} /><DustCloud s={0} c={[0, 1, -11.6]} dir={[0, 0, -0.6]} /></>, look: "tunnel", cam: { p: [1.4, 2.6, -20.5], l: [0, 1.0, -13.5], shake: 0.2 },
   aj: seq([0, 0, -14.2], Math.PI, [["Falling_Down", 0, { face: "shock", pack: true, hold: "torch", torch: 1, once: true }]]),
-  fx: (s) => <DustCloud s={s + 10} c={[0, 1, -12]} dir={[0, 0, -0.4]} n={60} /> });
+  fx: (s) => <DustCloud s={0 + 10} c={[0, 1, -12]} dir={[0, 0, -0.4]} n={60} /> });
 // when it settles, you turn around
-add({ at: s1(2, 17), set: (s) => <><Tunnel blocked={-8.5} /><DustCloud s={s - 80} c={[0, 1, -12.5]} n={50} /></>, look: "tunnel", cam: { p: [2.8, 3.4, -20.8], l: [0, 0.9, -13.6], p2: [2.6, 3.2, -20.2], l2: [0, 1.8, -13] },
+add({ at: s1(2, 17), set: (s) => <><Tunnel blocked={-8.5} /><DustCloud s={0 - 80} c={[0, 1, -12.5]} n={50} /></>, look: "tunnel", cam: { p: [2.8, 3.4, -20.8], l: [0, 0.9, -13.6], p2: [2.6, 3.2, -20.2], l2: [0, 1.8, -13] },
   aj: (g, s) => g < s + 52 ? { clip: "mx:Standing_Up", t0: s, pos: [0, 0, -14.2], rot: Math.PI, face: "shock", pack: true, hold: "torch", torch: 1, once: true }
     : { clip: "mx:Look_Over_Shoulder", t0: s + 52, pos: [0, 0, -14.2], rot: Math.PI - Math.PI * ramp(g, s + 52, s + 70), face: "shock", pack: true, hold: "torch", torch: 1 } });
 // the tunnel behind you is gone. Buried under tons of rock. He pushes; nothing moves.
@@ -180,7 +197,7 @@ add({ at: s1(5, 16), set: (s) => <><Chamber rubble beam={0.6} /><GroundItem kind
 const SIT: V3 = [-0.6, 0.62, -0.6];
 add({ at: s1(6), set: (s) => <><Chamber rubble beam={0.6} /><Items upTo={() => 6} s={s} /><GroundItem kind="bag" p={BAG_AT} rot={0.3} /></>, look: "cave", cam: { p: [4.4, 2.8, 6.6], l: [0.2, 1.8, 0.2], p2: [3.8, 2.7, 5.8] },
   aj: seq(KN, KN_ROT, [["Kneeling", 0, { face: "flat" }]]), ui: (s, e) => <Threes s={s} lit={-1} len={e - s} /> });
-add({ at: s1(6, 15), set: (s) => <><Chamber rubble beam={0.6} /><DustCloud s={s - 120} c={[-6, 1.5, -1.5]} n={50} /></>, look: "cave", cam: { p: [3.4, 2.6, 5.6], l: [0.4, 2.0, 0.6], p2: [3.0, 2.6, 5.0] },
+add({ at: s1(6, 15), set: (s) => <><Chamber rubble beam={0.6} /><DustCloud s={0 - 120} c={[-6, 1.5, -1.5]} n={50} /></>, look: "cave", cam: { p: [3.4, 2.6, 5.6], l: [0.4, 2.0, 0.6], p2: [3.0, 2.6, 5.0] },
   aj: seq(KN, KN_ROT, [["Kneeling", 0, { face: "shock" }]]), ui: () => <Threes s={s1(6)} lit={0} len={9999} /> });
 add({ at: s1(6, 19), set: () => <Chamber rubble beam={0.3} />, look: "cold", cam: { p: [2.8, 2.0, 3.4], l: [-0.6, 1.6, -0.6], p2: [2.2, 2.0, 2.8] }, aj: seq(SIT, 0.6, [["Sitting_Rubbing_Arm", 0, { face: "sad" }]]),
   fx: () => <Breath at={[-0.45, 2.8, -0.15]} every={48} />, ui: () => <><Frost k={0.5} /><Threes s={s1(6)} lit={1} len={9999} /></> });
@@ -193,7 +210,7 @@ add({ at: s1(7), set: () => <Chamber rubble beam={1} />, look: "cave", cam: { p:
   aj: path([KN, [1.0, 0, -0.6]], 40, { pack: false }, "Walking", "Looking_Around", { face: "smile" }) });
 add({ at: s1(7, 16), set: () => <Chamber rubble beam={1} />, look: "cave", cam: { p: [3.0, 2.8, 4.4], l: [1.0, 2.6, -0.6], p2: [2.7, 2.7, 3.8] }, aj: seq([1.0, 0, -0.6], 0.1, [["Breathing_Idle", 0, { face: "smile" }]]) });
 // shelter is the surprise: the cave stays cool and damp all year
-add({ at: s1(8), set: (s) => <><Chamber rubble beam={0.8} /><Drip s={s} at={CH.drip} /></>, look: "cave", cam: { p: [-0.4, 1.0, -1.2], l: [-2.6, 0.4, -4.3], p2: [-0.9, 0.9, -1.8] },
+add({ at: s1(8), set: (s) => <><Chamber rubble beam={0.8} /><Drip s={0} at={CH.drip} /></>, look: "cave", cam: { p: [-0.4, 1.0, -1.2], l: [-2.6, 0.4, -4.3], p2: [-0.9, 0.9, -1.8] },
   ui: (s, e) => <InfoCardAt s={s} len={e - s}><InfoCard title="INSIDE A CAVE" side="r" len={e - s} rows={[["Temperature", "≈ yearly average"], ["Air", "damp + cool", "#8fc4ff"]]} /></InfoCardAt> });
 add({ at: s1(8, 18), set: () => <Chamber rubble beam={0.7} />, look: "cave", cam: { p: [3.0, 2.8, 3.6], l: [0.9, 2.6, -0.4], p2: [2.5, 2.8, 3.0] },
   aj: seq([1.0, 0, -0.6], 0.5, [["Breathing_Idle", 0, { face: "flat" }]]), fx: () => <Breath at={[1.15, 3.1, -0.25]} every={50} /> });
@@ -222,6 +239,13 @@ add({ at: s1(10), set: (s) => <><Chamber rubble beam={0} /><Items upTo={() => 6}
   ui: (s, e) => <Sequence from={10} layout="none"><Batt pct={41} note="SWITCHED OFF" len={e - s - 10} /></Sequence> });
 
 // ---------------- 2D pieces ----------------
+const SavedCave: React.FC = () => { const f = useCurrentFrame(); const k = ramp(f, 6, 16);
+  return <div style={{ position: "absolute", top: 110, right: 100, width: 420, opacity: k * (1 - ramp(f, 150, 162)), transform: `translateY(${(1 - k) * 30}px) rotate(-2deg)`, fontFamily: FONT, background: "#fff", borderRadius: 26, overflow: "hidden", boxShadow: "0 30px 70px rgba(0,0,0,0.45)" }}>
+    <div style={{ height: 190, background: "radial-gradient(ellipse at 50% 70%, #0b0b0b 0 22%, #6d6457 23% 34%, #5d7d42 35% 100%)", position: "relative" }}>
+      <div style={{ position: "absolute", left: 16, top: 14, background: "rgba(0,0,0,0.55)", color: "#fff", fontSize: 20, fontWeight: 700, padding: "6px 12px", borderRadius: 10 }}>📍 Saved</div></div>
+    <div style={{ padding: "18px 24px 22px", color: "#111" }}><div style={{ fontSize: 34, fontWeight: 800 }}>The cave on the hill</div>
+      <div style={{ fontSize: 22, color: "#666", marginTop: 4 }}>Saved 4 months ago · "one day..."</div>
+      <div style={{ display: "inline-block", marginTop: 12, background: "#ffcf5a", fontWeight: 800, fontSize: 22, padding: "6px 14px", borderRadius: 999, opacity: ramp(f, 40, 50) }}>TODAY ✓</div></div></div>; };
 const Pill: React.FC<{ text: string }> = ({ text }) => { const f = useCurrentFrame(); const k = ramp(f, 4, 14);
   return <div style={{ position: "absolute", top: 54, right: 70, opacity: k, transform: `translateY(${(1 - k) * -14}px)`, fontFamily: FONT, fontWeight: 800, fontSize: 30, letterSpacing: 5, color: "#fff", ...glass, padding: "14px 26px", borderRadius: 14 }}>{text}</div>; };
 const Notify: React.FC<{ s: number; from: string; text: string; seen: number }> = ({ s, from, text, seen }) => { const f = useCurrentFrame(); const k = ramp(f, 6, 16); const g = f + s; const out = 1 - ramp(g, seen + 50, seen + 62);
@@ -273,7 +297,9 @@ const SFX2: Sfx[] = [
   [6, "749465_Sound_Design_Elements_Impact_SFX_PS_001", 0.3],
   [s0(3, 6) - 4, "360702_Large_crowd_far_away_stereo_wav", 0.18, 2], [s0(5, 0), "469307_Voice_Shout_07", 0.12],
   [s0(6) - 2, "742833_Woosh_Metal_tea_strainer_4_slowed_down", 0.45], [s0(6, 6), "742833_Woosh_Metal_tea_strainer_4_slowed_down", 0.35],
-  [secStart[1] + 4, "749465_Sound_Design_Elements_Impact_SFX_PS_001", 0.22],
+  [secStart[1] + 4, "749465_Sound_Design_Elements_Impact_SFX_PS_001", 0.22], [secStart[1] + 2, "176215_TRANSPORTATION_CAR_PASS_BY_01_wav", 0.35, 1.5],
+  [s1(0, 3), "369054_car_idle_ext_loop_wav", 0.22], [s1(0, 40) + 18 + 24, "410359_Torch_Click_1", 0.5],
+  [s1(1) - 40, "422856_Footsteps_Cave_01_wav", 0.45], [s1(1) - 8, "422856_Footsteps_Cave_01_wav", 0.4], [s1(1) + 30, "422856_Footsteps_Cave_01_wav", 0.35],
   [s1(0, 12), "784747_Car_Door_Open_Close", 0.45], [s1(0, 18) + 6, "536232_Zipper_Regular_Pull_Deep_01", 0.35], [s1(0, 22) + 6, "530480_Notification_Sound", 0.4],
   [s1(0, 36), "571952_Footsteps_Gravel_Dirt_4", 0.45], [s1(1), "571952_Footsteps_Gravel_Dirt_4", 0.3], [s1(1) + 6, "410359_Torch_Click_1", 0.4],
   [s1(1, 4), "222521_Cracking_Earthquake_cracking_soil_cracki", 0.6], [s1(2, 0), "712918_building_collapse_demolition", 0.55], [s1(2, 4), "389303_rockfall2a_wav", 0.55],
@@ -284,8 +310,8 @@ const SFX2: Sfx[] = [
   [s1(8), "663021_drops_in_a_cave_mp3", 0.6, 2], [s1(9, 10), "494789_Jacket_Cloth_Rustle_3", 0.5], [s1(9, 25) + 30, "410359_Torch_Click_1", 0.45],
 ];
 const BEDS2: typeof BEDS = [
-  [0, secStart[1], "714699_Enchanted_cave", 0.6, 2], [secStart[1], s1(1), "689573_Birds_in_the_forest_2_wav", 0.55],
-  [s1(1), V2_END, "714699_Enchanted_cave", 0.6, 4], [s1(8), V2_END, "663021_drops_in_a_cave_mp3", 0.25],
+  [0, secStart[1], "714699_Enchanted_cave", 0.6, 2], [secStart[1], s1(1) - 30, "689573_Birds_in_the_forest_2_wav", 0.55],
+  [s1(1) - 40, V2_END, "714699_Enchanted_cave", 0.6, 4], [s1(8), V2_END, "663021_drops_in_a_cave_mp3", 0.25],
 ];
 
 // ---------------- render ----------------
@@ -316,7 +342,7 @@ export const Cave30v2: React.FC = () => { const f = useCurrentFrame(); const ok 
   return <AbsoluteFill style={{ background: "#000" }}>
     {vis.map((s, i) => <Sequence key={`${s.at}-${i}`} from={s.at} durationInFrames={s.end - s.at} layout="none"><ShotView s={s} /></Sequence>)}
     <Caption />
-    <Sequence from={secStart[1]} durationInFrames={secStart[2] - secStart[1]} layout="none"><TitleCard day={SECS[1].day} title={SECS[1].title} /><DayTag day={SECS[1].day} /></Sequence>
+    <Sequence from={secStart[1]} durationInFrames={secStart[2] - secStart[1]} layout="none"><TitleCard day={SECS[1].day} title={SECS[1].title} dim={0.28} /><DayTag day={SECS[1].day} /></Sequence>
     <Sequence from={0} durationInFrames={84} layout="none"><Hook /></Sequence>
     <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [0, 6, V2_END - 20, V2_END], [0.6, 0, 0, 1], clamp), pointerEvents: "none" }} />
     <Sounds sfx={SFX2} beds={BEDS2} />

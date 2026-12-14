@@ -138,15 +138,17 @@ const Tree: React.FC<{ p: V3; s: number; seed: number }> = ({ p, s, seed }) => <
   <mesh position={[0, 1.1, 0]} castShadow><cylinderGeometry args={[0.18, 0.26, 2.2, 7]} /><meshStandardMaterial color="#5a3d26" roughness={0.9} /></mesh>
   {[0, 1, 2].map((k) => <mesh key={k} position={[0, 2.6 + k * 1.15, 0]} castShadow receiveShadow><coneGeometry args={[1.6 - k * 0.4, 2.0, 8]} /><meshStandardMaterial color={["#2f6b3a", "#3a7d44", "#469050"][k]} roughness={0.8} flatShading /></mesh>)}
 </group>;
-export const RedCar: React.FC<{ p: V3; rot?: number; door?: number; lights?: boolean }> = ({ p, rot = 0, door = 0, lights }) => {
+export const RedCar: React.FC<{ p: V3; rot?: number; door?: number; lights?: boolean; scale?: number }> = ({ p, rot = 0, door = 0, lights, scale = 1 }) => {
   const paint = <meshStandardMaterial color="#c8352b" roughness={0.35} metalness={0.35} />;
-  const glass = <meshStandardMaterial color="#1c2733" roughness={0.1} metalness={0.6} />;
-  return <group position={p} rotation={[0, rot, 0]}>
+  const glass = <meshStandardMaterial color="#9fc2dc" roughness={0.05} metalness={0.2} transparent opacity={0.28} />;
+  return <group position={p} rotation={[0, rot, 0]} scale={scale}>
     <mesh position={[0, 0.85, 0]} castShadow receiveShadow><boxGeometry args={[2.3, 0.9, 5.2]} />{paint}</mesh>
-    <mesh position={[0, 1.65, -0.25]} castShadow><boxGeometry args={[2.0, 0.75, 2.8]} />{paint}</mesh>
-    <mesh position={[0, 1.65, 1.17]} rotation={[-0.6, 0, 0]}><boxGeometry args={[1.85, 0.05, 0.9]} />{glass}</mesh>
-    <mesh position={[0, 1.65, -1.67]} rotation={[0.6, 0, 0]}><boxGeometry args={[1.85, 0.05, 0.85]} />{glass}</mesh>
-    {[1, -1].map((sd) => <mesh key={sd} position={[sd * 1.01, 1.68, -0.25]}><boxGeometry args={[0.02, 0.55, 2.4]} />{glass}</mesh>)}
+    <mesh position={[0, 1.85, -0.25]}><boxGeometry args={[2.0, 1.15, 2.8]} />{glass}</mesh>
+    <mesh position={[0, 2.44, -0.25]} castShadow><boxGeometry args={[2.04, 0.06, 2.84]} />{paint}</mesh>
+    {[[0.98, 1.0], [-0.98, 1.0], [0.98, -1.5], [-0.98, -1.5]].map(([x, z], i) => <mesh key={"pl" + i} position={[x, 1.85, z]}><boxGeometry args={[0.08, 1.15, 0.1]} />{paint}</mesh>)}
+    <mesh position={[0, 1.85, 1.17]} rotation={[-0.6, 0, 0]} visible={false}><boxGeometry args={[1.85, 0.05, 0.9]} />{glass}</mesh>
+    <mesh position={[0, 1.85, -1.67]} rotation={[0.6, 0, 0]} visible={false}><boxGeometry args={[1.85, 0.05, 0.85]} />{glass}</mesh>
+    {[1, -1].map((sd) => <mesh key={sd} visible={false} position={[sd * 1.01, 1.68, -0.25]}><boxGeometry args={[0.02, 0.55, 2.4]} />{glass}</mesh>)}
     {/* driver door (left side, swings open) */}
     <group position={[1.16, 0.85, 0.55]} rotation={[0, door * 1.1, 0]}><mesh position={[0, 0.1, -0.7]} castShadow><boxGeometry args={[0.08, 1.0, 1.4]} />{paint}</mesh></group>
     {[[1.05, 1.7], [-1.05, 1.7], [1.05, -1.7], [-1.05, -1.7]].map(([x, z], i) => <mesh key={i} position={[x, 0.42, z]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.42, 0.42, 0.3, 16]} /><meshStandardMaterial color="#151515" roughness={0.8} /></mesh>)}
@@ -158,20 +160,22 @@ export const Outside: React.FC<{ night?: boolean; storm?: boolean }> = ({ night,
   const hill = useMemo(() => rocky(new THREE.IcosahedronGeometry(1, 5), 0.12, 2.0, 7, ["#4f6b3a", "#6b8a4a"], 0), []);
   const trail = useMemo(() => { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(-7, 0.04, 6), new THREE.Vector3(-4, 0.04, 0), new THREE.Vector3(-1, 0.04, -6), new THREE.Vector3(0, 0.04, -12.5)]);
     return new THREE.TubeGeometry(c, 60, 0.9, 6, false); }, []);
-  const sky = night ? "#0b1220" : storm ? "#5b6470" : "#9fc6ea";
+  const sky = night ? "#0b1220" : storm ? "#5b6470" : "#b9dcf5";
   return <group>
-    <color attach="background" args={[sky]} /><fog attach="fog" args={[sky, 30, night ? 70 : 120]} />
+    <color attach="background" args={[sky]} /><fog attach="fog" args={[sky, 45, night ? 70 : 160]} />
+    {!night && !storm && <MorningSky />}
+    <TrailSign p={[-2.9, 0, -2.2]} rot={0.6} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[220, 220]} /><meshStandardMaterial color={night ? "#1f2b1c" : "#5d7f3e"} roughness={1} /></mesh>
     <mesh geometry={trail} scale={[1, 0.05, 1]} receiveShadow><meshStandardMaterial color="#8a7457" roughness={1} /></mesh>
     {/* the hill, with the dark cave mouth on its face */}
     <mesh geometry={hill} material={rockMat()} position={[0, -3, -27]} scale={[19, 12, 12]} receiveShadow castShadow />
-    <mesh position={[0, 1.8, -15.4]} scale={[2.4, 2.2, 1]}><circleGeometry args={[1, 24]} /><meshBasicMaterial color="#050505" /></mesh>
-    {Array.from({ length: 16 }, (_, i) => { const a = Math.PI * (i / 15); return <Boulder key={i} seed={200 + i} p={[Math.cos(a) * 2.9, Math.max(0.2, Math.sin(a) * 2.7 + 0.2), -15.2 + 0.2 * rand(i)]} s={0.55 + 0.4 * rand(i + 3)} cols={["#9a8f7e", "#b8ad9a"]} />; })}
+    <mesh position={[0, 2.3, -15.4]} scale={[3.3, 3.1, 1]}><circleGeometry args={[1, 24]} /><meshBasicMaterial color="#050505" /></mesh>
+    {Array.from({ length: 16 }, (_, i) => { const a = Math.PI * (i / 15); return <Boulder key={i} seed={200 + i} p={[Math.cos(a) * 3.9, Math.max(0.2, Math.sin(a) * 3.7 + 0.3), -15.2 + 0.2 * rand(i)]} s={0.55 + 0.4 * rand(i + 3)} cols={["#9a8f7e", "#b8ad9a"]} />; })}
     {[[-14, 0, -8, 1.3], [-11, 0, -14, 1.6], [12, 0, -10, 1.4], [9, 0, -5, 1.1], [-16, 0, 4, 1.5], [15, 0, 2, 1.7], [6, 0, -20, 1.5], [-7, 0, -19, 1.3], [18, 0, -16, 1.8], [-20, 0, -12, 1.9], [8, 0, 12, 1.2], [-18, 0, 22, 1.4]].map(([x, y, z, s], i) => <Tree key={i} p={[x, y, z]} s={s} seed={i} />)}
     {[[-3, 0.2, 1, 0.5], [3, 0.3, -3, 0.7], [-9, 0.2, -3, 0.6], [5, 0.2, 4, 0.4]].map(([x, y, z, s], i) => <Boulder key={"o" + i} seed={300 + i} p={[x, y, z]} s={s} />)}
     {night ? <><hemisphereLight args={["#2a3f6b", "#0a0f0a", 0.35]} /><directionalLight position={[-10, 20, 10]} intensity={0.35} color="#9fb4ff" /></>
-      : <><hemisphereLight args={[storm ? "#9aa4b0" : "#d6e8ff", "#4d6a35", storm ? 0.8 : 1.15]} />
-        <directionalLight position={[14, 22, 16]} intensity={storm ? 0.6 : 2.6} color="#fff1dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-bias={-0.0004} /></>}
+      : <><hemisphereLight args={[storm ? "#9aa4b0" : "#cfe4ff", "#5b7a3c", storm ? 0.8 : 1.25]} />
+        <directionalLight position={storm ? [14, 22, 16] : [-26, 13, 20]} intensity={storm ? 0.6 : 3.0} color={storm ? "#fff1dc" : "#ffdcae"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-bias={-0.0004} /></>}
   </group>;
 };
 
@@ -212,3 +216,37 @@ export const GroundItem: React.FC<{ kind: "torch" | "bottle" | "bar" | "hoodie" 
       <mesh position={[0, 37 * k, -6 * k]} rotation={[-1.2, 0, 0]} castShadow><boxGeometry args={[31 * k, 2 * k, 17 * k]} /><meshStandardMaterial color="#24493b" roughness={0.8} /></mesh></group>}
   </group>;
 };
+
+/** morning sky: gradient dome, a low warm sun with glow, soft clouds and a few birds */
+const MorningSky: React.FC = () => { const f = useCurrentFrame();
+  const dome = useMemo(() => { const g = new THREE.SphereGeometry(190, 32, 16); const c = new Float32Array(g.attributes.position.count * 3); const top = new THREE.Color("#6fb3ea"), hor = new THREE.Color("#ffe6c4"), x = new THREE.Color();
+    for (let i = 0; i < g.attributes.position.count; i++) { const y = g.attributes.position.getY(i) / 190; x.copy(hor).lerp(top, Math.min(1, Math.max(0, y * 2.2))); c.set([x.r, x.g, x.b], i * 3); }
+    g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; }, []);
+  const sun: V3 = [-120, 55, 95];
+  return <group>
+    <mesh geometry={dome}><meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} /></mesh>
+    <sprite position={sun} scale={[70, 70, 1]}><spriteMaterial map={softTex()} color="#fff0c8" transparent opacity={0.9} fog={false} depthWrite={false} /></sprite>
+    <mesh position={sun}><sphereGeometry args={[6, 16, 12]} /><meshBasicMaterial color="#fffaf0" fog={false} /></mesh>
+    {[[-60, 48, -120, 1.4], [30, 58, -140, 1.8], [90, 44, -90, 1.2], [-110, 60, -40, 1.5], [60, 52, 60, 1.3]].map(([x, y, z, k], i) => <group key={i} position={[x + f * 0.03, y, z]} scale={k}>
+      {[[0, 0, 0, 9], [8, 1, 2, 7], [-8, 0, 1, 6.5], [3, 4, 0, 6]].map(([a, b, c, r], j) => <mesh key={j} position={[a, b, c]} scale={[1, 0.55, 0.8]}><sphereGeometry args={[r, 10, 8]} /><meshBasicMaterial color="#ffffff" fog={false} transparent opacity={0.92} /></mesh>)}</group>)}
+    {Array.from({ length: 7 }, (_, i) => { const x = -30 + ((f * 0.12 + i * 9) % 60), y = 16 + (i % 3) * 1.6 + Math.sin(f / 20 + i) * 0.4, z = -30 - (i % 4) * 3; const fl = Math.sin(f * 0.7 + i) * 0.6;
+      return <group key={"b" + i} position={[x, y, z]}>{[1, -1].map((sd) => <mesh key={sd} position={[sd * 0.3, 0, 0]} rotation={[0, 0, sd * fl]}><boxGeometry args={[0.6, 0.06, 0.15]} /><meshBasicMaterial color="#2a2a30" /></mesh>)}</group>; })}
+  </group>; };
+/** wooden trail sign pointing to the cave */
+const TrailSign: React.FC<{ p: V3; rot: number }> = ({ p, rot }) => {
+  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = 512; c.height = 160; const x = c.getContext("2d")!;
+    x.fillStyle = "#7a4f2a"; x.fillRect(0, 0, 512, 160); x.strokeStyle = "#5b3a1e"; x.lineWidth = 10; x.strokeRect(5, 5, 502, 150);
+    x.fillStyle = "#f6e7c8"; x.font = "bold 54px sans-serif"; x.textAlign = "center"; x.fillText("CAVE ENTRANCE", 256, 72); x.font = "bold 40px sans-serif"; x.fillText("400 m  →", 256, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }, []);
+  return <group position={p} rotation={[0, rot, 0]}>
+    <mesh position={[0, 1.2, 0]} castShadow><boxGeometry args={[0.18, 2.4, 0.18]} /><meshStandardMaterial color="#5b3a1e" roughness={0.9} /></mesh>
+    <mesh position={[0, 2.2, 0.1]} castShadow><boxGeometry args={[2.0, 0.62, 0.08]} /><meshStandardMaterial color="#7a4f2a" roughness={0.9} /></mesh>
+    <mesh position={[0, 2.2, 0.15]}><planeGeometry args={[1.95, 0.6]} /><meshStandardMaterial map={tex} roughness={0.9} /></mesh>
+  </group>; };
+/** the inside of the cave mouth, looking out at the bright morning */
+export const Entrance: React.FC = () => <group>
+  <Tunnel len={40} />
+  <mesh position={[0, 2, 4.4]}><planeGeometry args={[12, 8]} /><meshBasicMaterial color="#fff3dc" /></mesh>
+  <directionalLight position={[0, 4, 14]} intensity={2.2} color="#ffe3bc" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
+  <pointLight position={[0, 2.5, 2]} intensity={14} distance={10} decay={1.3} color="#ffe6c4" />
+</group>;
