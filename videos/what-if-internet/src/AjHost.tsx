@@ -85,7 +85,9 @@ export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "b
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
 
-export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group; ghost?: number }> = ({ act, start, model, ghost }) => {
+/** the moody stickman look: Aj's skeleton and movements, drawn as thick chalk lines with a round head */
+export type Stick = { c?: string; glow?: string; glowI?: number; w?: number; head?: number; hood?: string; scarf?: string; hair?: string; mask?: boolean; eyes?: boolean };
+export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group; ghost?: number; stick?: Stick }> = ({ act, start, model, ghost, stick }) => {
   const f = start + useCurrentFrame(); // absolute video frame
   const o = useMemo(() => {
     const r = skClone(model ?? aj!) as THREE.Object3D; let eyes: THREE.Texture | null = null, mouth: THREE.Texture | null = null;
@@ -110,7 +112,8 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     const R = makeProps(), L = makeProps(); if (B.hand[0]) B.hand[0].add(R.root); if (lhand[0]) lhand[0].add(L.root);
     const pack = makePack(); const drape = makeDrape(); const foil = makeDrape("#c9ccd2", 0.3); if (spine[0]) { spine[0].add(pack); spine[0].add(drape); spine[0].add(foil); }
     const hats = makeHats(); if (B.head[0]) B.head[0].add(hats.root);
-    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+    const sk = stick ? makeStick(r, stick, by) : null;
+    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
   o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.scale.set(a.thin ?? 1, 1, a.thin ?? 1); o.g.updateMatrixWorld(true);
@@ -151,7 +154,53 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
   if (o.mouth) o.mouth.offset.set(m[0] * 0.1, -m[1] * 0.1);
   if (ghost !== undefined) o.r.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; m.castShadow = false;
     ([] as THREE.Material[]).concat(m.material).forEach((mt) => { const s = mt as THREE.MeshPhongMaterial; s.transparent = true; s.opacity = ghost; s.depthWrite = false; if (s.emissive) s.emissive.set("#5f86c8"); }); });
+  if (o.sk) { o.g.updateMatrixWorld(true); o.sk.update(); return <><primitive object={o.g} /><primitive object={o.sk.root} /></>; }
   return <primitive object={o.g} />;
+};
+
+// ---------------- the stickman body (world space, rebuilt from the bones every frame) ----------------
+const makeStick = (r: THREE.Object3D, st: Stick, by: (n: string) => THREE.Object3D[]) => {
+  r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; });
+  const bone = (n: string) => by("mixamorig" + n)[0];
+  const J = { hips: bone("Hips"), sp: bone("Spine2"), neck: bone("Neck"), head: bone("Head"), top: bone("HeadTop_End"),
+    la: bone("LeftForeArm"), lh: bone("LeftHand"), lf: bone("LeftHandMiddle1"), ra: bone("RightForeArm"), rh: bone("RightHand"), rf: bone("RightHandMiddle1"),
+    lk: bone("LeftLeg"), lan: bone("LeftFoot"), lt: bone("LeftToeBase"), rk: bone("RightLeg"), ran: bone("RightFoot"), rt: bone("RightToeBase") };
+  const w = st.w ?? 0.075, HR = st.head ?? 0.3;
+  const mat = new THREE.MeshStandardMaterial({ color: st.c ?? "#ece8dd", roughness: 0.55, emissive: st.glow ?? "#202020", emissiveIntensity: st.glowI ?? 0.35 });
+  const root = new THREE.Group();
+  const cyl = new THREE.CylinderGeometry(w, w, 1, 14), ball = new THREE.SphereGeometry(w, 14, 10);
+  const seg = () => { const m = new THREE.Mesh(cyl, mat); m.castShadow = true; root.add(m); return m; };
+  const dot = () => { const m = new THREE.Mesh(ball, mat); m.castShadow = true; root.add(m); return m; };
+  const chains = [["hips", "neck"], ["sh", "la", "lh", "lf"], ["sh", "ra", "rh", "rf"], ["hips", "lk", "lan", "lt"], ["hips", "rk", "ran", "rt"]];
+  const segs = chains.map((c) => c.slice(1).map(() => seg())); const dots = chains.map((c) => c.map(() => dot()));
+  const head = new THREE.Group(); root.add(head);
+  const hb = new THREE.Mesh(new THREE.SphereGeometry(HR, 32, 24), mat); hb.castShadow = true; head.add(hb);
+  if (st.eyes !== false) { const em = new THREE.MeshBasicMaterial({ color: "#121212" }); [-1, 1].forEach((k) => { const e = new THREE.Mesh(new THREE.SphereGeometry(HR * 0.09, 10, 8), em); e.position.set(k * HR * 0.3, HR * 0.08, HR * 0.93); head.add(e); }); }
+  if (st.hood) { const hm = new THREE.MeshStandardMaterial({ color: st.hood, roughness: 0.9, side: THREE.DoubleSide });
+    const h = new THREE.Mesh(new THREE.SphereGeometry(HR * 1.16, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.62), hm); h.rotation.x = -0.55; h.position.set(0, HR * 0.05, -HR * 0.12); h.castShadow = true; head.add(h); }
+  if (st.mask) { const mm = new THREE.Mesh(new THREE.BoxGeometry(HR * 0.62, HR * 0.34, HR * 0.3), new THREE.MeshStandardMaterial({ color: "#1b2330", roughness: 0.4, emissive: "#2f7fd8", emissiveIntensity: 0.35 })); mm.position.set(0, -HR * 0.38, HR * 0.86); head.add(mm); }
+  if (st.hair) { const hm = new THREE.MeshStandardMaterial({ color: st.hair, roughness: 0.8 });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(HR * 1.05, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.45), hm); cap.rotation.x = -0.35; head.add(cap);
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(HR * 0.16, HR * 0.07, HR * 1.6, 10), hm); tail.position.set(0, -HR * 0.55, -HR * 1.0); tail.rotation.x = 0.35; head.add(tail); }
+  let scarf: THREE.Group | null = null;
+  if (st.scarf) { scarf = new THREE.Group(); const sm = new THREE.MeshStandardMaterial({ color: st.scarf, roughness: 0.85 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(w * 2.2, w * 0.9, 10, 20), sm); ring.rotation.x = Math.PI / 2; scarf.add(ring);
+    const end = new THREE.Mesh(new THREE.BoxGeometry(w * 1.6, HR * 1.3, w * 0.7), sm); end.position.set(w * 1.2, -HR * 0.6, w * 2.0); scarf.add(end); root.add(scarf); }
+  const P = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3());
+  const up = new THREE.Vector3(0, 1, 0);
+  const update = () => {
+    const pos: Record<string, THREE.Vector3> = {}; (Object.keys(J) as (keyof typeof J)[]).forEach((k) => { if (J[k]) pos[k] = P(J[k]); });
+    pos.sh = pos.sp.clone().lerp(pos.neck, 0.7);
+    // hands: stop at the knuckles, feet: stop at the toes
+    chains.forEach((c, ci) => { for (let i = 0; i < c.length; i++) { const a = pos[c[i]]; dots[ci][i].position.copy(a);
+      if (i + 1 < c.length) { const b = pos[c[i + 1]]; const m = segs[ci][i]; const d = b.clone().sub(a); const L = d.length();
+        m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(1, Math.max(1e-4, L), 1); m.quaternion.setFromUnitVectors(up, d.normalize()); } } });
+    const hq = J.head.getWorldQuaternion(new THREE.Quaternion());
+    const hd = pos.top.clone().sub(pos.head).normalize(); // the head sits right on top of the neck line
+    head.position.copy(pos.neck).addScaledVector(hd, HR * 1.05); head.quaternion.copy(hq);
+    if (scarf) { scarf.position.copy(pos.sh); scarf.quaternion.copy(J.neck.getWorldQuaternion(new THREE.Quaternion())); }
+  };
+  return { root, update };
 };
 
 // ---------------- props (sizes in hand-bone units; the phone above is 36 tall) ----------------
