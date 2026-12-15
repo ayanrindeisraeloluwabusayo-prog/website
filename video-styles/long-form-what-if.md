@@ -43,3 +43,11 @@ woke up 1,000 years later, awake for 30 days (check the other chat's "No-sleep" 
 - **Next video: also make 3-4 vertical Shorts cut from it**, each ending "Full story on my channel" (owner agreed).
 - Ideas offered next: lost at sea (recommended), lost in the Amazon, desert island, desert with no water, no sleep for 11
   days, no light (NEPA) for 30 days.
+
+## Owner rules added 15 Dec 2026
+- **No research in the script from now on**: no scientists, studies, dates or history lessons. Pure experience: relatable sci-fi
+  that feels like it could happen to the viewer and makes them want to look things up themselves.
+- **No hour-by-hour structure** (used in the cave and no-law films); find a fresh structure per story (e.g. a palindrome).
+- **Full-screen framing**: on phones YouTube zooms 16:9 to fill the longer screen and cuts the top and bottom. Leave room above
+  heads and keep faces and text out of the top and bottom ~12% of the frame.
+- Shorts link to the long video through the Short's "Related video" setting.
