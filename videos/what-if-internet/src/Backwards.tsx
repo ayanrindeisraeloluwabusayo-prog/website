@@ -161,3 +161,14 @@ export const BackwardsPreview: React.FC = () => { const f = useCurrentFrame(); c
     <Sounds />
   </AbsoluteFill>; };
 export const BK_MIDS = SHOTS.map((s) => Math.round((s.at + s.end) / 2));
+
+// ---------------- stickman design samples (4 frames, one per design) ----------------
+const LOOKS: Stick[] = [{ fig: { style: "ink" } }, { fig: { style: "mannequin" } }, { fig: { style: "shadow", rim: "#5aa8ff" } }, { fig: { style: "hoodie" } }];
+export const StickLooks: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null; const k = Math.min(3, Math.floor(f / 2)); const close = f % 2 === 1;
+  return <AbsoluteFill style={{ background: "#000" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.02, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+    <CamRig c={close ? { p: [1.15, 3.3, 2.0], l: [0.55, 3.15, 0.2], fov: 30, hand: 0 } : { p: [-0.9, 2.4, 5.0], l: [0.6, 1.85, 0.2], fov: 34, hand: 0 }} s={0} e={1} />
+    <MoodyBedroom />
+    <pointLight position={[-1.5, 3.4, 2.8]} intensity={5} distance={7} decay={1.5} color="#cfd8ff" />
+    <Aj start={0} act={() => ({ clip: "mx:Waving", t0: -30, pos: [0.6, 0, 0.2], rot: -0.35, face: "flat" })} stick={LOOKS[k]} />
+  </ThreeCanvas>
+  <div style={{ position: "absolute", top: 40, left: 50, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#fff" }}>{"ABCD"[k]}</div></AbsoluteFill>; };

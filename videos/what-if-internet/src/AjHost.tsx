@@ -1,6 +1,7 @@
 // 30 s test: "What if the internet went off for a whole week?" with the Mixamo character Aj as the host and centre of
 // every shot. Free library movements (UAL) moved onto Aj, plus hand-aimed arms for the phone, blinking, talking mouths
 // and shock faces from Aj's own face sheet. Voice B (Fenrir, plain read at 1.2x).
+import { makeFigure, FigLook } from "./stickFigure";
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -86,7 +87,7 @@ const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], sh
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
 
 /** the moody stickman look: Aj's skeleton and movements, drawn as thick chalk lines with a round head */
-export type Stick = { c?: string; glow?: string; glowI?: number; w?: number; head?: number; hood?: string; scarf?: string; hair?: string; mask?: boolean; eyes?: boolean };
+export type Stick = { fig?: FigLook; c?: string; glow?: string; glowI?: number; w?: number; head?: number; hood?: string; scarf?: string; hair?: string; mask?: boolean; eyes?: boolean };
 export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group; ghost?: number; stick?: Stick }> = ({ act, start, model, ghost, stick }) => {
   const f = start + useCurrentFrame(); // absolute video frame
   const o = useMemo(() => {
@@ -112,7 +113,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     const R = makeProps(), L = makeProps(); if (B.hand[0]) B.hand[0].add(R.root); if (lhand[0]) lhand[0].add(L.root);
     const pack = makePack(); const drape = makeDrape(); const foil = makeDrape("#c9ccd2", 0.3); if (spine[0]) { spine[0].add(pack); spine[0].add(drape); spine[0].add(foil); }
     const hats = makeHats(); if (B.head[0]) B.head[0].add(hats.root);
-    const sk = stick ? makeStick(r, stick, by) : null;
+    const sk = stick ? (stick.fig ? (() => { r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; }); return makeFigure(stick.fig!, by); })() : makeStick(r, stick, by)) : null;
     return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
