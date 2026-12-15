@@ -137,13 +137,13 @@ export const Sea: React.FC<{ storm?: boolean; night?: boolean; dusk?: boolean }>
     <mesh geometry={geo} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><meshStandardMaterial color={night ? "#0c1a2a" : storm ? "#2c3e4a" : "#1f6e8f"} roughness={0.25} metalness={0.15} flatShading /></mesh>
   </group>; };
 /** the island centred at the origin: a ledge at y ~ 2.2 where the boys camp (x -4..6, z 2..10) */
-export const ISLAND = { camp: [1, 2.2, 6] as V3, fire: [1, 2.2, 6] as V3, peak: [0, 26, -14] as V3 };
+export const ISLAND = { camp: [1, 2.2, 6] as V3, fire: [1, 2.2, 6] as V3, peak: [0, 26, -30] as V3 };
 export const Island: React.FC<{ fire?: boolean; garden?: boolean }> = ({ fire, garden }) => <group>
-  <Boulder p={[0, -4, -12]} s={[30, 30, 22]} seed={31} cols={["#4f4a40", "#6b6455"]} />
-  <Boulder p={[-14, -2, -4]} s={[12, 12, 10]} seed={32} cols={["#4f4a40", "#6b6455"]} />
-  <Boulder p={[14, -3, -2]} s={[11, 10, 10]} seed={33} cols={["#4f4a40", "#6b6455"]} />
+  <Boulder p={[0, -4, -30]} s={[26, 30, 17]} seed={31} cols={["#4f4a40", "#6b6455"]} />
+  <Boulder p={[-20, -2, -14]} s={[12, 12, 9]} seed={32} cols={["#4f4a40", "#6b6455"]} />
+  <Boulder p={[20, -3, -13]} s={[11, 10, 9]} seed={33} cols={["#4f4a40", "#6b6455"]} />
   {/* green on the upper slopes */}
-  <Boulder p={[0, 14, -16]} s={[20, 9, 14]} seed={34} cols={["#3f7d3c", "#5a9a4a"]} />
+  <Boulder p={[0, 18, -32]} s={[18, 9, 12]} seed={34} cols={["#3f7d3c", "#5a9a4a"]} />
   {/* the flat ledge by the water where they live */}
   <mesh position={[1, 1.1, 6]} receiveShadow castShadow><cylinderGeometry args={[9, 10.5, 2.2, 9]} /><meshStandardMaterial color="#6b6455" flatShading roughness={0.95} /></mesh>
   <mesh position={[1, 2.22, 6]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[8.6, 9]} /><meshStandardMaterial color="#8a7d62" flatShading /></mesh>
@@ -178,8 +178,8 @@ export const Stele: React.FC = () => {
     x.fillStyle = "#2c2e36"; x.beginPath(); x.arc(128, 150, 90, 0, 7); x.fill(); }, []);
   return <group>
     <color attach="background" args={["#0c0b0a"]} />
-    <hemisphereLight args={["#5a5040", "#0a0908", 0.35]} />
-    <spotLight position={[3, 12, 6]} angle={0.4} penumbra={0.6} intensity={260} distance={30} decay={1.4} color="#ffe2b8" castShadow />
+    <hemisphereLight args={["#7a6a52", "#0a0908", 0.8]} />
+    <spotLight position={[3, 12, 8]} angle={0.45} penumbra={0.6} intensity={700} distance={30} decay={1.4} color="#ffe2b8" castShadow />
     <B p={[0, -0.05, 0]} s={[30, 0.1, 30]} c="#2a2622" rough={0.4} />
     <B p={[0, 0.35, 0]} s={[3.6, 0.7, 2.6]} c="#3a3630" />
     <group position={[0, 4.3, 0]}>

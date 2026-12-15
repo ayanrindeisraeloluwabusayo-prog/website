@@ -120,15 +120,15 @@ const Bike: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0 }) => <group posit
 const s1 = (p: number, k = 0) => P(1, p, k);
 const NBR: V3 = [12, 0, -7.0]; const DOOR2: V3 = [12, 0, -8.2];
 add({ at: s1(0) - 10, set: () => <Street />, cam: { p: [-16, 2.0, 2.4], l: [6, 2.4, -6], p2: [-11, 2.0, 2.2], fov: 34 } });
-add({ at: s1(1), set: () => <Street />, cam: { p: [-4.6, 2.2, -0.6], l: [-9, 1.4, -3], p2: [-5.2, 2.0, -1.4], fov: 32 } });
+add({ at: s1(1), set: () => <Street />, cam: { p: [-2.0, 3.0, 3.4], l: [-9, 1.4, -3], p2: [-3.0, 2.8, 2.8], fov: 34 } });
 add({ at: Wd(1, "most"), set: () => <Street />, cam: { p: [-2.0, 3.4, 3.0], l: [-5.4, 2.6, -6.2], p2: [-0.6, 3.4, 3.2], l2: [-3.0, 2.6, -6.2], fov: 34 }, cast: neighbours(2000) });
 add({ at: Wd(1, "standing"), set: (s) => <Bedroom2 s={s} />, cam: { p: [4.1, 3.9, -10.4], l: [3.75, 3.45, -5], p2: [3.95, 3.85, -9.2], fov: 26 }, aj: seq(BED.stand, Math.PI, [["Texting", 0, { phone: 1, look: -0.1 }]]) });
-add({ at: s1(2), set: (s) => <Bedroom2 s={s} />, cam: { p: [1.4, 3.4, -1.2], l: [3.6, 3.1, -4.9], p2: [1.9, 3.3, -2.2], fov: 30 }, aj: seq(BED.stand, Math.PI * 0.75, [["Thinking", 0, { face: "flat" }]]) });
+add({ at: s1(2), set: (s) => <Bedroom2 s={s} />, cam: { p: [2.6, 3.7, -9.8], l: [3.75, 3.4, -5], p2: [2.9, 3.7, -9.0], fov: 28 }, aj: seq(BED.stand, Math.PI, [["Thinking", 0, { face: "flat" }]]) });
 add({ at: Wd(1, "everybody", 1), set: () => <Street />, cam: { p: [-2.0, 3.4, 3.0], l: [-5.4, 2.6, -6.2], p2: [-0.6, 3.4, 3.2], l2: [-3.0, 2.6, -6.2], fov: 34 }, cast: neighbours(-200) });
 // normal morning: walk, red light, queue, bread, the bike
 const WALK: V3[] = [[-14, 0, -6.2], [-2, 0, -6.2]];
-add({ at: s1(3), set: () => <Street />, cam: { p: [-6, 3.0, 2.4], l: [-10, 2.4, -6.2], p2: [-3, 3.0, 2.4], l2: [-4, 2.4, -6.2], fov: 32 }, aj: path(WALK, 110, { face: "smile" }) });
-add({ at: Wd(1, "red", 0), set: () => <Street extra={<TrafficLight p={[3, 0, -4.6]} state="red" />} />, cam: { p: [6.6, 3.0, 2.6], l: [2.2, 2.8, -5.0], fov: 32 }, aj: seq([1.8, 0, -5.2], 0.2, [["Neutral_Idle", 0]]) });
+add({ at: s1(3), set: () => <Street />, cam: { p: [-6, 4.6, 1.0], l: [-10, 2.4, -6.2], p2: [-3, 4.6, 1.0], l2: [-4, 2.4, -6.2], fov: 32 }, aj: path(WALK, 110, { face: "smile" }) });
+add({ at: Wd(1, "red", 0), set: () => <Street extra={<TrafficLight p={[3, 0, -4.6]} state="red" />} />, cam: { p: [5.6, 3.4, 0.4], l: [2.0, 3.6, -5.0], fov: 34 }, aj: seq([1.2, 0, -5.4], 0.2, [["Neutral_Idle", 0]]) });
 add({ at: Wd(1, "queue"), set: () => <ShopInside />, cam: { p: [6.0, 3.6, 6.0], l: [0, 2.4, -1.6], fov: 34 }, aj: seq([0.8, 0, 4.6], Math.PI, [["Neutral_Idle", 0]]),
   cast: [c("The_Boss", seq([0, 0, -3.2], 0, [["Talking", 0]])), c("Kaya", seq([0.6, 0, 0.2], Math.PI, [["Neutral_Idle", 0]])), c("Ty", seq([0.7, 0, 2.4], Math.PI, [["Texting", 0, { phone: 1 }]]))] });
 add({ at: Wd(1, "pay"), set: () => <ShopInside />, cam: { p: [-3.2, 3.6, 2.6], l: [0.6, 2.8, -1.6], fov: 32 }, aj: seq([0.6, 0, 0.0], Math.PI, [["Picking_Up_Object", 0, { hold: "note" }]]),
@@ -137,18 +137,18 @@ add({ at: Wd(1, "don't"), set: () => <Street extra={<Bike p={[-2, 0, -7.2]} rot=
 add({ at: s1(4), set: () => <Street />, cam: { p: [0.4, 3.2, -1.6], l: [0, 3.0, -6.2], p2: [0.3, 3.1, -3.0], fov: 30 }, aj: seq([0, 0, -6.2], 0, [["Thinking", 0]]) });
 // 3 a.m., empty road, red light
 const NIGHT_LIGHT = (st: "red" | "green") => <TrafficLight p={[3, 0, -4.6]} state={st} />;
-add({ at: s1(5), set: (s) => <Live s={s} r={(g) => <Street mode="night" extra={NIGHT_LIGHT(g < Wd(1, "still") ? "red" : "green")} />} />, cam: { p: [9, 4.4, 6], l: [1.8, 2.2, -5], p2: [7, 4.0, 4.4], fov: 34 },
-  aj: (g, s) => g < Wd(1, "still") + 10 ? seq([1.8, 0, -5.2], 0.0, [["Neutral_Idle", 0]])(g, s) : path([[1.8, 0, -5.2], [1.8, 0, 5.4]], 60)(g, Wd(1, "still") + 10), ui: () => <ClockPill text="3:04 AM" /> });
-add({ at: Wd(1, "most", 1), set: () => <Street mode="night" extra={NIGHT_LIGHT("red")} />, cam: { p: [1.6, 3.2, -1.6], l: [1.8, 3.0, -5.2], fov: 28 }, aj: seq([1.8, 0, -5.2], 0.0, [["Neutral_Idle", 0, { look: -0.15 }]]), ui: () => <ClockPill text="3:04 AM" /> });
-add({ at: Wd(1, "nobody", 2), set: (s) => <Live s={s} r={(g) => <Street mode="night" extra={NIGHT_LIGHT(g < Wd(1, "still") ? "red" : "green")} />} />, cam: { p: [9, 4.4, 6], l: [1.8, 2.2, -5], fov: 34 },
-  aj: (g, s) => g < Wd(1, "still") + 10 ? seq([1.8, 0, -5.2], 0.0, [["Neutral_Idle", 0]])(g, s) : path([[1.8, 0, -5.2], [1.8, 0, 5.4]], 60)(g, Wd(1, "still") + 10) });
-add({ at: s1(6), set: () => <Street mode="night" />, cam: { p: [1.8, 3.1, 2.4], l: [1.8, 3.0, 5.4], fov: 30 }, aj: seq([1.8, 0, 5.4], Math.PI, [["Head_Nod_Yes", 0]]) });
+add({ at: s1(5), set: (s) => <Live s={s} r={(g) => <Street mode="night" extra={NIGHT_LIGHT(g < Wd(1, "still") ? "red" : "green")} />} />, cam: { p: [9, 4.4, 6], l: [1.0, 2.4, -5.4], p2: [7, 4.0, 4.4], fov: 34 },
+  aj: (g, s) => g < Wd(1, "still") + 10 ? seq([1.0, 0, -5.4], 0.0, [["Neutral_Idle", 0]])(g, s) : path([[1.0, 0, -5.4], [1.0, 0, 5.4]], 60)(g, Wd(1, "still") + 10), ui: () => <ClockPill text="3:04 AM" /> });
+add({ at: Wd(1, "most", 1), set: () => <Street mode="night" extra={NIGHT_LIGHT("red")} />, cam: { p: [1.6, 3.2, -1.6], l: [1.8, 3.0, -5.2], fov: 28 }, aj: seq([1.0, 0, -5.4], 0.0, [["Neutral_Idle", 0, { look: -0.15 }]]), ui: () => <ClockPill text="3:04 AM" /> });
+add({ at: Wd(1, "nobody", 2), set: (s) => <Live s={s} r={(g) => <Street mode="night" extra={NIGHT_LIGHT(g < Wd(1, "still") ? "red" : "green")} />} />, cam: { p: [9, 4.4, 6], l: [1.0, 2.4, -5.4], fov: 34 },
+  aj: (g, s) => g < Wd(1, "still") + 10 ? seq([1.0, 0, -5.4], 0.0, [["Neutral_Idle", 0]])(g, s) : path([[1.0, 0, -5.4], [1.0, 0, 5.4]], 60)(g, Wd(1, "still") + 10) });
+add({ at: s1(6), set: () => <Street mode="night" />, cam: { p: [1.8, 3.1, 2.4], l: [1.8, 3.0, 5.4], fov: 30 }, aj: seq([1.0, 0, 5.4], Math.PI, [["Head_Nod_Yes", 0]]) });
 
 // ===== 2. HOUR 6 - THE TEST =====
 const s2 = (p: number, k = 0) => P(2, p, k);
 add({ at: nlStart[2], set: () => <Downtown />, cam: { p: [-6, 12, 22], l: [0, 3, -10], p2: [-2, 9, 16], fov: 40 } });
 add({ at: s2(0), set: (s) => <Live s={s} r={(g) => <Lounge ch={Math.floor((g - s) / 40)} />} />, cam: { p: [2.6, 3.6, 3.4], l: [0, 3.3, -5.8], fov: 34 }, aj: seq(LOUNGE.stand, Math.PI + 0.2, [["Neutral_Idle", 0]]) });
-add({ at: Wd(2, "shops"), set: () => <Downtown />, cam: { p: [-12, 3.2, 3], l: [-6, 3.4, -9], p2: [-8, 3.2, 3], l2: [-2, 3.4, -9], fov: 34 }, cast: [c("The_Boss", path([[-16, 0, -7], [-6, 0, -7]], 100))] });
+add({ at: Wd(2, "shops"), set: () => <Downtown />, cam: { p: [-18, 4.4, 7], l: [-8, 3.4, -9], p2: [-12, 4.4, 7], l2: [-2, 3.4, -9], fov: 36 }, cast: [c("The_Boss", path([[-16, 0, -7], [-6, 0, -7]], 100))] });
 add({ at: Wd(2, "somebody"), set: () => <Downtown smashed={[3]} />, cam: { p: [10, 3.0, 4], l: [5, 2.6, -8.4], fov: 34 }, cast: [c("Big_Vegas", path([[6, 0, -6.4], [14, 0, -2], [22, 0, 2]], 70, {}, "Running"))] });
 add(old({ at: s2(1), set: () => <Downtown old />, cam: { p: [0, 4, 12], l: [0, 4, -10], p2: [0, 3.6, 8], fov: 38 } }));
 const OFFICERS: [string, V3][] = [["Big_Vegas", [-3, 0, -6.4]], ["The_Boss", [-1, 0, -6.8]], ["Big_Vegas", [1.4, 0, -6.4]], ["The_Boss", [3.2, 0, -6.9]]];
@@ -202,7 +202,7 @@ add({ at: s3(7), set: () => <Street mode="night" />, cam: { p: [-24, 14, 18], l:
 // ===== 4. DAY 3 - THE MONEY =====
 const s4 = (p: number, k = 0) => P(4, p, k);
 add({ at: nlStart[4], set: () => <Street />, cam: { p: [-16, 3.0, 3], l: [4, 3, -6], fov: 36 } });
-add({ at: s4(0), set: () => <Street />, cam: { p: [-6, 3.0, 2.4], l: [-10, 2.4, -6.2], p2: [-3, 3.0, 2.4], l2: [-4, 2.4, -6.2], fov: 32 }, aj: path(WALK, 110, { hold: "note" }) });
+add({ at: s4(0), set: () => <Street />, cam: { p: [-6, 4.6, 1.0], l: [-10, 2.4, -6.2], p2: [-3, 4.6, 1.0], l2: [-4, 2.4, -6.2], fov: 32 }, aj: path(WALK, 110, { hold: "note" }) });
 add({ at: s4(1), set: () => <ShopInside />, cam: { p: [-3.2, 3.6, 2.6], l: [0.6, 2.8, -1.6], fov: 32 }, aj: seq([0.6, 0, 0.0], Math.PI, [["Holding_Idle", 0, { hold: "note" }]]),
   cast: [c("The_Boss", seq([0, 0, -3.2], 0, [["Thinking", 0]]))] });
 add({ at: Wd(4, "money"), set: () => <ShopInside />, cam: { p: [0.3, 3.6, -0.6], l: [0.2, 3.3, -3.2], fov: 30 }, cast: [c("The_Boss", seq([0, 0, -3.2], 0, [["Thinking", 0, { face: "flat" }]]))] });
@@ -210,10 +210,10 @@ add({ at: s4(2), set: () => <ShopInside />, cam: { p: [5, 3.8, 4], l: [0.2, 2.8,
   cast: [c("The_Boss", seq([0, 0, -3.2], 0, [["Shaking_Head_No", 0]]))],
   ui: () => <InfoCard title="HELD UP BY LAWS" side="l" len={s4(3) - s4(2)} step={Math.round((Wd(4, "tomorrow") - Wd(4, "bank")) / 3)} rows={[["Your bank account"], ["Your job contract"], ["Your house deed"], ["The shop, tomorrow"]]} /> });
 add({ at: s4(3), set: () => <ShopInside />, cam: { p: [-2.6, 3.4, 1.4], l: [0.6, 3.0, -0.6], fov: 30 }, aj: seq([0.6, 0, 0.0], Math.PI - 0.6, [["Shrugging", 0, { hold: "note" }]]), ui: () => <BigLine a="JUST PAPER" len={s4(4) - s4(3)} /> });
-add({ at: s4(4), set: () => <Downtown />, cam: { p: [-12, 3.2, 3], l: [-6, 3.4, -9], p2: [-8, 3.2, 3], fov: 34 } });
+add({ at: s4(4), set: () => <Downtown />, cam: { p: [-18, 4.4, 7], l: [-8, 3.4, -9], p2: [-12, 4.4, 7], fov: 36 } });
 add({ at: Wd(4, "swaps"), set: () => <Market />, cam: { p: [-8, 4, 6], l: [-3, 2.4, -6.6], p2: [-4, 4, 6], l2: [3, 2.4, -6.6], fov: 36 },
   cast: [c("Kaya", seq([-9, 0, -4.6], Math.PI, [["Talking", 0]])), c("Ty", seq([-3, 0, -4.6], Math.PI, [["Holding_Idle", 0, { hold: "bag" }]])), c("Elizabeth", seq([3, 0, -4.6], Math.PI, [["Talking", 0]])), c("The_Boss", seq([9, 0, -4.4], Math.PI, [["Shrugging", 0]]))] });
-add({ at: Wd(4, "person", 1), set: () => <Market />, cam: { p: [-6.6, 3.2, -1.2], l: [-9, 2.8, -6.0], fov: 32 },
+add({ at: Wd(4, "person", 1), set: () => <Market />, cam: { p: [-4.4, 3.8, 1.8], l: [-8, 2.6, -5.0], fov: 34 },
   cast: [c("Big_Vegas", seq([-9, 0, -4.0], 0.2, [["Standing_Thumbs_Up", 0, { hold: "bag" }]]))], aj: seq([-6.6, 0, -3.6], -1.4, [["Sad_Idle", 0, { hold: "note" }]]) });
 add({ at: s4(5), set: () => <Market mode="dusk" />, cam: { p: [10, 5, 8], l: [-2, 2, -5], p2: [6, 4.4, 6], fov: 38 }, aj: path([[-10, 0, -3.4], [8, 0, -3.4]], 180, { hold: "note" }),
   cast: [c("Kaya", seq([-9, 0, -4.6], Math.PI, [["Talking", 0]])), c("Elizabeth", seq([3, 0, -4.6], Math.PI, [["Talking", 0]])), c("The_Boss", seq([9, 0, -4.4], Math.PI, [["Head_Nod_Yes", 0]]))] });
@@ -222,11 +222,11 @@ add({ at: s4(5), set: () => <Market mode="dusk" />, cam: { p: [10, 5, 8], l: [-2
 const s5 = (p: number, k = 0) => P(5, p, k);
 add({ at: nlStart[5], set: () => <Street />, cam: { p: [20, 10, 14], l: [10, 2, -8], fov: 40 } });
 add({ at: s5(0), set: () => <Street />, cam: { p: [16, 3.2, -1], l: [12, 2.6, -8.2], fov: 32 }, aj: path([[6, 0, -5.6], NBR], 50, {}, "Walking", "Push", { rot: Math.PI }) });
-add({ at: s5(1), set: () => <Street />, cam: { p: [14.4, 3.2, -4.4], l: [12, 3.0, -8.2], fov: 30 }, aj: seq(NBR, Math.PI, [["Neutral_Idle", 0]]),
+add({ at: s5(1), set: () => <Street />, cam: { p: [8.6, 3.6, -2.0], l: [12, 2.6, -8.0], fov: 32 }, aj: seq(NBR, Math.PI, [["Neutral_Idle", 0]]),
   cast: [c("Elizabeth", seq(DOOR2, 0, [["Talking", 0, { holdL: "note" }]]))] });
-add({ at: s5(2), set: () => <Street />, cam: { p: [10.2, 3.3, -5.4], l: [12, 3.0, -8.2], fov: 30 }, cast: [c("Elizabeth", seq(DOOR2, 0, [["Talking", 0, { holdL: "note" }]]))],
+add({ at: s5(2), set: () => <Street />, cam: { p: [9.6, 3.4, -4.0], l: [12, 3.0, -8.2], fov: 30 }, cast: [c("Elizabeth", seq(DOOR2, 0, [["Talking", 0, { holdL: "note" }]]))],
   ui: () => <List len={s5(3) - s5(2) + 10} at={[Wd(5, "who's") - s5(2), Wd(5, "medicine") - s5(2), Wd(5, "generator") - s5(2), Wd(5, "cook") - s5(2)]} /> });
-add({ at: s5(3), set: () => <Street />, cam: { p: [13.4, 3.2, -4.6], l: [12, 3.1, -7], fov: 30 }, aj: seq(NBR, Math.PI, [["Thinking", 0]]) });
+add({ at: s5(3), set: () => <Street />, cam: { p: [8.0, 3.4, -6.2], l: [12, 3.0, -7.2], fov: 30 }, aj: seq(NBR, -1.4, [["Thinking", 0]]) });
 add({ at: s5(4), set: () => <Street extra={<FloodWater h={0.7} />} />, cam: { p: [-8, 4, 6], l: [0, 2, -6], p2: [-4, 3.6, 5], fov: 38 },
   cast: [c("Big_Vegas", path([[-6, 0.6, -6], [4, 0.6, -3]], 200, { hold: "bag" }, "Carrying")), c("Ty", seq([0, 0.6, -6.8], 0.4, [["Lifting", 0]])), c("Kaya", seq([2, 0.6, -6.4], -0.6, [["Waving", 0]]))],
   ui: () => <FactCard place="UNIVERSITY OF DELAWARE" year="DISASTER RESEARCH" len={Wd(5, "panic") - s5(4)} lines={["Decades of studies after real disasters", "Earthquakes, floods, storms", "What do people actually do?"]} /> });
@@ -271,7 +271,7 @@ add({ at: s6(6), set: () => <><Sea /><Island fire /></>, cam: { p: [4, 4.6, 16],
 add({ at: Wd(6, "pairs"), set: () => <><Sea /><Island garden /></>, cam: { p: [8, 4.4, 13], l: [4.6, 2.8, 8.8], fov: 32 }, cast: [c("Ty", seq([4.2, 2.2, 9.6], Math.PI, [["Plant_A_Plant", 0]])), c("Ty", seq([5.6, 2.2, 9.8], Math.PI, [["Plant_A_Plant", -20]]))] });
 add({ at: Wd(6, "kept"), set: () => <><Sea night /><Island fire /></>, cam: { p: [6, 4.2, 13], l: [1, 2.8, 6], fov: 34 }, cast: boys("Sitting_Idle") });
 add({ at: Wd(6, "grew"), set: () => <><Sea /><Island garden fire /></>, cam: { p: [8, 4.4, 13], l: [4.6, 2.8, 8.8], fov: 32 }, cast: [c("Ty", seq([4.2, 2.2, 9.6], Math.PI, [["Picking_Up_Object", 0, { hold: "bar" }]]))] });
-add({ at: Wd(6, "argued"), set: () => <><Sea /><Island /></>, cam: { p: [1, 4.2, 14], l: [1, 3.2, 6], fov: 34 },
+add({ at: Wd(6, "argued"), set: () => <><Sea /><Island /></>, cam: { p: [-4, 5, 13], l: [1, 3, 6], fov: 34 },
   cast: [c("Ty", (g, s) => g < Wd(6, "opposite") ? seq([0, 2.2, 6], 1.57, [["Shaking_Head_No", 0]])(g, s) : path([[0, 2.2, 6], [-6, 2.2, 5]], 60)(g, Wd(6, "opposite"))),
     c("Ty", (g, s) => g < Wd(6, "opposite") ? seq([1.8, 2.2, 6], -1.57, [["Pointing", 0]])(g, s) : path([[1.8, 2.2, 6], [7.5, 2.2, 6.4]], 60)(g, Wd(6, "opposite")))] });
 add({ at: Wd(6, "came"), set: () => <><Sea /><Island /></>, cam: { p: [1, 4.2, 14], l: [1, 3.2, 6], fov: 34 }, cast: [c("Ty", seq([0.2, 2.2, 6], 1.57, [["Head_Nod_Yes", 0]])), c("Ty", seq([1.6, 2.2, 6], -1.57, [["Clapping", 0]]))] });
@@ -289,11 +289,11 @@ add({ at: s7(0), set: () => <Meeting />, cam: { p: [-14, 6, 10], l: [0, 2, -4], 
 add({ at: s7(1), set: () => <Meeting />, cam: { p: [0.4, 3.4, 4.6], l: [0.2, 2.6, -3], fov: 36 }, cast: seated(), aj: seq(MEET.speaker, Math.PI, [["Talking", 0]]) });
 add({ at: Wd(7, "rota"), set: () => <Meeting />, cam: { p: [3.6, 3.6, -2.2], l: [6.4, 3.6, -6.2], fov: 32 }, ui: () => <Rota len={Wd(7, "if") - Wd(7, "rota")} /> });
 add({ at: Wd(7, "if"), set: () => <Meeting />, cam: { p: [-6, 3.4, 3], l: [0, 2.4, -4], fov: 36 }, cast: [c("Ty", seq([-6, 0, -1], 0.8, [["Sad_Idle", 0]])), ...seated("Sitting_Disapproval")] });
-add({ at: s7(2), set: () => <Meeting />, cam: { p: [0.3, 3.4, -2.2], l: [0.2, 3.1, -0.2], fov: 30 }, aj: seq(MEET.speaker, Math.PI, [["Surprised", -6, { face: "shock", once: true }]]) });
+add({ at: s7(2), set: () => <Meeting />, cam: { p: [0.3, 3.3, -3.6], l: [0.2, 3.1, -0.2], fov: 30 }, aj: seq(MEET.speaker, Math.PI, [["Surprised", -6, { face: "shock", once: true }]]) });
 add({ at: s7(3), set: () => <Meeting />, cam: { p: [-14, 6, 10], l: [0, 2, -4], fov: 38 }, cast: seated("Sitting_Idle"), ui: () => <Stack len={s7(4) - s7(3)} at={[Wd(7, "meetings") - s7(3), Wd(7, "rotas") - s7(3), Wd(7, "rules", 0) - s7(3), Wd(7, "punishments") - s7(3)]} words={["MEETINGS", "ROTAS", "RULES", "PUNISHMENTS"]} /> });
 add({ at: s7(4), set: () => <Meeting />, cam: { p: [-20, 12, 16], l: [0, 2, -4], fov: 40 }, cast: seated("Sitting_Idle"), ui: () => <BigLine a="YOU'VE BUILT LAWS AGAIN" len={s7(5) - s7(4)} size={100} /> });
 add({ at: s7(5), set: () => <Meeting />, cam: { p: [0.4, 3.4, 4.6], l: [0.2, 2.6, -3], fov: 36 }, cast: seated("Head_Nod_Yes"), aj: seq(MEET.speaker, Math.PI, [["Shrugging", 0]]) });
-add({ at: Wd(7, "nearly"), set: () => <Stele />, cam: { p: [6, 3, 9], l: [0, 4.4, 0], p2: [3.6, 3.6, 6], fov: 34 }, aj: seq([2.4, 0, 3.6], -2.4, [["Neutral_Idle", 0, { look: -0.3 }]]),
+add({ at: Wd(7, "nearly"), set: () => <Stele />, cam: { p: [7, 3.6, 8], l: [0, 4.4, 0], p2: [5, 3.8, 6], fov: 36 },
   ui: () => <FactCard place="BABYLON" year="c. 1754 BC" len={Wd(7, "every", 1) - Wd(7, "nearly")} lines={["King Hammurabi", "282 laws carved into a stone pillar", "so everyone could see them"]} /> });
 add({ at: Wd(7, "every", 1), set: () => <Meeting />, cam: { p: [-14, 6, 10], l: [0, 2, -4], fov: 38 }, cast: seated() });
 add({ at: s7(6), set: () => <Street mode="night" />, cam: { p: [1.6, 3.2, -1.6], l: [0, 3.0, -6.2], fov: 30 }, aj: seq([0, 0, -6.2], 0.2, [["Thinking", 0]]), ui: () => <BigLine a="IT WAS NEVER THE LAWS" len={s7(7) - s7(6)} size={100} /> });
@@ -302,7 +302,7 @@ add({ at: s7(7), set: () => <Street />, cam: { p: [-1.0, 3.2, 3.0], l: [-4.0, 2.
 add({ at: Wd(7, "surprised"), set: () => <Street />, cam: { p: [-9, 4, 3], l: [-4, 2.6, -6.2], fov: 36 },
   cast: [c("The_Boss", seq([-5.4, 0, -6.2], 1.4, [["Writing", 0, { holdL: "note" }]])), c("Kaya", seq([-2.8, 0, -6.2], -1.4, [["Head_Nod_Yes", 0]]))],
   ui: () => <InfoCard title="WHY PEOPLE OBEY THE LAW" len={s7(8) - Wd(7, "surprised")} step={Math.round((Wd(7, "fairly") - Wd(7, "most")) / 3)} rows={[["Fear of punishment", "not the main reason"], ["Rules feel fair", "main reason", YEL], ["Being treated fairly", "main reason", YEL]]} /> });
-add({ at: s7(8), set: () => <Street mode="night" extra={NIGHT_LIGHT("red")} />, cam: { p: [9, 4.4, 6], l: [1.8, 2.2, -5], fov: 34 }, aj: seq([1.8, 0, -5.2], 0.0, [["Neutral_Idle", 0]]), ui: () => <ClockPill text="3:04 AM" /> });
+add({ at: s7(8), set: () => <Street mode="night" extra={NIGHT_LIGHT("red")} />, cam: { p: [9, 4.4, 6], l: [1.0, 2.4, -5.4], fov: 34 }, aj: seq([1.0, 0, -5.4], 0.0, [["Neutral_Idle", 0]]), ui: () => <ClockPill text="3:04 AM" /> });
 add({ at: s7(9), set: () => <Meeting />, cam: { p: [-14, 6, 10], l: [0, 2, -4], p2: [-20, 10, 15], fov: 38 }, cast: seated("Clapping"), aj: seq(MEET.speaker, Math.PI, [["Happy_Idle", 0]]) });
 
 // ===== 8. SO... WHAT WOULD YOU DO? =====
@@ -315,10 +315,10 @@ add(old({ at: s8(3), set: () => <Downtown old />, cam: { p: [-10, 14, 20], l: [0
 add({ at: Wd(8, "new"), set: () => <Street mode="blackout" />, cam: { p: [-4, 3.2, 3], l: [-10, 2.4, -6], p2: [2, 3.2, 3], l2: [-2, 2.4, -6], fov: 34 },
   cast: [c("Kaya", path([[-16, 0, -6.0], [0, 0, -6.0]], 150, { holdL: "torch", torch: 1 })), c("Elizabeth", path([[-17, 0, -7.0], [-1, 0, -7.0]], 150))] });
 add({ at: Wd(8, "on"), set: () => <><Sea night /><Island fire /></>, cam: { p: [7, 5, 15], l: [1, 2.8, 6], fov: 36 }, cast: boys("Sitting_Idle") });
-add({ at: s8(4), set: () => <Street mode="dusk" />, cam: { p: [0.3, 3.2, -3.4], l: [0.2, 3.1, -6.2], fov: 30 }, aj: seq([0, 0, -6.2], 0, [["Neutral_Idle", 0]]) });
-add({ at: Wd(8, "smashes"), set: () => <Downtown smashed={[3]} />, cam: { p: [3.0, 3.0, -1.6], l: [5.0, 2.6, -8.4], fov: 32 }, aj: seq([4.2, 0, -5.6], Math.PI, [["Holding_Idle", 0, { hold: "rock" }]]) });
+add({ at: s8(4), set: () => <Street mode="dusk" />, cam: { p: [0.5, 3.3, -2.2], l: [0.2, 3.0, -6.2], fov: 30 }, aj: seq([0, 0, -6.2], 0, [["Neutral_Idle", 0]]) });
+add({ at: Wd(8, "smashes"), set: () => <Downtown smashed={[3]} />, cam: { p: [7.2, 3.0, -3.0], l: [4.4, 2.8, -6.4], fov: 32 }, aj: seq([4.2, 0, -5.6], 0.86, [["Holding_Idle", 0, { hold: "rock" }]]) });
 add({ at: Wd(8, "person", 1), set: () => <Street />, cam: { p: [14.4, 3.2, -4.4], l: [12, 3.0, -8.2], fov: 30 }, aj: seq(NBR, Math.PI, [["Holding_Idle", 0, { hold: "note" }]]), cast: [c("Elizabeth", seq(DOOR2, 0, [["Head_Nod_Yes", 0]]))] });
-add({ at: s8(6), set: () => <Street mode="dusk" />, cam: { p: [0.3, 3.2, -3.4], l: [0.2, 3.1, -6.2], fov: 30 }, aj: seq([0, 0, -6.2], 0, [["Pointing", 0]]), ui: () => <Comment len={s8(7) - s8(6)} /> });
+add({ at: s8(6), set: () => <Street mode="dusk" />, cam: { p: [0.6, 3.4, -1.0], l: [0.2, 3.0, -6.2], fov: 30 }, aj: seq([0, 0, -6.2], 0, [["Waving", 0]]), ui: () => <Comment len={s8(7) - s8(6)} /> });
 add({ at: s8(7), set: () => <Street mode="dusk" />, cam: { p: [16, 3.2, -1], l: [12, 2.6, -8.2], p2: [20, 6, 4], fov: 32 }, aj: path([[6, 0, -5.6], NBR], 50, {}, "Walking", "Waving", { rot: Math.PI }),
   cast: [c("Elizabeth", seq(DOOR2, 0, [["Neutral_Idle", 0], ["Waving", 60]]))] });
 add({ at: nlStart[9], set: () => <Street mode="dusk" />, cam: { p: [20, 6, 4], l: [12, 2.6, -8.2], p2: [26, 14, 14], fov: 34 } });
@@ -449,3 +449,4 @@ export const NoLaw: React.FC = () => { const f = useCurrentFrame(); const ok = u
     <Sounds />
   </AbsoluteFill>; };
 export const NL_MIDS = SHOTS.map((s) => [Math.round((s.at + s.end) / 2), s.end - s.at]);
+export const NoLawSound: React.FC = () => <AbsoluteFill style={{ background: "#000" }}><Sounds /></AbsoluteFill>;

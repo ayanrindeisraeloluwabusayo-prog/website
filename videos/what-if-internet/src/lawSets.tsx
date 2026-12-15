@@ -140,7 +140,7 @@ export const Car: React.FC<{ p: V3; rot?: number; c?: string; police?: boolean; 
     {[[1.05, 0.45, 1.7], [-1.05, 0.45, 1.7], [1.05, 0.45, -1.7], [-1.05, 0.45, -1.7]].map((q, i) => <Cyl key={i} p={q as V3} r1={0.45} h={0.35} c="#15161a" rot={[0, 0, Math.PI / 2]} />)}
     {[0.7, -0.7].map((x) => <B key={x} p={[x, 0.95, 2.61]} s={[0.4, 0.2, 0.04]} c="#fff6dc" e={0.4} />)}
   </group>; };
-export const StreetLamp: React.FC<{ p: V3; on?: boolean }> = ({ p, on }) => <group position={p}><Cyl p={[0, 3.4, 0]} r1={0.1} h={6.8} c="#33363d" /><B p={[0, 6.8, 0.6]} s={[0.3, 0.12, 1.4]} c="#33363d" /><B p={[0, 6.7, 1.1]} s={[0.4, 0.1, 0.5]} c="#fff6dc" e={on ? 4 : 0.3} />{on && <pointLight position={[0, 6.2, 1.2]} intensity={40} distance={16} decay={1.3} color="#ffd9a0" />}</group>;
+export const StreetLamp: React.FC<{ p: V3; on?: boolean }> = ({ p, on }) => <group position={p}><Cyl p={[0, 3.4, 0]} r1={0.1} h={6.8} c="#33363d" /><B p={[0, 6.8, 0.6]} s={[0.3, 0.12, 1.4]} c="#33363d" /><B p={[0, 6.7, 1.1]} s={[0.4, 0.1, 0.5]} c="#fff6dc" e={on ? 4 : 0.3} />{on && <pointLight position={[0, 6.2, 1.2]} intensity={14} distance={12} decay={1.5} color="#ffd9a0" />}</group>;
 /** road along x at z 0 (from -60 to 60); houses on both sides. Aj's house is the one at x = 0 on the far side (front door at z = -8.5). */
 export const STREET = { ajHouse: [0, 0, -12] as V3, walk: -6.2, near: 7.8 };
 export const NightSky: React.FC = () => <group>
@@ -151,15 +151,15 @@ export const NightSky: React.FC = () => <group>
 export const Street: React.FC<{ mode?: "day" | "night" | "blackout" | "dusk"; extra?: React.ReactNode; noBack?: boolean }> = ({ extra, noBack, mode = "day" }) => { const nt = mode === "night" || mode === "blackout"; const lit = mode === "night" ? 1 : mode === "dusk" ? 0.7 : 0; return <group>
   {nt ? <NightSky /> : <MorningSky />}
   <fog attach="fog" args={[nt ? "#070b18" : mode === "dusk" ? "#e7b48a" : "#f3e3c8", nt ? 40 : 60, nt ? 140 : 170]} />
-  <hemisphereLight args={nt ? ["#3a4a7a", "#15181f", mode === "blackout" ? 0.35 : 0.5] : mode === "dusk" ? ["#ffc89a", "#4d4a5a", 1.0] : ["#fff1dc", "#6d7a5a", 1.3]} />
-  <directionalLight position={nt ? [60, 50, -40] : [-40, 30, 34]} intensity={nt ? 0.9 : mode === "dusk" ? 2.2 : 3.4} color={nt ? "#8fa8ff" : mode === "dusk" ? "#ff9f5a" : "#ffe0ad"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={140} shadow-bias={-0.0005} />
+  <hemisphereLight args={nt ? ["#5a6aa8", "#1a1e2a", mode === "blackout" ? 1.0 : 0.45] : mode === "dusk" ? ["#ffc89a", "#4d4a5a", 1.0] : ["#fff1dc", "#6d7a5a", 1.3]} />
+  <directionalLight position={nt ? [60, 50, -40] : [-40, 30, 34]} intensity={mode === "blackout" ? 1.8 : nt ? 0.7 : mode === "dusk" ? 2.2 : 3.4} color={nt ? "#8fa8ff" : mode === "dusk" ? "#ff9f5a" : "#ffe0ad"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={140} shadow-bias={-0.0005} />
   <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial color={nt ? "#2f3f2a" : "#7ea05e"} roughness={1} /></mesh>
   <B p={[0, 0.0, 0]} s={[200, 0.04, 8]} c="#4a4d53" rough={0.9} cast={false} />
   {Array.from({ length: 30 }, (_, i) => <B key={i} p={[-90 + i * 6.4, 0.03, 0]} s={[3, 0.01, 0.22]} c="#f2efe4" cast={false} />)}
   {[-1, 1].map((k) => <B key={k} p={[0, 0.12, k * 5.6]} s={[200, 0.24, 3.2]} c="#c9c4b8" cast={false} />)}
   {Array.from({ length: 7 }, (_, i) => { const x = -36 + i * 12; return <group key={i}>
     {!noBack && <House x={x} z={-12} w={9} h={6.5 + (i % 3) * 0.8} c={HOUSE_COLS[i % 7]} roof={i % 2 ? "#5b3d32" : "#3f4a5a"} lit={lit} />}
-    <House x={x + 6} z={15} w={9} h={6.5 + ((i + 1) % 3) * 0.8} c={HOUSE_COLS[(i + 3) % 7]} rot={Math.PI} roof={i % 2 ? "#3f4a5a" : "#6b3f2f"} lit={lit} />
+    <House x={x + 6} z={24} w={9} h={6.5 + ((i + 1) % 3) * 0.8} c={HOUSE_COLS[(i + 3) % 7]} rot={Math.PI} roof={i % 2 ? "#3f4a5a" : "#6b3f2f"} lit={lit} />
     {!noBack && <Tree p={[x + 5.8, 0, -8]} k={0.9 + (i % 3) * 0.15} />}
     <StreetLamp p={[x + 2, 0, -4.4]} on={mode === "night" || mode === "dusk"} />
   </group>; })}
