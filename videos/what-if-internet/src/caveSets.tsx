@@ -218,7 +218,7 @@ export const GroundItem: React.FC<{ kind: "torch" | "bottle" | "bar" | "hoodie" 
 };
 
 /** morning sky: gradient dome, a low warm sun with glow, soft clouds and a few birds */
-const MorningSky: React.FC = () => { const f = useCurrentFrame();
+export const MorningSky: React.FC = () => { const f = useCurrentFrame();
   const dome = useMemo(() => { const g = new THREE.SphereGeometry(190, 32, 16); const c = new Float32Array(g.attributes.position.count * 3); const top = new THREE.Color("#6fb3ea"), hor = new THREE.Color("#ffe6c4"), x = new THREE.Color();
     for (let i = 0; i < g.attributes.position.count; i++) { const y = g.attributes.position.getY(i) / 190; x.copy(hor).lerp(top, Math.min(1, Math.max(0, y * 2.2))); c.set([x.r, x.g, x.b], i * 3); }
     g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; }, []);

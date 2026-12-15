@@ -76,7 +76,7 @@ export type Act = {
   drape?: boolean;           // the spare hoodie wrapped round his shoulders
   torch?: number;            // 0..1 torch beam on (needs hold or holdL "torch")
   bottle?: number;           // water left in the bottle 0..1
-  hat?: "helmet" | "lamp" | "ranger"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
+  hat?: "helmet" | "lamp" | "ranger" | "police"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
   blanket?: boolean;         // foil blanket round his shoulders
   thin?: number;             // 1 = normal; 0.88 = weeks without food
 };
@@ -206,6 +206,9 @@ const makeHats = () => { const root = new THREE.Group(); const items: Record<str
   const lamp = new THREE.SpotLight("#fff6e0", 0, 30, 0.45, 0.5, 1.1); lamp.position.set(0, 6, 14); const tg = new THREE.Object3D(); tg.position.set(0, -40, 400); lampH.add(lamp, tg); lamp.target = tg;
   const ranger = new THREE.Group(); const crown = new THREE.Mesh(new THREE.CylinderGeometry(8, 10, 9, 16), std("#8a6a3a", 0.8)); crown.position.y = 4; const rb = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 1, 24), std("#8a6a3a", 0.8));
   ranger.add(crown, rb); ranger.position.set(0, 13, 0); items.ranger = ranger;
+  const police = new THREE.Group(); const pc = new THREE.Mesh(new THREE.CylinderGeometry(12.5, 11, 7, 20), std("#1b2a4a", 0.6)); pc.position.y = 4;
+  const pb = new THREE.Mesh(new THREE.CylinderGeometry(11.2, 11.2, 2, 20), std("#0d0f14", 0.4)); pb.position.y = 1.2; const vis = new THREE.Mesh(new THREE.BoxGeometry(14, 0.8, 7), std("#0d0f14", 0.3)); vis.position.set(0, 0.6, 12);
+  const badge = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 0.6), std("#e8c45a", 0.3)); badge.position.set(0, 4.5, 11.6); police.add(pc, pb, vis, badge); police.position.set(0, 12, 0); items.police = police;
   Object.values(items).forEach((o) => { o.visible = false; root.add(o); }); return { root, items, lamp }; };
 const showProp = (P: Props, k: Prop | undefined, a: Act) => {
   (Object.keys(P.items) as Prop[]).forEach((n) => { P.items[n].visible = n === k; });
