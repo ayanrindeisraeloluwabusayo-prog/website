@@ -63,7 +63,7 @@ Only the script changes; keep the quality, detail and storytelling.
   fra → frah) and keep the real spelling for captions. Check with `k.tokenizer.phonemize(text, "en-us")`.
 - **Sound design:** whoosh into every cut, a low boom on hard hits, a comic womp on fails, a riser and ding into
   reveals (`scripts/make_sfx.py public/sfx`), and the music dipping on tense lines (see `SFX` in `videos/what-if-eazi/src/Eazi.tsx`).
-- **Music:** choose by feel from `sound-library/` (CLAUDE.md). Fit it so its last big hit lands on the end card:
+- **Music:** NONE by default since 15 Dec 2026 (owner: voice + scene sound effects only, see CLAUDE.md). Only if asked: choose by feel from `sound-library/` (CLAUDE.md). Fit it so its last big hit lands on the end card:
   `scripts/fitcut.py` (shortens a long track with a beat-matched jump) or `scripts/fitpp.py` (lengthens).
   Music sits under the voice with a gentle duck while words play.
 - **Loudness:** the final file must be **-14 LUFS, peak about -1 dB** (TikTok / Shorts standard; the owner said

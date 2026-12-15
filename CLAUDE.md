@@ -141,9 +141,11 @@ design must work on TikTok, YouTube Shorts and Instagram alike (rules in the `bl
 
 ## Music choice
 
-Choose each video's music yourself from `sound-library/` by feel (the topic's mood, the message, the edit's pace
-against the track's rhythm and beat). Never default to Slow Spooky; vary the tracks. The owner names a track only
-when they want a specific one.
+**Owner's rule (15 Dec 2026): no background music in any video from now on.** No track running under the whole video
+(no Slow Spooky or any other bed from `sound-library/`). Each video has only the narrator's voice plus the sound effects
+the scenes need (a phone buzzing, a knock, a door, footsteps), and the scene sounds the story calls for (rain, wind, a
+crowd, a fire), which stay for as long as that scene lasts. This overrides the music notes in the recipe, the skills and
+older video notes. Use music only if the owner asks for it in a specific video.
 
 ## Sound effects (Freesound)
 

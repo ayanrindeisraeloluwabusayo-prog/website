@@ -51,3 +51,4 @@ woke up 1,000 years later, awake for 30 days (check the other chat's "No-sleep" 
 - **Full-screen framing**: on phones YouTube zooms 16:9 to fill the longer screen and cuts the top and bottom. Leave room above
   heads and keep faces and text out of the top and bottom ~12% of the frame.
 - Shorts link to the long video through the Short's "Related video" setting.
+- **No background music (15 Dec 2026)**: voice + scene sound effects only (rain etc. stay where the scene needs them). See CLAUDE.md "Music choice".
