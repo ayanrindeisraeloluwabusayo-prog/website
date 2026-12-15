@@ -6,17 +6,17 @@ import { useCurrentFrame } from "remotion";
 import { LightBeam, MorningSky, softTex } from "./caveSets";
 
 type V3 = [number, number, number];
-const B: React.FC<{ p: V3; s: V3; c: string; r?: V3; e?: number; rough?: number; metal?: number; cast?: boolean; o?: number }> = ({ p, s, c, r, e = 0, rough = 0.8, metal = 0, cast = true, o }) => (
+export const B: React.FC<{ p: V3; s: V3; c: string; r?: V3; e?: number; rough?: number; metal?: number; cast?: boolean; o?: number }> = ({ p, s, c, r, e = 0, rough = 0.8, metal = 0, cast = true, o }) => (
   <mesh position={p} rotation={r ?? [0, 0, 0]} castShadow={cast} receiveShadow>
     <boxGeometry args={s} /><meshStandardMaterial color={c} roughness={rough} metalness={metal} emissive={c} emissiveIntensity={e} transparent={o !== undefined} opacity={o ?? 1} />
   </mesh>);
-const Cyl: React.FC<{ p: V3; r1: number; r2?: number; h: number; c: string; seg?: number; rot?: V3; e?: number }> = ({ p, r1, r2, h, c, seg = 12, rot, e = 0 }) => (
+export const Cyl: React.FC<{ p: V3; r1: number; r2?: number; h: number; c: string; seg?: number; rot?: V3; e?: number }> = ({ p, r1, r2, h, c, seg = 12, rot, e = 0 }) => (
   <mesh position={p} rotation={rot ?? [0, 0, 0]} castShadow receiveShadow><cylinderGeometry args={[r1, r2 ?? r1, h, seg]} /><meshStandardMaterial color={c} roughness={0.7} emissive={c} emissiveIntensity={e} /></mesh>);
-const useTex = (w: number, h: number, draw: (x: CanvasRenderingContext2D) => void, deps: unknown[]) => useMemo(() => {
+export const useTex = (w: number, h: number, draw: (x: CanvasRenderingContext2D) => void, deps: unknown[]) => useMemo(() => {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, deps);
-const Sign: React.FC<{ p: V3; w: number; h: number; text: string; bg: string; fg?: string; r?: V3; size?: number; e?: number }> = ({ p, w, h, text, bg, fg = "#fff", r, size = 0.62, e = 0.15 }) => {
+export const Sign: React.FC<{ p: V3; w: number; h: number; text: string; bg: string; fg?: string; r?: V3; size?: number; e?: number }> = ({ p, w, h, text, bg, fg = "#fff", r, size = 0.62, e = 0.15 }) => {
   const t = useTex(512, Math.round(512 * h / w), (x) => { x.fillStyle = bg; x.fillRect(0, 0, 512, 512); x.fillStyle = fg; x.textAlign = "center"; x.textBaseline = "middle";
     x.font = `800 ${Math.round(512 * h / w * size)}px Poppins, sans-serif`; x.fillText(text, 256, Math.round(512 * h / w) / 2 + 4); }, [text, bg, fg]);
   return <mesh position={p} rotation={r ?? [0, 0, 0]}><planeGeometry args={[w, h]} /><meshStandardMaterial map={t} emissive="#ffffff" emissiveMap={t} emissiveIntensity={e} roughness={0.6} /></mesh>; };
@@ -116,13 +116,13 @@ export const Lounge: React.FC<{ ch?: number; mode?: "news" | "clock" }> = ({ ch 
 
 // ---------------- street (morning) ----------------
 const HOUSE_COLS = ["#e9d8b9", "#c86b4f", "#9fb7c9", "#e3c25a", "#f1efe8", "#8faa7c", "#d98e5f"];
-const House: React.FC<{ x: number; z: number; w: number; h: number; c: string; roof?: string; rot?: number; door?: string }> = ({ x, z, w, h, c, roof = "#5b3d32", rot = 0, door = "#3b2a22" }) => {
+export const House: React.FC<{ x: number; z: number; w: number; h: number; c: string; roof?: string; rot?: number; door?: string; lit?: number }> = ({ x, z, w, h, c, roof = "#5b3d32", rot = 0, door = "#3b2a22", lit = 0 }) => {
   const d = 7; return <group position={[x, 0, z]} rotation={[0, rot, 0]}>
     <B p={[0, h / 2, 0]} s={[w, h, d]} c={c} />
     <mesh position={[0, h + 1.5, 0]} rotation={[0, 0, 0]} castShadow><cylinderGeometry args={[d * 0.62, d * 0.62, w + 0.6, 3, 1]} /><meshStandardMaterial color={roof} roughness={0.8} flatShading /></mesh>
     <B p={[0, 1.9, d / 2 + 0.02]} s={[1.5, 3.8, 0.08]} c={door} /><B p={[0, 0.15, d / 2 + 0.8]} s={[2.4, 0.3, 1.4]} c="#b8b3a8" />
     {[[-w / 3, 2.6], [w / 3, 2.6], [-w / 3, h - 1.4], [w / 3, h - 1.4], [0, h - 1.4]].map(([a, b], i) => <group key={i} position={[a, b, d / 2 + 0.03]}>
-      <B p={[0, 0, 0]} s={[1.5, 1.5, 0.06]} c="#f7f4ee" /><mesh position={[0, 0, 0.04]}><planeGeometry args={[1.3, 1.3]} /><meshStandardMaterial color="#8fb8d8" roughness={0.1} metalness={0.3} emissive="#cfe3f5" emissiveIntensity={0.15} /></mesh></group>)}
+      <B p={[0, 0, 0]} s={[1.5, 1.5, 0.06]} c="#f7f4ee" /><mesh position={[0, 0, 0.04]}><planeGeometry args={[1.3, 1.3]} /><meshStandardMaterial color={lit ? "#ffcf7a" : "#8fb8d8"} roughness={0.1} metalness={0.3} emissive={lit ? "#ffb347" : "#cfe3f5"} emissiveIntensity={lit ? 1.4 * lit * ((i * 7 + x) % 3 ? 1 : 0.15) : 0.15} /></mesh></group>)}
   </group>; };
 export const Tree: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => <group position={p} scale={k}>
   <Cyl p={[0, 1.4, 0]} r1={0.25} r2={0.35} h={2.8} c="#6b4a33" seg={6} />
@@ -140,27 +140,32 @@ export const Car: React.FC<{ p: V3; rot?: number; c?: string; police?: boolean; 
     {[[1.05, 0.45, 1.7], [-1.05, 0.45, 1.7], [1.05, 0.45, -1.7], [-1.05, 0.45, -1.7]].map((q, i) => <Cyl key={i} p={q as V3} r1={0.45} h={0.35} c="#15161a" rot={[0, 0, Math.PI / 2]} />)}
     {[0.7, -0.7].map((x) => <B key={x} p={[x, 0.95, 2.61]} s={[0.4, 0.2, 0.04]} c="#fff6dc" e={0.4} />)}
   </group>; };
-export const StreetLamp: React.FC<{ p: V3 }> = ({ p }) => <group position={p}><Cyl p={[0, 3.4, 0]} r1={0.1} h={6.8} c="#33363d" /><B p={[0, 6.8, 0.6]} s={[0.3, 0.12, 1.4]} c="#33363d" /><B p={[0, 6.7, 1.1]} s={[0.4, 0.1, 0.5]} c="#fff6dc" e={0.3} /></group>;
+export const StreetLamp: React.FC<{ p: V3; on?: boolean }> = ({ p, on }) => <group position={p}><Cyl p={[0, 3.4, 0]} r1={0.1} h={6.8} c="#33363d" /><B p={[0, 6.8, 0.6]} s={[0.3, 0.12, 1.4]} c="#33363d" /><B p={[0, 6.7, 1.1]} s={[0.4, 0.1, 0.5]} c="#fff6dc" e={on ? 4 : 0.3} />{on && <pointLight position={[0, 6.2, 1.2]} intensity={40} distance={16} decay={1.3} color="#ffd9a0" />}</group>;
 /** road along x at z 0 (from -60 to 60); houses on both sides. Aj's house is the one at x = 0 on the far side (front door at z = -8.5). */
 export const STREET = { ajHouse: [0, 0, -12] as V3, walk: -6.2, near: 7.8 };
-export const Street: React.FC<{ night?: boolean; extra?: React.ReactNode; noBack?: boolean }> = ({ extra, noBack }) => <group>
-  <MorningSky />
-  <fog attach="fog" args={["#f3e3c8", 60, 170]} />
-  <hemisphereLight args={["#fff1dc", "#6d7a5a", 1.3]} />
-  <directionalLight position={[-40, 30, 34]} intensity={3.4} color="#ffe0ad" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={140} shadow-bias={-0.0005} />
-  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial color="#7ea05e" roughness={1} /></mesh>
+export const NightSky: React.FC = () => <group>
+  <color attach="background" args={["#070b18"]} />
+  {Array.from({ length: 160 }, (_, i) => { const a = (i * 2.399) % (Math.PI * 2), e = 0.15 + ((i * 0.618) % 1) * 1.2; return <mesh key={i} position={[180 * Math.cos(e) * Math.cos(a), 180 * Math.sin(e), 180 * Math.cos(e) * Math.sin(a)]}><sphereGeometry args={[0.35 + (i % 3) * 0.2, 4, 3]} /><meshBasicMaterial color="#e8eeff" fog={false} /></mesh>; })}
+  <mesh position={[80, 70, -120]}><sphereGeometry args={[7, 20, 14]} /><meshBasicMaterial color="#f4f1e0" fog={false} /></mesh>
+</group>;
+export const Street: React.FC<{ mode?: "day" | "night" | "blackout" | "dusk"; extra?: React.ReactNode; noBack?: boolean }> = ({ extra, noBack, mode = "day" }) => { const nt = mode === "night" || mode === "blackout"; const lit = mode === "night" ? 1 : mode === "dusk" ? 0.7 : 0; return <group>
+  {nt ? <NightSky /> : <MorningSky />}
+  <fog attach="fog" args={[nt ? "#070b18" : mode === "dusk" ? "#e7b48a" : "#f3e3c8", nt ? 40 : 60, nt ? 140 : 170]} />
+  <hemisphereLight args={nt ? ["#3a4a7a", "#15181f", mode === "blackout" ? 0.35 : 0.5] : mode === "dusk" ? ["#ffc89a", "#4d4a5a", 1.0] : ["#fff1dc", "#6d7a5a", 1.3]} />
+  <directionalLight position={nt ? [60, 50, -40] : [-40, 30, 34]} intensity={nt ? 0.9 : mode === "dusk" ? 2.2 : 3.4} color={nt ? "#8fa8ff" : mode === "dusk" ? "#ff9f5a" : "#ffe0ad"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={140} shadow-bias={-0.0005} />
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial color={nt ? "#2f3f2a" : "#7ea05e"} roughness={1} /></mesh>
   <B p={[0, 0.0, 0]} s={[200, 0.04, 8]} c="#4a4d53" rough={0.9} cast={false} />
   {Array.from({ length: 30 }, (_, i) => <B key={i} p={[-90 + i * 6.4, 0.03, 0]} s={[3, 0.01, 0.22]} c="#f2efe4" cast={false} />)}
   {[-1, 1].map((k) => <B key={k} p={[0, 0.12, k * 5.6]} s={[200, 0.24, 3.2]} c="#c9c4b8" cast={false} />)}
   {Array.from({ length: 7 }, (_, i) => { const x = -36 + i * 12; return <group key={i}>
-    {!noBack && <House x={x} z={-12} w={9} h={6.5 + (i % 3) * 0.8} c={HOUSE_COLS[i % 7]} roof={i % 2 ? "#5b3d32" : "#3f4a5a"} />}
-    <House x={x + 6} z={15} w={9} h={6.5 + ((i + 1) % 3) * 0.8} c={HOUSE_COLS[(i + 3) % 7]} rot={Math.PI} roof={i % 2 ? "#3f4a5a" : "#6b3f2f"} />
+    {!noBack && <House x={x} z={-12} w={9} h={6.5 + (i % 3) * 0.8} c={HOUSE_COLS[i % 7]} roof={i % 2 ? "#5b3d32" : "#3f4a5a"} lit={lit} />}
+    <House x={x + 6} z={15} w={9} h={6.5 + ((i + 1) % 3) * 0.8} c={HOUSE_COLS[(i + 3) % 7]} rot={Math.PI} roof={i % 2 ? "#3f4a5a" : "#6b3f2f"} lit={lit} />
     {!noBack && <Tree p={[x + 5.8, 0, -8]} k={0.9 + (i % 3) * 0.15} />}
-    <StreetLamp p={[x + 2, 0, -4.4]} />
+    <StreetLamp p={[x + 2, 0, -4.4]} on={mode === "night" || mode === "dusk"} />
   </group>; })}
   <Car p={[-9, 0, -3]} rot={Math.PI / 2} c="#c8352b" /><Car p={[13, 0, -3]} rot={Math.PI / 2} c="#2f5fa8" /><Car p={[30, 0, 3]} rot={-Math.PI / 2} c="#e2e0da" /><Car p={[-26, 0, 3]} rot={-Math.PI / 2} c="#3c3f46" />
   {extra}
-</group>;
+</group>; };
 
 // ---------------- civic buildings ----------------
 export const PoliceStation: React.FC<{ lights?: number }> = ({ lights = 0 }) => <group>
@@ -205,10 +210,10 @@ export const Prison: React.FC<{ gate?: number }> = ({ gate = 0 }) => <group>
   </group>)}
   {Array.from({ length: 30 }, (_, i) => <mesh key={"w" + i} position={[-27 + i * 1.9, 7.3, -6]} rotation={[0, 0, Math.PI / 4]}><torusGeometry args={[0.35, 0.04, 4, 8]} /><meshStandardMaterial color="#9aa0a8" metalness={0.6} roughness={0.4} /></mesh>)}
 </group>;
-export const TrafficLight: React.FC<{ p: V3; state: "red" | "off" }> = ({ p, state }) => <group position={p}>
+export const TrafficLight: React.FC<{ p: V3; state: "red" | "off" | "green" }> = ({ p, state }) => <group position={p}>
   <Cyl p={[0, 2.6, 0]} r1={0.14} h={5.2} c="#2b2d33" /><B p={[0, 5.6, 0]} s={[0.9, 2.4, 0.7]} c="#1d1f24" />
-  {(["#ff3b30", "#ffb020", "#34c759"] as const).map((c, i) => <mesh key={i} position={[0, 6.35 - i * 0.75, 0.36]}><circleGeometry args={[0.27, 20]} /><meshBasicMaterial color={state === "red" && i === 0 ? c : "#2a2c31"} toneMapped={false} /></mesh>)}
-  {state === "red" && <pointLight position={[0, 6.35, 0.8]} intensity={4} distance={4} color="#ff3b30" />}
+  {(["#ff3b30", "#ffb020", "#34c759"] as const).map((c, i) => <mesh key={i} position={[0, 6.35 - i * 0.75, 0.36]}><circleGeometry args={[0.27, 20]} /><meshBasicMaterial color={(state === "red" && i === 0) || (state === "green" && i === 2) ? c : "#2a2c31"} toneMapped={false} /></mesh>)}
+  {state !== "off" && <pointLight position={[0, 6.35, 0.8]} intensity={6} distance={6} color={state === "red" ? "#ff3b30" : "#34c759"} />}
 </group>;
 
 // ---------------- front door from inside the hallway ----------------
