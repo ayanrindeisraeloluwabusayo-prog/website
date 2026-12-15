@@ -2,6 +2,7 @@
 // every shot. Free library movements (UAL) moved onto Aj, plus hand-aimed arms for the phone, blinking, talking mouths
 // and shock faces from Aj's own face sheet. Voice B (Fenrir, plain read at 1.2x).
 import { makeFigure, FigLook } from "./stickFigure";
+import { makeToon, ToonLook } from "./toonFigure";
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -62,7 +63,7 @@ const aim = (bones: THREE.Object3D[], child: THREE.Object3D, dir: THREE.Vector3,
   const cur = vb.sub(va).normalize(); const dq = new THREE.Quaternion().setFromUnitVectors(cur, dir.clone().normalize());
   rotateWorld(bones, new THREE.Quaternion().slerp(dq, k));
 };
-type Face = "talk" | "smile" | "shock" | "sad" | "flat";
+type Face = "talk" | "smile" | "shock" | "sad" | "flat" | "cool" | "angry" | "confused" | "sleep" | "wonder";
 export type Act = {
   clip: string; t0: number; prev?: { clip: string; t0: number };
   pos: V3; rot: number;
@@ -87,7 +88,7 @@ const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], sh
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
 
 /** the moody stickman look: Aj's skeleton and movements, drawn as thick chalk lines with a round head */
-export type Stick = { fig?: FigLook; c?: string; glow?: string; glowI?: number; w?: number; head?: number; hood?: string; scarf?: string; hair?: string; mask?: boolean; eyes?: boolean };
+export type Stick = { fig?: FigLook | ToonLook; c?: string; glow?: string; glowI?: number; w?: number; head?: number; hood?: string; scarf?: string; hair?: string; mask?: boolean; eyes?: boolean };
 export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THREE.Group; ghost?: number; stick?: Stick }> = ({ act, start, model, ghost, stick }) => {
   const f = start + useCurrentFrame(); // absolute video frame
   const o = useMemo(() => {
@@ -113,7 +114,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     const R = makeProps(), L = makeProps(); if (B.hand[0]) B.hand[0].add(R.root); if (lhand[0]) lhand[0].add(L.root);
     const pack = makePack(); const drape = makeDrape(); const foil = makeDrape("#c9ccd2", 0.3); if (spine[0]) { spine[0].add(pack); spine[0].add(drape); spine[0].add(foil); }
     const hats = makeHats(); if (B.head[0]) B.head[0].add(hats.root);
-    const sk = stick ? (stick.fig ? (() => { r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; }); return makeFigure(stick.fig!, by); })() : makeStick(r, stick, by)) : null;
+    const sk = stick ? (stick.fig ? (() => { r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; }); return stick.fig!.style === "toon" ? makeToon(stick.fig as ToonLook, by) : makeFigure(stick.fig as FigLook, by); })() : makeStick(r, stick, by)) : null;
     return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
@@ -155,7 +156,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
   if (o.mouth) o.mouth.offset.set(m[0] * 0.1, -m[1] * 0.1);
   if (ghost !== undefined) o.r.traverse((x) => { const m = x as THREE.Mesh; if (!m.isMesh) return; m.castShadow = false;
     ([] as THREE.Material[]).concat(m.material).forEach((mt) => { const s = mt as THREE.MeshPhongMaterial; s.transparent = true; s.opacity = ghost; s.depthWrite = false; if (s.emissive) s.emissive.set("#5f86c8"); }); });
-  if (o.sk) { o.g.updateMatrixWorld(true); o.sk.update(); return <><primitive object={o.g} /><primitive object={o.sk.root} /></>; }
+  if (o.sk) { o.g.updateMatrixWorld(true); const sf = (o.sk as { setFace?: (e: Face, f: number) => void }).setFace; if (sf) sf(a.face ?? "cool", f + (a.blinkOff ?? 0)); o.sk.update(); return <><primitive object={o.g} /><primitive object={o.sk.root} /></>; }
   return <primitive object={o.g} />;
 };
 

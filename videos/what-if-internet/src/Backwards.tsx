@@ -41,7 +41,7 @@ const CamRig: React.FC<{ c: CamK; s: number; e: number }> = ({ c, s, e }) => {
 type ActFn = (g: number, s: number) => Act;
 type Shot = { at: number; set: (g: number) => React.ReactNode; cam: CamK; aj?: ActFn; look?: Stick; ui?: (s: number) => React.ReactNode };
 const S: Shot[] = []; const add = (sh: Shot) => S.push(sh);
-const AJ: Stick = { c: "#ece8dd" };
+const AJ: Stick = { fig: { style: "toon", skin: "black", outfit: "pajamas" } };
 const PH = BED_ROOM.phone, KN = BED_ROOM.kneel;
 const TABLE: V3 = [-1.12, 1.31, -3.92];
 // the phone's day: face down + shattered until he kneels; healing under his fingers; the jump to the table
@@ -64,35 +64,35 @@ const still = (pos: V3, rot: number, clip: string, o: Partial<Act> = {}): ActFn 
 
 // hook: the dark room, asleep, rain, the red clock, the phone glowing on the floor
 add({ at: 0, set: room, cam: { p: [5.2, 4.6, 5.6], l: [-0.6, 1.2, -2.0], p2: [4.2, 4.0, 4.2], l2: [-0.4, 1.0, -2.0], fov: 36 },
-  aj: still([-4.3, 1.12, -3.0], Math.PI * 1.5, "Sleeping_Idle") });
+  aj: still([-4.3, 1.12, -3.0], Math.PI * 1.5, "Sleeping_Idle", { face: "sleep" }) });
 // "It's 7:42 on a Tuesday morning,": the clock
 add({ at: P(0) - 2, set: room, cam: { p: [-1.25, 1.56, -3.42], l: [-1.6, 1.46, -4.35], p2: [-1.36, 1.52, -3.72], fov: 30, hand: 0.004 } });
 // "and your phone is lying face down on your bedroom floor. Screen shattered.": floor level, glass everywhere
 add({ at: P(1), set: room, cam: { p: [1.75, 0.38, 0.35], l: [0.9, 0.02, -0.6], p2: [1.5, 0.32, 0.05], fov: 30, hand: 0.004 },
-  aj: still([-4.3, 1.12, -3.0], Math.PI * 1.5, "Sleeping_Idle") });
+  aj: still([-4.3, 1.12, -3.0], Math.PI * 1.5, "Sleeping_Idle", { face: "sleep" }) });
 // "You don't remember dropping it.": he stands over it, scratching his head
 add({ at: P(2), set: room, cam: { p: [4.4, 2.7, 3.8], l: [1.4, 2.3, -0.4], p2: [4.0, 2.65, 3.3], fov: 34 },
-  aj: still([1.9, 0, 0.0], -2.2, "Thinking") });
+  aj: still([1.9, 0, 0.0], -2.2, "Thinking", { face: "confused" }) });
 // "You bend down to pick it up…": he kneels by it
 add({ at: P(3), set: room, cam: { p: [-1.8, 2.5, 3.4], l: [1.3, 1.8, -0.4], p2: [-1.3, 2.3, 2.8], fov: 38 },
-  aj: (g, s) => ({ clip: "mx:Kneeling_Down", t0: s, once: true, pos: KN, rot: -2.2, face: "flat", look: 0.3 }) });
+  aj: (g, s) => ({ clip: "mx:Kneeling_Down", t0: s, once: true, pos: KN, rot: -2.2, face: "wonder", look: 0.3 }) });
 // "and the cracks start closing. One by one. Under your fingers.": macro on the screen, glass flying home
 add({ at: P(4) - 4, set: room, cam: { p: [0.5, 0.62, -0.95], l: [0.95, 0.0, -0.52], p2: [0.62, 0.46, -0.82], fov: 32, hand: 0.003 },
-  aj: still(KN, -2.2, "Kneeling", { look: 0.3 }) });
+  aj: still(KN, -2.2, "Kneeling", { look: 0.3, face: "wonder" }) });
 // "Until the glass is perfect again.": his face, lit from below by the screen
 add({ at: P(5), set: room, cam: { p: [-0.6, 1.55, -1.75], l: [1.45, 2.05, -0.35], p2: [-0.35, 1.65, -1.5], fov: 36, hand: 0.004 },
-  aj: still(KN, -2.2, "Kneeling", { look: 0.3 }) });
+  aj: still(KN, -2.2, "Kneeling", { look: 0.3, face: "shock" }) });
 // "Then the phone jumps out of your hand and lands, softly, on the edge of your table.": wide, the arc
 add({ at: P(6), set: room, cam: { p: [4.0, 3.6, 4.2], l: [-0.4, 1.0, -2.0], p2: [3.3, 3.3, 3.4], fov: 40 },
-  aj: (g, s) => g < jumpA() + 6 ? { clip: "mx:Kneeling", t0: s, pos: KN, rot: -2.2, face: "flat", look: 0.3 } : { clip: "mx:Standing_Up", t0: jumpA() + 6, once: true, pos: KN, rot: -2.2 - 0.5 * ramp(g, jumpA() + 6, jumpA() + 30), face: "flat" } });
+  aj: (g, s) => g < jumpA() + 6 ? { clip: "mx:Kneeling", t0: s, pos: KN, rot: -2.2, face: "shock", look: 0.3 } : { clip: "mx:Standing_Up", t0: jumpA() + 6, once: true, pos: KN, rot: -2.2 - 0.5 * ramp(g, jumpA() + 6, jumpA() + 30), face: "shock" } });
 // "Exactly where you left it last night.": the phone on the table edge, beside the clock
 add({ at: P(7), set: room, cam: { p: [-0.5, 1.62, -3.1], l: [-1.2, 1.36, -4.0], p2: [-0.62, 1.58, -3.3], fov: 30, hand: 0.004 } });
 // "Here's the thing. Today, you're going to drop that phone.": over his shoulder, looking at it
 add({ at: P(8), set: room, cam: { p: [3.0, 4.3, 1.6], l: [-1.1, 1.3, -3.9], p2: [2.5, 4.1, 1.0], fov: 34 },
-  aj: still([0.7, 0, -1.1], -2.6, "Neutral_Idle", { look: 0.15 }) });
+  aj: still([0.7, 0, -1.1], -2.6, "Neutral_Idle", { look: 0.15, face: "flat" }) });
 // "You just watched it un-happen first.": push in on his face, the phone's blue light on him
 add({ at: P(10), set: (st) => <>{room(st)}<pointLight position={[-0.3, 3.0, -2.0]} intensity={4} distance={3} decay={1.5} color="#6fb0ff" /></>, cam: { p: [-0.9, 2.95, -2.7], l: [0.7, 2.95, -1.1], p2: [-0.4, 2.95, -2.2], fov: 30, hand: 0.004 },
-  aj: still([0.7, 0, -1.1], -2.6, "Neutral_Idle", { look: 0.05 }) });
+  aj: still([0.7, 0, -1.1], -2.6, "Neutral_Idle", { look: 0.05, face: "wonder" }) });
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : LAST + 30 }));
 
 const ShotView: React.FC<{ s: Shot & { end: number } }> = ({ s }) => <AbsoluteFill style={{ background: "#000" }}>
@@ -163,12 +163,13 @@ export const BackwardsPreview: React.FC = () => { const f = useCurrentFrame(); c
 export const BK_MIDS = SHOTS.map((s) => Math.round((s.at + s.end) / 2));
 
 // ---------------- stickman design samples (4 frames, one per design) ----------------
-const LOOKS: Stick[] = [{ fig: { style: "ink" } }, { fig: { style: "mannequin" } }, { fig: { style: "shadow", rim: "#5aa8ff" } }, { fig: { style: "hoodie" } }];
+const LOOKS: Stick[] = [{ fig: { style: "toon", skin: "black", outfit: "pajamas" } }, { fig: { style: "toon", skin: "white", outfit: "hoodie" } }, { fig: { style: "toon", skin: "black", outfit: "hoodie", top: "#b3201c" } }, { fig: { style: "toon", skin: "white", outfit: "tee" } }];
+const LOOK_FACE = ["cool", "shock", "angry", "confused"] as const;
 export const StickLooks: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null; const k = Math.min(3, Math.floor(f / 2)); const close = f % 2 === 1;
   return <AbsoluteFill style={{ background: "#000" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.02, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
-    <CamRig c={close ? { p: [1.15, 3.3, 2.0], l: [0.55, 3.15, 0.2], fov: 30, hand: 0 } : { p: [-0.9, 2.4, 5.0], l: [0.6, 1.85, 0.2], fov: 34, hand: 0 }} s={0} e={1} />
+    <CamRig c={close ? { p: [0.6, 3.05, 2.6], l: [0.6, 3.0, 0.2], fov: 30, hand: 0 } : { p: [-0.9, 2.4, 5.0], l: [0.6, 1.85, 0.2], fov: 34, hand: 0 }} s={0} e={1} />
     <MoodyBedroom />
     <pointLight position={[-1.5, 3.4, 2.8]} intensity={5} distance={7} decay={1.5} color="#cfd8ff" />
-    <Aj start={0} act={() => ({ clip: "mx:Waving", t0: -30, pos: [0.6, 0, 0.2], rot: -0.35, face: "flat" })} stick={LOOKS[k]} />
+    <Aj start={0} act={() => ({ clip: close ? "mx:Neutral_Idle" : "mx:Waving", t0: -30, pos: [0.6, 0, 0.2], rot: close ? 0 : -0.35, face: LOOK_FACE[k] })} stick={LOOKS[k]} />
   </ThreeCanvas>
   <div style={{ position: "absolute", top: 40, left: 50, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#fff" }}>{"ABCD"[k]}</div></AbsoluteFill>; };
