@@ -22,3 +22,7 @@ b=big(b,(40,220),"DAY 3",210,RD,(255,0,0)); tape(b,(44,560),"WHO DO YOU TRUST?",
 g=Image.new("RGB",(2560,1440))
 for i,n in enumerate("ABCD"): g.paste(Image.open(f"{n}.jpg"),((i%2)*1280,(i//2)*720))
 g.resize((1920,1080)).save("grid.jpg")
+# FINAL: C words on A picture
+b=dark_left(vign(plate("n0.jpg",960,540,1.0),0.45).convert("RGBA"))
+d=ImageDraw.Draw(b); T(d,(44,50),"ALL LAWS",140,WH,sw=8)
+b=big(b,(40,200),"GONE",250,Y,(255,170,0)); tape(b,(44,570),"WHAT WOULD YOU DO?",56,2,bg=RD,fg=WH); save(b,"F.jpg")
