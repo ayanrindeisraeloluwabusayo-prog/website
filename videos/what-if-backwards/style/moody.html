@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Anton; src: url(../../../.claude/skills/effects/fonts/Anton-Regular.ttf); }
+html,body { margin:0; background:#000; }
+svg { display:block; }
+.cap { font-family: Inter, sans-serif; font-weight: 800; }
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Moody stickman style test: off-white chalk figures, thick round strokes, faces almost blank,
+// dark graphic-novel sets lit by one strong light, film grain, vignette. Red = forward, blue = backward.
+const S = document.getElementById('s');
+const scene = +(new URLSearchParams(location.search).get('scene') || 0);
+let out = '';
+const add = (x) => { out += x; };
+const defs = `<defs>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/>
+   <feComponentTransfer><feFuncA type="table" tableValues="0 0.10"/></feComponentTransfer></filter>
+ <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="blur70"><feGaussianBlur stdDeviation="70"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.85"/></radialGradient>
+</defs>`;
+// a stick figure from joints: {h:[x,y], n, hip, eL, hL, eR, hR, kL, fL, kR, fR}, head radius r, line width w
+function fig(j, o = {}) {
+  const c = o.c || '#ece8dd', w = o.w || 16, r = o.r || 34, rim = o.rim;
+  const L = (a, b, col = c, ww = w) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${ww}" stroke-linecap="round"/>`;
+  const P = (pts, col = c, ww = w) => `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${ww}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let g = '';
+  const body = (col, ww) => P([j.n, j.hip], col, ww) + P([j.n, j.eL, j.hL], col, ww) + P([j.n, j.eR, j.hR], col, ww) + P([j.hip, j.kL, j.fL], col, ww) + P([j.hip, j.kR, j.fR], col, ww);
+  if (rim) g += `<g filter="url(#blur8)" opacity="0.9">${body(rim, w + 10)}<circle cx="${j.h[0]}" cy="${j.h[1]}" r="${r + 5}" fill="${rim}"/></g>`;
+  g += `<g opacity="0.55" transform="translate(10,14)">${body('#000', w)}<circle cx="${j.h[0]}" cy="${j.h[1]}" r="${r}" fill="#000"/></g>`;
+  g += body(c, w);
+  g += `<circle cx="${j.h[0]}" cy="${j.h[1]}" r="${r}" fill="${c}"/>`;
+  if (o.shade) g += `<circle cx="${j.h[0] + o.shade * 12}" cy="${j.h[1] + 6}" r="${r - 4}" fill="#000" opacity="0.28"/>`;
+  if (o.hood) g += `<path d="M ${j.h[0] - r - 8} ${j.h[1] + 10} Q ${j.h[0] - r - 6} ${j.h[1] - r - 16} ${j.h[0]} ${j.h[1] - r - 14} Q ${j.h[0] + r + 6} ${j.h[1] - r - 16} ${j.h[0] + r + 8} ${j.h[1] + 10} Q ${j.h[0]} ${j.h[1] - r + 6} ${j.h[0] - r - 8} ${j.h[1] + 10} Z" fill="${o.hood}"/>`;
+  if (o.eyes) { const [dx, dy] = o.eyes; g += `<circle cx="${j.h[0] + dx - 9}" cy="${j.h[1] + dy}" r="4.5" fill="#111"/><circle cx="${j.h[0] + dx + 9}" cy="${j.h[1] + dy}" r="4.5" fill="#111"/>`; }
+  if (o.mask) g += `<rect x="${j.h[0] - 14 + o.mask}" y="${j.h[1] + 6}" width="28" height="16" rx="6" fill="#1b2330" stroke="#6fb6ff" stroke-width="2"/>`;
+  if (o.scarf) g += `<path d="M ${j.n[0] - 18} ${j.n[1] - 4} Q ${j.n[0]} ${j.n[1] + 10} ${j.n[0] + 18} ${j.n[1] - 4}" stroke="${o.scarf}" stroke-width="14" fill="none" stroke-linecap="round"/><line x1="${j.n[0] + 10}" y1="${j.n[1] + 2}" x2="${j.n[0] + 22}" y2="${j.n[1] + 46}" stroke="${o.scarf}" stroke-width="12" stroke-linecap="round"/>`;
+  if (o.hair) g += `<path d="M ${j.h[0] - r + 2} ${j.h[1] - 6} Q ${j.h[0]} ${j.h[1] - r - 22} ${j.h[0] + r - 2} ${j.h[1] - 6} Q ${j.h[0] + r + 14} ${j.h[1] + 30} ${j.h[0] + r + 4} ${j.h[1] + 58}" stroke="#2a1d18" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  return g;
+}
+const caption = (t, hi) => `<text x="960" y="935" text-anchor="middle" class="cap" font-size="54" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke" letter-spacing="0.5">${t.split(' ').map(w => `<tspan fill="${hi && hi.includes(w.replace(/[.,]/g, '')) ? '#ffcf4a' : '#fff'}">${w} </tspan>`).join('')}</text>`;
+const rainLines = (n, x0, x1, y0, y1, col, up) => { let s = ''; let seed = 7; const R = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) { const x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0), l = 18 + R() * 30; s += `<line x1="${x}" y1="${y}" x2="${x - 4}" y2="${y + (up ? -l : l)}" stroke="${col}" stroke-width="2" opacity="${0.25 + R() * 0.4}"/>`; } return s; };
+
+if (scene === 0) {
+  // 7:42, the bedroom: the shattered phone heals under his fingers. One light: the phone.
+  add(`<rect width="1920" height="1080" fill="#0a0f1a"/>`);
+  add(`<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a2b"/><stop offset="1" stop-color="#0b111d"/></linearGradient><rect width="1920" height="760" fill="url(#wall)"/>`);
+  add(`<polygon points="0,760 1920,760 1920,1080 0,1080" fill="#0d121c"/>`);
+  // window with cold moonlight and rain
+  add(`<rect x="1330" y="150" width="380" height="430" fill="#1d3352"/><g>${rainLines(70, 1335, 1705, 150, 575, '#9fc7ff')}</g>
+       <rect x="1330" y="150" width="380" height="430" fill="none" stroke="#070a10" stroke-width="22"/><line x1="1520" y1="150" x2="1520" y2="580" stroke="#070a10" stroke-width="14"/><line x1="1330" y1="365" x2="1710" y2="365" stroke="#070a10" stroke-width="14"/>
+       <polygon points="1330,580 1710,580 1500,1080 900,1080" fill="#7fa8e8" opacity="0.06"/>`);
+  // bed silhouette and side table with the clock
+  add(`<rect x="60" y="560" width="620" height="200" rx="16" fill="#141c2c"/><rect x="60" y="470" width="70" height="290" rx="10" fill="#101726"/><rect x="140" y="520" width="200" height="60" rx="26" fill="#1c2638"/>`);
+  add(`<rect x="760" y="560" width="230" height="200" fill="#111827"/><rect x="760" y="548" width="230" height="16" fill="#1a2335"/>
+       <text x="875" y="540" text-anchor="middle" font-family="Anton" font-size="64" fill="#ff3b30" filter="url(#glow)">7:42</text>`);
+  // the phone glow on the floor
+  add(`<ellipse cx="1060" cy="905" rx="420" ry="120" fill="#bfe1ff" opacity="0.35" filter="url(#blur70)"/><circle cx="1060" cy="870" r="200" fill="#d8ecff" opacity="0.22" filter="url(#blur70)"/>`);
+  add(`<g transform="translate(1060,895) rotate(-12)"><rect x="-70" y="-34" width="140" height="68" rx="12" fill="#e9f5ff" filter="url(#glow)"/>
+       <path d="M -60 -26 L -18 4 L -40 30 M -18 4 L 22 -10 L 60 22 M 22 -10 L 30 -30" stroke="#5f7d99" stroke-width="3" fill="none" opacity="0.6"/>
+       <path d="M 22 -10 L 64 -28" stroke="#5f7d99" stroke-width="3" opacity="0.25"/></g>`);
+  // floating glass specks returning into the screen
+  [[1180, 820], [1210, 790], [1150, 770], [1240, 840], [960, 800]].forEach(([x, y], i) => add(`<polygon points="${x},${y} ${x + 10},${y + 4} ${x + 3},${y + 12}" fill="#e9f5ff" opacity="${0.5 + i * 0.1}" filter="url(#glow)"/>`));
+  // Aj kneeling, reaching down; rim light from the phone
+  add(fig({ h: [1010, 600], n: [985, 650], hip: [900, 790], eL: [1010, 730], hL: [1045, 850], eR: [940, 720], hR: [985, 800], kL: [975, 860], fL: [880, 900], kR: [880, 900], fR: [790, 895] }, { rim: '#bfe1ff', shade: -1, eyes: [10, 10] }));
+  add(caption('You just watched it un-happen first.', ['un-happen']));
+}
+if (scene === 1) {
+  // the bus stop at dawn: the tea's steam sinks INTO the cup; a stranger who already knows you
+  add(`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2c3a"/><stop offset="0.6" stop-color="#3c5a63"/><stop offset="1" stop-color="#6f8a86"/></linearGradient><rect width="1920" height="1080" fill="url(#sky)"/>`);
+  // far city blocks in fog
+  [[0, 380, 260], [230, 300, 200], [420, 420, 240], [1380, 330, 220], [1590, 260, 330]].forEach(([x, y, w]) => add(`<rect x="${x}" y="${y}" width="${w}" height="${700 - y}" fill="#2b414b" opacity="0.8"/>`));
+  add(`<rect y="560" width="1920" height="200" fill="#9fb5ae" opacity="0.25" filter="url(#blur30)"/>`);
+  add(`<rect y="760" width="1920" height="320" fill="#141b1f"/><rect y="745" width="1920" height="22" fill="#232c31"/>`);
+  // the bus in the fog, reversing: red lights in FRONT
+  add(`<g opacity="0.75"><rect x="1240" y="520" width="560" height="230" rx="18" fill="#22343a"/><rect x="1270" y="550" width="480" height="80" fill="#3b5258"/>
+       <circle cx="1310" cy="750" r="34" fill="#0c1114"/><circle cx="1720" cy="750" r="34" fill="#0c1114"/></g>
+       <circle cx="1250" cy="700" r="14" fill="#ff4b3e" filter="url(#glow)"/><ellipse cx="1180" cy="700" rx="140" ry="40" fill="#ff4b3e" opacity="0.25" filter="url(#blur30)"/>`);
+  // shelter and the one warm streetlamp
+  add(`<rect x="300" y="420" width="14" height="340" fill="#0f1518"/><rect x="980" y="420" width="14" height="340" fill="#0f1518"/><rect x="280" y="400" width="740" height="30" fill="#0f1518"/>
+       <rect x="316" y="430" width="662" height="250" fill="#a9c4c0" opacity="0.08"/>`);
+  add(`<rect x="1110" y="210" width="12" height="550" fill="#0c1013"/><circle cx="1116" cy="214" r="16" fill="#ffc46b" filter="url(#glow)"/><polygon points="1116,214 940,770 1300,770" fill="#ffc46b" opacity="0.10"/>`);
+  // Kaya with the tea, Aj staring
+  add(fig({ h: [760, 520], n: [760, 572], hip: [760, 700], eL: [730, 630], hL: [790, 640], eR: [800, 620], hR: [800, 640], kL: [740, 760], fL: [735, 840], kR: [785, 760], fR: [790, 840] }, { c: '#efe9dd', scarf: '#c0392b', hair: true, eyes: [-12, 8] }));
+  add(`<path d="M 784 636 h 34 l -5 34 h -24 z" fill="#d9cbb5"/>`);
+  // steam going DOWN into the cup
+  add(`<g stroke="#f3efe6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8" filter="url(#glow)">
+       <path d="M 790 540 q 14 18 0 36 q -12 18 6 52"/><path d="M 808 520 q 16 22 0 44 q -12 20 4 62"/></g>
+       <path d="M 790 612 l 8 12 l 8 -12" stroke="#ffcf4a" stroke-width="4" fill="none"/>`);
+  add(fig({ h: [470, 515], n: [470, 567], hip: [470, 700], eL: [440, 630], hL: [430, 690], eR: [500, 630], hR: [510, 690], kL: [455, 770], fL: [445, 845], kR: [490, 770], fR: [500, 845] }, { eyes: [12, 6], shade: -1 }));
+  add(caption('"You don\'t remember me yet. You will."', ['yet.', 'will."']));
+}
+if (scene === 2) {
+  // the market at night: you pull the hood off, and it's you. Red side forward, blue side backward.
+  add(`<rect width="1920" height="1080" fill="#07080c"/>`);
+  add(`<rect width="960" height="1080" fill="#3a0d0d" opacity="0.65"/><rect x="960" width="960" height="1080" fill="#0b2342" opacity="0.75"/>`);
+  add(`<circle cx="420" cy="420" r="420" fill="#ff3b2f" opacity="0.18" filter="url(#blur70)"/><circle cx="1500" cy="420" r="420" fill="#2f8bff" opacity="0.2" filter="url(#blur70)"/>`);
+  // stalls, a shop window
+  add(`<rect x="80" y="300" width="560" height="440" fill="#170808"/><rect x="120" y="340" width="480" height="300" fill="#2a0f0f"/>
+       <rect x="1280" y="300" width="560" height="440" fill="#06101f"/><rect x="1320" y="340" width="480" height="300" fill="#0c1d36"/>`);
+  add(`<rect y="770" width="1920" height="310" fill="#0b0b10"/><line x1="0" y1="770" x2="1920" y2="770" stroke="#20222a" stroke-width="6"/>`);
+  // glass shards floating UP back into the window
+  for (let i = 0; i < 26; i++) { const x = 1330 + (i * 97) % 460, y = 520 + (i * 61) % 260, a = (i * 37) % 180;
+    add(`<polygon transform="rotate(${a} ${x} ${y})" points="${x},${y} ${x + 16},${y + 5} ${x + 4},${y + 20}" fill="#bfe1ff" opacity="${0.35 + (i % 5) * 0.12}" filter="url(#glow)"/>`); }
+  // rain falling up on the blue side
+  add(rainLines(80, 980, 1900, 80, 760, '#8cc4ff', true));
+  // forward Aj (red rim) holding the hood; backward Aj (blue rim) with the mask
+  add(fig({ h: [800, 480], n: [810, 534], hip: [790, 680], eL: [870, 560], hL: [930, 500], eR: [760, 600], hR: [770, 660], kL: [760, 760], fL: [720, 845], kR: [820, 760], fR: [840, 845] }, { rim: '#ff5240', shade: 1, eyes: [14, 6] }));
+  add(`<path d="M 930 500 q 22 -30 54 -20 q -8 24 -40 34 z" fill="#1a1e28"/>`);
+  add(fig({ h: [1120, 480], n: [1110, 534], hip: [1130, 680], eL: [1060, 580], hL: [1020, 640], eR: [1160, 600], hR: [1170, 660], kL: [1160, 760], fL: [1200, 845], kR: [1100, 760], fR: [1080, 845] }, { rim: '#3d9bff', shade: -1, eyes: [-14, 2], mask: -10 }));
+  add(`<line x1="1124" y1="560" x2="1160" y2="600" stroke="#ff4b4b" stroke-width="5" opacity="0.9"/>`);
+  add(caption('And you\'re looking at your own face.', ['own', 'face.']));
+}
+add(`<rect width="1920" height="1080" fill="url(#vig)"/><rect width="1920" height="1080" filter="url(#grain)"/>`);
+S.innerHTML = defs + out;
+</script></body></html>
