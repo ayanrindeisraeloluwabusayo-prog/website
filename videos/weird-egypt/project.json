@@ -1,0 +1,17 @@
+{
+  "engine": "toon",
+  "title": "10 Weird Things You Didn't Know About Ancient Egyptians (moving stills)",
+  "scenes": [
+    "e01_open",
+    "e02_middle",
+    "e03_end"
+  ],
+  "end": 112,
+  "settings": {
+    "format": "vertical",
+    "look": "cinema",
+    "captions": {
+      "on": false
+    }
+  }
+}

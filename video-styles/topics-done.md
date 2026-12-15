@@ -75,3 +75,6 @@ Adwa/Ethiopia, Liberia's founding, straight African borders.
   breath of CO2 (Feinstein et al. 2011 Current Biology; Feinstein et al. 2013 Nature Neuroscience); two months in a cave, 25 days
   lost (Siffre 1962); remember every day yet still fooled by false memories (Parker et al. 2006; Patihis et al. 2013 PNAS);
   forget everything every few minutes yet the hands keep learning (H.M., Milner mirror tracing).
+- Offered (15 Dec 2026, "10 weird things" countdown shorts, style study in video-styles/ten-weird-things.md; groups and eras,
+  no real faces): ancient Egyptians (made: videos/weird-egypt), samurai, medieval knights, ancient Romans, the Benin Kingdom,
+  pirates of the 1700s.
