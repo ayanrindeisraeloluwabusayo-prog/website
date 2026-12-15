@@ -3,9 +3,11 @@
 // a thin neck, chunky cartoon hands with five fingers, and real clothes that change with the scene.
 // Drawn from Aj's skeleton every frame, so every Mixamo movement works.
 import * as THREE from "three";
+import { buildPart, Cap } from "./smoothBody";
+const CACHE = new Map<string, THREE.BufferGeometry>();
 
 export type Outfit = "pajamas" | "hoodie" | "tee" | "none";
-export type ToonLook = { style: "toon"; skin?: "black" | "white"; outfit?: Outfit; top?: string; bottom?: string; shoe?: string; stripe?: string };
+export type ToonLook = { style: "toon"; body?: "smooth" | "parts"; skin?: "black" | "white"; outfit?: Outfit; top?: string; bottom?: string; shoe?: string; stripe?: string };
 export type Expr = "cool" | "talk" | "smile" | "shock" | "sad" | "flat" | "angry" | "confused" | "sleep" | "wonder";
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -35,7 +37,7 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
   const DARK = new THREE.MeshStandardMaterial({ color: black ? "#050506" : "#18181b", roughness: 0.6 });
   const BROW = new THREE.MeshStandardMaterial({ color: black ? "#26262c" : "#1d1d20", roughness: 0.45 });
   const WHITE = new THREE.MeshStandardMaterial({ color: "#f8f8f6", roughness: 0.25, emissive: "#ffffff", emissiveIntensity: 0.55 });
-  const outfit = look.outfit ?? "pajamas";
+  const outfit = look.outfit ?? "pajamas"; const smooth = (look.body ?? "smooth") === "smooth"; const shirt = outfit !== "none";
   const topC = look.top ?? (outfit === "pajamas" ? "#64759c" : outfit === "hoodie" ? "#1c1d22" : "#e9e9e6");
   const botC = look.bottom ?? (outfit === "pajamas" ? "#56668c" : "#17181c");
   const TOP = new THREE.MeshStandardMaterial({ color: topC, roughness: 0.92, emissive: topC, emissiveIntensity: 0.08 });
@@ -66,8 +68,49 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
   // body frame (right, up, forward) for things placed on the front or the sides
   const F = { right: new THREE.Vector3(), up: new THREE.Vector3(), fwd: new THREE.Vector3() };
 
+  if (smooth) {
+    // one smooth skinned body (the master sheet), soft clothes over it, gloved hands, chunky shoes
+    const sides = ["Left", "Right"]; const KEY = `${look.skin}`;
+    const body: Cap[] = [
+      // the torso's shape is one long smooth piece; the spine bones only decide how it bends
+      { a: "Hips", b: "Spine2", ra: 0.128, rb: 0.14, from: -0.08, weight: false }, { a: "Spine2", b: "Neck", ra: 0.14, rb: 0.07, k: 0.92, weight: false },
+      { a: "Hips", b: "Spine", ra: 0.13, rb: 0.13, shape: false }, { a: "Spine", b: "Spine1", ra: 0.13, rb: 0.13, shape: false }, { a: "Spine1", b: "Spine2", ra: 0.13, rb: 0.13, shape: false }, { a: "Spine2", b: "Neck", ra: 0.13, rb: 0.07, shape: false }, { a: "Neck", b: "Head", ra: 0.05, rb: 0.046, k: 1.15 },
+      ...sides.flatMap((s) => [
+        { a: `${s}Shoulder`, b: `${s}Arm`, ra: 0.075, rb: 0.068, from: 0.25 }, { a: `${s}Arm`, b: `${s}ForeArm`, ra: 0.066, rb: 0.052 }, { a: `${s}ForeArm`, b: `${s}Hand`, ra: 0.052, rb: 0.04 },
+        { a: "Hips", b: `${s}UpLeg`, ra: 0.12, rb: 0.105, bone: "Hips" }, { a: `${s}UpLeg`, b: `${s}Leg`, ra: 0.092, rb: 0.064 }, { a: `${s}Leg`, b: `${s}Foot`, ra: 0.064, rb: 0.05 },
+        ...(outfit === "pajamas" ? [{ a: `${s}Foot`, b: `${s}Toe_End`, ra: 0.055, rb: 0.045, from: -0.1, k: 1.0 }] : []) ]) ];
+    root.add(buildPart(body, by, SK, 0.016, 0.035, CACHE, "body" + KEY + outfit));
+    for (const s of sides) {
+      const hand: Cap[] = [{ a: `${s}ForeArm`, b: `${s}Hand`, ra: 0.042, rb: 0.04, from: 0.86 }, { a: `${s}Hand`, b: `${s}HandMiddle1`, ra: 0.06, rb: 0.058, k: 0.95 },
+        { a: `${s}Hand`, b: `${s}HandIndex1`, ra: 0.055, rb: 0.05, bone: `${s}Hand` }, { a: `${s}Hand`, b: `${s}HandPinky1`, ra: 0.052, rb: 0.045, bone: `${s}Hand` },
+        ...["Thumb", "Index", "Middle", "Ring", "Pinky"].flatMap((fn) => { const r = fn === "Thumb" ? 0.036 : fn === "Pinky" ? 0.026 : 0.031;
+          return [{ a: `${s}Hand${fn}1`, b: `${s}Hand${fn}2`, ra: r, rb: r * 0.96 }, { a: `${s}Hand${fn}2`, b: `${s}Hand${fn}3`, ra: r * 0.96, rb: r * 0.92 }, { a: `${s}Hand${fn}3`, b: `${s}Hand${fn}4`, ra: r * 0.92, rb: r * 0.9 }]; })];
+      root.add(buildPart(hand, by, SK, 0.0075, 0.022, CACHE, "hand" + s + KEY));
+      // a chunky rounded trainer: a high rounded upper, a round toe, a thick flat-ish sole
+      const shoe: Cap[] = [{ a: `${s}Foot`, b: `${s}Toe_End`, ra: 0.105, rb: 0.1, from: -0.12, k: 0.82, bone: `${s}Foot` },
+        { a: `${s}Foot`, b: `${s}Toe_End`, ra: 0.1, rb: 0.105, from: -0.16, k: 0.9, dy: -0.07, bone: `${s}Foot` },
+        { a: `${s}Leg`, b: `${s}Foot`, ra: 0.075, rb: 0.095, from: 0.84, k: 1.0, bone: `${s}Foot` }];
+      if (outfit !== "pajamas") root.add(buildPart(shoe, by, SHOE, 0.014, 0.05, CACHE, "shoe" + s));
+    }
+    if (shirt) {
+      const t = outfit === "hoodie" ? 0.05 : 0.032; const longSleeve = outfit !== "tee";
+      const top: Cap[] = [{ a: "Hips", b: "Spine", ra: 0.135 + t, rb: 0.12 + t, from: -0.25 }, { a: "Spine", b: "Spine1", ra: 0.11 + t, rb: 0.115 + t }, { a: "Spine1", b: "Spine2", ra: 0.118 + t, rb: 0.135 + t },
+        { a: "Spine2", b: "Neck", ra: 0.135 + t, rb: 0.08 + t * 0.6, k: 0.75 },
+        ...sides.flatMap((s) => [{ a: `${s}Shoulder`, b: `${s}Arm`, ra: 0.075 + t, rb: 0.068 + t, from: 0.25 }, { a: `${s}Arm`, b: `${s}ForeArm`, ra: 0.066 + t, rb: 0.056 + t, k: longSleeve ? 1 : 0.5 },
+          ...(longSleeve ? [{ a: `${s}ForeArm`, b: `${s}Hand`, ra: 0.056 + t, rb: 0.05 + t, k: 0.84 }] : [])])];
+      root.add(buildPart(top, by, TOP, 0.02, 0.07, CACHE, "top" + outfit));
+      const tb = outfit === "pajamas" ? 0.045 : 0.05;
+      const bot: Cap[] = [{ a: "Hips", b: "Spine", ra: 0.14 + tb, rb: 0.125 + tb * 0.6, k: 0.55 },
+        ...sides.flatMap((s) => [{ a: "Hips", b: `${s}UpLeg`, ra: 0.125 + tb, rb: 0.11 + tb, bone: "Hips" }, { a: `${s}UpLeg`, b: `${s}Leg`, ra: 0.095 + tb, rb: 0.075 + tb },
+          { a: `${s}Leg`, b: `${s}Foot`, ra: 0.075 + tb, rb: 0.07 + tb, k: outfit === "pajamas" ? 0.9 : 0.84 }])];
+      root.add(buildPart(bot, by, BOT, 0.02, 0.06, CACHE, "bot" + outfit));
+      const collar = mesh(new THREE.TorusGeometry(0.1, 0.022, 10, 24), TRIM); collar.castShadow = false;
+      const buttons = outfit === "pajamas" ? [0, 1, 2].map(() => mesh(new THREE.SphereGeometry(0.02, 10, 8), TRIM)) : [];
+      ups.push(() => { const hp = P("Hips"), nk = P("Neck"); collar.position.copy(nk).addScaledVector(F.up, -0.06); collar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), F.up);
+        buttons.forEach((b, i) => { const tt = [0.42, 0.6, 0.78][i]; b.position.copy(hp).lerp(nk, tt).addScaledVector(F.fwd, 0.118 + t + 0.03 * tt); }); });
+    }
+  } else {
   // ---- clothes on the torso ----
-  const shirt = outfit !== "none";
   if (shirt) {
     limb("Hips", "Neck", outfit === "hoodie" ? 0.27 : 0.235, outfit === "hoodie" ? 0.3 : 0.26, TOP, 0.98, -0.1);
     pod("Spine2", "Neck", outfit === "hoodie" ? 0.36 : 0.32, 0.22, TOP, 1.7, 0.3, "Spine2");
@@ -109,22 +152,23 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
       pod(`${s}Foot`, `${s}Toe_End`, 0.121, 0.08, new THREE.MeshStandardMaterial({ color: "#2a2b30", roughness: 0.6 }), 0.6, 0.15); }
   }
 
+  }
   // ---- the head and face ----
   const HR = 0.44; const head = new THREE.Group(); root.add(head);
   mesh(new THREE.SphereGeometry(HR, 40, 30), SK, head);
   const eyes = [-1, 1].map((k) => {
-    const g = new THREE.Group(); g.position.set(k * 0.16, 0.04, 0); g.rotation.y = k * 0.3; head.add(g);
+    const g = new THREE.Group(); g.position.set(k * 0.12, 0.03, 0); g.rotation.y = k * 0.24; head.add(g);
     const e = new THREE.Group(); e.position.z = HR * 0.8; g.add(e);
-    const wh = mesh(new THREE.SphereGeometry(1, 24, 18), WHITE, e); wh.scale.set(0.13, 0.1, 0.072); wh.castShadow = false;
+    const wh = mesh(new THREE.SphereGeometry(1, 24, 18), WHITE, e); wh.scale.set(0.14, 0.098, 0.072); wh.castShadow = false;
     const pup = mesh(new THREE.SphereGeometry(1, 16, 12), DARK, e); pup.castShadow = false;
     const glint = mesh(new THREE.SphereGeometry(0.011, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffffff" }), e); glint.castShadow = false;
     const lidG = new THREE.Group(); e.add(lidG);
-    const lid = mesh(new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), LID, lidG); lid.scale.set(0.134, 0.104, 0.078); lid.castShadow = false;
-    const edge = mesh(new THREE.TorusGeometry(1, 0.08, 6, 24, Math.PI), DARK, lidG); edge.scale.set(0.134, 0.078, 0.1); edge.rotation.x = Math.PI / 2; edge.rotation.z = 0; edge.castShadow = false;
+    const lid = mesh(new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), LID, lidG); lid.scale.set(0.144, 0.102, 0.078); lid.castShadow = false;
+    const edge = mesh(new THREE.TorusGeometry(1, 0.08, 6, 24, Math.PI), DARK, lidG); edge.scale.set(0.144, 0.078, 0.12); edge.rotation.x = Math.PI / 2; edge.rotation.z = 0; edge.castShadow = false;
     // three lashes at the outer corner
     [0.25, 0.5, 0.75].map((t, i) => { const a = (k > 0 ? 0 : Math.PI) + (k > 0 ? 1 : -1) * t * 0.9; const l = mesh(new THREE.ConeGeometry(0.009, 0.05 + 0.01 * i, 6), DARK, lidG);
-      l.position.set(Math.cos(a) * 0.134, 0.005, Math.sin(a) * 0.078 + 0.004); l.rotation.set(0.5, 0, -k * (0.9 + 0.25 * i)); l.castShadow = false; return l; });
-    const brow = mesh(new THREE.CapsuleGeometry(0.028, 0.13, 6, 12), BROW, g); brow.rotation.z = Math.PI / 2; brow.castShadow = false;
+      l.position.set(Math.cos(a) * 0.144, 0.005, Math.sin(a) * 0.078 + 0.004); l.rotation.set(0.5, 0, -k * (0.9 + 0.25 * i)); l.castShadow = false; return l; });
+    const brow = mesh(new THREE.CapsuleGeometry(0.018, 0.16, 6, 12), BROW, g); brow.rotation.z = Math.PI / 2; brow.castShadow = false;
     return { k, e, wh, pup, glint, lidG, brow };
   });
   const mouth = new THREE.Group(); mouth.position.set(0.02, -0.12, 0); mouth.rotation.x = 0.28; head.add(mouth);
@@ -140,9 +184,9 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
     eyes.forEach(({ k, wh, pup, glint, lidG, brow }, i) => {
       const lid = Math.min(1.5, E.lid + (1.5 - E.lid) * blink);
       lidG.rotation.set(lid, 0, k * E.slant);
-      const ps = 0.058 * E.pup; pup.scale.set(ps, ps * 1.12, ps * 0.6); const py = expr === "sleep" ? -0.01 : -0.012; pup.position.set(-k * 0.014, py, 0.06); glint.position.set(-k * 0.014 + 0.02, py + 0.026, 0.085);
+      const ps = 0.07 * E.pup; pup.scale.set(ps, ps * 1.12, 0.026); const py = expr === "sleep" ? -0.01 : -0.012; pup.position.set(-k * 0.014, py, 0.05); glint.position.set(-k * 0.014 + 0.02, py + 0.026, 0.085);
       wh.visible = true; void i;
-      { const yy = 0.125 + E.by[k > 0 ? 1 : 0]; brow.position.set(0, yy, Math.sqrt(HR * HR - (yy + 0.04) ** 2) - 0.005); } brow.rotation.set(-0.35, 0, Math.PI / 2 + k * E.bt[k > 0 ? 1 : 0]);
+      { const yy = 0.062 + E.by[k > 0 ? 1 : 0]; brow.position.set(0, yy, Math.sqrt(HR * HR - (yy + 0.04) ** 2) - 0.005); } brow.rotation.set(-0.35, 0, Math.PI / 2 + k * E.bt[k > 0 ? 1 : 0]);
     });
     const m = E.mouth; smileArc.visible = m === "smirk" || m === "smile" || m === "frown" || m === "flat"; oMouth.visible = m === "o" || m === "small";
     if (m === "smile") { smileArc.rotation.set(0, 0, Math.PI * 1.225); smileArc.scale.set(1, 1, 1); smileArc.position.set(0, 0.04, 0); }
@@ -155,6 +199,6 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
   ups.unshift(() => { for (const n of NAMES) { const b = B[n]; if (b) pos[n] = b.getWorldPosition(pos[n] ?? new THREE.Vector3()); }
     const la = pos.LeftArm, ra = pos.RightArm; if (la && ra) F.right.copy(ra).sub(la).normalize();
     F.up.copy(pos.Neck).sub(pos.Hips).normalize(); F.fwd.copy(F.up).cross(F.right).normalize(); F.right.copy(F.fwd).cross(F.up).normalize(); });
-  ups.push(() => { const ph = pos.Head, pt = pos.HeadTop_End; if (!ph || !pt) return; const d = pt.clone().sub(ph).normalize(); head.position.copy(ph).addScaledVector(d, HR * 0.82); head.quaternion.copy(Q("Head")); applyFace(); placeLights(); });
+  ups.push(() => { const ph = pos.Head, pt = pos.HeadTop_End; if (!ph || !pt) return; const d = pt.clone().sub(ph).normalize(); head.position.copy(ph).addScaledVector(d, HR * 0.68); head.quaternion.copy(Q("Head")); applyFace(); placeLights(); });
   return { root, update: () => ups.forEach((u) => u()), setFace };
 };

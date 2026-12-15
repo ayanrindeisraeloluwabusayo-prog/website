@@ -173,3 +173,19 @@ export const StickLooks: React.FC = () => { const f = useCurrentFrame(); const o
     <Aj start={0} act={() => ({ clip: close ? "mx:Neutral_Idle" : "mx:Waving", t0: -30, pos: [0.6, 0, 0.2], rot: close ? 0 : -0.35, face: LOOK_FACE[k] })} stick={LOOKS[k]} />
   </ThreeCanvas>
   <div style={{ position: "absolute", top: 40, left: 50, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#fff" }}>{"ABCD"[k]}</div></AbsoluteFill>; };
+
+// ---------------- the master-sheet check: turnaround + faces on a grey studio floor ----------------
+const SHEET_FACES = ["cool", "smile", "angry", "shock", "sad", "confused", "sleep", "wonder"] as const;
+export const ToonSheet: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null;
+  const view = f < 4; const rot = [0, -0.7, -Math.PI / 2, Math.PI][Math.min(3, f)]; const face = view ? "cool" : SHEET_FACES[Math.min(7, f - 4)];
+  const look: Stick = { fig: { style: "toon", skin: f >= 12 ? "black" : "white", outfit: f >= 12 ? (["pajamas", "hoodie", "tee", "none"] as const)[(f - 12) % 4] : "none" } };
+  return <AbsoluteFill style={{ background: "#6f7079" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.02, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+    <CamRig c={view || f >= 12 ? { p: [0, 2.0, 9.5], l: [0, 1.85, 0], fov: 30, hand: 0 } : { p: [0, 2.95, 2.5], l: [0, 2.9, 0], fov: 30, hand: 0 }} s={0} e={1} />
+    <color attach="background" args={["#6f7079"]} />
+    <hemisphereLight args={["#ffffff", "#5a5b63", 1.6]} />
+    <directionalLight position={[3, 6, 6]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]} />
+    <directionalLight position={[-4, 4, -5]} intensity={1.2} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[40, 40]} /><meshStandardMaterial color="#74757e" roughness={0.9} /></mesh>
+    <Aj start={0} act={() => ({ clip: "mx:Neutral_Idle", t0: -40, pos: [0, 0, 0], rot: view || f >= 12 ? rot * (f >= 12 ? 0 : 1) - (f >= 12 ? 0.35 : 0) : 0, face })} stick={look} />
+  </ThreeCanvas>
+  <div style={{ position: "absolute", bottom: 40, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 44, color: "#fff" }}>{view ? ["Front", "3/4", "Side", "Back"][f] : f < 12 ? face : (["pajamas", "hoodie", "tee", "none"] as const)[(f - 12) % 4]}</div></AbsoluteFill>; };

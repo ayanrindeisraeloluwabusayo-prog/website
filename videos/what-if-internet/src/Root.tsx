@@ -10,7 +10,7 @@ import { UalTest } from "./UalTest";
 import { MotionSample } from "./MotionSample";
 import { AjTest } from "./AjTest";
 import { Cave30v2, V2_END, TorchTest, ThumbPose } from "./Cave30v2";
-import { BackwardsPreview, BK_PREVIEW, StickLooks } from "./Backwards";
+import { BackwardsPreview, BK_PREVIEW, StickLooks, ToonSheet } from "./Backwards";
 import { NoLaw, NL_FRAMES, NL_PREVIEW, NoLawSound, NoLawThumb, NoLawShort, NLS_FRAMES } from "./NoLaw";
 import { Cave30, CAVE30_FRAMES } from "./Cave30";
 import { CaveVideo, CavePictures, CaveSound, CaveSfxOnly, CAVE_FRAMES } from "./CaveSample";
@@ -32,6 +32,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="NoLaw" component={NoLaw} width={1920} height={1080} fps={24} durationInFrames={NL_FRAMES} />
     <Composition id="NoLawSound" component={NoLawSound} width={320} height={180} fps={24} durationInFrames={NL_FRAMES} />
     <Composition id="NoLawPreview" component={NoLaw} width={1920} height={1080} fps={24} durationInFrames={NL_PREVIEW} />
+    <Composition id="ToonSheet" component={ToonSheet} width={1920} height={1080} fps={24} durationInFrames={16} />
     <Composition id="StickLooks" component={StickLooks} width={1920} height={1080} fps={24} durationInFrames={8} />
     <Composition id="BackwardsPreview" component={BackwardsPreview} width={1920} height={1080} fps={24} durationInFrames={BK_PREVIEW} />
     <Composition id="NoLawShort" component={NoLawShort} width={1080} height={1920} fps={24} durationInFrames={NLS_FRAMES} />
