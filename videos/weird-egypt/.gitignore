@@ -1,3 +1,4 @@
 out/
 audio/*.wav
 __pycache__/
+samples/cutouts/green/

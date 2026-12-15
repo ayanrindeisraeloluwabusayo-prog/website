@@ -1,0 +1,7 @@
+{
+  "engine": "toon",
+  "title": "Weird Egypt look sample B: our cartoon people on a green screen, to cut out and place on real photos",
+  "scenes": ["c01_cutouts"],
+  "end": 22,
+  "settings": { "format": "vertical", "look": "cinema", "captions": { "on": false } }
+}

@@ -28,3 +28,19 @@ The toon engine needs the Boris kit set up (see CLAUDE.md, "Boris 3D kit").
 3. Rewrite `scenes/*.js`: one `still('line+seconds', S => ...)` per picture, about every 1.5 s. Reuse the cast and prop
    helpers in `sets.js` or add new ones.
 4. Render the stills at 0.4 into `out/check`, look at them, fix, then render at 1.1 and run the rest.
+
+## Look samples (15 Dec 2026): the first 16 s in two other looks
+
+The owner asked to see the opening (hook, fact 10, fact 9) in the reference videos' own kind of look, two ways. Both use
+the same voice, mix, countdown, captions, cuts and push-ins as the full video (`out/mix.m4a` must exist).
+
+- **AI + cartoon face** (`python3 -I samples/make_look_samples.py ai`): three realistic pictures made with ElevenLabs
+  (`samples/assets/ai`; the free plan stopped after 3 of the 9 planned, so the 12 cuts are crops of those 3). Our own
+  flat face stickers are drawn in code on every visible face: filled with that person's own skin colour, big outlined
+  eyes and a mouth per expression (`face_sticker`; face positions in `AI_FACES`).
+- **Real photo + cartoon people** (`python3 -I samples/make_look_samples.py photo`): public-domain Met photos, a painting
+  and museum objects (`samples/assets/photos`, credits in `samples/assets/credits.csv`), with our toon people drawn on a
+  green screen (`samples/cutouts`, rebuild with `bash samples/cutouts/render_green.sh`), keyed out and stood in the
+  picture with a soft shadow.
+
+Add `--sheet` to either for a contact sheet of every picture. Each video takes about 1.5 minutes.
