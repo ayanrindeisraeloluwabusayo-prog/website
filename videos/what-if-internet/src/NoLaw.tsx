@@ -389,10 +389,10 @@ const Hook: React.FC = () => { const f = useCurrentFrame(); const out = 1 - ramp
 const KEY = /^(laws|laws\.|none\.|police\.|courts\.|prisons\.|anything\.|trust\?|door\?|midnight,|crazy\.|same)/i;
 const PHR = WA.map((ws) => { const o: { a: number; b: number }[] = []; let a = 0; for (let i = 0; i < ws.length; i++) { const brk = /[.,?!:"]$/.test(ws[i].w) || i - a >= 5 || (i + 1 < ws.length && ws[i + 1].p !== ws[i].p);
   if (brk) { o.push({ a, b: i }); a = i + 1; } } return o; });
-const Caption: React.FC = () => { const f = useCurrentFrame();
+const Caption: React.FC<{ v?: boolean }> = ({ v }) => { const f = useCurrentFrame();
   let sec = -1; for (let i = 0; i < WA.length; i++) if (f >= nlVoice[i] - 2 && f < nlVoice[i] + NL_SECS[i].dur + 6) sec = i; if (sec < 0) return null;
   const ws = WA[sec]; const L = PHR[sec]; const k = L.findIndex((x, j) => f >= ws[x.a].at - 2 && f < (L[j + 1] ? ws[L[j + 1].a].at - 2 : ws[x.b].end + 8)); if (k < 0) return null; const ph = L[k];
-  return <div style={{ position: "absolute", left: 220, right: 220, bottom: 70, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 54, color: "#fff", WebkitTextStroke: "8px #111", paintOrder: "stroke fill",
+  return <div style={{ position: "absolute", left: v ? 70 : 220, right: v ? 70 : 220, bottom: v ? 560 : 70, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: v ? 76 : 54, color: "#fff", WebkitTextStroke: "8px #111", paintOrder: "stroke fill",
     transform: `scale(${interpolate(f, [ws[ph.a].at - 2, ws[ph.a].at + 3], [0.92, 1], clamp)})` } as React.CSSProperties}>
     {ws.slice(ph.a, ph.b + 1).map((x, i) => <span key={i} style={{ color: KEY.test(x.w) ? YEL : "#fff", opacity: f >= x.at - 1 ? 1 : 0.5 }}>{x.w} </span>)}</div>; };
 
@@ -471,3 +471,50 @@ export const NoLawThumb: React.FC = () => { const ok = useReady(); const f = use
     {t.cast?.map((k, i) => <Aj key={"c" + i} start={0} act={(g) => k.act(g + 10, 0)} model={MODELS[k.m]} />)}
     <Aj start={0} act={() => ({ ...t.aj, t0: t.aj.t0 - f })} />
   </ThreeCanvas></AbsoluteFill>; };
+
+// ---------------- vertical Short: the cold open, ends on the knock ----------------
+const SH_IN = 40; // start where the phone begins to buzz
+const SH_CUT = s0(7) - 4; // just before "Let's find out"
+const SH_END = 96;
+export const NLS_FRAMES = SH_CUT - SH_IN + SH_END;
+const vfov = (x = 30) => 2 * Math.atan(Math.tan((x * Math.PI) / 360) * 1.75) * 180 / Math.PI;
+const SH_CAM: Record<number, Partial<CamK>> = { 2: { l: [-0.9, 2.75, -1.4] } };
+const SShot: React.FC<{ s: Shot & { end: number }; i: number }> = ({ s, i }) => <AbsoluteFill style={{ background: "#000" }}>
+  <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.05, far: 500 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+    <CamRig c={{ ...s.cam, fov: vfov(s.cam.fov), ...(SH_CAM[i] ?? {}) }} s={s.at} e={s.end} />
+    {s.set(s.at, s.end)}
+    {s.cast?.map((k, j) => <Aj key={"c" + j} start={s.at} act={(g) => k.act(g, s.at)} model={MODELS[k.m]} />)}
+    {s.aj && <Aj start={s.at} act={(g) => s.aj!(g, s.at)} />}
+  </ThreeCanvas>
+  {s.ui && <AbsoluteFill style={{ transform: "translate(-20px, 650px) scale(0.68)", transformOrigin: "100% 0" }}>{s.ui(s.at, s.end)}</AbsoluteFill>}
+</AbsoluteFill>;
+const ShortHead: React.FC = () => { const f = useCurrentFrame(); const big = 1 - ramp(f, SH_IN + 70, SH_IN + 82);
+  return <div style={{ position: "absolute", top: 150, left: 50, right: 50, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#fff", lineHeight: 1.0, textShadow: "0 8px 40px rgba(0,0,0,0.9)", transform: `scale(${0.62 + 0.38 * big})`, transformOrigin: "50% 0" }}>
+    <div style={{ fontSize: 74, ...pop(f, SH_IN) }}>WHAT IF ALL LAWS</div>
+    <div style={{ fontSize: 124, color: YEL, ...pop(f, SH_IN + 4) }}>DISAPPEARED</div>
+    <div style={{ fontSize: 92, ...pop(f, SH_IN + 8) }}>TOMORROW?</div></div>; };
+const ShortEnd: React.FC = () => { const f = useCurrentFrame(); const click = ramp(f, 52, 56) * (1 - ramp(f, 58, 64));
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(3,6,11,${0.82 * ramp(f, 0, 10)})` }}>
+    <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff", padding: "0 70px" }}>
+      <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1.1, ...pop(f, 2) }}>WHO'S AT<br />THE DOOR?</div>
+      <div style={{ fontSize: 40, fontWeight: 700, color: "#cfd5e0", marginTop: 30, lineHeight: 1.3, ...pop(f, 14) }}>Real history has the answer.<br />It's not what you think.</div>
+      <div style={{ marginTop: 60, ...pop(f, 28) }}><div style={{ display: "inline-block", background: YEL, color: "#111", fontWeight: 900, fontSize: 46, padding: "26px 54px", borderRadius: 999, transform: `scale(${1 - 0.06 * click})` }}>▶ FULL VIDEO ON MY CHANNEL</div></div></div></AbsoluteFill>; };
+const ShortSounds: React.FC = () => <>
+  {SFX.map(([at, n, v], i) => <Sequence key={i} from={Math.round(at)} layout="none"><Audio src={fs(n)} volume={(x) => 1.8 * v * duck(Math.round(at) + x)} /></Sequence>)}
+  <Sequence from={s0(4)} durationInFrames={s0(6) - s0(4)} layout="none"><Audio src={fs("817016_Morning_Birds_from_Balcony")} volume={(x) => 0.5 * duck(s0(4) + x) * interpolate(x, [0, 24, s0(6) - s0(4) - 24, s0(6) - s0(4)], [0, 1, 1, 0], clamp)} /></Sequence>
+  <Sequence from={SH_IN} layout="none"><Audio src={staticFile("music/slowspooky.mp3")} volume={(x) => 0.22 * (0.45 + 0.55 * duck(x + SH_IN)) * interpolate(x, [0, 12, NLS_FRAMES - 30, NLS_FRAMES], [0, 1, 1.6, 0], clamp)} /></Sequence>
+  <Sequence from={nlVoice[0]} durationInFrames={SH_CUT - nlVoice[0]} layout="none"><Audio src={staticFile("media/nolaw/v00.mp3")} /></Sequence>
+</>;
+const SH_SHOTS = SHOTS.map((s, i) => ({ s, i })).filter(({ s }) => s.at < SH_CUT && s.end > SH_IN);
+export const NoLawShort: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null; const g = f + SH_IN;
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <Sequence from={-SH_IN} layout="none">
+      {SH_SHOTS.filter(({ s }) => g >= s.at - 1 && g < Math.min(s.end, SH_CUT + SH_END) + 1).map(({ s, i }) => <Sequence key={i} from={s.at} durationInFrames={(i === SH_SHOTS[SH_SHOTS.length - 1].i ? SH_CUT + SH_END : s.end) - s.at} layout="none"><SShot s={s} i={i} /></Sequence>)}
+      {g < SH_CUT && <Caption v />}
+      <ShortHead />
+      <ShortSounds />
+    </Sequence>
+    <Sequence from={SH_CUT - SH_IN} layout="none"><ShortEnd /></Sequence>
+    <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [NLS_FRAMES - 8, NLS_FRAMES], [0, 1], clamp), pointerEvents: "none" }} />
+  </AbsoluteFill>; };
+export const NLS_MIDS = SH_SHOTS.map(({ s, i }) => [i, Math.round((Math.max(s.at, SH_IN) + Math.min(s.end, SH_CUT)) / 2) - SH_IN]);
