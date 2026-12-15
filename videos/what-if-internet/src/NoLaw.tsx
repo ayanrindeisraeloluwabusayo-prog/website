@@ -10,7 +10,7 @@ import { NL_SECS } from "./noLawWords";
 import { FONT } from "./cards";
 import { TitleCard, DayTag, YEL, InfoCard, FactCard, BigLine, Count, Rain, glass } from "./Cave30";
 import { ShopInside, Downtown, Market, WaterPump, Pot, FloodWater, BookTable, Sea, Island, ISLAND, Boat, Ship, Stele, Meeting, MEET } from "./lawSets2";
-import { BED, Bedroom2, Lounge, LOUNGE, Street, PoliceStation, Courthouse, Prison, TrafficLight, Hallway } from "./lawSets";
+import { BED, Bedroom2, Lounge, LOUNGE, Street, PoliceStation, Courthouse, Prison, TrafficLight, Hallway, Car } from "./lawSets";
 
 setAjFps(24);
 type V3 = [number, number, number];
@@ -450,3 +450,24 @@ export const NoLaw: React.FC = () => { const f = useCurrentFrame(); const ok = u
   </AbsoluteFill>; };
 export const NL_MIDS = SHOTS.map((s) => [Math.round((s.at + s.end) / 2), s.end - s.at]);
 export const NoLawSound: React.FC = () => <AbsoluteFill style={{ background: "#000" }}><Sounds /></AbsoluteFill>;
+
+// ---------------- thumbnail plates (4 frames, one per option) ----------------
+type TPk = { set: React.ReactNode; cam: CamK; aj: Act; key: V3; keyCol: string; keyI?: number; cast?: CastM[] };
+const NT: TPk[] = [
+  { set: <Downtown mode="blackout" smashed={[0, 1, 3, 4]} fire={2} boxes />, cam: { p: [-2.80, 3.1, 5.40], l: [-3.35, 3.0, 1.20], fov: 34, hand: 0 },
+    aj: { clip: "mx:Surprised", t0: -21, once: true, pos: [-2.2, 0, 1.2], rot: -0.12, face: "shock" }, key: [-1.50, 3.3, 2.70], keyCol: "#ffb27a", keyI: 22 },
+  { set: <Street mode="night" extra={<Car p={[-4, 0, -6.5]} rot={Math.PI / 2} police lights={1} />} />, cam: { p: [-0.20, 3.1, 5.40], l: [-0.75, 3.0, 1.20], fov: 34, hand: 0 },
+    aj: { clip: "mx:Surprised", t0: -20, once: true, pos: [0.4, 0, 1.2], rot: -0.12, face: "shock" }, key: [1.10, 3.3, 2.70], keyCol: "#cfe0ff", keyI: 22 },
+  { set: <Downtown mode="blackout" smashed={[1, 3]} fire={2} />, cam: { p: [-2.80, 3.1, 5.40], l: [-3.35, 3.0, 1.20], fov: 34, hand: 0 },
+    aj: { clip: "mx:Neutral_Idle", t0: 0, pos: [-2.2, 0, 1.2], rot: -0.12, face: "shock", phoneHigh: 1 }, key: [-1.50, 3.3, 2.70], keyCol: "#e6eeff", keyI: 22 },
+  { set: <Downtown smashed={[0, 2, 3, 5]} boxes />, cam: { p: [-1.00, 3.1, 5.40], l: [-1.55, 3.0, 1.20], fov: 34, hand: 0 },
+    aj: { clip: "mx:Surprised", t0: -18, once: true, pos: [-0.4, 0, 1.2], rot: -0.12, face: "shock" }, key: [0.30, 3.3, 2.70], keyCol: "#fff1dc", keyI: 10,
+    cast: [c("Ty", () => ({ clip: "mx:Running", t0: 0, pos: [-6, 0, -5.4], rot: -Math.PI / 2, face: "flat", hold: "bag" }))] },
+];
+export const NoLawThumb: React.FC = () => { const ok = useReady(); const f = useCurrentFrame(); if (!ok) return null; const t = NT[Math.min(3, f)];
+  return <AbsoluteFill style={{ background: "#000" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.05, far: 500 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+    <CamRig c={t.cam} s={0} e={1} />{t.set}
+    <pointLight position={t.key} intensity={t.keyI ?? 22} distance={6} decay={1.6} color={t.keyCol} />
+    {t.cast?.map((k, i) => <Aj key={"c" + i} start={0} act={(g) => k.act(g + 10, 0)} model={MODELS[k.m]} />)}
+    <Aj start={0} act={() => ({ ...t.aj, t0: t.aj.t0 - f })} />
+  </ThreeCanvas></AbsoluteFill>; };
