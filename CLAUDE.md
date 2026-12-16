@@ -236,3 +236,7 @@ stand-in. EEVEE then takes ~12 s a frame at 960x540, 4 samples (`CZ_JITTER=0`), 
 frames in long runs, so build once with `run.py ... --save out/scene.blend`, then render from the .blend in a loop that skips
 finished frames and restarts after a crash. Two processes at once are only about a quarter faster on this 4-core machine
 (~12 s a frame together), and nothing else heavy should run beside them.
+
+## Current project handoff
+
+The backwards-time stickman video is in progress: read `videos/what-if-backwards/HANDOFF.md` before working on it.
