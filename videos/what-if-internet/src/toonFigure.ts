@@ -33,10 +33,6 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
   const bone = (n: string) => by("mixamorig" + n)[0] as THREE.Object3D | undefined;
   const black = (look.skin ?? "black") === "black";
   const SK = new THREE.MeshStandardMaterial({ color: black ? "#1a1a1e" : "#ededed", roughness: black ? 0.38 : 0.5, metalness: 0.05, emissive: black ? "#0a0a10" : "#2a2a2a", emissiveIntensity: 1 });
-  const LID = black ? SK : new THREE.MeshStandardMaterial({ color: "#d2d2d4", roughness: 0.5 });
-  const DARK = new THREE.MeshStandardMaterial({ color: black ? "#050506" : "#18181b", roughness: 0.6 });
-  const BROW = new THREE.MeshStandardMaterial({ color: black ? "#26262c" : "#1d1d20", roughness: 0.45 });
-  const WHITE = new THREE.MeshStandardMaterial({ color: "#f8f8f6", roughness: 0.25, emissive: "#ffffff", emissiveIntensity: 0.55 });
   const outfit = look.outfit ?? "pajamas"; const smooth = (look.body ?? "smooth") === "smooth"; const shirt = outfit !== "none";
   const topC = look.top ?? (outfit === "pajamas" ? "#64759c" : outfit === "hoodie" ? "#1c1d22" : "#e9e9e6");
   const botC = look.bottom ?? (outfit === "pajamas" ? "#56668c" : "#17181c");
@@ -154,7 +150,24 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
 
   }
   // ---- the head and face ----
-  const HR = 0.44; const head = new THREE.Group(); root.add(head);
+  const { head, HR, setFace, applyFace } = makeFace(black, SK); root.add(head);
+  const key = new THREE.PointLight("#dfe6ff", black ? 2.6 : 1.4, 3.2, 1.6); const rim = new THREE.PointLight("#8fb4ff", black ? 5 : 2.5, 3.5, 1.5); root.add(key, rim);
+  const placeLights = () => { const h = head.position; key.position.copy(h).addScaledVector(F.fwd, 1.3).addScaledVector(F.up, 0.5).addScaledVector(F.right, 0.4); rim.position.copy(h).addScaledVector(F.fwd, -1.0).addScaledVector(F.up, 0.7).addScaledVector(F.right, -0.6); };
+  ups.unshift(() => { for (const n of NAMES) { const b = B[n]; if (b) pos[n] = b.getWorldPosition(pos[n] ?? new THREE.Vector3()); }
+    const la = pos.LeftArm, ra = pos.RightArm; if (la && ra) F.right.copy(ra).sub(la).normalize();
+    F.up.copy(pos.Neck).sub(pos.Hips).normalize(); F.fwd.copy(F.up).cross(F.right).normalize(); F.right.copy(F.fwd).cross(F.up).normalize(); });
+  ups.push(() => { const ph = pos.Head, pt = pos.HeadTop_End; if (!ph || !pt) return; const d = pt.clone().sub(ph).normalize(); head.position.copy(ph).addScaledVector(d, HR * 0.68); head.quaternion.copy(Q("Head")); applyFace(); placeLights(); });
+  return { root, update: () => ups.forEach((u) => u()), setFace };
+};
+
+/** the toon head and moving face (eye whites, pupils, lids with lashes, brows, mouth); shared by the coded and the master figure */
+export const makeFace = (black: boolean, SK: THREE.Material) => {
+  const LID = black ? SK : new THREE.MeshStandardMaterial({ color: "#d2d2d4", roughness: 0.5 });
+  const DARK = new THREE.MeshStandardMaterial({ color: black ? "#050506" : "#18181b", roughness: 0.6 });
+  const BROW = new THREE.MeshStandardMaterial({ color: black ? "#26262c" : "#1d1d20", roughness: 0.45 });
+  const WHITE = new THREE.MeshStandardMaterial({ color: "#f8f8f6", roughness: 0.25, emissive: "#ffffff", emissiveIntensity: 0.55 });
+  const mesh = (g: THREE.BufferGeometry, m: THREE.Material, parent: THREE.Object3D) => { const x = new THREE.Mesh(g, m); x.castShadow = true; parent.add(x); return x; };
+  const HR = 0.44; const head = new THREE.Group();
   mesh(new THREE.SphereGeometry(HR, 40, 30), SK, head);
   const eyes = [-1, 1].map((k) => {
     const g = new THREE.Group(); g.position.set(k * 0.12, 0.03, 0); g.rotation.y = k * 0.24; head.add(g);
@@ -176,8 +189,6 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
   const smileArc = mesh(new THREE.TorusGeometry(0.075, 0.013, 8, 20, Math.PI * 0.55), DARK, mO); smileArc.castShadow = false;
   const oMouth = mesh(new THREE.SphereGeometry(1, 16, 12), DARK, mO); oMouth.castShadow = false;
 
-  const key = new THREE.PointLight("#dfe6ff", black ? 2.6 : 1.4, 3.2, 1.6); const rim = new THREE.PointLight("#8fb4ff", black ? 5 : 2.5, 3.5, 1.5); root.add(key, rim);
-  const placeLights = () => { const h = head.position; key.position.copy(h).addScaledVector(F.fwd, 1.3).addScaledVector(F.up, 0.5).addScaledVector(F.right, 0.4); rim.position.copy(h).addScaledVector(F.fwd, -1.0).addScaledVector(F.up, 0.7).addScaledVector(F.right, -0.6); };
   let expr: Expr = "cool"; let blink = 0;
   const setFace = (ex: Expr, frame: number, talkV = 0) => { expr = ex; const p = (frame + 50) % 101; blink = ex === "sleep" ? 0 : p < 2 ? 1 : p < 4 ? 0.5 : 0; void talkV; };
   const applyFace = () => { const E = EXPR[expr];
@@ -195,10 +206,5 @@ export const makeToon = (look: ToonLook, by: (n: string) => THREE.Object3D[]) =>
     if (m === "flat") { smileArc.rotation.set(0, 0, Math.PI * 1.225); smileArc.scale.set(0.7, 0.15, 1); smileArc.position.set(0, 0.012, 0); }
     if (m === "o") oMouth.scale.set(0.045, 0.06, 0.02); if (m === "small") oMouth.scale.set(0.03, 0.022, 0.015);
   };
-
-  ups.unshift(() => { for (const n of NAMES) { const b = B[n]; if (b) pos[n] = b.getWorldPosition(pos[n] ?? new THREE.Vector3()); }
-    const la = pos.LeftArm, ra = pos.RightArm; if (la && ra) F.right.copy(ra).sub(la).normalize();
-    F.up.copy(pos.Neck).sub(pos.Hips).normalize(); F.fwd.copy(F.up).cross(F.right).normalize(); F.right.copy(F.fwd).cross(F.up).normalize(); });
-  ups.push(() => { const ph = pos.Head, pt = pos.HeadTop_End; if (!ph || !pt) return; const d = pt.clone().sub(ph).normalize(); head.position.copy(ph).addScaledVector(d, HR * 0.68); head.quaternion.copy(Q("Head")); applyFace(); placeLights(); });
-  return { root, update: () => ups.forEach((u) => u()), setFace };
+  return { head, HR, setFace, applyFace };
 };

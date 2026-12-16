@@ -6,7 +6,8 @@ import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
-import { Act, Aj, Stick, aj, loadAj, setAjFps } from "./AjHost";
+import { Aj, Stick, aj, loadAj, setAjFps } from "./AjHost";
+import { Master, MAct, MasterLook, useMasterReady } from "./masterFigure";
 import { BW } from "./backWords";
 import { MoodyBedroom, BED_ROOM, Phone, Shards } from "./backSets";
 
@@ -38,11 +39,12 @@ const CamRig: React.FC<{ c: CamK; s: number; e: number }> = ({ c, s, e }) => {
 };
 
 // ---------------- shots ----------------
-type ActFn = (g: number, s: number) => Act;
-type Shot = { at: number; set: (g: number) => React.ReactNode; cam: CamK; aj?: ActFn; look?: Stick; ui?: (s: number) => React.ReactNode };
+type ActFn = (g: number, s: number) => MAct;
+type Shot = { at: number; set: (g: number) => React.ReactNode; cam: CamK; aj?: ActFn; look?: MasterLook; ui?: (s: number) => React.ReactNode };
 const S: Shot[] = []; const add = (sh: Shot) => S.push(sh);
-const AJ: Stick = { fig: { style: "toon", skin: "black", outfit: "pajamas" } };
+const AJ: MasterLook = { skin: "black", outfit: "pajamas" };
 const PH = BED_ROOM.phone, KN = BED_ROOM.kneel;
+const BED: V3 = [-4.4, 1.5, -0.9]; // asleep on his back on top of the covers, head on the pillow
 const TABLE: V3 = [-1.12, 1.31, -3.92];
 // the phone's day: face down + shattered until he kneels; healing under his fingers; the jump to the table
 const healT = (g: number) => ramp(g, P(4) - 4, P(4, 10) + 6);
@@ -60,46 +62,47 @@ const Room: React.FC<{ g: number }> = ({ g }) => { const ph = phoneAt(g);
     <Shards p={[PH[0], 0, PH[2]]} t={g < P(4) - 4 ? 0 : healT(g)} /></>; };
 const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
 const room = (s: number) => <Live s={s} r={(g) => <Room g={g} />} />;
-const still = (pos: V3, rot: number, clip: string, o: Partial<Act> = {}): ActFn => (g, s) => ({ clip: "mx:" + clip, t0: s, pos, rot, face: "flat", ...o });
+const still = (pos: V3, rot: number, clip: string, o: Partial<MAct> = {}): ActFn => (g, s) => ({ clip, t0: s, pos, rot, face: "flat", ...o });
+const ASLEEP = (): ActFn => still(BED, 0, "Idle_Loop", { lie: true, face: "sleep" });
 
 // hook: the dark room, asleep, rain, the red clock, the phone glowing on the floor
 add({ at: 0, set: room, cam: { p: [5.2, 4.6, 5.6], l: [-0.6, 1.2, -2.0], p2: [4.2, 4.0, 4.2], l2: [-0.4, 1.0, -2.0], fov: 36 },
-  aj: still([-4.3, 1.12, -3.0], Math.PI * 1.5, "Sleeping_Idle", { face: "sleep" }) });
+  aj: ASLEEP() });
 // "It's 7:42 on a Tuesday morning,": the clock
 add({ at: P(0) - 2, set: room, cam: { p: [-1.25, 1.56, -3.42], l: [-1.6, 1.46, -4.35], p2: [-1.36, 1.52, -3.72], fov: 30, hand: 0.004 } });
 // "and your phone is lying face down on your bedroom floor. Screen shattered.": floor level, glass everywhere
 add({ at: P(1), set: room, cam: { p: [1.75, 0.38, 0.35], l: [0.9, 0.02, -0.6], p2: [1.5, 0.32, 0.05], fov: 30, hand: 0.004 },
-  aj: still([-4.3, 1.12, -3.0], Math.PI * 1.5, "Sleeping_Idle", { face: "sleep" }) });
+  aj: ASLEEP() });
 // "You don't remember dropping it.": he stands over it, scratching his head
 add({ at: P(2), set: room, cam: { p: [4.4, 2.7, 3.8], l: [1.4, 2.3, -0.4], p2: [4.0, 2.65, 3.3], fov: 34 },
-  aj: still([1.9, 0, 0.0], -2.2, "Thinking", { face: "confused" }) });
+  aj: still([1.9, 0, 0.0], -2.2, "Idle_No_Loop", { face: "confused" }) });
 // "You bend down to pick it up…": he kneels by it
 add({ at: P(3), set: room, cam: { p: [-1.8, 2.5, 3.4], l: [1.3, 1.8, -0.4], p2: [-1.3, 2.3, 2.8], fov: 38 },
-  aj: (g, s) => ({ clip: "mx:Kneeling_Down", t0: s, once: true, pos: KN, rot: -2.2, face: "wonder", look: 0.3 }) });
+  aj: (g, s) => ({ clip: "Fixing_Kneeling", t0: s + 4, prev: { clip: "Idle_Loop", t0: s - 40, len: 20 }, pos: KN, rot: -2.2, face: "wonder", look: 0.3 }) });
 // "and the cracks start closing. One by one. Under your fingers.": macro on the screen, glass flying home
 add({ at: P(4) - 4, set: room, cam: { p: [0.5, 0.62, -0.95], l: [0.95, 0.0, -0.52], p2: [0.62, 0.46, -0.82], fov: 32, hand: 0.003 },
-  aj: still(KN, -2.2, "Kneeling", { look: 0.3, face: "wonder" }) });
+  aj: still(KN, -2.2, "Fixing_Kneeling", { look: 0.3, face: "wonder" }) });
 // "Until the glass is perfect again.": his face, lit from below by the screen
-add({ at: P(5), set: room, cam: { p: [-0.6, 1.55, -1.75], l: [1.45, 2.05, -0.35], p2: [-0.35, 1.65, -1.5], fov: 36, hand: 0.004 },
-  aj: still(KN, -2.2, "Kneeling", { look: 0.3, face: "shock" }) });
+add({ at: P(5), set: room, cam: { p: [-1.35, 1.45, -2.55], l: [1.35, 1.75, -0.45], p2: [-1.05, 1.5, -2.25], fov: 36, hand: 0.004 },
+  aj: still(KN, -2.2, "Fixing_Kneeling", { t0: P(5) - 20, look: -0.75, face: "shock" }) });
 // "Then the phone jumps out of your hand and lands, softly, on the edge of your table.": wide, the arc
 add({ at: P(6), set: room, cam: { p: [4.0, 3.6, 4.2], l: [-0.4, 1.0, -2.0], p2: [3.3, 3.3, 3.4], fov: 40 },
-  aj: (g, s) => g < jumpA() + 6 ? { clip: "mx:Kneeling", t0: s, pos: KN, rot: -2.2, face: "shock", look: 0.3 } : { clip: "mx:Standing_Up", t0: jumpA() + 6, once: true, pos: KN, rot: -2.2 - 0.5 * ramp(g, jumpA() + 6, jumpA() + 30), face: "shock" } });
+  aj: (g, s) => g < jumpA() + 6 ? { clip: "Fixing_Kneeling", t0: s, pos: KN, rot: -2.2, face: "shock", look: 0.3 } : { clip: "Idle_Loop", t0: jumpA() + 6, prev: { clip: "Fixing_Kneeling", t0: s, len: 26 }, pos: KN, rot: -2.2 - 0.5 * ramp(g, jumpA() + 6, jumpA() + 30), face: "shock" } });
 // "Exactly where you left it last night.": the phone on the table edge, beside the clock
 add({ at: P(7), set: room, cam: { p: [-0.5, 1.62, -3.1], l: [-1.2, 1.36, -4.0], p2: [-0.62, 1.58, -3.3], fov: 30, hand: 0.004 } });
 // "Here's the thing. Today, you're going to drop that phone.": over his shoulder, looking at it
 add({ at: P(8), set: room, cam: { p: [3.0, 4.3, 1.6], l: [-1.1, 1.3, -3.9], p2: [2.5, 4.1, 1.0], fov: 34 },
-  aj: still([0.7, 0, -1.1], -2.6, "Neutral_Idle", { look: 0.15, face: "flat" }) });
+  aj: still([0.7, 0, -1.1], -2.6, "Idle_Loop", { look: 0.15, face: "flat" }) });
 // "You just watched it un-happen first.": push in on his face, the phone's blue light on him
 add({ at: P(10), set: (st) => <>{room(st)}<pointLight position={[-0.3, 3.0, -2.0]} intensity={4} distance={3} decay={1.5} color="#6fb0ff" /></>, cam: { p: [-0.9, 2.95, -2.7], l: [0.7, 2.95, -1.1], p2: [-0.4, 2.95, -2.2], fov: 30, hand: 0.004 },
-  aj: still([0.7, 0, -1.1], -2.6, "Neutral_Idle", { look: 0.05, face: "wonder" }) });
+  aj: still([0.7, 0, -1.1], -2.6, "Idle_Loop", { look: 0.05, face: "wonder" }) });
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : LAST + 30 }));
 
 const ShotView: React.FC<{ s: Shot & { end: number } }> = ({ s }) => <AbsoluteFill style={{ background: "#000" }}>
   <ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.02, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true}}>
     <CamRig c={s.cam} s={s.at} e={s.end} />
     {s.set(s.at)}
-    {s.aj && <Aj start={s.at} act={(g) => s.aj!(g, s.at)} stick={s.look ?? AJ} />}
+    {s.aj && <Master start={s.at} act={(g) => s.aj!(g, s.at)} look={s.look ?? AJ} />}
   </ThreeCanvas>
   {s.ui?.(s.at)}
 </AbsoluteFill>;
@@ -149,7 +152,7 @@ const useReady = () => {
   useEffect(() => { if (ok && h !== null) { const id = requestAnimationFrame(() => requestAnimationFrame(() => continueRender(h))); return () => cancelAnimationFrame(id); } }, [ok, h]);
   return ok;
 };
-export const BackwardsPreview: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null;
+export const BackwardsPreview: React.FC = () => { const f = useCurrentFrame(); const ok = useMasterReady(); if (!ok) return null;
   const vis = SHOTS.filter((s) => f >= s.at - 1 && f < s.end + 1);
   return <AbsoluteFill style={{ background: "#000" }}>
     {vis.map((s, i) => <Sequence key={`${s.at}-${i}`} from={s.at} durationInFrames={s.end - s.at} layout="none"><ShotView s={s} /></Sequence>)}
@@ -189,3 +192,26 @@ export const ToonSheet: React.FC = () => { const f = useCurrentFrame(); const ok
     <Aj start={0} act={() => ({ clip: "mx:Neutral_Idle", t0: -40, pos: [0, 0, 0], rot: view || f >= 12 ? rot * (f >= 12 ? 0 : 1) - (f >= 12 ? 0.35 : 0) : 0, face })} stick={look} />
   </ThreeCanvas>
   <div style={{ position: "absolute", bottom: 40, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 44, color: "#fff" }}>{view ? ["Front", "3/4", "Side", "Back"][f] : f < 12 ? face : (["pajamas", "hoodie", "tee", "none"] as const)[(f - 12) % 4]}</div></AbsoluteFill>; };
+
+// ---------------- the rigged master figure check: turnaround, faces, moves, pyjamas ----------------
+const MS_FACES = ["cool", "smile", "angry", "shock", "sad", "confused", "sleep", "wonder"] as const;
+const MS_MOVES: [string, number][] = [["Idle_Loop", 0.4], ["Fixing_Kneeling", 1.0], ["Idle_No_Loop", 0.8], ["Idle_FoldArms_Loop", 0.6], ["Idle_TalkingPhone_Loop", 0.8], ["LayToIdle", 0], ["Sitting_Idle_Loop", 0.5], ["Walk_Loop", 0.3], ["Interact", 0.5], ["Yes", 0.4]];
+export const MasterSheet: React.FC = () => { const f = useCurrentFrame(); const ok = useMasterReady(); if (!ok) return null;
+  // 0-3 turnaround (plain), 4-11 faces, 12-21 moves (pyjamas), 22-23 hands close-up
+  const view = f < 4, faces = f >= 4 && f < 12, moves = f >= 12 && f < 22, hands = f >= 22;
+  const mv = MS_MOVES[Math.min(MS_MOVES.length - 1, f - 12)] ?? MS_MOVES[0];
+  const clip = moves ? mv[0] : hands ? (f === 22 ? "Idle_Loop" : "Interact") : f === 1 ? "BIND" : f === 3 ? "AIM" : "Idle_Loop";
+  const t = moves ? mv[1] : hands ? 0.6 : 0;
+  const rot = view ? [0, 0, -Math.PI / 2, 0][f] : moves ? -0.5 : hands ? -1.2 : 0;
+  const face = faces ? MS_FACES[f - 4] : moves ? "talk" : "cool";
+  const cam = faces ? { p: [0, 3.2, 2.6] as V3, l: [0, 3.15, 0] as V3, fov: 30, hand: 0 } : hands ? { p: [0.9, 1.6, 2.0] as V3, l: [0.3, 1.5, 0] as V3, fov: 30, hand: 0 } : { p: [0, 2.0, 10.5] as V3, l: [0, 1.85, 0] as V3, fov: 30, hand: 0 };
+  return <AbsoluteFill style={{ background: "#6f7079" }}><ThreeCanvas width={1920} height={1080} shadows camera={{ fov: 30, near: 0.02, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+    <CamRig c={cam} s={0} e={1} />
+    <color attach="background" args={["#6f7079"]} />
+    <hemisphereLight args={["#ffffff", "#5a5b63", 1.6]} />
+    <directionalLight position={[3, 6, 6]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]} />
+    <directionalLight position={[-4, 4, -5]} intensity={1.2} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[40, 40]} /><meshStandardMaterial color="#74757e" roughness={0.9} /></mesh>
+    <Master key={moves || hands ? "pj" + (f % 2) : "plain"} start={0} act={() => ({ clip, t0: -t * 24, once: clip === "LayToIdle", pos: [0, 0, 0], rot, face })} look={moves || hands ? { skin: f % 2 ? "white" : "black", outfit: "pajamas" } : { skin: "black", outfit: "none" }} />
+  </ThreeCanvas>
+  <div style={{ position: "absolute", bottom: 40, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 44, color: "#fff" }}>{view ? ["Front", "3/4", "Side", "Back"][f] : faces ? face : clip}</div></AbsoluteFill>; };

@@ -17,10 +17,12 @@ Read this first in a new session. Everything the owner decided in the long chat 
 - Framing for phones: room above heads; faces and text out of the top and bottom ~12%.
 
 ## Where it stands
-- `model/stickman-trellis.glb`: the master character as a real smooth 3D model (TRELLIS, free). NOT rigged yet,
-  face sculpted in (cannot move yet). See `model/README.md` for next steps: rig to Aj's Mixamo skeleton, swap in the
-  moving face from `../what-if-internet/src/toonFigure.ts`, add per-scene clothes, re-render the 7:42 preview.
-- Preview code: `../what-if-internet/src/Backwards.tsx` (`BackwardsPreview`, 7:42 cold open, 36 s), sets in
+- `model/stickman-trellis.glb`: the master character (TRELLIS, free). RIGGED on 16 Dec 2026 in our own code
+  (`../what-if-internet/src/masterFigure.tsx`, see `model/README.md`): Aj's bone layout, our skin weights, bendy
+  gloved hands, the moving face (lids, lashes, brows, mouth, all expressions), pyjamas for the bedroom. Owner said to
+  skip Mixamo; moves come from the free Quaternius library (`tools/ual/get_ual.sh` in a new session).
+- The 7:42 preview was re-rendered with it and sent to the owner (waiting for their feedback).
+- Preview code: `../what-if-internet/src/Backwards.tsx` (`BackwardsPreview`, 7:42 cold open, 36 s, now uses `Master`), sets in
   `backSets.tsx` (moody bedroom), coded figures in `toonFigure.ts` / `smoothBody.ts` / `stickFigure.ts` (fallbacks).
 - Voice for the preview: `voice/c00.txt`, `voice/w00.json`; audio `../what-if-internet/public/media/backwards/v00.mp3`.
 - Render speed measured: ~0.75 s per frame incl. sound → 10 min video ≈ 3 h, 18 min ≈ 5-5.5 h (render in chapters).
