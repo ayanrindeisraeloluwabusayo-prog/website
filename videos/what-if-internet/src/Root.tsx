@@ -21,9 +21,15 @@ import { PodcastPreview, PREVIEW_FRAMES } from "./Podcast";
 import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
+import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercentPortrait, OP_FRAMES, OP_SHEET } from "./OnePercent";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="OnePercent" component={OnePercent} width={1080} height={1920} fps={24} durationInFrames={OP_FRAMES} />
+    <Composition id="OnePercentSfx" component={OnePercentSfx} width={320} height={180} fps={24} durationInFrames={OP_FRAMES} />
+    <Composition id="OnePercentVoice" component={OnePercentVoice} width={320} height={180} fps={24} durationInFrames={OP_FRAMES} />
+    <Composition id="OnePercentSheet" component={OnePercentSheet} width={1080} height={1920} fps={24} durationInFrames={OP_SHEET} />
+    <Composition id="OnePercentPortrait" component={OnePercentPortrait} width={512} height={512} fps={24} durationInFrames={1} />
     <Composition id="Toon" component={ToonPreview} width={1080} height={1920} fps={30} durationInFrames={TOON_FRAMES} />
     <Composition id="Podcast" component={PodcastPreview} width={1080} height={1920} fps={30} durationInFrames={PREVIEW_FRAMES} />
     <Composition id="AjHost" component={AjHost} width={1080} height={1920} fps={30} durationInFrames={AJ_FRAMES} />

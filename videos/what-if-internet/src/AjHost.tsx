@@ -33,7 +33,9 @@ const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talkin
   "Holding_Idle", "Holding_Walk", "Injured_Hurting_Idle", "Falling_Down", "Ducking", "Injured_Wave_Idle", "Climbing_Up_Wall", "Hanging_Idle",
   "Sitting_Rubbing_Arm", "Sitting_Disbelief", "Yawn", "Breathing_Idle", "Opening_A_Lid", "Picking_Up_Object", "Pointing_Forward", "Standing_Up",
   "Look_Over_Shoulder", "Running", "Plant_A_Plant", "Crawl_Backwards", "Push", "Standing_Thumbs_Up", "Jogging_Stumble", "Counting", "Hit_Reaction",
-  "Pointing", "Shrugging", "Head_Nod_Yes", "Driving", "Reaction", "Turning", "Looking_Right", "Cheering", "Clapping", "Jogging"];
+  "Pointing", "Shrugging", "Head_Nod_Yes", "Driving", "Reaction", "Turning", "Looking_Right", "Cheering", "Clapping", "Jogging",
+  // one-percent short
+  "Victory", "Salute", "Quick_Informal_Bow", "Acknowledging", "Sitting"];
 const OPTIONAL = new Set(MX.slice(MX.indexOf("Crawling")));
 /** frames per second of the video Aj is drawn in (movements play at real speed either way) */
 export let AJ_FPS = 30; export const setAjFps = (n: number) => { AJ_FPS = n; };
@@ -81,8 +83,10 @@ export type Act = {
   hat?: "helmet" | "lamp" | "ranger" | "police"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
   blanket?: boolean;         // foil blanket round his shoulders
   thin?: number;             // 1 = normal; 0.88 = weeks without food
+  screen?: string;           // phone screen colour override (e.g. "#000000" when it dies)
+  medal?: boolean;           // gold medal on a green ribbon round his neck
 };
-export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note";
+export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
@@ -114,8 +118,11 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     const R = makeProps(), L = makeProps(); if (B.hand[0]) B.hand[0].add(R.root); if (lhand[0]) lhand[0].add(L.root);
     const pack = makePack(); const drape = makeDrape(); const foil = makeDrape("#c9ccd2", 0.3); if (spine[0]) { spine[0].add(pack); spine[0].add(drape); spine[0].add(foil); }
     const hats = makeHats(); if (B.head[0]) B.head[0].add(hats.root);
+    const medal = new THREE.Group(); { const rib = new THREE.Mesh(new THREE.TorusGeometry(11, 1.1, 6, 24, Math.PI), std("#1e8a4a", 0.8)); rib.rotation.z = Math.PI; rib.position.set(0, 10, 0); medal.add(rib);
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 1.2, 24), std("#e8b93a", 0.25, 0.85)); disc.rotation.x = Math.PI / 2; disc.position.set(0, -2, 0); medal.add(disc); }
+    medal.position.set(0, 4, 13); medal.visible = false; if (spine[0]) spine[0].add(medal);
     const sk = stick ? (stick.fig ? (() => { r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; }); return stick.fig!.style === "toon" ? makeToon(stick.fig as ToonLook, by) : makeFigure(stick.fig as FigLook, by); })() : makeStick(r, stick, by)) : null;
-    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, medal, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
   o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.scale.set(a.thin ?? 1, 1, a.thin ?? 1); o.g.updateMatrixWorld(true);
@@ -145,7 +152,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
   showProp(o.R, a.hold === "phone" ? undefined : a.hold, a); showProp(o.L, a.holdL, a);
   o.pack.visible = !!a.pack; o.drape.visible = !!a.drape; o.foil.visible = !!a.blanket;
   (Object.keys(o.hats.items) as string[]).forEach((k) => { o.hats.items[k].visible = a.hat === k; }); o.hats.lamp.intensity = a.hat === "lamp" ? 260 : 0;
-  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff");
+  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.screen ?? (a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff")); o.medal.visible = !!a.medal;
   // face: blink, talk with the voice, expressions
   const p = (f + (a.blinkOff ?? 0)) % Math.round(97 * AJ_FPS / 30); const blink = p < 4;
   const face = a.face ?? "talk"; const v = ENV ? (ENV[Math.max(0, Math.min(ENV.length - 1, f))] ?? 0) : voice(f);
@@ -236,6 +243,14 @@ const makeProps = (): Props => {
   const strap = new THREE.Mesh(new THREE.TorusGeometry(6, 1.4, 6, 12), std("#1e3b30", 0.8)); strap.position.y = 6; bg.add(strap); add("bag", bg);
   // folded paper note
   const note = new THREE.Mesh(new THREE.BoxGeometry(18, 24, 0.6), std("#f4efe2", 0.9)); note.position.set(0, 12, 4); add("note", note);
+  // power bank (dark, four blue lights, yellow label)
+  const pb = new THREE.Group(); const pbb = new THREE.Mesh(new THREE.BoxGeometry(24, 42, 9), std("#22252b", 0.35, 0.2)); pb.add(pbb);
+  for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.CircleGeometry(1.2, 10), new THREE.MeshBasicMaterial({ color: "#4dd8ff" })); l.position.set(-5.4 + i * 3.6, -13, 4.6); pb.add(l); }
+  const pbl = new THREE.Mesh(new THREE.PlaneGeometry(15, 3.4), new THREE.MeshBasicMaterial({ color: "#ffd23f" })); pbl.position.set(0, 6, 4.6); pb.add(pbl);
+  pb.position.set(0, 14, 7); add("bank", pb);
+  // a fat stack of naira notes
+  const cs = new THREE.Group(); const cb = new THREE.Mesh(new THREE.BoxGeometry(30, 16, 8), std("#5fa86a", 0.8)); cs.add(cb);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(6, 16.4, 8.4), std("#f4efe2", 0.8)); cs.add(band); cs.position.set(0, 12, 6); add("cash", cs);
   add("phone", new THREE.Group());
   return { root, items, beam, cone, water, lens };
 };
