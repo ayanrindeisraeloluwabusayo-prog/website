@@ -248,5 +248,5 @@ finished frames and restarts after a crash. Two processes at once are only about
 ## Current project handoff
 
 The backwards-time stickman video is in progress: read `videos/what-if-backwards/HANDOFF.md` before working on it.
-Its master stickman is rigged in code (`videos/what-if-internet/src/masterFigure.tsx`); in a new session run
-`bash tools/ual/get_ual.sh videos/what-if-internet/public/models` first (free moves library, kept out of git).
+Its master stickman is rigged in code onto Aj's real Mixamo skeleton (`videos/what-if-internet/src/masterFigure.tsx`); in a
+new session download Aj.fbx and his moves first (steps in `videos/what-if-backwards/model/README.md`, kept out of git).

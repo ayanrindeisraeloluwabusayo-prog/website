@@ -7,18 +7,22 @@
 - Meshy and Tripo made models too, but both lock downloads behind a paid plan. Hunyuan3D-2 refused anonymous runs
   (daily ZeroGPU limit); a free Hugging Face Read token in the environment's Network secrets would lift that.
 
-## Rigged (16 Dec 2026, done in code, no Mixamo)
-- `prep_body.py` smooths the TRELLIS mesh, cuts off its head and solid hands, and saves
-  `../../what-if-internet/public/media/backwards/stickman-body.glb` (run with trimesh, networkx, scipy).
-- `../../what-if-internet/src/masterFigure.tsx` builds Aj's Mixamo bone layout and names (Hips, Spine…, 4-joint fingers)
-  at joints measured on the model, skins the body to them with our own weights, adds our bendy gloved hands (every
-  finger joint bends), our sphere head with the moving face (`makeFace` in `toonFigure.ts`), and pyjamas
-  (`outfit: "pajamas"`: top, striped bottoms, collar, buttons, bare feet) or the plain look with trainers (`"none"`).
-- Moves: Quaternius Universal Animation Library 1 + 2 (CC0, free, ~86 clips incl. fingers), matched bone by bone.
-  The files are kept out of git: get them with `bash tools/ual/get_ual.sh videos/what-if-internet/public/models`.
-  Clip names: `Idle_Loop`, `Fixing_Kneeling`, `Idle_No_Loop`, `Idle_FoldArms_Loop`, `Idle_TalkingPhone_Loop`,
-  `Sitting_Idle_Loop`, `Walk_Loop`, `Interact`, `Yes`, `LayToIdle` … (full list: `node` + the glb's animations).
-  `lie: true` lays any pose flat on its back (the bed shot). Aj's own Mixamo files were never saved in the repo and
-  the Mixamo pass had expired; the owner said to skip Mixamo.
+## Rigged onto Aj's real skeleton (17 Dec 2026, done in code, no Mixamo auto-rig)
+- `prep_body.py` smooths the TRELLIS mesh, cuts off its head and solid hands (hands only: the shins and trainers stick
+  out as far sideways, so the cut is limited to hand height), drops cut scraps, and saves
+  `../../what-if-internet/public/media/backwards/stickman-body.glb` (needs trimesh, networkx, scipy).
+- `../../what-if-internet/src/masterFigure.tsx` loads Aj's own Mixamo skeleton (`public/models/Aj.fbx`) and fits it inside
+  the model: each bone keeps its own angles and is only turned and lengthened so its joints sit on joints measured on the
+  model. So every Mixamo clip of Aj plays on it directly (`mx:` names, e.g. `Sleeping_Idle`, `Thinking`, `Kneeling_Down`,
+  `Kneeling`, `Standing_Up`, `Neutral_Idle`; add more to `MASTER_CLIPS`). Only turning is kept from the clips; the hips'
+  travel is scaled to the model's size.
+- The body is skinned to Aj's bones with our own weights (arms and legs kept apart, trainers stiff on the foot).
+  Hands: our bendy gloves on Aj's finger bones (the model's hands were one solid lump). Head: our sphere head with the
+  moving face (`makeFace` in `toonFigure.ts`). Clothes: `outfit: "pajamas"` (top, striped bottoms, collar, buttons, felt
+  slippers) or `"none"` (plain master look with white trainers).
+- Files kept out of git (Mixamo rules): in a new session get them with the owner's Mixamo pass (network secret):
+  `python3 -I tools/mixamo/get_character.py videos/what-if-internet/public/models/Aj.fbx Aj` and
+  `python3 -I tools/mixamo/mixamo_dl.py assets-private/mixamo/anims <list> Aj`, then copy the `.fbx` moves to
+  `videos/what-if-internet/public/models/anims/`. The pass expires: if Mixamo answers 401, the owner pastes a fresh one in
+  the environment's Network secrets (entry `www.mixamo.com`, value `Bearer <code>`).
 - Check sheet: composition `MasterSheet` (turnaround, faces, moves, hands).
-- Known small issue: in the plain look (trainers) the feet can point a little down in some moves.

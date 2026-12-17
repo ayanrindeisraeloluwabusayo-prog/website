@@ -1,16 +1,17 @@
 // The owner's master stickman (videos/what-if-backwards/model, made with TRELLIS from the owner's sheet), rigged by us:
-// Aj's Mixamo bone layout and names (mixamorig Hips, Spine…, 4-joint fingers) are built inside the model at the joints
-// measured on it, the body is skinned to those bones with our own weights, the hands are our bendy gloved hands
+// Aj's own Mixamo skeleton (public/models/Aj.fbx) is fitted inside the model at the joints measured on it (bones keep
+// their angles, only turned and lengthened), the body is skinned to those bones with our own weights, the hands are our bendy gloved hands
 // (the model's hands were one solid lump), and the head is our sphere head with the moving face from toonFigure.ts.
-// Moves: the free Quaternius library (CC0, public/models/ual1.glb + ual2.glb), retargeted bone by bone, fingers too.
-// Clothes per scene: "pajamas" (top, striped bottoms, bare feet) or "none" (the plain master look with trainers).
+// Moves: Aj's own Mixamo clips, played straight on his bones (fingers too).
+// Clothes per scene: "pajamas" (top, striped bottoms, felt slippers) or "none" (the plain master look with trainers).
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
+import { clone as skClone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { buildPart, Cap } from "./smoothBody";
 import { makeFace, Expr } from "./toonFigure";
-import { loadUAL, Retarget } from "./ual";
 
 type V3 = [number, number, number];
 const SC = 3.7; // the model is 1 unit tall; our sets are built for a figure about 3.7 units tall
@@ -51,25 +52,17 @@ for (const s of ["Left", "Right"]) { Object.assign(CHILD, { [`${s}Shoulder`]: `$
   [`${s}UpLeg`]: `${s}Leg`, [`${s}Leg`]: `${s}Foot`, [`${s}Foot`]: `${s}ToeBase`, [`${s}ToeBase`]: `${s}Toe_End` });
   for (const f of FING) for (let i = 1; i <= 3; i++) CHILD[`${s}Hand${f}${i}`] = `${s}Hand${f}${i + 1}`; }
 
-/** Aj's (Mixamo) bone <- free library bone, parents first; fingers included */
-const MAP: [string, string][] = [["Hips", "pelvis"], ["Spine", "spine_01"], ["Spine1", "spine_02"], ["Spine2", "spine_03"], ["Neck", "neck_01"], ["Head", "Head"]];
-for (const [s, l] of [["Left", "l"], ["Right", "r"]]) {
-  MAP.push([`${s}Shoulder`, `clavicle_${l}`], [`${s}Arm`, `upperarm_${l}`], [`${s}ForeArm`, `lowerarm_${l}`], [`${s}Hand`, `hand_${l}`]);
-  for (const f of FING) for (let i = 1; i <= 3; i++) MAP.push([`${s}Hand${f}${i}`, `${f.toLowerCase()}_0${i}_${l}`]);
-}
-for (const [s, l] of [["Left", "l"], ["Right", "r"]]) MAP.push([`${s}UpLeg`, `thigh_${l}`], [`${s}Leg`, `calf_${l}`], [`${s}Foot`, `foot_${l}`], [`${s}ToeBase`, `ball_${l}`]);
-const SRC_CHILD: Record<string, string> = { pelvis: "spine_01", spine_01: "spine_02", spine_02: "spine_03", spine_03: "neck_01", neck_01: "Head" };
-for (const l of ["l", "r"]) { Object.assign(SRC_CHILD, { [`clavicle_${l}`]: `upperarm_${l}`, [`upperarm_${l}`]: `lowerarm_${l}`, [`lowerarm_${l}`]: `hand_${l}`, [`hand_${l}`]: `middle_01_${l}`,
-  [`thigh_${l}`]: `calf_${l}`, [`calf_${l}`]: `foot_${l}`, [`foot_${l}`]: `ball_${l}`, [`ball_${l}`]: `ball_leaf_${l}` });
-  for (const f of FING) for (let i = 1; i <= 3; i++) SRC_CHILD[`${f.toLowerCase()}_0${i}_${l}`] = i < 3 ? `${f.toLowerCase()}_0${i + 1}_${l}` : `${f.toLowerCase()}_04_leaf_${l}`; }
-
 // ---------------- loading ----------------
-let bodyGeo: THREE.BufferGeometry | null = null; let ualScene: THREE.Object3D | null = null; let ualIdle: THREE.AnimationClip | null = null;
+let bodyGeo: THREE.BufferGeometry | null = null; let ajFbx: THREE.Group | null = null;
+/** Aj's own Mixamo movements (public/models/anims, downloaded with tools/mixamo/mixamo_dl.py): played straight on his bones */
+export const MASTER_CLIPS = ["Sleeping_Idle", "Thinking", "Kneeling_Down", "Kneeling", "Standing_Up", "Neutral_Idle", "Idle", "Waving", "Talking", "Texting", "Surprised",
+  "Picking_Up", "Sitting_Idle", "Walking", "Pointing", "Shrugging", "Crying", "Terrified", "Looking_Around", "Head_Nod_Yes", "Shaking_Head_No", "Clapping"];
+const mxRaw = new Map<string, THREE.AnimationClip>();
 let loading: Promise<void> | null = null;
 export const loadMaster = () => (loading ??= Promise.all([
   new GLTFLoader().loadAsync(staticFile("media/backwards/stickman-body.glb")).then((g) => { g.scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !bodyGeo) { m.updateWorldMatrix(true, false); bodyGeo = m.geometry.clone().applyMatrix4(m.matrixWorld); } }); }),
-  loadUAL(),
-  new GLTFLoader().loadAsync(staticFile("models/ual1.glb")).then((g) => { ualScene = g.scene; ualIdle = g.animations.find((a) => a.name === "Idle_Loop") ?? null; }),
+  new FBXLoader().loadAsync(staticFile("models/Aj.fbx")).then((g) => { ajFbx = g; }),
+  ...MASTER_CLIPS.map((n) => new FBXLoader().loadAsync(staticFile(`models/anims/${n}.fbx`)).then((g) => { const c = g.animations[0]; if (c) mxRaw.set(n, c); }).catch(() => undefined)),
 ]).then(() => undefined));
 export const useMasterReady = () => {
   const [ok, setOk] = useState(!!bodyGeo); const [h] = useState(() => (bodyGeo ? null : delayRender("master", { timeoutInMilliseconds: 240000 })));
@@ -86,10 +79,14 @@ const skinBody = (geo: THREE.BufferGeometry, bonePos: Record<string, THREE.Vecto
   const hit = weightCache.get(key); if (hit) return hit;
   const pos = geo.getAttribute("position"); const n = pos.count; const si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); const p = new THREE.Vector3();
   const segs = BODY_BONES.map((b) => ({ b, a: bonePos[b], e: bonePos[CHILD[b]] }));
-  const S = 0.018 * SC; // how soft the bend is across a joint
+  const S = 0.014 * SC; // how soft the bend is across a joint
   for (let v = 0; v < n; v++) { p.fromBufferAttribute(pos, v); const side = p.x > 0.03 * SC ? "Left" : p.x < -0.03 * SC ? "Right" : "";
-    const ds = segs.filter((s) => !(side === "Left" && s.b.startsWith("Right")) && !(side === "Right" && s.b.startsWith("Left")))
+    // keep arms and legs apart: the hands hang beside the thighs, so neither may pull on the other
+    const my = p.y / SC - 0.5, mx = Math.abs(p.x) / SC; const leg = my < -0.02 && mx < 0.1, arm = mx > 0.075 && my > -0.08 && !leg;
+    const ds = segs.filter((s) => !(side === "Left" && s.b.startsWith("Right")) && !(side === "Right" && s.b.startsWith("Left"))
+      && !(leg && /Shoulder|Arm|Hand/.test(s.b)) && !(arm && /Leg|Foot|Toe/.test(s.b)))
       .map((s) => [segDist(p, s.a, s.e) * (/Shoulder/.test(s.b) ? 1.35 : 1), idx(s.b)] as [number, number]).sort((x, y) => x[0] - y[0]).slice(0, 3);
+    if (my < -0.405 && side) { si.set([idx(`${side}Foot`), 0, 0, 0], v * 4); sw.set([1, 0, 0, 0], v * 4); continue; } // trainers: stiff, one piece with the foot
     const w = ds.map(([d]) => Math.exp(-(d - ds[0][0]) / S)); const t = w.reduce((a, b) => a + b, 0);
     for (let k = 0; k < 4; k++) { si[v * 4 + k] = k < ds.length ? ds[k][1] : 0; sw[v * 4 + k] = k < ds.length ? w[k] / t : 0; } }
   const r = { si, sw }; weightCache.set(key, r); return r;
@@ -105,13 +102,30 @@ export type MasterLook = { skin?: "black" | "white"; outfit?: "pajamas" | "none"
 export const makeMaster = (look: MasterLook) => {
   const black = (look.skin ?? "black") === "black"; const outfit = look.outfit ?? "none";
   const SK = new THREE.MeshStandardMaterial({ color: black ? "#1a1a1e" : "#ededed", roughness: black ? 0.38 : 0.5, metalness: 0.05, emissive: black ? "#0a0a10" : "#2a2a2a", emissiveIntensity: 1 });
-  // bones
-  const rig = new THREE.Group(); const B: Record<string, THREE.Bone> = {}; const JS = joints(); const world: Record<string, THREE.Vector3> = {};
-  for (const j of JS) { const b = new THREE.Bone(); b.name = "mixamorig" + j.n; B[j.n] = b; world[j.n] = j.p;
-    if (j.parent) { b.position.copy(j.p).sub(world[j.parent]); B[j.parent].add(b); } else { b.position.copy(j.p); rig.add(b); } }
+  // Aj's own skeleton (from his Mixamo file), fitted inside the model: each bone keeps its own angles (so every Mixamo
+  // movement means the same thing) and is only turned and lengthened so its joints sit on the joints measured on the model
+  const r = skClone(ajFbx!) as THREE.Object3D; r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; });
+  r.scale.setScalar(0.02); const rig = new THREE.Group(); rig.add(r);
+  const B: Record<string, THREE.Bone> = {}; r.traverse((x) => { if ((x as THREE.Bone).isBone && x.name.startsWith("mixamorig")) { const n = x.name.replace(/^mixamorig\d*:?/, ""); if (!B[n]) B[n] = x as THREE.Bone; } });
+  const hip0 = B.Hips.position.clone();
+
+
+  const JS = joints(); const world: Record<string, THREE.Vector3> = Object.fromEntries(JS.map((j) => [j.n, j.p]));
   rig.updateMatrixWorld(true);
-  const names = Object.keys(B); const bones = names.map((n) => B[n]); const idx = (n: string) => names.indexOf(n);
+  { const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion();
+    B.Hips.position.copy(B.Hips.parent!.worldToLocal(world.Hips.clone())); rig.updateMatrixWorld(true);
+    for (const j of JS) { const b = B[j.n]; const c = CHILD[j.n] ?? (/Hand\w+[123]$/.test(j.n) ? j.n.replace(/\d$/, (d) => String(+d + 1)) : undefined); if (!b) continue;
+      if (c && B[c]) { b.getWorldPosition(v1); B[c].getWorldPosition(v2); const cur = v2.sub(v1).normalize(); const want = world[c].clone().sub(v1).normalize();
+        q.setFromUnitVectors(cur, want); b.parent!.getWorldQuaternion(pq); const wq = b.getWorldQuaternion(new THREE.Quaternion());
+        b.quaternion.copy(pq.invert().multiply(q.multiply(wq))); b.updateMatrixWorld(true); }
+      for (const ch of b.children) { const n = ch.name.replace(/^mixamorig\d*:?/, ""); if ((ch as THREE.Bone).isBone && world[n] && B[n] === ch) { ch.position.copy(b.worldToLocal(world[n].clone())); ch.updateMatrixWorld(true); } } } }
+  rig.updateMatrixWorld(true);
+  const hipK = B.Hips.position.length() / Math.max(1e-6, hip0.length());
+  const names = Object.keys(B).filter((n) => world[n]); const bones = names.map((n) => B[n]); const idx = (n: string) => names.indexOf(n);
   const by = (n: string) => { const b = B[n.replace(/^mixamorig/, "")]; return b ? [b] : []; };
+  /** hang an object on a bone at a world position, upright and unscaled in the bind pose (Aj's bones are turned and scaled) */
+  const attach = (bone: THREE.Object3D, o: THREE.Object3D, at: THREE.Vector3) => { bone.updateWorldMatrix(true, false); const q = bone.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const sc = bone.getWorldScale(new THREE.Vector3()); const inner = new THREE.Group(); inner.position.copy(bone.worldToLocal(at.clone())); inner.quaternion.copy(q); inner.scale.set(1 / sc.x, 1 / sc.y, 1 / sc.z); inner.add(o); bone.add(inner); };
   const root = new THREE.Group();
   // the model's body, skinned to the bones
   const geo = bodyGeo!.clone(); geo.deleteAttribute("normal"); geo.deleteAttribute("uv");
@@ -124,18 +138,19 @@ export const makeMaster = (look: MasterLook) => {
   for (let i = 0; i < ind.count; i += 3) { let y = 0; for (let k = 0; k < 3; k++) y += tmp.fromBufferAttribute(pos, ind.getX(i + k)).y / 3; (y < 0.098 * SC ? shoeI : bodyI).push(ind.getX(i), ind.getX(i + 1), ind.getX(i + 2)); }
   const skel = new THREE.Skeleton(bones);
   const skinned = (g: THREE.BufferGeometry, m: THREE.Material) => { const x = new THREE.SkinnedMesh(g, m); x.castShadow = true; x.receiveShadow = true; x.frustumCulled = false; x.bind(skel, new THREE.Matrix4()); root.add(x); return x; };
-  const bodyG = geo.clone(); bodyG.setIndex(bodyI); skinned(bodyG, SK);
-  if (outfit !== "pajamas") { const shoeG = geo.clone(); shoeG.setIndex(shoeI); skinned(shoeG, new THREE.MeshStandardMaterial({ color: black ? "#ecebe6" : "#d9d9d4", roughness: 0.55 })); }
-  // our gloved hands (bend at every finger joint) and, for pyjamas, soft bare feet
+  { // one mesh, coloured by height with a short soft blend: trainers for the plain look, soft felt slippers with pyjamas
+    const g2 = geo.clone(); const col = new Float32Array(pos.count * 3); const skinC = new THREE.Color(black ? "#1a1a1e" : "#ededed");
+    const shoeC = new THREE.Color(outfit === "pajamas" ? "#7b6655" : black ? "#ecebe6" : "#d9d9d4"); const cc = new THREE.Color();
+    for (let v = 0; v < pos.count; v++) { const y = pos.getY(v) / SC - 0.5; const k = Math.min(1, Math.max(0, (y + 0.41) / 0.012)); cc.copy(shoeC).lerp(skinC, k); col.set([cc.r, cc.g, cc.b], v * 3); }
+    g2.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    skinned(g2, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: black ? 0.42 : 0.5, metalness: 0.04, emissive: black ? "#0a0a10" : "#2a2a2a", emissiveIntensity: 1 })); }
+  // our gloved hands (bend at every finger joint)
   for (const s of ["Left", "Right"]) {
     const hand: Cap[] = [{ a: `${s}ForeArm`, b: `${s}Hand`, ra: 0.05, rb: 0.078, from: 0.9, k: 1.12 }, { a: `${s}Hand`, b: `${s}HandMiddle1`, ra: 0.085, rb: 0.088, k: 0.95 },
       { a: `${s}Hand`, b: `${s}HandIndex1`, ra: 0.075, rb: 0.072, bone: `${s}Hand` }, { a: `${s}Hand`, b: `${s}HandPinky1`, ra: 0.072, rb: 0.064, bone: `${s}Hand` },
       ...FING.flatMap((fn) => { const r = fn === "Thumb" ? 0.05 : fn === "Pinky" ? 0.037 : 0.044;
         return [{ a: `${s}Hand${fn}1`, b: `${s}Hand${fn}2`, ra: r, rb: r * 0.97 }, { a: `${s}Hand${fn}2`, b: `${s}Hand${fn}3`, ra: r * 0.97, rb: r * 0.93 }, { a: `${s}Hand${fn}3`, b: `${s}Hand${fn}4`, ra: r * 0.93, rb: r * 0.9 }]; })];
     const hm = buildPart(hand, by, SK, 0.011, 0.03); hm.frustumCulled = false; root.add(hm);
-    if (outfit === "pajamas") { const foot: Cap[] = [{ a: `${s}Leg`, b: `${s}Foot`, ra: 0.05, rb: 0.055, from: 0.8, bone: `${s}Leg` }, { a: `${s}Foot`, b: `${s}ToeBase`, ra: 0.075, rb: 0.08, from: 0.05, dy: -0.12 * 0.5, bone: `${s}Foot` },
-      { a: `${s}ToeBase`, b: `${s}Toe_End`, ra: 0.08, rb: 0.07, k: 0.75, dy: -0.03, bone: `${s}ToeBase` }];
-      const fm = buildPart(foot, by, SK, 0.014, 0.05); fm.frustumCulled = false; root.add(fm); }
   }
   // pyjamas: a soft shell just outside the body (same skin weights), striped bottoms, a collar and buttons
   if (outfit === "pajamas") {
@@ -146,7 +161,7 @@ export const makeMaster = (look: MasterLook) => {
     for (let i = 0; i < bodyI.length; i += 3) { c.set(0, 0, 0); for (let k = 0; k < 3; k++) c.add(tmp.fromBufferAttribute(pos, bodyI[i + k])); c.multiplyScalar(1 / 3);
       const y = c.y / SC - 0.5, ax = Math.abs(c.x / SC);
       if (y > 0.205) continue;                                  // neck stays bare
-      if (y < -0.385) continue;                                 // trouser hem above the ankle
+      if (y < -0.4) continue;                                   // trouser hem resting on the slippers
       if (ax > 0.1 && y < -0.045) continue;                     // sleeve cuff above the wrist
       ((y > -0.01 || (ax > 0.085 && y > -0.07)) ? topI : botI).push(bodyI[i], bodyI[i + 1], bodyI[i + 2]); }
     const TOP = new THREE.MeshStandardMaterial({ color: topC, roughness: 0.92, emissive: topC, emissiveIntensity: 0.08, side: THREE.DoubleSide });
@@ -162,33 +177,23 @@ export const makeMaster = (look: MasterLook) => {
     skinned(bn, new THREE.MeshStandardMaterial({ map: stripes(botC, "#8fa0c6"), roughness: 0.95, emissive: "#202838", emissiveIntensity: 0.25, side: THREE.DoubleSide }));
     // collar ring and three buttons ride on the chest bone
     const TRIM = new THREE.MeshStandardMaterial({ color: "#c9cfdc", roughness: 0.8 });
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.03 * SC, 0.007 * SC, 10, 28), TRIM); collar.rotation.x = Math.PI / 2 - 0.25; collar.position.copy(P(0, 0.19, -0.016)).sub(world.Spine2); B.Spine2.add(collar);
-    [0.13, 0.08, 0.03].forEach((y) => { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.0065 * SC, 10, 8), TRIM); bt.position.copy(P(0, y, 0.043 - (0.13 - y) * 0.15)).sub(world.Spine2); B.Spine2.add(bt); });
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.03 * SC, 0.007 * SC, 10, 28), TRIM); collar.rotation.x = Math.PI / 2 - 0.25; attach(B.Spine2, collar, P(0, 0.19, -0.016));
+    [0.13, 0.08, 0.03].forEach((y) => { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.0065 * SC, 10, 8), TRIM); attach(B.Spine2, bt, P(0, y, 0.043 - (0.13 - y) * 0.15)); });
   }
   // the head: our sphere head with the moving face, riding on the Head bone
   const face = makeFace(black, SK); const headR = 0.146 * SC; face.head.scale.setScalar(headR / face.HR);
-  face.head.position.copy(P(0, 0.357, -0.008)).sub(world.Head); B.Head.add(face.head);
+  attach(B.Head, face.head, P(0, 0.357, -0.008));
   const key = new THREE.PointLight("#dfe6ff", black ? 2.6 : 1.4, 3.2, 1.6); const rim = new THREE.PointLight("#8fb4ff", black ? 5 : 2.5, 3.5, 1.5);
   key.position.set(0.4, 0.5, 1.3); rim.position.set(-0.6, 0.7, -1.0); face.head.add(key, rim);
 
-  // ---- moves: free library clips matched onto these bones ----
-  // first stand the rig in the library's own resting pose (bone by bone), so both start from the same pose
-  const src = (ualScene as THREE.Object3D).clone(true); const sb: Record<string, THREE.Object3D> = {}; src.traverse((o) => { if (o.name) sb[o.name.replace(/[.\s]/g, "")] = o; });
-  // (the matcher in ual.ts measures from the library's resting T-pose, so we line up with that same pose)
-  void ualIdle; src.updateMatrixWorld(true);
-  const bindQ = Object.fromEntries(names.map((n) => [n, B[n].quaternion.clone()]));
-  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion();
-  for (const [tn, sn] of MAP) { const c = CHILD[tn], sc = SRC_CHILD[sn]; if (!c || !sc || !sb[sn] || !sb[sc]) continue;
-    rig.updateMatrixWorld(true); B[tn].getWorldPosition(v1); B[c].getWorldPosition(v2); const cur = v2.sub(v1).normalize();
-    sb[sn].getWorldPosition(v1); const want = sb[sc].getWorldPosition(new THREE.Vector3()).sub(v1).normalize();
-    q.setFromUnitVectors(cur, want); B[tn].parent!.getWorldQuaternion(pq); const wq = B[tn].getWorldQuaternion(new THREE.Quaternion());
-    B[tn].quaternion.copy(pq.clone().invert().multiply(q.multiply(wq))); }
-  rig.updateMatrixWorld(true); const aimQ = Object.fromEntries(names.map((n) => [n, B[n].quaternion.clone()]));
-  const rt = new Retarget(rig, undefined, { map: MAP.map(([t, s]) => ["mixamorig" + t, s] as [string, string]), srcRef: "Idle_Loop", hips: "mixamorigHips" });
-  for (const n of names) B[n].quaternion.copy(bindQ[n]); B.Hips.position.copy(world.Hips); rig.updateMatrixWorld(true);
-
-  let blinkT = 0; void blinkT;
-  return { rig, root, B, rt, aimQ, bindQ, names, setFace: (ex: Expr, frame: number) => face.setFace(ex, frame), applyFace: () => face.applyFace() };
+  // ---- moves: Aj's Mixamo clips, with only the turning kept (bone lengths are ours) and the hips' travel scaled to our size ----
+  const mixer = new THREE.AnimationMixer(r); const clips = new Map<string, THREE.AnimationClip>();
+  const clip = (n: string) => { let c = clips.get(n); if (c) return c; const raw = mxRaw.get(n); if (!raw) return null;
+    const tracks = raw.tracks.filter((t) => t.name.endsWith(".quaternion") || /Hips\.position$/.test(t.name)).map((t) => { const k = t.clone();
+      if (k.name.endsWith(".position")) for (let i = 0; i < k.values.length; i++) k.values[i] *= hipK; k.name = k.name.replace(/mixamorig\d*:?/, "mixamorig"); return k; });
+    c = new THREE.AnimationClip(n, raw.duration, tracks); clips.set(n, c); return c; };
+  const bindQ = Object.fromEntries(names.map((n) => [n, B[n].quaternion.clone()])); const bindHip = B.Hips.position.clone();
+  return { rig, root, B, names, bindQ, bindHip, mixer, clip, setFace: (ex: Expr, frame: number) => face.setFace(ex, frame), applyFace: () => face.applyFace() };
 };
 
 // ---------------- the actor ----------------
@@ -198,10 +203,13 @@ export const Master: React.FC<{ act: (g: number) => MAct; start: number; look?: 
   const f = start + useCurrentFrame();
   const o = useMemo(() => makeMaster(look ?? {}), []);
   const a = act(f);
-  o.rig.position.set(...a.pos); o.rig.rotation.set(a.lie ? -Math.PI / 2 : 0, a.rot, 0, "YXZ"); // lie: flat on the back, head toward -z o.rig.updateMatrixWorld(true);
-  const t = Math.max(0, f - a.t0) / FPS; const len = a.prev?.len ?? 12; const w = a.prev ? Math.max(0, 1 - (f - a.t0) / len) : 0;
-  if (a.clip === "BIND" || a.clip === "AIM") { for (const n of o.names) o.B[n].quaternion.copy((a.clip === "BIND" ? o.bindQ : o.aimQ)[n]); } else
-  o.rt.apply(a.clip, t, !a.once, a.prev && w > 0 ? { name: a.prev.clip, t: Math.max(0, f - a.prev.t0) / FPS, loop: !a.prev.once, w: w * w * (3 - 2 * w) } : undefined);
+  o.rig.position.set(...a.pos); o.rig.rotation.set(a.lie ? -Math.PI / 2 : 0, a.rot, 0, "YXZ"); o.rig.updateMatrixWorld(true); // lie: flat on the back, head toward -z
+  const play = (name: string, t0: number, once?: boolean, w = 1) => { const c = o.clip(name.replace(/^mx:/, "")); if (!c) return; const ac = o.mixer.clipAction(c);
+    ac.reset(); ac.setEffectiveWeight(w); ac.play(); const tt = Math.max(0, f - t0) / FPS; ac.time = once ? Math.min(tt, c.duration - 0.02) : tt % c.duration; };
+  o.mixer.stopAllAction();
+  if (a.clip === "BIND") { for (const n of o.names) o.B[n].quaternion.copy(o.bindQ[n]); o.B.Hips.position.copy(o.bindHip); }
+  else { const len = a.prev?.len ?? 12; const w = a.prev ? Math.max(0, 1 - (f - a.t0) / len) : 0; const ws = w * w * (3 - 2 * w);
+    play(a.clip, a.t0, a.once, 1 - ws); if (a.prev && ws > 0) play(a.prev.clip, a.prev.t0, a.prev.once, ws); o.mixer.update(0); }
   if (a.look) { const h = o.B.Head; const ax = new THREE.Vector3(1, 0, 0).applyQuaternion(o.rig.quaternion); h.parent!.updateWorldMatrix(true, false);
     const pq = h.parent!.getWorldQuaternion(new THREE.Quaternion()); const wq = h.getWorldQuaternion(new THREE.Quaternion());
     h.quaternion.copy(pq.invert().multiply(new THREE.Quaternion().setFromAxisAngle(ax, a.look).multiply(wq))); }

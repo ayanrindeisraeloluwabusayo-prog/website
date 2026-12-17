@@ -17,10 +17,11 @@ Read this first in a new session. Everything the owner decided in the long chat 
 - Framing for phones: room above heads; faces and text out of the top and bottom ~12%.
 
 ## Where it stands
-- `model/stickman-trellis.glb`: the master character (TRELLIS, free). RIGGED on 16 Dec 2026 in our own code
-  (`../what-if-internet/src/masterFigure.tsx`, see `model/README.md`): Aj's bone layout, our skin weights, bendy
-  gloved hands, the moving face (lids, lashes, brows, mouth, all expressions), pyjamas for the bedroom. Owner said to
-  skip Mixamo; moves come from the free Quaternius library (`tools/ual/get_ual.sh` in a new session).
+- `model/stickman-trellis.glb`: the master character (TRELLIS, free). RIGGED on 17 Dec 2026 onto Aj's REAL Mixamo skeleton in
+  our own code (`../what-if-internet/src/masterFigure.tsx`, see `model/README.md`): bones fitted to the model, our skin
+  weights, bendy gloved hands, the moving face, pyjamas + slippers for the bedroom. Plays Aj's own Mixamo moves.
+  (A first try on 16 Dec used a copy of the skeleton and free moves because the Mixamo pass had expired; the owner wanted
+  the real one, renewed the pass, and that version was replaced.)
 - The 7:42 preview was re-rendered with it and sent to the owner (waiting for their feedback).
 - Preview code: `../what-if-internet/src/Backwards.tsx` (`BackwardsPreview`, 7:42 cold open, 36 s, now uses `Master`), sets in
   `backSets.tsx` (moody bedroom), coded figures in `toonFigure.ts` / `smoothBody.ts` / `stickFigure.ts` (fallbacks).
