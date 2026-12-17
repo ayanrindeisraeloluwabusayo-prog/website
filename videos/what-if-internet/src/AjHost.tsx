@@ -85,6 +85,7 @@ export type Act = {
   thin?: number;             // 1 = normal; 0.88 = weeks without food
   screen?: string;           // phone screen colour override (e.g. "#000000" when it dies)
   medal?: boolean;           // gold medal on a green ribbon round his neck
+  towel?: boolean;           // a pink bath towel round the waist (morning in the compound)
 };
 export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
@@ -121,8 +122,10 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     const medal = new THREE.Group(); { const rib = new THREE.Mesh(new THREE.TorusGeometry(11, 1.1, 6, 24, Math.PI), std("#1e8a4a", 0.8)); rib.rotation.z = Math.PI; rib.position.set(0, 10, 0); medal.add(rib);
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 1.2, 24), std("#e8b93a", 0.25, 0.85)); disc.rotation.x = Math.PI / 2; disc.position.set(0, -2, 0); medal.add(disc); }
     medal.position.set(0, 4, 13); medal.visible = false; if (spine[0]) spine[0].add(medal);
+    const towel = new THREE.Mesh(new THREE.CylinderGeometry(19, 23, 46, 18, 1, true), std("#ff86b8", 0.95)); (towel.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; towel.castShadow = true;
+    towel.position.set(0, -14, 0); towel.visible = false; const hipsB = by("mixamorigHips")[0]; if (hipsB) hipsB.add(towel);
     const sk = stick ? (stick.fig ? (() => { r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; }); return stick.fig!.style === "toon" ? makeToon(stick.fig as ToonLook, by) : makeFigure(stick.fig as FigLook, by); })() : makeStick(r, stick, by)) : null;
-    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, medal, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, medal, towel, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
   o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.scale.set(a.thin ?? 1, 1, a.thin ?? 1); o.g.updateMatrixWorld(true);
@@ -152,7 +155,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
   showProp(o.R, a.hold === "phone" ? undefined : a.hold, a); showProp(o.L, a.holdL, a);
   o.pack.visible = !!a.pack; o.drape.visible = !!a.drape; o.foil.visible = !!a.blanket;
   (Object.keys(o.hats.items) as string[]).forEach((k) => { o.hats.items[k].visible = a.hat === k; }); o.hats.lamp.intensity = a.hat === "lamp" ? 260 : 0;
-  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.screen ?? (a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff")); o.medal.visible = !!a.medal;
+  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.screen ?? (a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff")); o.medal.visible = !!a.medal; o.towel.visible = !!a.towel;
   // face: blink, talk with the voice, expressions
   const p = (f + (a.blinkOff ?? 0)) % Math.round(97 * AJ_FPS / 30); const blink = p < 4;
   const face = a.face ?? "talk"; const v = ENV ? (ENV[Math.max(0, Math.min(ENV.length - 1, f))] ?? 0) : voice(f);

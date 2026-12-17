@@ -78,3 +78,6 @@
 222808_pull_start_idleup_wav.mp3 | "pull-start-idleup.wav" by gthall | http://creativecommons.org/publicdomain/zero/1.0/ | 26.4s | rating 4.8
 398675_Engine_motor_loopable_.mp3 | "Engine, motor (loopable)" by Dominik_W | http://creativecommons.org/publicdomain/zero/1.0/ | 9.6s | rating 5.0
 500193_Diesel_engine_starting_revving_and_stopp.mp3 | "Diesel engine starting revving and stopping" by chlund | http://creativecommons.org/publicdomain/zero/1.0/ | 18.1s | rating 5.0
+719773_Morning_rooster_crow.mp3 | "Morning rooster crow" by JoMungus | http://creativecommons.org/publicdomain/zero/1.0/ | 2.3s | rating 4.9
+411695_DenyMachine_wav.mp3 | "DenyMachine.wav" by deoking | http://creativecommons.org/publicdomain/zero/1.0/ | 1.5s | rating 5.0
+878325_8_Bit_Error_Buzz.mp3 | "8-Bit Error Buzz" by Qvantor | http://creativecommons.org/publicdomain/zero/1.0/ | 0.3s | rating 4.7

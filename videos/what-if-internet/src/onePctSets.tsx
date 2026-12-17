@@ -14,7 +14,14 @@ export const YEL = "#ffd23f";
 
 // ---------------- the phone screen (canvas) ----------------
 /** pct: battery number shown; dead: 0..1 screen goes black; mode "lock" shows time + battery, "guess" shows a flickering number */
-export const drawScreen = (x: CanvasRenderingContext2D, w: number, h: number, pct: number, dead: number, mode: "lock" | "guess" | "charge" = "lock") => {
+export const drawScreen = (x: CanvasRenderingContext2D, w: number, h: number, pct: number, dead: number, mode: "lock" | "guess" | "charge" | "pass" = "lock") => {
+  if (mode === "pass") { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1d2b4f"); g.addColorStop(1, "#0b1020"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    const tries = Math.floor(pct); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff"; x.font = `600 ${w * 0.085}px Poppins, sans-serif`; x.fillText("Enter passcode", w / 2, h * 0.22);
+    for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(w * (0.22 + i * 0.112), h * 0.32, w * 0.03, 0, Math.PI * 2); x.strokeStyle = "#fff"; x.lineWidth = 3; x.stroke(); if (i < (tries % 7)) { x.fillStyle = "#fff"; x.fill(); } }
+    if (tries >= 7) { x.fillStyle = "#ff453a"; x.font = `700 ${w * 0.075}px Poppins, sans-serif`; x.fillText("Wrong passcode", w / 2, h * 0.44); }
+    if (tries >= 14) { x.fillStyle = YEL; x.font = `800 ${w * 0.07}px Poppins, sans-serif`; x.fillText("Try again in", w / 2, h * 0.58); x.font = `800 ${w * 0.11}px Poppins, sans-serif`; x.fillText("60 minutes", w / 2, h * 0.67); }
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) { if (r === 3 && k !== 1) continue; x.beginPath(); x.arc(w * (0.28 + k * 0.22), h * (0.78 + r * 0.055), w * 0.06, 0, Math.PI * 2); x.fillStyle = "rgba(255,255,255,0.12)"; x.fill(); }
+    if (dead > 0) { x.fillStyle = `rgba(0,0,0,${dead})`; x.fillRect(0, 0, w, h); } return; }
   const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1d2b4f"); g.addColorStop(1, "#0b1020"); x.fillStyle = g; x.fillRect(0, 0, w, h);
   x.fillStyle = "rgba(255,255,255,0.9)"; x.textAlign = "center"; x.textBaseline = "middle";
   x.font = `600 ${w * 0.09}px Poppins, sans-serif`; x.fillText("23:47", w / 2, h * 0.2);
@@ -29,7 +36,7 @@ export const drawScreen = (x: CanvasRenderingContext2D, w: number, h: number, pc
   if (dead > 0) { x.fillStyle = `rgba(0,0,0,${dead})`; x.fillRect(0, 0, w, h); }
 };
 /** a detailed phone lying in a hand or on a table; screen drawn live */
-export const PhoneMesh: React.FC<{ p?: V3; r?: V3; k?: number; pct: number; dead?: number; mode?: "lock" | "guess" | "charge"; light?: number }> = ({ p = [0, 0, 0], r = [0, 0, 0], k = 1, pct, dead = 0, mode = "lock", light = 1 }) => {
+export const PhoneMesh: React.FC<{ p?: V3; r?: V3; k?: number; pct: number; dead?: number; mode?: "lock" | "guess" | "charge" | "pass"; light?: number }> = ({ p = [0, 0, 0], r = [0, 0, 0], k = 1, pct, dead = 0, mode = "lock", light = 1 }) => {
   const tex = useTex(256, 512, (x) => drawScreen(x, 256, 512, pct, dead, mode), [Math.round(pct), Math.round(dead * 20), mode]);
   return <group position={p} rotation={r} scale={k}>
     <mesh castShadow><boxGeometry args={[0.38, 0.78, 0.045]} /><meshStandardMaterial color="#121318" roughness={0.25} metalness={0.5} /></mesh>
@@ -161,7 +168,7 @@ export const MarketStreet: React.FC<{ crowd?: boolean; wares?: "phone" | "none" 
         : Array.from({ length: 6 }, (_, k) => <B key={k} p={[x - 1.3 + (k % 3) * 1.3, 1.6, -5.5 + Math.floor(k / 3) * 0.6]} s={[0.9, 0.45, 0.45]} c={STALL_GOODS[(k + i) % 6]} />)}
       <Umbrella p={[x, 0, -5.4]} a={["#e03a3a", "#1e6bb8", "#f4c20d", "#1f8a4a", "#e8742a"][i]} b="#f6f1e6" />
     </group>)}
-    <Pole x={-17} z={-1.2} /><Pole x={9} z={-1.2} />
+    <Pole x={-17} z={-1.2} /><Pole x={18} z={-1.2} />
     <mesh position={[-4, 9.2, -1.2]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.02, 0.02, 26, 4]} /><meshStandardMaterial color="#111" /></mesh>
     <Danfo p={[-14, 0, 4.6]} rot={Math.PI / 2} /><Keke p={[12, 0, 3.2]} rot={-Math.PI / 2} />
   </group>; };
@@ -233,7 +240,7 @@ export const GiantBank: React.FC<{ p: V3; k?: number; pct?: number; cable?: bool
   </group>; };
 
 // ---------------- night street with houses that light up one by one ----------------
-const NgHouse: React.FC<{ x: number; z: number; rot?: number; lit: number; c: string }> = ({ x, z, rot = 0, lit, c }) => <group position={[x, 0, z]} rotation={[0, rot, 0]}>
+export const NgHouse: React.FC<{ x: number; z: number; rot?: number; lit: number; c: string }> = ({ x, z, rot = 0, lit, c }) => <group position={[x, 0, z]} rotation={[0, rot, 0]}>
   <B p={[0, 2.6, 0]} s={[8, 5.2, 6]} c={c} />
   <mesh position={[0, 6.0, 0]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[6.2, 2.0, 4]} /><meshStandardMaterial color="#7a8088" metalness={0.4} roughness={0.5} /></mesh>
   {[-2.6, 2.6].map((wx) => <mesh key={wx} position={[wx, 2.8, 3.02]}><planeGeometry args={[1.8, 1.6]} /><meshStandardMaterial color={lit > 0 ? "#ffcf7a" : "#0b0e14"} emissive="#ffb347" emissiveIntensity={1.4 * lit} toneMapped={false} /></mesh>)}
@@ -241,7 +248,7 @@ const NgHouse: React.FC<{ x: number; z: number; rot?: number; lit: number; c: st
   {lit > 0 && <pointLight position={[0, 3, 5.5]} intensity={40 * lit} distance={20} decay={1.4} color="#ffbf6a" />}
   <B p={[0, 0.9, 6.2]} s={[9, 1.8, 0.25]} c="#c9c2b4" /><Cyl p={[3.2, 7.4, -1.6]} r1={0.7} h={1.4} c="#1a1a1e" />
 </group>;
-const HC = ["#e6d3b3", "#cfe0d8", "#ead0c4", "#e6dfc0", "#d2d8e6", "#e0c6a8", "#c9dbe9"];
+export const HC = ["#e6d3b3", "#cfe0d8", "#ead0c4", "#e6dfc0", "#d2d8e6", "#e0c6a8", "#c9dbe9"];
 export const NightStreet: React.FC<{ litAt: (i: number) => number; bank?: boolean; bankPct?: number; only?: number }> = ({ litAt, bank = true, bankPct = 100 }) => <group>
   <NightSky /><fog attach="fog" args={["#070b18", 40, 160]} />
   <hemisphereLight args={["#6a7ab8", "#22263a", 1.35]} />
@@ -311,7 +318,7 @@ export const NgMap: React.FC<{ lit: number; plug?: number }> = ({ lit, plug = 0 
     <hemisphereLight args={["#4a5a90", "#10121a", 0.5]} />
     <directionalLight position={[10, 30, 20]} intensity={0.8} color="#9fb2ff" />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.3, 0]}><planeGeometry args={[200, 200]} /><meshStandardMaterial color="#070a12" roughness={1} /></mesh>
-    <mesh geometry={geo}><meshStandardMaterial color={lit > 0.02 ? "#0f5a35" : "#3a4252"} emissive="#14c46a" emissiveIntensity={0.55 * lit} roughness={0.6} /></mesh>
+    <mesh geometry={geo}><meshStandardMaterial color="#56627a" emissive="#1c2a40" emissiveIntensity={0.6} roughness={0.6} /></mesh>
     {NG_CITIES.map(([lo, la, big], i) => { const [x, z] = ngXY(lo, la); const r = Math.hypot(x - lagos[0], z - lagos[1]); const on = clamp01(lit * 40 - r) ;
       return <group key={i} position={[x, 1.7, z]}><mesh><sphereGeometry args={[big ? 0.55 : 0.35, 10, 8]} /><meshBasicMaterial color={on > 0 ? "#fff1b0" : "#30343c"} toneMapped={false} /></mesh>
         {on > 0 && <sprite scale={[big ? 5 : 3, big ? 5 : 3, 1]}><spriteMaterial map={softTex()} color="#ffd36a" transparent opacity={0.8 * on * (0.85 + 0.15 * Math.sin(f * 0.3 + i))} depthWrite={false} /></sprite>}</group>; })}

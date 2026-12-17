@@ -58,7 +58,7 @@ const c = (m: string, act: ActFn): CastM => ({ m, act });
 const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
 
 // the floating phone stage (the "product" on a layered stage: glow, dot grid, soft shadow, a tilt that settles)
-export const PhoneStage: React.FC<{ s: number; pct: (g: number) => number; dead?: (g: number) => number; mode?: "lock" | "guess" | "charge"; tilt?: number; back?: string; y?: number }> = ({ s, pct, dead, mode = "lock", tilt = 0.5, back = "#0d1426", y = 0.42 }) => {
+export const PhoneStage: React.FC<{ s: number; pct: (g: number) => number; dead?: (g: number) => number; mode?: "lock" | "guess" | "charge" | "pass"; tilt?: number; back?: string; y?: number }> = ({ s, pct, dead, mode = "lock", tilt = 0.5, back = "#0d1426", y = 0.42 }) => {
   const g = useCurrentFrame() + s; const k = ease((g - s) / 18);
   return <group>
     <color attach="background" args={[back]} />
@@ -226,11 +226,11 @@ const Captions: React.FC = () => { const f = useCurrentFrame();
     {ws.map((x, i) => <span key={i} style={{ color: KEY.test(x.w) ? YEL : "#fff", opacity: f >= x.at - 1 ? 1 : 0.35 }}>{x.w.replace(/[.,:]$/, "").replace(/^10$/, "TEN")} </span>)}</div>; };
 
 // ---------------- end card (performed: name lands, cursor clicks follow) ----------------
-const EndCard: React.FC = () => { const f = useCurrentFrame(); const cx = interpolate(f, [12, 24], [880, 560], clamp), cy = interpolate(f, [12, 24], [1500, 1170], clamp); const press = f >= 25 && f < 29;
+export const EndCard: React.FC<{ line?: string }> = ({ line = "it always comes back." }) => { const f = useCurrentFrame(); const cx = interpolate(f, [12, 24], [880, 560], clamp), cy = interpolate(f, [12, 24], [1500, 1170], clamp); const press = f >= 25 && f < 29;
   return <AbsoluteFill style={{ background: `rgba(6,8,14,${Math.min(0.94, f / 6)})`, alignItems: "center", justifyContent: "center" }}>
     <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff" }}>
       <div style={{ fontSize: 150, fontWeight: 900, color: YEL, lineHeight: 1, ...pop(f, 1, 7) }}>1%</div>
-      <div style={{ fontSize: 56, fontWeight: 800, marginTop: 20, clipPath: `inset(0 ${100 - 100 * ramp(f, 5, 14)}% 0 0)` }}>it always comes back.</div>
+      <div style={{ fontSize: 56, fontWeight: 800, marginTop: 20, clipPath: `inset(0 ${100 - 100 * ramp(f, 5, 14)}% 0 0)` }}>{line}</div>
       <div style={{ marginTop: 70, ...pop(f, 9, 6) }}><div style={{ display: "inline-block", background: press || f >= 29 ? YEL : "#fff", color: "#111", fontWeight: 900, fontSize: 52, padding: "24px 60px", borderRadius: 999, transform: `scale(${press ? 0.93 : 1})` }}>{f >= 29 ? "FOLLOWED ✓" : "FOLLOW FOR MORE"}</div></div></div>
     <svg width="64" height="64" viewBox="0 0 24 24" style={{ position: "absolute", left: cx, top: cy, opacity: ramp(f, 10, 13), filter: "drop-shadow(0 6px 10px rgba(0,0,0,0.5))" }}><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#111" strokeWidth="1.4" /></svg>
   </AbsoluteFill>; };

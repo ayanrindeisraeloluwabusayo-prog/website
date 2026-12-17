@@ -21,11 +21,15 @@ import { PodcastPreview, PREVIEW_FRAMES } from "./Podcast";
 import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
-import { OnePercent2Test, OnePercent2Sfx, OnePercent2Voice, OnePercent2Sheet, OP2_TEST, OP2_SHEET } from "./OnePercent2";
+import { OnePercent2, OnePercent2FullSfx, OnePercent2FullVoice, OnePercent2Music, OP2_FRAMES, OnePercent2Test, OnePercent2Sfx, OnePercent2Voice, OnePercent2Sheet, OP2_TEST, OP2_SHEET } from "./OnePercent2";
 import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercentPortrait, OP_FRAMES, OP_SHEET } from "./OnePercent";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="OnePercent2" component={OnePercent2} width={1080} height={1920} fps={24} durationInFrames={OP2_FRAMES} />
+    <Composition id="OnePercent2FullSfx" component={OnePercent2FullSfx} width={320} height={180} fps={24} durationInFrames={OP2_FRAMES} />
+    <Composition id="OnePercent2FullVoice" component={OnePercent2FullVoice} width={320} height={180} fps={24} durationInFrames={OP2_FRAMES} />
+    <Composition id="OnePercent2Music" component={OnePercent2Music} width={320} height={180} fps={24} durationInFrames={OP2_FRAMES} />
     <Composition id="OnePercent2Test" component={OnePercent2Test} width={1080} height={1920} fps={24} durationInFrames={OP2_TEST} />
     <Composition id="OnePercent2Sfx" component={OnePercent2Sfx} width={320} height={180} fps={24} durationInFrames={OP2_TEST} />
     <Composition id="OnePercent2Voice" component={OnePercent2Voice} width={320} height={180} fps={24} durationInFrames={OP2_TEST} />
