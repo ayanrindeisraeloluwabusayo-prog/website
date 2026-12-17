@@ -54,4 +54,4 @@ woke up 1,000 years later, awake for 30 days (check the other chat's "No-sleep" 
 - **No background music (15 Dec 2026)**: voice + scene sound effects only (rain etc. stay where the scene needs them). See CLAUDE.md "Music choice".
 - **Voice shortlist (17 Dec 2026)**: from the owner's reference narrator (fast ~194 wpm, mid-deep male, very expressive; another
   creator's voice, so matched by feel, never cloned), the owner liked Kokoro **am_liam** (C) and **bm_george** (D) at speed 1.15.
-  Blends offered: E = am_liam:0.5,bm_george:0.5; F = am_liam:0.7,bm_george:0.3 (clips in `videos/voice-match/`). Final pick pending.
+  Blends offered: E = am_liam:0.5,bm_george:0.5; F = am_liam:0.7,bm_george:0.3 (clips in `videos/voice-match/`). **Owner chose E (am_liam:0.5,bm_george:0.5, speed 1.15) as the standard voice.**

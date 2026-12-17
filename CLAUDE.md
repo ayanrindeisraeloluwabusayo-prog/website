@@ -139,6 +139,14 @@ Every video gets a thumbnail in the video's own look (blue serif explainer style
 previewed options, then baked into the video's first frames and exported as `final/<name>-thumbnail.jpg`. One
 design must work on TikTok, YouTube Shorts and Instagram alike (rules in the `blue-explainer-video` skill, step 8).
 
+## The owner's narrator voice (17 Dec 2026)
+
+**Standard voice for every new video: "Voice E"**, a free Kokoro blend `am_liam:0.5,bm_george:0.5` at speed 1.15
+(made with the `paced_v.py` method: each sentence voiced separately, short even gaps). The owner chose it after matching a
+reference narrator they like by feel (fast, mid-deep, very expressive storyteller), never by cloning another creator's voice.
+Sample: `videos/voice-match/E-liam-george-half.mp3`. This replaces Fenrir in the recipe, the what-if-cartoon skill and older
+notes; use Fenrir only to finish videos already voiced with it.
+
 ## Music choice
 
 **Owner's rule (15 Dec 2026): no background music in any video from now on.** No track running under the whole video

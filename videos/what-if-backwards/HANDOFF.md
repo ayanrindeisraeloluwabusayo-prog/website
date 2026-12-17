@@ -7,7 +7,7 @@ Read this first in a new session. Everything the owner decided in the long chat 
   BACKWARD → 7:42). Ideas from the film only; no copied lines, names or scenes.
 - No research, scientists, dates or history in scripts any more; no hour-by-hour structure (also in
   `video-styles/long-form-what-if.md`). No background music (CLAUDE.md "Music choice").
-- Long-form YouTube, 16:9, under 8 minutes; Fenrir voice (Kokoro am_fenrir 1.12, free tools only).
+- Long-form YouTube, 16:9, under 8 minutes; Voice E (Kokoro am_liam:0.5,bm_george:0.5, speed 1.15, free tools only; chosen 17 Dec 2026, replaces Fenrir).
 - Our own 3D engine (three.js in Remotion), NOT Blender (owner agreed after seeing the speed difference).
 - Character: the owner rejected the plain stickman and the "stiff, boxy" coded versions. The MASTER is the owner's
   sheet (round head, smooth one-piece white body, gloved 5-finger hands, chunky trainers, simple face with heavy lids
