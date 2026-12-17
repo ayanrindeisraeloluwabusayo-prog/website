@@ -29,7 +29,7 @@ export const OP_FRAMES = VOICE_END + FACE_LEN + CARD_LEN;
 
 // ---------------- camera ----------------
 type CamK = { p: V3; l: V3; p2?: V3; l2?: V3; fov?: number; hand?: number };
-const CamRig: React.FC<{ c: CamK; s: number; e: number }> = ({ c, s, e }) => {
+export const CamRig: React.FC<{ c: CamK; s: number; e: number }> = ({ c, s, e }) => {
   const g = useCurrentFrame() + s; const { camera } = useThree(); const cam = camera as THREE.PerspectiveCamera;
   const t = ease((g - s) / Math.max(1, e - s)); const p = lerp3(c.p, c.p2 ?? c.p, t), l = lerp3(c.l, c.l2 ?? c.l, t);
   const h = c.hand ?? 0.02; const jx = h * Math.sin(g / 23) + h * 0.6 * Math.sin(g / 9.7), jy = h * 0.7 * Math.sin(g / 17 + 1);
@@ -39,26 +39,26 @@ const CamRig: React.FC<{ c: CamK; s: number; e: number }> = ({ c, s, e }) => {
 };
 
 // ---------------- acting helpers ----------------
-type ActFn = (g: number, s: number) => Act;
+export type ActFn = (g: number, s: number) => Act;
 type Step = [string, number, Partial<Act>?];
-const seq = (pos: V3, rot: number, steps: Step[], all: Partial<Act> = {}): ActFn => (g, s) => {
+export const seq = (pos: V3, rot: number, steps: Step[], all: Partial<Act> = {}): ActFn => (g, s) => {
   let k = 0; for (let i = 0; i < steps.length; i++) if (g >= s + steps[i][1]) k = i;
   const [c, off, o] = steps[k]; return { clip: "mx:" + c, t0: s + off, pos, rot, face: "flat", ...all, ...(o ?? {}) };
 };
-const walk = (a: V3, b: V3, dur: number, o: Partial<Act> = {}, clip = "Walking", end = "Neutral_Idle"): ActFn => (g, s) => {
+export const walk = (a: V3, b: V3, dur: number, o: Partial<Act> = {}, clip = "Walking", end = "Neutral_Idle"): ActFn => (g, s) => {
   const t = Math.min(1, Math.max(0, (g - s) / dur)); const rot = Math.atan2(b[0] - a[0], b[2] - a[2]);
   return g - s < dur ? { clip: "mx:" + clip, t0: s, pos: lerp3(a, b, t), rot, face: "flat", ...o } : { clip: "mx:" + end, t0: s + dur, pos: b, rot, face: "flat", ...o };
 };
 
 // ---------------- shots ----------------
-type CastM = { m: string; act: ActFn };
-type Shot = { at: number; set: (s: number, e: number) => React.ReactNode; cam: CamK; aj?: ActFn; cast?: CastM[]; ui?: (s: number, e: number) => React.ReactNode; flash?: boolean };
+export type CastM = { m: string; act: ActFn };
+export type Shot = { at: number; set: (s: number, e: number) => React.ReactNode; cam: CamK; aj?: ActFn; cast?: CastM[]; ui?: (s: number, e: number) => React.ReactNode; flash?: boolean };
 const S: Shot[] = []; const add = (sh: Shot) => S.push(sh);
 const c = (m: string, act: ActFn): CastM => ({ m, act });
 const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
 
 // the floating phone stage (the "product" on a layered stage: glow, dot grid, soft shadow, a tilt that settles)
-const PhoneStage: React.FC<{ s: number; pct: (g: number) => number; dead?: (g: number) => number; mode?: "lock" | "guess" | "charge"; tilt?: number; back?: string; y?: number }> = ({ s, pct, dead, mode = "lock", tilt = 0.5, back = "#0d1426", y = 0.42 }) => {
+export const PhoneStage: React.FC<{ s: number; pct: (g: number) => number; dead?: (g: number) => number; mode?: "lock" | "guess" | "charge"; tilt?: number; back?: string; y?: number }> = ({ s, pct, dead, mode = "lock", tilt = 0.5, back = "#0d1426", y = 0.42 }) => {
   const g = useCurrentFrame() + s; const k = ease((g - s) / 18);
   return <group>
     <color attach="background" args={[back]} />
@@ -67,7 +67,7 @@ const PhoneStage: React.FC<{ s: number; pct: (g: number) => number; dead?: (g: n
       <PhoneMesh p={[0, y, 0]} pct={pct(g)} dead={dead ? dead(g) : 0} mode={mode} k={1.9} light={0} />
     </group>
   </group>; };
-const StageBG: React.FC<{ glow?: string }> = ({ glow = "#3b6cff" }) => <AbsoluteFill style={{ pointerEvents: "none" }}>
+export const StageBG: React.FC<{ glow?: string }> = ({ glow = "#3b6cff" }) => <AbsoluteFill style={{ pointerEvents: "none" }}>
   <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.13) 2px, transparent 2.5px)", backgroundSize: "44px 44px", maskImage: "radial-gradient(circle at 50% 45%, black 20%, transparent 70%)" }} />
   <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, ${glow}55 0%, transparent 45%)` }} /></AbsoluteFill>;
 
@@ -194,7 +194,7 @@ const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : VOI
 export const OP_MIDS = SHOTS.map((s) => Math.round((s.at + s.end) / 2));
 
 // ---------------- 2D motion graphics ----------------
-const pop = (f: number, at: number, len = 7) => { const t = Math.max(0, Math.min(1, (f - at) / len)); const s = t < 1 ? 0.6 + 0.55 * Math.sin(t * Math.PI * 0.75) : 1; return { opacity: Math.min(1, t * 2.5), transform: `scale(${s})` }; };
+export const pop = (f: number, at: number, len = 7) => { const t = Math.max(0, Math.min(1, (f - at) / len)); const s = t < 1 ? 0.6 + 0.55 * Math.sin(t * Math.PI * 0.75) : 1; return { opacity: Math.min(1, t * 2.5), transform: `scale(${s})` }; };
 const Num: React.FC<{ s: number; text: string }> = ({ text }) => { const f = useCurrentFrame();
   return <div style={{ position: "absolute", top: 300, right: 90, fontFamily: FONT, fontWeight: 900, fontSize: 170, color: YEL, WebkitTextStroke: "10px #111", paintOrder: "stroke fill", ...pop(f, 4) } as React.CSSProperties}>{text}</div>; };
 const BigNum: React.FC<{ s: number; text: string; at: number; big?: boolean; top?: number }> = ({ text, at, big, top }) => { const f = useCurrentFrame(); const sh = big ? 6 * Math.sin(f * 2.1) * Math.max(0, 1 - (f - at) / 14) : 0;
@@ -208,7 +208,7 @@ const Hook: React.FC = () => { const f = useCurrentFrame(); const out = 1 - ramp
       <div style={{ fontSize: 66, letterSpacing: 2, ...pop(f, 0, 6) }}>HOW TO STOP YOUR</div>
       <div style={{ fontSize: 100, letterSpacing: 2, ...pop(f, 3, 6) }}>PHONE DYING</div>
       <div style={{ fontSize: 150, color: YEL, ...pop(f, 6, 6) }}>AT 1%</div></div></AbsoluteFill>; };
-const Flash: React.FC<{ s: number; e: number }> = ({ s, e }) => { const f = useCurrentFrame(); const pts = [4, 11, 15].map((k) => Math.max(0, 1 - Math.abs(f - k) / 2.2)); const a = Math.max(...pts);
+export const Flash: React.FC<{ s: number; e: number }> = ({ s, e }) => { const f = useCurrentFrame(); const pts = [4, 11, 15].map((k) => Math.max(0, 1 - Math.abs(f - k) / 2.2)); const a = Math.max(...pts);
   return f < e - s ? <AbsoluteFill style={{ background: "#fff", opacity: 0.85 * a, pointerEvents: "none" }} /> : null; };
 
 // ---------------- captions: 2-3 words in the centre, key words in yellow ----------------
@@ -295,7 +295,7 @@ const Sounds: React.FC<{ sfxOnly?: boolean; voiceOnly?: boolean }> = ({ sfxOnly,
 // ---------------- the film ----------------
 const CAST_NAMES = ["Ty", "Kaya", "Elizabeth", "The_Boss", "Big_Vegas"];
 const MODELS: Record<string, THREE.Group> = {}; let castOk = false;
-const useReady = () => {
+export const useReady = () => {
   const [ok, setOk] = useState(!!aj && castOk); const [h] = useState(() => (aj && castOk ? null : delayRender("cast", { timeoutInMilliseconds: 240000 })));
   useEffect(() => { if (!ok) Promise.all([loadAj(), ...CAST_NAMES.map((n) => loadModel(n).then((g) => { MODELS[n] = g; })),
     new THREE.TextureLoader().loadAsync(staticFile("media/onepercent/portrait.png")).then((t) => { t.colorSpace = THREE.SRGBColorSpace; PORTRAIT = t; }).catch(() => undefined)]).then(() => {
@@ -305,7 +305,7 @@ const useReady = () => {
   useEffect(() => { if (ok && h !== null) { const id = requestAnimationFrame(() => requestAnimationFrame(() => continueRender(h))); return () => cancelAnimationFrame(id); } }, [ok, h]);
   return ok;
 };
-const ShotView: React.FC<{ s: Shot & { end: number } }> = ({ s }) => <AbsoluteFill style={{ background: "#000" }}>
+export const ShotView: React.FC<{ s: Shot & { end: number } }> = ({ s }) => <AbsoluteFill style={{ background: "#000" }}>
   <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 600 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
     <CamRig c={s.cam} s={s.at} e={s.end} />
     {s.set(s.at, s.end)}

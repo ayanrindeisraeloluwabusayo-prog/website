@@ -238,13 +238,13 @@ const NgHouse: React.FC<{ x: number; z: number; rot?: number; lit: number; c: st
   <mesh position={[0, 6.0, 0]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[6.2, 2.0, 4]} /><meshStandardMaterial color="#7a8088" metalness={0.4} roughness={0.5} /></mesh>
   {[-2.6, 2.6].map((wx) => <mesh key={wx} position={[wx, 2.8, 3.02]}><planeGeometry args={[1.8, 1.6]} /><meshStandardMaterial color={lit > 0 ? "#ffcf7a" : "#0b0e14"} emissive="#ffb347" emissiveIntensity={1.4 * lit} toneMapped={false} /></mesh>)}
   <B p={[0, 1.6, 3.02]} s={[1.4, 3.2, 0.06]} c="#3a2a20" />
-  {lit > 0 && <pointLight position={[0, 3, 4.5]} intensity={18 * lit} distance={10} decay={1.6} color="#ffbf6a" />}
+  {lit > 0 && <pointLight position={[0, 3, 5.5]} intensity={40 * lit} distance={20} decay={1.4} color="#ffbf6a" />}
   <B p={[0, 0.9, 6.2]} s={[9, 1.8, 0.25]} c="#c9c2b4" /><Cyl p={[3.2, 7.4, -1.6]} r1={0.7} h={1.4} c="#1a1a1e" />
 </group>;
 const HC = ["#e6d3b3", "#cfe0d8", "#ead0c4", "#e6dfc0", "#d2d8e6", "#e0c6a8", "#c9dbe9"];
 export const NightStreet: React.FC<{ litAt: (i: number) => number; bank?: boolean; bankPct?: number; only?: number }> = ({ litAt, bank = true, bankPct = 100 }) => <group>
   <NightSky /><fog attach="fog" args={["#070b18", 40, 160]} />
-  <hemisphereLight args={["#6a7ab8", "#22263a", 1.0]} />
+  <hemisphereLight args={["#6a7ab8", "#22263a", 1.35]} />
   <directionalLight position={[60, 50, -40]} intensity={1.2} color="#8fa8ff" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-50} shadow-camera-right={50} shadow-camera-top={30} shadow-camera-bottom={-30} />
   <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial color="#2a2420" roughness={1} /></mesh>
   <B p={[0, 0, 0]} s={[200, 0.04, 7]} c="#3a3c40" rough={0.9} cast={false} />
