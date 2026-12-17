@@ -80,7 +80,7 @@ export type Act = {
   drape?: boolean;           // the spare hoodie wrapped round his shoulders
   torch?: number;            // 0..1 torch beam on (needs hold or holdL "torch")
   bottle?: number;           // water left in the bottle 0..1
-  hat?: "helmet" | "lamp" | "ranger" | "police"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
+  hat?: "helmet" | "lamp" | "ranger" | "police" | "army"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
   blanket?: boolean;         // foil blanket round his shoulders
   thin?: number;             // 1 = normal; 0.88 = weeks without food
   screen?: string;           // phone screen colour override (e.g. "#000000" when it dies)
@@ -270,6 +270,7 @@ const makeHats = () => { const root = new THREE.Group(); const items: Record<str
   const dome = (c: string) => { const g = new THREE.Group(); const d = new THREE.Mesh(new THREE.SphereGeometry(12, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(c, 0.4)); g.add(d);
     const brim = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 1.2, 20), std(c, 0.4)); brim.position.y = 0.3; g.add(brim); g.position.set(0, 12, 0); return g; };
   const helmet = dome("#f2c230"); items.helmet = helmet;
+  const army = dome("#4b5a2a"); items.army = army;
   const lampH = dome("#e8562a"); const lampBox = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 4, 12), std("#222", 0.4)); lampBox.rotation.x = Math.PI / 2; lampBox.position.set(0, 6, 12); lampH.add(lampBox);
   const glow = new THREE.Mesh(new THREE.CircleGeometry(2.6, 12), new THREE.MeshBasicMaterial({ color: "#fffbe8" })); glow.position.set(0, 6, 14.1); lampH.add(glow); items.lamp = lampH;
   const lamp = new THREE.SpotLight("#fff6e0", 0, 30, 0.45, 0.5, 1.1); lamp.position.set(0, 6, 14); const tg = new THREE.Object3D(); tg.position.set(0, -40, 400); lampH.add(lamp, tg); lamp.target = tg;

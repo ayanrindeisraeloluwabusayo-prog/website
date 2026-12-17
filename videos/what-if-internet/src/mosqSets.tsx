@@ -46,3 +46,47 @@ export const Notes: React.FC<{ c: V3; s?: number }> = ({ c, s = 0 }) => { const 
   const tex = useMemo(() => { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const x = cv.getContext("2d")!; x.fillStyle = "#ffd23f"; x.font = "bold 110px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("♪", 64, 70); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; }, []);
   return <group position={c}>{Array.from({ length: 6 }, (_, i) => { const t = ((f * 0.025 + i / 6) % 1);
     return <sprite key={i} position={[Math.sin(i * 2 + f * 0.05) * 0.6, t * 1.6, Math.cos(i * 3) * 0.4]} scale={[0.35, 0.35, 1]}><spriteMaterial map={tex} transparent opacity={Math.sin(t * Math.PI)} depthWrite={false} /></sprite>; })}</group>; };
+
+// ---------------- full-Short props ----------------
+/** loud generator: rings of sound spreading out */
+export const SoundRings: React.FC<{ p: V3; s?: number; n?: number }> = ({ p, s = 0, n = 4 }) => { const f = useCurrentFrame() + s;
+  return <group position={p}>{Array.from({ length: n }, (_, i) => { const t = ((f * 0.03 + i / n) % 1);
+    return <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, 1.2 + t * 0.6, 0]}><ringGeometry args={[0.6 + t * 9, 0.75 + t * 9, 40]} /><meshBasicMaterial color="#ffe08a" transparent opacity={0.55 * (1 - t)} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>; })}</group>; };
+/** a foam mattress (carried or on the floor) */
+export const Mattress: React.FC<{ p: V3; rot?: number; up?: boolean; c?: string }> = ({ p, rot = 0, up, c = "#e8e0f0" }) => <group position={p} rotation={[up ? Math.PI / 2 - 0.2 : 0, rot, 0]}>
+  <mesh castShadow receiveShadow><boxGeometry args={[1.5, 0.28, 3.2]} /><meshStandardMaterial color={c} roughness={0.95} /></mesh>
+  <mesh position={[0, 0.145, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.4, 3.1]} /><meshStandardMaterial color="#c9b6e0" roughness={0.95} transparent opacity={0.5} /></mesh></group>;
+/** the whole mosquito population of Lagos: thousands of specks in a living cloud */
+export const SwarmCloud: React.FC<{ c: V3; r?: number; n?: number; s?: number; squash?: number }> = ({ c, r = 6, n = 1400, s = 0, squash = 0.5 }) => { const f = useCurrentFrame() + s;
+  const mesh = useMemo(() => { const m = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 5, 4), new THREE.MeshBasicMaterial({ color: "#9a8a72" }), n); m.frustumCulled = false; return m; }, [n]);
+  const d = useMemo(() => new THREE.Object3D(), []);
+  for (let i = 0; i < n; i++) { const u = (i * 0.618) % 1, v = (i * 0.414) % 1, w = (i * 0.7071) % 1; const a = u * Math.PI * 2 + f * 0.03 * (0.5 + v), rr = r * Math.cbrt(w);
+    d.position.set(c[0] + rr * Math.cos(a) + 0.3 * Math.sin(f * 0.4 + i), c[1] + (v - 0.5) * r * squash * 2 + 0.2 * Math.sin(f * 0.5 + i * 1.3), c[2] + rr * Math.sin(a) * 0.7);
+    d.scale.set(1.6, 0.8, 0.8); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix); }
+  mesh.instanceMatrix.needsUpdate = true;
+  return <primitive object={mesh} />; };
+/** "breaking news" TV screen (our own made-up channel) */
+export const NewsTV: React.FC<{ s?: number }> = ({ s = 0 }) => { const f = useCurrentFrame() + s;
+  const tex = useMemo(() => { const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 576; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return { cv, t }; }, []);
+  const x = tex.cv.getContext("2d")!; const g = x.createLinearGradient(0, 0, 0, 576); g.addColorStop(0, "#0b2a5b"); g.addColorStop(1, "#06152e"); x.fillStyle = g; x.fillRect(0, 0, 1024, 576);
+  // a simple map of two streets and the cloud moving between them
+  x.fillStyle = "#1c3b6e"; x.fillRect(80, 90, 560, 330); x.fillStyle = "#43597e"; x.fillRect(80, 240, 560, 30);
+  for (let i = 0; i < 6; i++) { x.fillStyle = "#2d4f86"; x.fillRect(100 + i * 90, 120, 60, 80); x.fillRect(100 + i * 90, 310, 60, 80); }
+  const cx = 360 + 120 * Math.sin((f - s) * 0.12); x.fillStyle = "rgba(10,8,6,0.85)"; for (let i = 0; i < 160; i++) { x.beginPath(); x.arc(cx + 70 * Math.cos(i * 2.4) * ((i * 0.618) % 1), 255 + 55 * Math.sin(i * 1.7) * ((i * 0.37) % 1), 3, 0, Math.PI * 2); x.fill(); }
+  x.strokeStyle = "#ffd23f"; x.lineWidth = 8; x.beginPath(); x.moveTo(cx - 120, 205); x.lineTo(cx + 120, 205); x.stroke(); x.beginPath(); x.moveTo(cx + 100, 190); x.lineTo(cx + 125, 205); x.lineTo(cx + 100, 220); x.stroke();
+  x.fillStyle = "#e3262f"; x.fillRect(660, 90, 300, 60); x.fillStyle = "#fff"; x.font = "800 40px Poppins, sans-serif"; x.textAlign = "center"; x.fillText("BREAKING", 810, 134);
+  x.fillStyle = "#fff"; x.font = "800 34px Poppins, sans-serif"; x.textAlign = "left"; x.fillText("MOSQUITO", 670, 220); x.fillText("MOVEMENTS:", 670, 262); x.fillStyle = "#ffd23f"; x.fillText("STREET 1 → 2", 670, 310); x.fillText("STREET 2 → 1", 670, 352);
+  x.fillStyle = "#e3262f"; x.fillRect(0, 470, 1024, 80); x.fillStyle = "#fff"; x.font = "800 36px Poppins, sans-serif"; x.fillText("NAIJA NEWS 24  ·  LIVE  ·  FAN WAR ENTERS DAY 3  ·  RESIDENTS ADVISED TO SLEEP WITH TOUCHLIGHT  ·", 1024 - ((f - s) * 9) % 2200, 522);
+  tex.t.needsUpdate = true;
+  return <group>
+    <color attach="background" args={["#2a2420"]} /><hemisphereLight args={["#ffe9c8", "#4a3a2a", 1.0]} />
+    <B3 p={[0, 0, -0.1]} s={[7.4, 4.4, 0.2]} c="#111" />
+    <mesh><planeGeometry args={[7, 3.94]} /><meshBasicMaterial map={tex.t} toneMapped={false} /></mesh>
+    <B3 p={[0, -2.6, -0.4]} s={[9, 0.3, 1.6]} c="#6b4a33" />
+  </group>; };
+const B3: React.FC<{ p: V3; s: V3; c: string }> = ({ p, s, c }) => <mesh position={p}><boxGeometry args={s} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>;
+/** the one that survived: little army helmet, a plaster on its wing */
+export const Survivor: React.FC<{ p: V3; rot?: number; k?: number; f: number; tilt?: number }> = ({ p, rot = 0, k = 1, f, tilt = 0 }) => <group position={p} rotation={[tilt, rot, 0]}>
+  <Mosquito p={[0, 0, 0]} k={k} f={f} />
+  <mesh position={[0, 0.035 * k, 0.105 * k]} scale={k * 0.25}><sphereGeometry args={[0.17, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#4b5a2a" roughness={0.7} /></mesh>
+</group>;
