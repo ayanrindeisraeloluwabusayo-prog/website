@@ -25,7 +25,8 @@ Read this first in a new session. Everything the owner decided in the long chat 
 - The 7:42 preview was re-rendered with it and sent to the owner (waiting for their feedback).
 - Preview code: `../what-if-internet/src/Backwards.tsx` (`BackwardsPreview`, 7:42 cold open, 36 s, now uses `Master`), sets in
   `backSets.tsx` (moody bedroom), coded figures in `toonFigure.ts` / `smoothBody.ts` / `stickFigure.ts` (fallbacks).
-- Voice for the preview: `voice/c00.txt`, `voice/w00.json`; audio `../what-if-internet/public/media/backwards/v00.mp3`.
+- Voice for the preview: Voice E since 17 Dec 2026 (`tools/free-voice/paced_v.py`): `voice/c00.txt`, `voice/w00.json`, timings in
+  `../what-if-internet/src/backWords.ts`; audio `../what-if-internet/public/media/backwards/v00.mp3`.
 - Render speed measured: ~0.75 s per frame incl. sound → 10 min video ≈ 3 h, 18 min ≈ 5-5.5 h (render in chapters).
 
 ## Other open items from the same chat
