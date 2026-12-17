@@ -22,12 +22,15 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { AjBanner, AjBannerSafe } from "./AjBanner";
 import { MosquitoShort, MosquitoSfx, MosquitoVoice, MosquitoMusic, MQ_FRAMES, MosquitoTest, MosquitoTestSfx, MosquitoTestVoice, MosquitoTestMusic, MosquitoSheet, MQ_TEST, MQ_SHEET } from "./Mosquito";
 import { OnePercent2, OnePercent2FullSfx, OnePercent2FullVoice, OnePercent2Music, OP2_FRAMES, OnePercent2Test, OnePercent2Sfx, OnePercent2Voice, OnePercent2Sheet, OP2_TEST, OP2_SHEET } from "./OnePercent2";
 import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercentPortrait, OP_FRAMES, OP_SHEET } from "./OnePercent";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="AjBanner" component={AjBanner} width={2560} height={1440} fps={24} durationInFrames={4} />
+    <Composition id="AjBannerSafe" component={AjBannerSafe} width={2560} height={1440} fps={24} durationInFrames={4} />
     <Composition id="AjProfile" component={AjProfile} width={1080} height={1080} fps={24} durationInFrames={4} />
     <Composition id="Mosquito" component={MosquitoShort} width={1080} height={1920} fps={24} durationInFrames={MQ_FRAMES} />
     <Composition id="MosquitoSfx" component={MosquitoSfx} width={320} height={180} fps={24} durationInFrames={MQ_FRAMES} />
