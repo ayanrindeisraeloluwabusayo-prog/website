@@ -59,7 +59,7 @@ add({ at: W(41), set: (s) => <>{darkStreet(() => 1)(s)}<Generator p={GEN} rot={0
   cast: NB.map(([m, p, r], i) => c(m, seq(p, r, [["Neutral_Idle", -i * 9, { phone: 1 }], ["Looking_Around", 12 + i * 3]]))) });
 const towards = (from: V3, to: V3, dur: number): ActFn => walk(from, to, dur, { phone: 1, face: "flat" }, "Walking", "Neutral_Idle");
 add({ at: W(45), set: (s) => <>{darkStreet(() => 1)(s)}<Generator p={GEN} rot={0.3} on s={s} /></>, cam: { p: [-6.8, 3.0, -4.0], l: [-6.8, 2.0, 4], p2: [-6.8, 2.9, -3.4], fov: 54 },
-  cast: [c("Ty", towards([-10.5, 0, 2.6], [-8.4, 0, -0.8], 44)), c("Kaya", towards([-3.0, 0, 2.8], [-5.2, 0, -0.6], 44)), c("Elizabeth", towards([-9.0, 0, 6.0], [-7.6, 0, 1.6], 44)), c("The_Boss", towards([-4.6, 0, 6.4], [-6.0, 0, 2.0], 44))] });
+  cast: [c("Ty", towards([-10.5, 0, 2.6], [-8.4, 0, -0.8], 44)), c("Kaya", towards([-3.0, 0, 2.8], [-5.2, 0, -0.6], 44)), c("Elizabeth", towards([-9.0, 0, 6.0], [-7.6, 0, 1.6], 44)), c("The_Boss", towards([-4.6, 0, 6.4], [-6.0, 0, 2.0], 36))] });
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : OP2_TEST }));
 
 // ---------------- captions: small, 2-3 words, lower middle ----------------
