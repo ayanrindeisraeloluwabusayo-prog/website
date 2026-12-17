@@ -22,7 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
-import { NeighbourTest, NeighbourTestSfx, NeighbourTestVoice, NeighbourTestMusic, NeighbourSheet, NB_TEST, NB_SHEET } from "./Neighbour";
+import { NeighbourShort, NeighbourSfx, NeighbourVoice, NeighbourMusic, NB_FRAMES, NeighbourTest, NeighbourTestSfx, NeighbourTestVoice, NeighbourTestMusic, NeighbourSheet, NB_TEST, NB_SHEET } from "./Neighbour";
 import { AjBanner, AjBannerSafe } from "./AjBanner";
 import { MosquitoShort, MosquitoSfx, MosquitoVoice, MosquitoMusic, MQ_FRAMES, MosquitoTest, MosquitoTestSfx, MosquitoTestVoice, MosquitoTestMusic, MosquitoSheet, MQ_TEST, MQ_SHEET } from "./Mosquito";
 import { OnePercent2, OnePercent2FullSfx, OnePercent2FullVoice, OnePercent2Music, OP2_FRAMES, OnePercent2Test, OnePercent2Sfx, OnePercent2Voice, OnePercent2Sheet, OP2_TEST, OP2_SHEET } from "./OnePercent2";
@@ -30,6 +30,10 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Neighbour" component={NeighbourShort} width={1080} height={1920} fps={24} durationInFrames={NB_FRAMES} />
+    <Composition id="NeighbourSfx" component={NeighbourSfx} width={320} height={180} fps={24} durationInFrames={NB_FRAMES} />
+    <Composition id="NeighbourVoice" component={NeighbourVoice} width={320} height={180} fps={24} durationInFrames={NB_FRAMES} />
+    <Composition id="NeighbourMusic" component={NeighbourMusic} width={320} height={180} fps={24} durationInFrames={NB_FRAMES} />
     <Composition id="NeighbourTest" component={NeighbourTest} width={1080} height={1920} fps={24} durationInFrames={NB_TEST} />
     <Composition id="NeighbourTestSfx" component={NeighbourTestSfx} width={320} height={180} fps={24} durationInFrames={NB_TEST} />
     <Composition id="NeighbourTestVoice" component={NeighbourTestVoice} width={320} height={180} fps={24} durationInFrames={NB_TEST} />
