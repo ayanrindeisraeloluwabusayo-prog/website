@@ -77,16 +77,16 @@ export const Fan: React.FC<{ p: V3; on?: boolean; rot?: number }> = ({ p, on = t
       </group>
     </group></group>; };
 /** light: "on" = warm bulb on (constant light), "phone" = only the phone glows (night), "day" */
-export const NgRoom: React.FC<{ light?: "on" | "phone" | "day"; medal?: boolean; note?: boolean; outside?: "dark" | "lit" | "day" }> = ({ light = "phone", medal, note, outside = "dark" }) => {
+export const NgRoom: React.FC<{ light?: "on" | "phone" | "day"; medal?: boolean; note?: boolean; outside?: "dark" | "lit" | "day"; fan?: boolean }> = ({ light = "phone", medal, note, outside = "dark", fan }) => {
   const wall = "#7fb3a6", night = light !== "day";
   return <group>
     <color attach="background" args={[night ? "#04060b" : "#f3e1c0"]} />
-    <hemisphereLight args={light === "on" ? ["#ffe9c8", "#4a3a2a", 0.9] : light === "day" ? ["#fff2df", "#6b4b33", 1.2] : ["#7a8cc8", "#1a1c28", 1.0]} />
+    <hemisphereLight args={light === "on" ? ["#ffe9c8", "#4a3a2a", 0.9] : light === "day" ? ["#fff2df", "#6b4b33", 1.2] : ["#8a9cd8", "#222638", 1.6]} />
     {light === "on" && <><pointLight position={[0, 6.0, -1]} intensity={26} distance={18} decay={1.2} color="#ffe2b0" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />
       <mesh position={[0, 6.1, -1]}><sphereGeometry args={[0.16, 12, 10]} /><meshBasicMaterial color="#fff6dc" toneMapped={false} /></mesh></>}
     {light === "day" && <directionalLight position={[12, 10, -20]} intensity={2.6} color="#ffe2b0" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} />}
     {light === "phone" && <><directionalLight position={[8, 7, -14]} intensity={1.4} color="#8fa6ff" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={10} shadow-camera-bottom={-10} />
-      <pointLight position={[1.5, 3.2, 0.5]} intensity={5} distance={8} color="#9fb8ff" /></>}
+      <pointLight position={[1.5, 3.2, 0.5]} intensity={9} distance={10} color="#9fb8ff" /><pointLight position={[0.5, 4.2, -3.0]} intensity={6} distance={7} color="#8fa6ff" /></>}
     <B p={[0, -0.05, 0]} s={[16, 0.1, 14]} c="#8a6a52" rough={0.5} />
     {Array.from({ length: 7 }, (_, i) => Array.from({ length: 8 }, (_, j) => <B key={`${i}-${j}`} p={[-7 + j * 2, 0.003, -6 + i * 2]} s={[1.96, 0.005, 1.96]} c={(i + j) % 2 ? "#9c7a5e" : "#8f6e55"} cast={false} />))}
     <B p={[0, 6.45, 0]} s={[16, 0.1, 14]} c="#efece4" />
@@ -111,7 +111,7 @@ export const NgRoom: React.FC<{ light?: "on" | "phone" | "day"; medal?: boolean;
     {/* wardrobe, calendar, standing fan */}
     <B p={[-7.0, 3.0, 1.8]} s={[1.6, 6.0, 3.6]} c="#8f6a4a" /><B p={[-6.18, 3.0, 1.8]} s={[0.04, 5.6, 0.04]} c="#5a3c28" />
     <Sign p={[-5.2, 4.2, -5.83]} w={1.3} h={1.7} text="2026" bg="#f4efe2" fg="#1e6b3a" size={0.24} e={0.05} />
-    <Fan p={[5.6, 0, -3.6]} on={light !== "phone"} rot={-0.7} />
+    <Fan p={[5.6, 0, -3.6]} on={fan ?? light !== "phone"} rot={-0.7} />
     {medal && <group position={[-3.6, 4.1, -5.82]}><mesh><torusGeometry args={[0.3, 0.04, 6, 20, Math.PI]} /><meshStandardMaterial color="#1e8a4a" /></mesh>
       <mesh position={[0, -0.55, 0.02]}><cylinderGeometry args={[0.28, 0.28, 0.06, 24]} /><meshStandardMaterial color="#e8b93a" metalness={0.8} roughness={0.25} /></mesh></group>}
     {note && <B p={[-0.2, 4.2, -5.83]} s={[1.8, 0.9, 0.05]} c="#2f7a4a" e={0.1} />}
