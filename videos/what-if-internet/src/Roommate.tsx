@@ -15,6 +15,8 @@ const ramp = (f: number, a: number, b: number) => ease((f - a) / Math.max(1e-6, 
 
 const VO = 4;
 const WD = RM_WORDS.map(([w, s, e]) => ({ w, at: Math.round(s) + VO, end: Math.round(e) + VO }));
+// line 9 "to eat": the transcription puts "to" too early; it sits just before "eat"
+const L9 = 251; WD[L9].at = WD[L9 + 1].at - 7; WD[L9].end = WD[L9 + 1].at - 1;
 const W = (i: number) => WD[i].at;
 export const RM_VOICE_END = WD[WD.length - 1].end + 2;
 const FACE = 44, CARD = 40;
@@ -56,13 +58,13 @@ add({ at: W(236), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })}
   cast: [c("Ty", seq(STAND, TOWARD, [["Neutral_Idle", 0, ASTRO({ holdL: "jollof" })]]))] });
 add({ at: W(242), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [4.0, 3.15, 5.0], l: [2.5, 2.85, 1.3], p2: [3.8, 3.12, 4.5], fov: 34, hand: 0.004 },
   cast: [c("Ty", seq(STAND, TOWARD, [["Neutral_Idle", 0, ASTRO({ holdL: "jollof", face: "talk" })]]))] });
-add({ at: W(248), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [3.6, 3.1, 4.2], l: [2.5, 2.8, 1.3], fov: 34, hand: 0.004 },
+add({ at: W(L9), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [3.6, 3.1, 4.2], l: [2.5, 2.8, 1.3], fov: 34, hand: 0.004 },
   cast: [c("Ty", seq(STAND, TOWARD, [["Happy_Idle", 0, ASTRO({ holdL: "jollof", face: "smile" })]]))] });
 // "guess who it is" — back home, AJ's face drops
-add({ at: W(251), set: (s) => living(s), cam: { p: [2.4, 3.4, 2.2], l: [-0.1, 3.0, -1.3], p2: [2.0, 3.35, 1.6], fov: 42 },
+add({ at: W(253), set: (s) => living(s), cam: { p: [2.4, 3.4, 2.2], l: [-0.1, 3.0, -1.3], p2: [2.0, 3.35, 1.6], fov: 42 },
   aj: seq(SIT, 0.9, [["Sitting_Idle", -30, { face: "shock" }]]), cast: FAMILY("Surprised") });
 // "your roommate." — he waves from the moon with the pack
-add({ at: W(255), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [7.5, 4.2, 10], l: [1.6, 2.4, -1], p2: [7.0, 4.0, 9], fov: 48 },
+add({ at: W(257), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [7.5, 4.2, 10], l: [1.6, 2.4, -1], p2: [7.0, 4.0, 9], fov: 48 },
   cast: [c("Ty", seq(STAND, TOWARD, [["Waving", 0, ASTRO({ holdL: "jollof", face: "smile" })]]))] });
 // the silent face
 add({ at: RM_VOICE_END, set: (s) => living(s), cam: { p: [2.2, 3.3, 1.8], l: [-0.1, 3.05, -1.3], p2: [1.8, 3.25, 1.2], fov: 40, hand: 0.003 },
@@ -71,11 +73,11 @@ const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : RM_
 
 // ---------------- captions (the owner's spellings) ----------------
 const SHOW: Record<string, string> = { "a": "", "don't": "don", "him": "am", "nah": "na", "now": "nau", "meters": "metres" };
-const QUOTE = new Set([242, 243, 244, 245, 246, 247, 248, 249, 250]);
-const showWord = (i: number, raw: string) => { if (i === 242) return "\"AJ,"; if (i === 243) return ""; if (QUOTE.has(i)) { const k = raw.toLowerCase(); const r = SHOW[k] ?? raw; return i === 247 ? "am.\"" : r; } return raw; };
-const KEY = /^(jollof|roommate|name|wahala|thank|padlock|fridge|safe|combination|security|bank|switzerland|job|earth|nasa|moon|twenty|nigerian|astronaut|live|spacecraft|container|bite|camera|"aj|chop|am|na|nau|guess)/i;
+const QUOTE = new Set([242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252]);
+const showWord = (i: number, raw: string) => { if (i === 242) return "\"AJ,"; if (i === 243) return ""; if (i === 245) return "jollof"; if (i === 250) return "mine\"."; return raw.toLowerCase(); };
+const KEY = /^(mine|eat|jollof|roommate|name|wahala|thank|padlock|fridge|safe|combination|security|bank|switzerland|job|earth|nasa|moon|twenty|nigerian|astronaut|live|spacecraft|container|bite|camera|"aj|chop|am|na|nau|guess)/i;
 const GROUPS = (() => { const o: { a: number; b: number }[] = []; let a = 0;
-  for (let i = 0; i < WD.length; i++) { const n = i - a + 1; if (/[.,:?!]$/.test(WD[i].w) || n >= 3) { o.push({ a, b: i }); a = i + 1; } }
+  for (let i = 0; i < WD.length; i++) { const n = i - a + 1; if (/[.,:?!]$/.test(WD[i].w) || n >= 3 || i === 250) { o.push({ a, b: i }); a = i + 1; } }
   if (a < WD.length) o.push({ a, b: WD.length - 1 }); return o; })();
 const Captions: React.FC = () => { const f = useCurrentFrame();
   const k = GROUPS.findIndex((x, j) => f >= WD[x.a].at - 2 && f < (GROUPS[j + 1] ? WD[GROUPS[j + 1].a].at - 2 : WD[x.b].end + 10)); if (k < 0) return null;
@@ -96,11 +98,12 @@ const SFX_END: Sfx[] = [
   [W(214), "rm:701327_Walkie_Talkie_power_on", 0.7],
   [W(230) + 4, "rm:697091_hollow_plastic_box_dropped_2_", 0.6],
   [W(233) + 6, "rm:718593_Crispy_bite", 1.0],
-  [W(251), "rm:585861_Est_tica_Televisor_T_V_Satatic_", 0.0],
+  [W(253), "rm:585861_Est_tica_Televisor_T_V_Satatic_", 0.0],
 ];
 const src = (n: string) => staticFile(`sfx/${n.slice(0, 2)}/${n.slice(3)}.mp3`);
 /** the owner's punchline sound: "A" lands on "AJ, I don chop am", "B" lands on "guess who it is" */
-const HIT = (v: "A" | "B") => (v === "A" ? W(242) - 19 : W(251) - 19);
+/** the owner chose: the sound lands on "to eat" */
+const HIT = (_v: "A" | "B") => W(L9) - 3;
 const Sounds: React.FC<{ from: number; len: number; list: Sfx[]; hit?: "A" | "B"; sfxOnly?: boolean; voiceOnly?: boolean }> = ({ from, len, list, hit, sfxOnly, voiceOnly }) => <>
   {!voiceOnly && list.filter(([at, , v]) => at >= from - 200 && at < from + len && v > 0).map(([at, n, v, L0], i) => { const a = Math.round(at); const L = L0 ? Math.round(L0) : undefined;
     return <Sequence key={i} from={a} durationInFrames={L} layout="none"><Audio src={src(n)} loop={!!L} volume={(x) => 0.26 * v * duck(a + x) * (L ? interpolate(x, [0, 5, L - 6, L], [0, 1, 1, 0], clamp) : 1)} /></Sequence>; })}
