@@ -80,14 +80,14 @@ export type Act = {
   drape?: boolean;           // the spare hoodie wrapped round his shoulders
   torch?: number;            // 0..1 torch beam on (needs hold or holdL "torch")
   bottle?: number;           // water left in the bottle 0..1
-  hat?: "helmet" | "lamp" | "ranger" | "police" | "army"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
+  hat?: "helmet" | "lamp" | "ranger" | "police" | "army" | "space"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
   blanket?: boolean;         // foil blanket round his shoulders
   thin?: number;             // 1 = normal; 0.88 = weeks without food
   screen?: string;           // phone screen colour override (e.g. "#000000" when it dies)
   medal?: boolean;           // gold medal on a green ribbon round his neck
   towel?: boolean;           // a pink bath towel round the waist (morning in the compound)
 };
-export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash";
+export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
@@ -254,6 +254,10 @@ const makeProps = (): Props => {
   // a fat stack of naira notes
   const cs = new THREE.Group(); const cb = new THREE.Mesh(new THREE.BoxGeometry(30, 16, 8), std("#5fa86a", 0.8)); cs.add(cb);
   const band = new THREE.Mesh(new THREE.BoxGeometry(6, 16.4, 8.4), std("#f4efe2", 0.8)); cs.add(band); cs.position.set(0, 12, 6); add("cash", cs);
+  // a clear takeaway pack of jollof rice (red lid tucked under)
+  const jl = new THREE.Group(); const box = new THREE.Mesh(new THREE.BoxGeometry(26, 9, 20), new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, opacity: 0.35, roughness: 0.1 })); jl.add(box);
+  const rice = new THREE.Mesh(new THREE.BoxGeometry(24, 6, 18), std("#e2561c", 0.9)); rice.position.y = -1; jl.add(rice);
+  jl.position.set(0, 12, 8); jl.rotation.x = 1.2; add("jollof", jl);
   add("phone", new THREE.Group());
   return { root, items, beam, cone, water, lens };
 };
@@ -271,6 +275,9 @@ const makeHats = () => { const root = new THREE.Group(); const items: Record<str
     const brim = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 1.2, 20), std(c, 0.4)); brim.position.y = 0.3; g.add(brim); g.position.set(0, 12, 0); return g; };
   const helmet = dome("#f2c230"); items.helmet = helmet;
   const army = dome("#4b5a2a"); items.army = army;
+  const space = new THREE.Group(); { const glass = new THREE.Mesh(new THREE.SphereGeometry(19, 24, 18), new THREE.MeshStandardMaterial({ color: "#cfe8ff", transparent: true, opacity: 0.32, roughness: 0.02, metalness: 0.5, depthWrite: false, emissive: "#6fa8e8", emissiveIntensity: 0.15 }));
+    glass.position.set(0, 4, 2); const ring = new THREE.Mesh(new THREE.TorusGeometry(13, 3, 10, 28), std("#f2f2f0", 0.5)); ring.rotation.x = Math.PI / 2; ring.position.set(0, -12, 1);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(4, 2.4), new THREE.MeshBasicMaterial({ color: "#008751" })); flag.position.set(8, -10, 11); space.add(glass, ring); } items.space = space;
   const lampH = dome("#e8562a"); const lampBox = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 4, 12), std("#222", 0.4)); lampBox.rotation.x = Math.PI / 2; lampBox.position.set(0, 6, 12); lampH.add(lampBox);
   const glow = new THREE.Mesh(new THREE.CircleGeometry(2.6, 12), new THREE.MeshBasicMaterial({ color: "#fffbe8" })); glow.position.set(0, 6, 14.1); lampH.add(glow); items.lamp = lampH;
   const lamp = new THREE.SpotLight("#fff6e0", 0, 30, 0.45, 0.5, 1.1); lamp.position.set(0, 6, 14); const tg = new THREE.Object3D(); tg.position.set(0, -40, 400); lampH.add(lamp, tg); lamp.target = tg;
