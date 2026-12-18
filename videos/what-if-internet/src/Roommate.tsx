@@ -5,7 +5,8 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { FONT } from "./cards";
 import { RM_WORDS } from "./rmWords";
 import { NgRoom, YEL } from "./onePctSets";
-import { Moon, Lander, JollofPack, MoonTV } from "./rmSets";
+import { Moon, Lander, JollofPack, MoonTV, Kitchen, Fridge, MiniSafe, Plate, Mallet, BankHall, Swiss, Rocket } from "./rmSets";
+import { NightStreet } from "./onePctSets";
 import { Shot, ShotView, useReady, seq, walk, pop, ActFn, CastM, EndCard } from "./OnePercent";
 
 type V3 = [number, number, number];
@@ -27,6 +28,62 @@ const c = (m: string, act: ActFn): CastM => ({ m, act });
 const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
 const TagAt: React.FC<{ s: number; at: number; text: string; top?: number }> = ({ s, at, text, top = 260 }) => { const f = useCurrentFrame() + s - at; if (f < 0) return null;
   return <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", ...pop(f, 0, 7) }}><span style={{ display: "inline-block", background: YEL, color: "#111", fontFamily: FONT, fontWeight: 900, fontSize: 54, padding: "10px 30px", borderRadius: 14, transform: "rotate(-3deg)" }}>{text}</span></div>; };
+
+
+// ===================== the first part: the flat =====================
+const AT_COOKER: V3 = [-3.4, 0, -2.9], AT_CUP: V3 = [-1.2, 0, -3.6], AT_TABLE: V3 = [1.4, 0, 1.9], TABLE_TOP: V3 = [1.4, 1.37, 0.6];
+// "You just finish cooking a hot spicy jollof,"
+add({ at: 0, set: (s) => <Kitchen s={s} />, cam: { p: [3.4, 4.6, 8.2], l: [-2.0, 2.4, -3.2], p2: [2.8, 4.4, 7.2], fov: 50 }, aj: seq(AT_COOKER, Math.PI, [["Holding_Idle", 0, { face: "smile" }]]) });
+// "so you keep it in your, in an hidden spot"
+add({ at: W(8), set: (s) => <Live s={s} r={(g) => <Kitchen s={s} cup={1 - ramp(g, W(15), W(17))}><JollofPack p={[-1.2, 4.05, -5.25]} /></Kitchen>} />, cam: { p: [2.4, 4.2, 4.0], l: [-1.2, 3.6, -4.6], p2: [2.0, 4.1, 3.4], fov: 46 },
+  aj: seq(AT_CUP, Math.PI, [["Neutral_Idle", 0, { phoneHigh: 0.6, face: "flat" }]]) });
+// "but your roommate always find it"
+add({ at: W(18), set: (s) => <Live s={s} r={(g) => <Kitchen s={s} cup={ramp(g, s, s + 6)} />} />, cam: { p: [1.8, 3.8, 3.6], l: [-1.2, 3.2, -4.0], p2: [1.5, 3.7, 3.0], fov: 46 },
+  cast: [c("Ty", seq(AT_CUP, Math.PI * 0.85, [["Happy_Idle", 0, { hold: "jollof", face: "smile" }]]))] });
+// "so decided to write your name on your jollof rice."
+add({ at: W(24), set: (s) => <Live s={s} r={(g) => <Kitchen s={s} pot={false}><group scale={[1, 1, 1]}><JollofPack p={TABLE_TOP} rot={0.2} /></group>{g < W(27) + 4 && <mesh position={[TABLE_TOP[0], TABLE_TOP[1] + 0.36, TABLE_TOP[2]]} rotation={[-Math.PI / 2, 0, 0.2]}><planeGeometry args={[0.52, 0.24]} /><meshBasicMaterial color="#d02a2a" /></mesh>}</Kitchen>} />,
+  cam: { p: [1.8, 3.4, 2.8], l: [1.4, 1.7, 0.3], p2: [1.7, 3.2, 2.3], fov: 42 }, aj: seq([1.4, 0, -0.9], 0, [["Neutral_Idle", 0, { phone: 0.4, look: 0.5, face: "flat" }]]) });
+// "People are far less likely to take something with a name on it."
+add({ at: W(34), set: (s) => <Live s={s} r={(g) => <><color attach="background" args={["#0d1426"]} /><ambientLight intensity={0.9} /><directionalLight position={[2, 3, 4]} intensity={1.6} />
+    <group rotation={[0.5, -0.5 + 0.15 * Math.sin(g / 30), 0]} scale={3.2}><JollofPack p={[0, -0.15, 0]} /></group></>} />, cam: { p: [0, 2.0, 5.6], l: [0, 0, 0], p2: [0, 1.8, 4.8], fov: 34, hand: 0.004 }, ui: (s) => <TagAt s={s} at={s + 4} text="NAME ON IT = SAFE" /> });
+// "Small wahala: your roommate found it again and eats everything and writes "Thank you, AJ" on the plate."
+add({ at: W(47), set: () => <Kitchen night><JollofPack p={TABLE_TOP} rot={0.2} /></Kitchen>, cam: { p: [0.6, 3.6, 4.2], l: [4.6, 2.3, 1.6], p2: [0.9, 3.5, 3.6], fov: 48 },
+  cast: [c("Ty", walk([7.0, 0, 2.6], [3.4, 0, 1.4], 30, { face: "smile" }, "Sneak_Walk", "Neutral_Idle"))] });
+add({ at: W(49), set: () => <Kitchen night />, cam: { p: [4.8, 3.5, 5.6], l: [2.6, 2.5, 1.9], p2: [4.4, 3.4, 5.0], fov: 46 },
+  cast: [c("Ty", seq([2.6, 0, 1.9], 0.6, [["Drinking", 0, { hold: "jollof", face: "smile" }]]))] });
+add({ at: W(57), set: () => <Kitchen night><Plate p={[TABLE_TOP[0], TABLE_TOP[1] + 0.03, TABLE_TOP[2]]} /></Kitchen>, cam: { p: [1.5, 3.2, 1.45], l: [1.4, 1.38, 0.6], p2: [1.46, 2.75, 1.05], fov: 40, hand: 0.004 } });
+// "So you put a padlock on the fridge."
+add({ at: W(66), set: () => <Kitchen fridge="lock" />, cam: { p: [1.8, 4.0, 4.0], l: [4.4, 2.6, -4.4], p2: [2.2, 3.8, 3.2], fov: 46 }, aj: seq([2.8, 0, -3.0], 0.9, [["Standing_Thumbs_Up", 0, { face: "smile", once: true }]]) });
+// "He carries the entire fridge to his room."
+add({ at: W(74), set: (s) => <Live s={s} r={(g) => { const t = Math.min(1, (g - s) / 44); const x = 3.6 + 4.4 * t; return <Kitchen fridge="none" s={s}><group position={[x + 0.7, 1.0, 0.8]} rotation={[0, 0, -Math.PI / 2]}><Fridge p={[0, 0, 0]} lock /></group></Kitchen>; }} />,
+  cam: { p: [2.0, 4.8, 9.4], l: [6.0, 2.2, 0.4], p2: [2.6, 4.6, 8.6], fov: 52 }, cast: [c("Ty", walk([3.6, 0, 0.8], [8.0, 0, 0.8], 44, { face: "smile" }, "Carrying", "Holding_Idle"))] });
+// "You decide to get serious."
+add({ at: W(82), set: () => <Kitchen fridge="none" />, cam: { p: [2.0, 3.5, 4.2], l: [0.6, 2.8, -0.4], p2: [1.7, 3.4, 3.6], fov: 44 }, aj: seq([0.6, 0, -0.4], 0.5, [["Thinking", 0, { face: "flat" }]]) });
+// "You buy a mini safe and start depositing your food inside it."
+add({ at: W(87), set: (s) => <Live s={s} r={(g) => <Kitchen fridge="none"><MiniSafe p={[TABLE_TOP[0], TABLE_TOP[1], TABLE_TOP[2] - 0.2]} open={1 - ramp(g, W(97), W(98) + 4)} />{g < W(96) && <JollofPack p={[TABLE_TOP[0] + 0.9, TABLE_TOP[1], TABLE_TOP[2] + 0.2]} />}</Kitchen>} />,
+  cam: { p: [2.6, 3.4, 4.8], l: [1.4, 2.0, 0.6], p2: [2.3, 3.2, 4.0], fov: 44 }, aj: seq(AT_TABLE, Math.PI, [["Putting_Down", 0, { face: "smile", once: true }]]) });
+// "But somehow, after beating his meat he figures out the combination."
+add({ at: W(99), set: (s) => <Kitchen fridge="none" pot={false}><Mallet p={[-2.8, 2.08, -4.9]} s={s} /></Kitchen>, cam: { p: [0.4, 3.3, -2.6], l: [-2.8, 2.4, -4.2], p2: [0.1, 3.25, -2.9], fov: 46 },
+  cast: [c("Ty", seq([-2.8, 0, -3.4], Math.PI, [["Neutral_Idle", 0, { face: "smile" }]]))] });
+add({ at: W(105), set: (s) => <Live s={s} r={(g) => <Kitchen fridge="none"><MiniSafe p={[TABLE_TOP[0], TABLE_TOP[1], TABLE_TOP[2] - 0.2]} spin={(g - s) * 0.5 * (1 - ramp(g, s + 14, s + 18))} open={ramp(g, s + 18, s + 26)} /></Kitchen>} />,
+  cam: { p: [1.9, 2.6, 2.6], l: [1.4, 1.8, 0.4], p2: [1.75, 2.5, 2.2], fov: 40, hand: 0.004 }, cast: [c("Ty", seq([1.4, 0, -1.2], 0, [["Happy_Idle", 0, { face: "smile" }]]))], ui: (s) => <TagAt s={s} at={s + 18} text="1 - 2 - 3 - 4" /> });
+// "At this point, you realise this is no longer a food problem. It's a security problem."
+add({ at: W(110), set: () => <Kitchen fridge="none" />, cam: { p: [2.6, 3.4, 4.6], l: [1.0, 2.7, 0.2], p2: [2.2, 3.35, 3.8], fov: 44 }, aj: seq([1.0, 0, 0.2], 0.6, [["Thinking", 0, { face: "flat" }]]) });
+add({ at: W(122), set: () => <Kitchen fridge="none" />, cam: { p: [2.6, 3.4, 3.8], l: [1.0, 2.7, 0.2], p2: [2.3, 3.35, 3.2], fov: 42 }, aj: seq([1.0, 0, 0.2], 0.6, [["Surprised", -4, { face: "shock", once: true }]]), ui: (s) => <TagAt s={s} at={s + 4} text="SECURITY PROBLEM" /> });
+// "So you rent a safety deposit box at a bank."
+add({ at: W(126), set: () => <BankHall />, cam: { p: [0, 4.2, 13], l: [-1, 3, -5], p2: [0, 4.0, 11], fov: 50 }, aj: walk([0, 0, 8], [-4.4, 0, -5.4], 60, { hold: "jollof", face: "flat" }, "Walking", "Neutral_Idle") });
+// "You put your food inside and move it to Switzerland, where nobody knows you."
+add({ at: W(136), set: () => <BankHall />, cam: { p: [-1.6, 3.6, -1.6], l: [-4.8, 2.4, -7.0], p2: [-1.9, 3.5, -2.2], fov: 46 }, aj: seq([-4.6, 0, -6.0], Math.PI - 0.5, [["Putting_Down", 0, { face: "flat", once: true }]]) });
+add({ at: W(141), set: () => <Swiss />, cam: { p: [3, 4, 16], l: [0, 4, -6], p2: [2.6, 3.8, 14], fov: 50 }, aj: seq([1.2, 0, 2.6], 0.2, [["Happy_Idle", 0, { face: "smile" }]]), ui: (s) => <TagAt s={s} at={s + 4} text="SWITZERLAND" /> });
+// "Unfortunately, your roommate gets a job at the same bank. He's now responsible for protecting your food."
+add({ at: W(150), set: () => <BankHall snow />, cam: { p: [-1.8, 3.8, 4.2], l: [-5.2, 2.4, -5.2], p2: [-2.0, 3.7, 3.4], fov: 48 }, cast: [c("Ty", seq([-5.4, 0, -5.0], 0.35, [["Salute", 0, { hat: "police", face: "smile", once: true }]]))] });
+add({ at: W(160), set: () => <BankHall snow />, cam: { p: [-3.8, 3.3, -1.4], l: [-5.4, 2.6, -5.0], p2: [-4.0, 3.2, -2.0], fov: 44 }, cast: [c("Ty", seq([-5.4, 0, -5.0], 0.35, [["Happy_Idle", 0, { hat: "police", hold: "jollof", face: "smile" }]]))] });
+// "So you resign yourself to the fact that Earth is no longer safe for your food."
+add({ at: W(167), set: () => <><NightStreet bank={false} litAt={(i) => (i === 6 ? 1 : 0)} /><mesh position={[-7, 22, -60]}><sphereGeometry args={[5, 24, 16]} /><meshBasicMaterial color="#f4f1e0" /></mesh></>, cam: { p: [-7, 2.2, 8], l: [-7, 6.0, -6], p2: [-7, 2.1, 6.8], fov: 54 }, aj: seq([-7, 0, -1.6], Math.PI, [["Sad_Idle", 0, { face: "sad" }]]) });
+// "You contact NASA and pay them to send your food to the moon."
+add({ at: W(183), set: () => <Kitchen fridge="none" />, cam: { p: [3.4, 3.8, 6.4], l: [1.0, 2.4, 0.2], p2: [3.0, 3.7, 5.6], fov: 46 }, aj: seq([1.0, 0, 0.2], 0.6, [["Talking_Phone_Pacing", 0, { phoneEar: true, face: "talk" }]]) });
+add({ at: W(189), set: (s) => <Live s={s} r={(g) => <><Swiss /><Rocket p={[0, 0, 4]} lift={ramp(g, s + 4, W(196) + 4)} /></>} />, cam: { p: [9, 5, 30], l: [0, 9, 4], p2: [8.4, 5.6, 28], l2: [0, 20, 4], fov: 52 },
+  aj: seq([5.5, 0, 19], 2.9, [["Waving", 0, { face: "smile" }]]) });
 
 // ===================== the ending: the moon =====================
 const LANDER: V3 = [0, 0, -6], PACK: V3 = [3.1, 0, 2.4], STAND: V3 = [2.5, 0, 1.3];
@@ -61,21 +118,22 @@ add({ at: W(242), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })}
 add({ at: W(L9), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [3.6, 3.1, 4.2], l: [2.5, 2.8, 1.3], fov: 34, hand: 0.004 },
   cast: [c("Ty", seq(STAND, TOWARD, [["Happy_Idle", 0, ASTRO({ holdL: "jollof", face: "smile" })]]))] });
 // "guess who it is" — back home, AJ's face drops
-add({ at: W(253), set: (s) => living(s), cam: { p: [2.4, 3.4, 2.2], l: [-0.1, 3.0, -1.3], p2: [2.0, 3.35, 1.6], fov: 42 },
+add({ at: W(253), set: (s) => living(s), cam: { p: [1.5, 3.35, 0.0], l: [-0.1, 3.0, -1.3], p2: [1.25, 3.32, -0.35], fov: 44 },
   aj: seq(SIT, 0.9, [["Sitting_Idle", -30, { face: "shock" }]]), cast: FAMILY("Surprised") });
 // "your roommate." — he waves from the moon with the pack
 add({ at: W(257), set: (s) => <Live s={s} r={(g) => moon(g, s, { pack: false })} />, cam: { p: [7.5, 4.2, 10], l: [1.6, 2.4, -1], p2: [7.0, 4.0, 9], fov: 48 },
   cast: [c("Ty", seq(STAND, TOWARD, [["Waving", 0, ASTRO({ holdL: "jollof", face: "smile" })]]))] });
 // the silent face
-add({ at: RM_VOICE_END, set: (s) => living(s), cam: { p: [2.2, 3.3, 1.8], l: [-0.1, 3.05, -1.3], p2: [1.8, 3.25, 1.2], fov: 40, hand: 0.003 },
+add({ at: RM_VOICE_END, set: (s) => living(s), cam: { p: [1.45, 3.3, -0.05], l: [-0.1, 3.05, -1.3], p2: [1.2, 3.27, -0.4], fov: 42, hand: 0.003 },
   aj: seq(SIT, 0.9, [["Sitting_Idle", -30, { face: "flat", blinkOff: 20 }]]) });
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : RM_VOICE_END + FACE }));
 
 // ---------------- captions (the owner's spellings) ----------------
 const SHOW: Record<string, string> = { "a": "", "don't": "don", "him": "am", "nah": "na", "now": "nau", "meters": "metres" };
+const FIX: Record<number, string> = { 0: "You", 2: "finish", 15: "an", 59: "\"Thank", 61: "AJ\"", 62: "", 114: "realise", 196: "Twenty" };
 const QUOTE = new Set([242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252]);
 const showWord = (i: number, raw: string) => { if (i === 242) return "\"AJ,"; if (i === 243) return ""; if (i === 245) return "jollof"; if (i === 250) return "mine\"."; return raw.toLowerCase(); };
-const KEY = /^(mine|eat|jollof|roommate|name|wahala|thank|padlock|fridge|safe|combination|security|bank|switzerland|job|earth|nasa|moon|twenty|nigerian|astronaut|live|spacecraft|container|bite|camera|"aj|chop|am|na|nau|guess)/i;
+const KEY = /^(mine|eat|jollof|jalaf|hidden|spot|"thank|aj"|roommate|name|wahala|thank|padlock|fridge|safe|combination|security|bank|switzerland|job|earth|nasa|moon|twenty|nigerian|astronaut|live|spacecraft|container|bite|camera|"aj|chop|am|na|nau|guess)/i;
 const GROUPS = (() => { const o: { a: number; b: number }[] = []; let a = 0;
   for (let i = 0; i < WD.length; i++) { const n = i - a + 1; if (/[.,:?!]$/.test(WD[i].w) || n >= 3 || i === 250) { o.push({ a, b: i }); a = i + 1; } }
   if (a < WD.length) o.push({ a, b: WD.length - 1 }); return o; })();
@@ -84,7 +142,7 @@ const Captions: React.FC = () => { const f = useCurrentFrame();
   const g = GROUPS[k]; if (f > WD[g.b].end + 14) return null; const st = WD[g.a].at - 2;
   return <div style={{ position: "absolute", left: 80, right: 80, top: 1250, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 56, lineHeight: 1.1, color: "#fff", WebkitTextStroke: "6px #111", paintOrder: "stroke fill", textTransform: "uppercase", letterSpacing: 1,
     transform: `translateY(${interpolate(f, [st, st + 4], [10, 0], clamp)}px)`, opacity: interpolate(f, [st, st + 3], [0, 1], clamp) } as React.CSSProperties}>
-    {WD.slice(g.a, g.b + 1).map((x, j) => { const i = g.a + j; const raw = x.w.replace(/[.,:]$/, ""); const show = QUOTE.has(i) ? showWord(i, raw) : (SHOW[raw.toLowerCase()] !== undefined && i > 240 ? SHOW[raw.toLowerCase()] : raw);
+    {WD.slice(g.a, g.b + 1).map((x, j) => { const i = g.a + j; const raw = x.w.replace(/[.,:]$/, ""); const show = FIX[i] !== undefined ? FIX[i] : QUOTE.has(i) ? showWord(i, raw) : (SHOW[raw.toLowerCase()] !== undefined && i > 240 ? SHOW[raw.toLowerCase()] : raw);
       return show ? <span key={j} style={{ color: KEY.test(show) ? YEL : "#fff" }}>{show} </span> : null; })}</div>; };
 
 // ---------------- sound ----------------
@@ -133,3 +191,41 @@ export const RM_END_SHEET = SHOTS.length;
 export const RoommateSheet: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null; const s = SHOTS[Math.min(SHOTS.length - 1, f)];
   return <Sequence key={f} from={f - Math.round((s.at + s.end) / 2)} layout="none"><AbsoluteFill><Sequence from={s.at} durationInFrames={s.end - s.at} layout="none"><ShotView s={s} /></Sequence><Captions /></AbsoluteFill></Sequence>; };
 export { Music };
+
+// ---------------- the title (held ~2.5 s, as the owner asked) and the full Short ----------------
+const HOOK_END = W(8) + 30;
+const Hook: React.FC = () => { const f = useCurrentFrame(); const out = 1 - ramp(f, HOOK_END - 6, HOOK_END);
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 270, opacity: out }}>
+    <div style={{ textAlign: "center", fontFamily: FONT, color: "#fff", fontWeight: 800, lineHeight: 1.05, WebkitTextStroke: "5px #111", paintOrder: "stroke fill" } as React.CSSProperties}>
+      <div style={{ fontSize: 46, ...pop(f, 0, 6) }}>HOW TO STOP YOUR</div>
+      <div style={{ fontSize: 72, color: YEL, ...pop(f, 3, 6) }}>ROOMMATE</div>
+      <div style={{ fontSize: 46, ...pop(f, 6, 6) }}>FROM EATING YOUR FOOD</div></div></AbsoluteFill>; };
+const SFX_FIRST: Sfx[] = [
+  [0, "rm:364904_Stove", 0.7, W(8)], [W(8), "rm:564034_Front_Door_wav", 0.0], [W(15), "fs:405359_aekanmaz_unlock_wav", 0.4],
+  [W(18), "fs:405359_aekanmaz_unlock_wav", 0.5], [W(24) + 4, "rm:761658_Pencil_Scribble_20_", 0.7, 20],
+  [W(47), "fs:384878_Right_Gravel_Footstep_4", 0.0], [W(49) + 6, "rm:718593_Crispy_bite", 0.9], [W(52), "rm:718593_Crispy_bite", 0.7], [W(57) + 2, "rm:761658_Pencil_Scribble_20_", 0.5, 18],
+  [W(66) + 2, "rm:683954_Metallic_Gate_Sounds", 0.6], [W(74), "fs:615309_Bulldozer_Shaking_Rocks_wav", 0.4, W(82) - W(74)],
+  [W(87) + 4, "fs:405359_aekanmaz_unlock_wav", 0.5], [W(97), "fs:359140_Low_Metal_Hit_2_wav", 0.6],
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [W(99) + 2 + i * 7, "op:113152_hits_bathroomStomp1_wav", 0.4] as Sfx),
+  [W(105), "rm:678252_Bank_Vault_Combination_Lock_Sound_V4", 0.8], [W(122) + 4, "fs:359140_Low_Metal_Hit_2_wav", 0.7],
+  [W(126), "op:675054_S11_22_Courtroom_pre_trial_murmuring_wav", 0.35, W(141) - W(126)], [W(136) + 6, "fs:359140_Low_Metal_Hit_2_wav", 0.5],
+  [W(141), "fs:689573_Birds_in_the_forest_2_wav", 0.4, W(150) - W(141)],
+  [W(150), "op:675054_S11_22_Courtroom_pre_trial_murmuring_wav", 0.35, W(167) - W(150)],
+  [W(167), "op:535761_Sketchy_Neighborhood_Night_Crickets_and_", 0.35, W(183) - W(167)],
+  [W(183), "rm:245860_old_telephone_dialing_wav", 0.6],
+  [W(189) + 4, "rm:536334_Rocket_Landing", 1.0], [W(189) + 4, "op:338366_Deep_07_working_robotic_machine", 0.6, W(196) - W(189)],
+];
+export const RoommateShort: React.FC = () => { const f = useCurrentFrame(); const ok = useReady(); if (!ok) return null;
+  const vis = SHOTS.filter((s) => f >= s.at - 1 && f < s.end + 1);
+  return <AbsoluteFill style={{ background: "#000" }}>
+    {vis.map((s, i) => <Sequence key={`${s.at}-${i}`} from={s.at} durationInFrames={s.end - s.at} layout="none"><ShotView s={s} /></Sequence>)}
+    {f < RM_VOICE_END + 6 && <Captions />}
+    <Sequence from={0} durationInFrames={HOOK_END} layout="none"><Hook /></Sequence>
+    <Sequence from={RM_VOICE_END + FACE} layout="none"><EndCard big="THANK YOU, AJ." line="Write your name. It won't help." /></Sequence>
+    <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [0, 3], [0.7, 0], clamp), pointerEvents: "none" }} />
+    <Sounds from={0} len={RM_FRAMES} list={[...SFX_FIRST, ...SFX_END]} /><Music len={RM_FRAMES} />
+  </AbsoluteFill>; };
+export const RoommateSfx: React.FC = () => <AbsoluteFill><Sounds from={0} len={RM_FRAMES} list={[...SFX_FIRST, ...SFX_END]} sfxOnly /></AbsoluteFill>;
+export const RoommateVoice: React.FC = () => <AbsoluteFill><Sounds from={0} len={RM_FRAMES} list={[]} voiceOnly /></AbsoluteFill>;
+export const RoommateMusic: React.FC = () => <AbsoluteFill><Music len={RM_FRAMES} /></AbsoluteFill>;
+export const RM_SHEET = SHOTS.length;

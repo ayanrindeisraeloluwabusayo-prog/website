@@ -22,7 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
-import { RoommateEndA, RoommateEndB, RoommateSheet, RM_END_LEN, RM_END_SHEET } from "./Roommate";
+import { RoommateEndA, RoommateEndB, RoommateSheet, RM_END_LEN, RM_SHEET, RoommateShort, RoommateSfx, RoommateVoice, RoommateMusic, RM_FRAMES } from "./Roommate";
 import { NeighbourShort, NeighbourSfx, NeighbourVoice, NeighbourMusic, NB_FRAMES, NeighbourTest, NeighbourTestSfx, NeighbourTestVoice, NeighbourTestMusic, NeighbourSheet, NB_TEST, NB_SHEET } from "./Neighbour";
 import { AjBanner, AjBannerSafe } from "./AjBanner";
 import { MosquitoShort, MosquitoSfx, MosquitoVoice, MosquitoMusic, MQ_FRAMES, MosquitoTest, MosquitoTestSfx, MosquitoTestVoice, MosquitoTestMusic, MosquitoSheet, MQ_TEST, MQ_SHEET } from "./Mosquito";
@@ -33,7 +33,11 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="RoommateEndA" component={RoommateEndA} width={1080} height={1920} fps={24} durationInFrames={RM_END_LEN} />
     <Composition id="RoommateEndB" component={RoommateEndB} width={1080} height={1920} fps={24} durationInFrames={RM_END_LEN} />
-    <Composition id="RoommateSheet" component={RoommateSheet} width={1080} height={1920} fps={24} durationInFrames={RM_END_SHEET} />
+    <Composition id="RoommateSheet" component={RoommateSheet} width={1080} height={1920} fps={24} durationInFrames={RM_SHEET} />
+    <Composition id="Roommate" component={RoommateShort} width={1080} height={1920} fps={24} durationInFrames={RM_FRAMES} />
+    <Composition id="RoommateSfx" component={RoommateSfx} width={320} height={180} fps={24} durationInFrames={RM_FRAMES} />
+    <Composition id="RoommateVoice" component={RoommateVoice} width={320} height={180} fps={24} durationInFrames={RM_FRAMES} />
+    <Composition id="RoommateMusic" component={RoommateMusic} width={320} height={180} fps={24} durationInFrames={RM_FRAMES} />
     <Composition id="Neighbour" component={NeighbourShort} width={1080} height={1920} fps={24} durationInFrames={NB_FRAMES} />
     <Composition id="NeighbourSfx" component={NeighbourSfx} width={320} height={180} fps={24} durationInFrames={NB_FRAMES} />
     <Composition id="NeighbourVoice" component={NeighbourVoice} width={320} height={180} fps={24} durationInFrames={NB_FRAMES} />
