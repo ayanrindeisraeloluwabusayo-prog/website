@@ -1,0 +1,158 @@
+<title>Roommate jollof director's board</title>
+<meta name="claude:search" content="A shot-by-shot director's board for a 70-second cartoon Short about a roommate who keeps eating the jollof rice. Each shot shows its picture, the narrator's words, the set and its props, the light, every character's action and face, the camera, the sounds and the on-screen text, with a box to write changes. It works like a film storyboard or shot list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14161b;--panel:#1d2027;--line:#2c313b;--ink:#f3f1ea;--dim:#a5a9b3;--yel:#ffd23f;--red:#e2412a;--grn:#5fd08a}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:900 clamp(32px,6vw,52px)/1.02 Archivo,Impact,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
+h1 span{color:var(--yel)}
+h2{font:800 26px/1.1 Archivo,sans-serif;margin:0 0 14px}
+.lead{color:var(--dim);max-width:62ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0}
+.stats b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--yel)}
+.stats small{color:var(--dim);font-size:13px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px;margin-top:22px}
+.strip a{flex:none;width:92px;scroll-snap-align:start;text-decoration:none;color:var(--dim);font-size:13px;text-align:center}
+.strip img{width:92px;height:164px;object-fit:cover;border-radius:8px;display:block;border:2px solid transparent}
+.strip a:hover img,.strip a:focus-visible img{border-color:var(--yel)}
+.strip a.has img{border-color:var(--grn)}
+.parts{display:flex;gap:6px;height:12px;margin-top:6px}
+.parts div{border-radius:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.shot{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;scroll-margin-top:16px}
+.shot>img{width:200px;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:900 30px/1 Archivo,sans-serif;color:var(--yel)}
+.time{color:var(--dim);font-size:14px}
+.part{font-size:13px;padding:2px 9px;border-radius:99px;background:#2b3040;color:var(--ink)}
+.line{font:500 20px/1.35 Archivo,sans-serif;margin:4px 0 14px}
+.line q{quotes:"\201C" "\201D"}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:0}
+dt{color:var(--dim);font-size:14px;padding-top:1px}
+dd{margin:0}
+.who{display:grid;gap:6px}
+.who div{background:#262a33;border-radius:10px;padding:8px 12px}
+.who b{color:var(--yel);font-weight:600}
+.mv{display:inline-block;font-size:13px;background:#33394a;border-radius:6px;padding:1px 7px;margin:0 4px 2px 0}
+.note{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.note label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:76px;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:#111318;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+button{font:700 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--yel);color:#111;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.st{font-size:14px;color:var(--dim)}
+.st.ok{color:var(--grn)}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.moves div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.moves b{display:block;margin-bottom:6px;color:var(--yel)}
+.moves p{margin:0;color:var(--dim);font-size:14px}
+.off{background:#3a2420;color:#ffb4a6;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
+@media(max-width:640px){.shot{grid-template-columns:minmax(0,1fr)}.shot>img{width:100%;max-width:260px;margin:0 auto}dl{grid-template-columns:minmax(0,1fr);gap:2px}dt{margin-top:8px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>Roommate jollof: <span>director's board</span></h1>
+  <p class="lead">Every shot of the finished Short, with everything that goes into it: the words, the set and props, the light, what each character does and their face, the camera, the sounds and the text on screen. Write what you want changed under any shot and press Save. I read your notes and rebuild just those shots.</p>
+  <div class="stats"><div><b>36</b><small>shots</small></div><div><b>70 s</b><small>length</small></div><div><b>7</b><small>places</small></div><div><b>4</b><small>characters</small></div></div>
+  <nav class="strip" id="strip" aria-label="All shots"></nav>
+  <div class="parts" id="parts"></div>
+  <div class="legend" id="legend"></div>
+  <div class="off" id="off" hidden>Saving notes isn't available in this view. You can still read everything, and send me your changes in chat as "Shot 12: …".</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="shots"></div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Anything else</h2>
+  <div class="shot" style="grid-template-columns:minmax(0,1fr)"><div class="note" style="border:0;margin:0;padding:0">
+    <label for="n-general">Notes for the whole video (pace, voice, music, sounds, ending)</label>
+    <textarea id="n-general" placeholder="For example: make the roommate look sneakier the whole time"></textarea>
+    <div class="row"><button data-id="general">Save</button><span class="st" id="st-general"></span></div></div></div>
+  <h2 style="margin-top:28px">Moves you can ask for</h2>
+  <div class="moves" id="moves"></div>
+  <p class="lead" style="margin-top:14px">Not on the list? Ask anyway: a backflip, a kick, a fall, a dance. I can usually download it.</p>
+</div></section>
+
+<script>
+{
+const P={kitchen:["The flat",'#e2412a'],bank:["The bank",'#3e8cd6'],swiss:["Switzerland",'#7ad0e8'],night:["Night street",'#5d4a9e'],moon:["The moon",'#b9bcc4'],home:["Living room",'#f29d38'],card:["Title card",'#ffd23f']};
+const S=[
+["0:00","You just finish cooking a hot spicy jollof,","kitchen","Small Lagos flat kitchen: wooden cupboards up high, white tiles, a cooker with a steaming pot, a little dining table at the front.","Warm daytime light from the ceiling.",[["Aj","Stands at the cooker with his back half to us, stirring the pot, then nods, proud of his cooking.",["Counting","Head nod yes"],"Smiling","Red cap, grey hoodie, blue backpack"]],"Wide, from the doorway at head height, slowly creeping closer.","A stove hissing under the title.","Title: HOW TO STOP YOUR ROOMMATE FROM EATING YOUR FOOD (held about 2.5 s)."],
+["0:03","so you keep it in your… in an hidden spot,","kitchen","Same kitchen. The top cupboard door is open; the jollof pack goes inside, then the door swings shut.","Warm daytime.",[["Aj","Walks to the cupboard carrying the pack, reaches up and puts it in, then looks around nervously to check nobody saw.",["Holding walk","Lifting","Nervously look around"],"Straight face","Holding the jollof pack"]],"Medium shot from behind and to the side, looking up at the cupboard, drifting in.","Cupboard latch click as the door closes.","Captions only."],
+["0:05","but your roommate always find it,","kitchen","Same kitchen. The cupboard door swings open again.","Warm daytime.",[["Roommate (Ty)","Sneaks in on tiptoe, reaches up, takes the pack and stands there grinning with it.",["Sneak walk","Lifting","Happy idle"],"Smiling","Red jacket, scarf; ends holding the pack"]],"Medium, same cupboard angle, gentle push in.","Latch click as he opens it.","Captions only."],
+["0:07","so decided to write your name on your jollof rice.","kitchen","The pack on the dining table, a red marker stripe on the lid that becomes a big \"AJ\" label.","Warm daytime.",[["Aj","Bends over the table and writes his name on the lid, then gives a thumbs up.",["Counting (writing)","Thumbs up"],"Straight face, then smile",""]],"High angle looking down over the table, slow push in.","Pencil scribble.","Captions only."],
+["0:09","People are far less likely to take something with a name on it.","card","The jollof pack, big and alone, slowly turning on a deep navy background.","Studio light, soft.",[],"Straight on, slow push in.","None.","Yellow tag: NAME ON IT = SAFE"],
+["0:12","Small wahala:","kitchen","Kitchen at night, the labelled pack on the table.","Night: dark blue, only a little light.",[["Roommate (Ty)","Sneaks in from the side toward the table.",["Sneak walk"],"Smiling",""]],"Low, wide, from beside the table toward the door.","Quiet.","Captions only."],
+["0:13","your roommate found it again and eats everything","kitchen","Kitchen at night, by the table.","Night.",[["Roommate (Ty)","Eats straight out of the pack, big happy bites.",["Eating"],"Smiling","Holding the jollof pack"]],"Medium, eye level, slight push in.","Two crispy bites.","Captions only."],
+["0:14","and writes, \"Thank you, AJ,\" on the plate.","kitchen","Close-up of an empty plate on the table: \"Thank you, AJ ♥\" scribbled in red sauce.","Night.",[],"Top-down close-up, slowly moving down onto the plate.","Pencil scribble.","Captions only."],
+["0:17","So you put a padlock on the fridge.","kitchen","The fridge with a chain across it and a big padlock.","Warm daytime.",[["Aj","Stands proudly by the locked fridge and gives a thumbs up.",["Thumbs up"],"Smiling",""]],"Medium, from the side of the kitchen, push in.","Metal chain and lock clank.","Captions only."],
+["0:18","He carries the entire fridge to his room.","kitchen","The whole locked fridge, tipped on its side, carried out of the kitchen.","Warm daytime.",[["Roommate (Ty)","Carries the entire fridge across the kitchen and out the door.",["Carrying"],"Smiling","Carrying the fridge"]],"Wide, following him sideways.","Heavy scraping and rumbling.","Captions only."],
+["0:20","You decide to get serious.","kitchen","Kitchen with an empty gap where the fridge was.","Warm daytime.",[["Aj","Stands thinking, hand on chin.",["Thinking"],"Straight face",""]],"Medium close, eye level, push in.","None.","Captions only."],
+["0:22","You buy a mini safe and start depositing your food inside it.","kitchen","A small black safe with a dial on the table; the jollof pack beside it goes in, the door shuts.","Warm daytime.",[["Aj","Puts the jollof into the safe.",["Putting down"],"Smiling",""]],"Over his shoulder onto the table.","Click of the safe, a metal thunk as it shuts.","Captions only."],
+["0:24","But somehow, after beating his meat,","kitchen","The counter by the cooker; a meat mallet bangs up and down.","Warm daytime.",[["Roommate (Ty)","Stands at the counter, busy pounding meat.",["Working at counter"],"Smiling",""]],"Medium, from the side and slightly above.","Eight thumps in rhythm.","Captions only."],
+["0:26","he figures out the combination.","kitchen","The mini safe; its dial spins, stops, and the door swings open.","Warm daytime.",[["Roommate (Ty)","Peeks over the safe turning the dial, then celebrates when it opens.",["Counting","Victory"],"Straight face, then smile",""]],"Close, low, behind the safe, small handheld shake.","Safe dial clicking.","Yellow tag: 1 - 2 - 3 - 4"],
+["0:27","At this point, you realise this is no longer a food problem.","kitchen","Kitchen.","Warm daytime.",[["Aj","Stands still and thinks it over.",["Thinking"],"Straight face",""]],"Medium close, eye level, push in.","None.","Captions only."],
+["0:30","It's a security problem.","kitchen","Kitchen.","Warm daytime.",[["Aj","Jumps back in shock.",["Surprised"],"Shocked, mouth open",""]],"Close, quick push in.","Low metal hit.","Yellow tag: SECURITY PROBLEM"],
+["0:32","So you rent a safety deposit box at a bank.","bank","Big bank hall: \"NATIONAL BANK\" sign, pillars, a wall of small deposit boxes, a round vault door.","Cool bright indoor light.",[["Aj","Walks from the entrance across the hall to the box wall.",["Walking"],"Straight face","Holding the jollof pack"]],"Very wide from the entrance, slow push in.","Bank crowd murmuring.","Captions only."],
+["0:34","You put your food inside","bank","Close to the wall of deposit boxes.","Cool indoor.",[["Aj","Puts the pack into a box.",["Putting down"],"Straight face",""]],"Medium, from behind and to the side.","Metal box closing.","Captions only."],
+["0:35","and move it to Switzerland, where nobody knows you.","swiss","Snowy mountains, a little alpine bank: \"BANK OF THE ALPS\", a fir tree.","Bright cold daylight.",[["Aj","Walks through the snow toward the bank carrying the pack, happy.",["Holding walk","Happy idle"],"Smiling","Holding the jollof pack"]],"Wide, low, push in.","Birds in the mountains.","Yellow tag: SWITZERLAND"],
+["0:37","Unfortunately, your roommate gets a job at the same bank.","bank","Bank hall by the deposit boxes, snow outside.","Cool indoor.",[["Roommate (Ty)","Now a bank guard, salutes.",["Salute"],"Smiling","Police-style guard cap"]],"Medium, from the hall.","Bank murmuring.","Captions only."],
+["0:40","He's now responsible for protecting your food.","bank","By the deposit boxes.","Cool indoor.",[["Roommate (Ty)","Guards the boxes, holding Aj's jollof and glancing around shiftily.",["Nervously look around"],"Smiling","Guard cap; holding the jollof pack"]],"Close, from the side.","Bank murmuring.","Captions only."],
+["0:42","So you resign yourself to the fact that Earth is no longer safe for your food.","night","Night street, Aj's house lit, a big full moon in the sky.","Night, moonlight.",[["Aj","Stands in the street with his back to us, slumps in defeat, then stands sad looking up at the moon.",["Defeated","Sad idle"],"Sad",""]],"Low, behind him, tilting up to the moon.","Night crickets.","Captions only."],
+["0:45","You contact NASA and pay them","kitchen","Kitchen.","Warm daytime.",[["Aj","Paces up and down on a phone call.",["Phone call pacing"],"Talking","Phone at his ear"]],"Medium wide, push in.","Old phone dialling.","Captions only."],
+["0:47","to send your food to the moon.","swiss","A rocket marked \"AJ'S JOLLOF\" on a launch pad by the snowy mountains; it lifts off with flame.","Bright daylight.",[["Aj","Waves the rocket goodbye.",["Waving"],"Smiling",""]],"Very wide, tilting up to follow the rocket.","Rocket roar (kept low so the voice stays clear).","Captions only."],
+["0:48","Twenty years later, the first Nigerian astronaut lands on the moon.","moon","Grey moon ground with craters, Earth in the black sky, a lander marked \"NIGERIA\" coming down; the jollof pack lying on the ground.","Hard white sunlight, black sky.",[],"Wide, slow push in.","Engine power-up, machine hum.","Yellow tag: 20 YEARS LATER"],
+["0:51","The whole country is watching on live.","home","Living room: TV showing \"NAIJA NEWS 24: NIGERIAN ON THE MOON\", ceiling fan, patterned rug.","Warm lamp light.",[["Aj","Sits on the sofa watching the TV.",["Sitting"],"Straight face",""],["Kaya and Elizabeth","Cheer at the TV.",["Cheering"],"Smiling",""]],"From behind the family toward the TV.","Applause and an excited crowd.","Captions only."],
+["0:53","He steps out of the spacecraft, walks a few metres,","moon","Moon, lander behind.","Hard sunlight.",[["Astronaut (Ty)","Walks away from the lander toward the pack.",["Walking"],"Straight face","Space helmet"]],"Wide, from the side.","Walkie-talkie click.","Captions only."],
+["0:56","and finds your container of jollof.","moon","Moon, the pack at his feet.","Hard sunlight.",[["Astronaut (Ty)","Bends down and picks it up.",["Picking up"],"Straight face","Space helmet"]],"Medium, slightly above.","None.","Captions only."],
+["0:57","He opens it,","moon","Close on the pack; the lid lifts to show the orange rice.","Hard sunlight.",[],"Close-up, low, slight handheld shake.","Plastic lid pop.","Captions only."],
+["0:58","takes one bite,","moon","Moon.","Hard sunlight.",[["Astronaut (Ty)","Takes a bite through his helmet.",["Eating"],"Straight face","Holding the pack"]],"Medium close.","Crispy bite.","Captions only."],
+["0:59","then looks directly into the camera.","moon","Moon, Earth behind.","Hard sunlight.",[["Astronaut (Ty)","Turns and nods at the camera.",["Acknowledging nod"],"Straight face","Holding the pack"]],"Close, at his face level, small handheld shake.","None.","Captions only."],
+["1:02","\"AJ, your jollof ass will always be mine\"","moon","Moon, Earth behind.","Hard sunlight.",[["Astronaut (Ty)","Talks to the camera with his hands, in his own voice.",["Talking"],"Talking","Holding the pack"]],"Tighter close-up, slow push.","None (his voice only).","Caption in quote marks."],
+["1:05","to eat.","moon","Moon.","Hard sunlight.",[["Astronaut (Ty)","Grins, pleased with himself.",["Happy idle"],"Smiling","Holding the pack"]],"Closest shot of him.","None.","Captions only."],
+["1:06","Guess who it is.","home","Living room close on the sofa.","Warm lamp light.",[["Aj","His face drops; he leans back in disbelief.",["Sitting disapproval"],"Shocked",""],["Kaya and Elizabeth","Jump in surprise.",["Surprised"],"Shocked",""]],"Close on Aj's face, slow push.","TV static.","Captions only."],
+["1:08","Your roommate.","moon","Moon, wide.","Hard sunlight.",[["Astronaut (Ty)","Waves at the camera with the pack.",["Waving"],"Smiling","Holding the pack"]],"Wide, slow pull back.","None.","Captions only."],
+["1:09","(silence)","home","Living room.","Warm lamp light.",[["Aj","Stares at the camera, not blinking.",["Sitting"],"Blank stare",""]],"Very close on his face, slow push.","Silence.","Then the end card: THANK YOU, AJ. / Write your name. It won't help."]
+];
+const MOVES=[["Moving around","Walk, run, jog, sneak, tiptoe carry, sad walk, old-man walk, stumble, crawl, climb"],["Talking","Talk, phone call, point, point forward, shrug, nod yes, shake head no, acknowledge"],["Happy","Cheer, clap, victory, thumbs up, wave, bow, salute, dance"],["Sad or scared","Cry, sad stand, defeated, terrified, duck, nervous look around, look over shoulder"],["Shocked","Surprised, stunned, hit reaction, fall down, knocked out, dizzy"],["Thinking","Think, count on fingers, search pockets, rummage"],["Hands busy","Pick up, put down, lift, carry, open a lid, eat or drink, text, write"],["Sitting and lying","Sit, sit and talk, sit and laugh, sit and yell, sit in disbelief, lie down, sleep, wake up, get up"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=i=>"s"+String(i).padStart(2,"0");
+document.getElementById("strip").innerHTML=S.map((s,i)=>`<a href="#${id(i)}" id="t-${id(i)}"><img src="img/${id(i)}.jpg" alt="Shot ${i+1}" loading="lazy">${i+1}</a>`).join("");
+const runs=[];S.forEach(s=>{const l=runs[runs.length-1];if(l&&l.p===s[2])l.n++;else runs.push({p:s[2],n:1})});
+document.getElementById("parts").innerHTML=runs.map(r=>`<div style="flex:${r.n};background:${P[r.p][1]}" title="${P[r.p][0]}"></div>`).join("");
+document.getElementById("legend").innerHTML=Object.values(P).map(p=>`<span><i style="background:${p[1]}"></i>${p[0]}</span>`).join("");
+document.getElementById("moves").innerHTML=MOVES.map(m=>`<div><b>${m[0]}</b><p>${m[1]}</p></div>`).join("");
+document.getElementById("shots").innerHTML=S.map((s,i)=>{const k=id(i);return `<article class="shot" id="${k}">
+<img src="img/${k}.jpg" alt="Shot ${i+1} picture" loading="lazy">
+<div><div class="top"><span class="num">Shot ${i+1}</span><span class="time">${s[0]}</span><span class="part" style="box-shadow:inset 4px 0 0 ${P[s[2]][1]}">${P[s[2]][0]}</span></div>
+<p class="line">${s[1]==="(silence)"?"<em>No words: a silent beat</em>":"<q>"+esc(s[1])+"</q>"}</p>
+<dl><dt>Set and props</dt><dd>${esc(s[3])}</dd><dt>Light</dt><dd>${esc(s[4])}</dd>
+<dt>Characters</dt><dd>${s[5].length?`<div class="who">${s[5].map(c=>`<div><b>${esc(c[0])}</b>: ${esc(c[1])}<br>${c[2].map(m=>`<span class="mv">${esc(m)}</span>`).join("")}<span class="mv">Face: ${esc(c[3])}</span>${c[4]?`<span class="mv">${esc(c[4])}</span>`:""}</div>`).join("")}</div>`:"Nobody: the object is the star"}</dd>
+<dt>Camera</dt><dd>${esc(s[6])}</dd><dt>Sound</dt><dd>${esc(s[7])}</dd><dt>On screen</dt><dd>${esc(s[8])}</dd></dl>
+<div class="note"><label for="n-${k}">Your changes for shot ${i+1}</label><textarea id="n-${k}" placeholder="For example: Aj jumps and points at the camera"></textarea>
+<div class="row"><button data-id="${k}">Save</button><span class="st" id="st-${k}"></span></div></div></div></article>`}).join("");
+
+let db=null;const saved={};
+const show=(k,t)=>{const st=document.getElementById("st-"+k);if(!st)return;st.textContent=t?"Saved":"";st.className="st"+(t?" ok":"");const th=document.getElementById("t-"+k);if(th)th.classList.toggle("has",!!t)};
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-id]");if(!b)return;const k=b.dataset.id;const st=document.getElementById("st-"+k);
+  if(!db){st.textContent="Saving isn't available here: send it to me in chat";return}
+  const text=document.getElementById("n-"+k).value.trim();b.disabled=true;st.className="st";st.textContent="Saving…";
+  try{await db.doc("notes/"+k).set({text,updated:Date.now()});saved[k]=text;show(k,text);if(!text)st.textContent="Cleared"}
+  catch(err){st.textContent="Couldn't save. Try again, or send it in chat."}finally{b.disabled=false}});
+document.addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;const k=t.id.slice(2);const st=document.getElementById("st-"+k);if(st&&t.value.trim()!==(saved[k]||"")){st.textContent="Not saved yet";st.className="st"}});
+(async()=>{const timer=setTimeout(()=>{if(!db)document.getElementById("off").hidden=false},10000);
+  try{db=await window.claude?.use?.("db")}catch(_){db=null}
+  clearTimeout(timer);if(!db){document.getElementById("off").hidden=false;return}
+  db.collection("notes").onSnapshot(snap=>{snap.docs.forEach(d=>{const k=d.id,t=(d.data().text||"");saved[k]=t;const ta=document.getElementById("n-"+k);if(ta&&document.activeElement!==ta)ta.value=t;show(k,t)})},()=>{});
+})();
+}
+</script>
