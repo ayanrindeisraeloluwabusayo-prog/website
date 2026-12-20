@@ -60,6 +60,8 @@ Setup in a cloud session: `apt-get update && apt-get install -y --no-install-rec
 Cycles on the processor: about 25 s for a 540x960 frame at 48 samples, so plan short shots (a 2 s move at 720x1280 is
 about 40 minutes). The owner compared both on the door-check video and chose the current three.js man ("A") for every video: do not use
 Blender in the owner's videos. Keep it only for a separate animation project if the owner asks for it by name.
+**Update (owner, 20 Dec 2026):** for the new long-form documentary series the owner asked for environments built in
+Blender (detailed, not cartoony), rendered as still layers and animated in Remotion: see `video-styles/long-form-documentary-3d.md`.
 Clear the FBX's stored animation (`animation_data_clear()`) before posing the man.
 
 ## Video (Remotion)
