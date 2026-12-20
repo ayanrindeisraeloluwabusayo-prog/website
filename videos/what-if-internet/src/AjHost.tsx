@@ -35,7 +35,7 @@ const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talkin
   "Look_Over_Shoulder", "Running", "Plant_A_Plant", "Crawl_Backwards", "Push", "Standing_Thumbs_Up", "Jogging_Stumble", "Counting", "Hit_Reaction",
   "Pointing", "Shrugging", "Head_Nod_Yes", "Driving", "Reaction", "Turning", "Looking_Right", "Cheering", "Clapping", "Jogging",
   // one-percent short
-  "Victory", "Salute", "Quick_Informal_Bow", "Acknowledging", "Sitting"];
+  "Victory", "Salute", "Quick_Informal_Bow", "Acknowledging", "Sitting", "Sitting_Cross", "Falling_Back_Death"];
 const OPTIONAL = new Set(MX.slice(MX.indexOf("Crawling")));
 /** frames per second of the video Aj is drawn in (movements play at real speed either way) */
 export let AJ_FPS = 30; export const setAjFps = (n: number) => { AJ_FPS = n; };
@@ -80,14 +80,16 @@ export type Act = {
   drape?: boolean;           // the spare hoodie wrapped round his shoulders
   torch?: number;            // 0..1 torch beam on (needs hold or holdL "torch")
   bottle?: number;           // water left in the bottle 0..1
-  hat?: "helmet" | "lamp" | "ranger" | "police" | "army" | "space"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
+  hat?: "helmet" | "lamp" | "ranger" | "police" | "army" | "space" | "monk"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
   blanket?: boolean;         // foil blanket round his shoulders
   thin?: number;             // 1 = normal; 0.88 = weeks without food
   screen?: string;           // phone screen colour override (e.g. "#000000" when it dies)
   medal?: boolean;           // gold medal on a green ribbon round his neck
   towel?: boolean;           // a pink bath towel round the waist (morning in the compound)
+  robe?: boolean;            // saffron monk robe (chest, skirt, sleeves, maroon sash)
+  robeK?: number;            // robe and monk-hood size for models built in other units (1 = Aj)
 };
-export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof";
+export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof" | "bowl" | "case" | "stick" | "mug";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
@@ -108,7 +110,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
       m.material = Array.isArray(m.material) ? mats : mats[0]; });
     r.scale.setScalar(0.02 * ((model?.userData?.fit as number) ?? 1)); const g = new THREE.Group(); g.add(r); r.updateMatrixWorld(true);
     const rt = new Retarget(r, undefined, { map: MIXAMO_MAP, srcRef: "A_TPose", hips: "mixamorigHips" });
-    const by = (n: string) => { const a: THREE.Object3D[] = []; r.traverse((x) => { if (x.name === n) a.push(x); }); return a; };
+    const by = (n: string) => { const a: THREE.Object3D[] = []; r.traverse((x) => { if (x.name === n || x.name.replace(":", "") === n) a.push(x); }); return a; };
     const B = { ua: by("mixamorigRightArm"), fa: by("mixamorigRightForeArm"), hand: by("mixamorigRightHand"), fing: by("mixamorigRightHandMiddle1"), head: by("mixamorigHead"), neck: by("mixamorigNeck") };
     const phone = new THREE.Group();
     const body = new THREE.Mesh(new THREE.BoxGeometry(18, 36, 2.2), new THREE.MeshStandardMaterial({ color: "#17171c", roughness: 0.3 }));
@@ -124,8 +126,14 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     medal.position.set(0, 4, 13); medal.visible = false; if (spine[0]) spine[0].add(medal);
     const towel = new THREE.Mesh(new THREE.CylinderGeometry(19, 23, 46, 18, 1, true), std("#ff86b8", 0.95)); (towel.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; towel.castShadow = true;
     towel.position.set(0, -14, 0); towel.visible = false; const hipsB = by("mixamorigHips")[0]; if (hipsB) hipsB.add(towel);
+    const robe: THREE.Object3D[] = []; { const RC = std("#e8892a", 0.92), SC = std("#8c2a1e", 0.9); RC.side = THREE.DoubleSide;
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(12, 17, 48, 20, 1, true), RC); skirt.position.set(0, -20, 0); skirt.scale.z = 1.1; if (hipsB) hipsB.add(skirt); robe.push(skirt);
+      const chest = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 12, 28, 20), RC); chest.position.set(0, -4, -1.5); chest.scale.z = 1.2; if (spine[0]) spine[0].add(chest); robe.push(chest);
+      const sash = new THREE.Mesh(new THREE.TorusGeometry(12.5, 2.2, 8, 28), SC); sash.scale.z = 1.2; sash.position.set(0, -2, -1.5); sash.rotation.set(Math.PI / 2, 0.6, 0); if (spine[0]) spine[0].add(sash); robe.push(sash);
+      ["mixamorigLeftArm", "mixamorigRightArm"].forEach((n) => { const b = by(n)[0]; if (!b) return; const sl = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.4, 22, 12), RC); sl.position.set(0, 11, 0); b.add(sl); robe.push(sl); });
+      robe.forEach((m) => { m.castShadow = true; m.visible = false; m.userData.s0 = m.scale.clone(); m.userData.p0 = m.position.clone(); }); }
     const sk = stick ? (stick.fig ? (() => { r.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) m.visible = false; }); return stick.fig!.style === "toon" ? makeToon(stick.fig as ToonLook, by) : makeFigure(stick.fig as FigLook, by); })() : makeStick(r, stick, by)) : null;
-    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, medal, towel, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
+    return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, medal, towel, robe, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
   o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.scale.set(a.thin ?? 1, 1, a.thin ?? 1); o.g.updateMatrixWorld(true);
@@ -155,7 +163,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
   showProp(o.R, a.hold === "phone" ? undefined : a.hold, a); showProp(o.L, a.holdL, a);
   o.pack.visible = !!a.pack; o.drape.visible = !!a.drape; o.foil.visible = !!a.blanket;
   (Object.keys(o.hats.items) as string[]).forEach((k) => { o.hats.items[k].visible = a.hat === k; }); o.hats.lamp.intensity = a.hat === "lamp" ? 260 : 0;
-  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.screen ?? (a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff")); o.medal.visible = !!a.medal; o.towel.visible = !!a.towel;
+  (o.scr.material as THREE.MeshBasicMaterial).color.set(a.screen ?? (a.face === "shock" || a.face === "sad" ? "#e5484d" : "#9fd8ff")); o.medal.visible = !!a.medal; o.towel.visible = !!a.towel; { const rk = a.robeK ?? 1; o.robe.forEach((m) => { m.visible = !!a.robe; m.scale.copy(m.userData.s0).multiplyScalar(rk); m.position.copy(m.userData.p0).multiplyScalar(rk); }); const mk = o.hats.items.monk; if (mk) mk.scale.setScalar(rk); }
   // face: blink, talk with the voice, expressions
   const p = (f + (a.blinkOff ?? 0)) % Math.round(97 * AJ_FPS / 30); const blink = p < 4;
   const face = a.face ?? "talk"; const v = ENV ? (ENV[Math.max(0, Math.min(ENV.length - 1, f))] ?? 0) : voice(f);
@@ -244,6 +252,18 @@ const makeProps = (): Props => {
   // small bag held by the strap
   const bg = new THREE.Group(); const bb = new THREE.Mesh(new THREE.BoxGeometry(30, 36, 16), std("#2e5d4b", 0.8)); bb.position.y = 26; bg.add(bb);
   const strap = new THREE.Mesh(new THREE.TorusGeometry(6, 1.4, 6, 12), std("#1e3b30", 0.8)); strap.position.y = 6; bg.add(strap); add("bag", bg);
+  // alms bowl held up in front
+  const bw = new THREE.Mesh(new THREE.SphereGeometry(10, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), std("#4a2a18", 0.5)); (bw.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; bw.position.set(0, 10, 8); add("bowl", bw);
+  // suitcase hanging from the hand by its handle
+  const sc = new THREE.Group(); const sb = new THREE.Mesh(new THREE.BoxGeometry(40, 50, 16), std("#7a2333", 0.55)); sb.position.y = -22; sc.add(sb);
+  const sh = new THREE.Mesh(new THREE.TorusGeometry(5, 1.4, 6, 12, Math.PI), std("#222", 0.4)); sh.position.y = 3; sc.add(sh);
+  [-1, 1].forEach((k) => { const w = new THREE.Mesh(new THREE.BoxGeometry(2, 50, 16.4), std("#c9a24a", 0.4, 0.5)); w.position.set(k * 12, -22, 0); sc.add(w); }); sc.position.set(0, 6, 0); add("case", sc);
+  // tall walking staff along the hand
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 150, 8), std("#7a5230", 0.8)); st.position.set(0, 8, 4); add("stick", st);
+  // tea mug
+  const mg = new THREE.Group(); const mb = new THREE.Mesh(new THREE.CylinderGeometry(5, 4.6, 11, 16), std("#f4f1ea", 0.4)); mg.add(mb);
+  const mh = new THREE.Mesh(new THREE.TorusGeometry(3, 1, 6, 12), std("#f4f1ea", 0.4)); mh.position.set(5.5, 0, 0); mg.add(mh);
+  const tea = new THREE.Mesh(new THREE.CircleGeometry(4.6, 16), std("#7a4a22", 0.3)); tea.rotation.x = -Math.PI / 2; tea.position.y = 5.4; mg.add(tea); mg.position.set(0, 9, 6); add("mug", mg);
   // folded paper note
   const note = new THREE.Mesh(new THREE.BoxGeometry(18, 24, 0.6), std("#f4efe2", 0.9)); note.position.set(0, 12, 4); add("note", note);
   // power bank (dark, four blue lights, yellow label)
@@ -286,6 +306,7 @@ const makeHats = () => { const root = new THREE.Group(); const items: Record<str
   const police = new THREE.Group(); const pc = new THREE.Mesh(new THREE.CylinderGeometry(12.5, 11, 7, 20), std("#1b2a4a", 0.6)); pc.position.y = 4;
   const pb = new THREE.Mesh(new THREE.CylinderGeometry(11.2, 11.2, 2, 20), std("#0d0f14", 0.4)); pb.position.y = 1.2; const vis = new THREE.Mesh(new THREE.BoxGeometry(14, 0.8, 7), std("#0d0f14", 0.3)); vis.position.set(0, 0.6, 12);
   const badge = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 0.6), std("#e8c45a", 0.3)); badge.position.set(0, 4.5, 11.6); police.add(pc, pb, vis, badge); police.position.set(0, 12, 0); items.police = police;
+  const monk = new THREE.Group(); { const h = new THREE.Mesh(new THREE.SphereGeometry(21, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.6), std("#d9782a", 0.9)); h.rotation.x = -0.3; h.position.set(0, 17, -3); (h.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; h.castShadow = true; monk.add(h); } items.monk = monk;
   Object.values(items).forEach((o) => { o.visible = false; root.add(o); }); return { root, items, lamp }; };
 const showProp = (P: Props, k: Prop | undefined, a: Act) => {
   (Object.keys(P.items) as Prop[]).forEach((n) => { P.items[n].visible = n === k; });
