@@ -250,3 +250,16 @@ finished frames and restarts after a crash. Two processes at once are only about
 The backwards-time stickman video is in progress: read `videos/what-if-backwards/HANDOFF.md` before working on it.
 Its master stickman is rigged in code onto Aj's real Mixamo skeleton (`videos/what-if-internet/src/masterFigure.tsx`); in a
 new session download Aj.fbx and his moves first (steps in `videos/what-if-backwards/model/README.md`, kept out of git).
+
+## Aj comedy Shorts (owner's rules, 20 Dec 2026)
+
+The "How to…" cartoon Shorts with Aj (`videos/what-if-internet/src/OnePercent.tsx` engine; roommate, mosquito, neighbour):
+- **Director's board first.** Before building, publish a shot-by-shot board (picture, words, set and props, light, each
+  character's moves and face, camera, sound, on-screen text, and a notes box saved to the page's database). Read the owner's
+  notes with `ArtifactData` and build only after they approve. Template: `videos/roommate-jollof/board/index.html`.
+- **The title is the thumbnail.** The opening title card is fully visible on frame 0 (no pop-in), over a well-composed first
+  shot, so platforms pick it as the cover automatically; also export it as `final/<name>-thumbnail.jpg`.
+- **No end card.** No closing "follow / subscribe" or slogan card: end on the last story beat.
+- Voice E for the narrator, the owner's script word for word (respell only behind the scenes), the owner's dun-dun track
+  (`public/music/dundun.mp3`) about 20 LU under the voice, effects about 24 LU under. Check every word with a transcription
+  before delivery.

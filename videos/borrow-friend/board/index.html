@@ -1,0 +1,164 @@
+<title>Borrower friend director's board</title>
+<meta name="claude:search" content="A shot-by-shot director's board for a 75-second cartoon Short about escaping a friend who always borrows money, from Lagos to London to a monastery in Tibet. Each shot lists the narrator's words, the set and props, the light, every character's action and face, the camera, the sounds and the on-screen text, with a box to write changes. It works like a film storyboard or shot list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14161b;--panel:#1d2027;--line:#2c313b;--ink:#f3f1ea;--dim:#a5a9b3;--yel:#ffd23f;--red:#e2412a;--grn:#5fd08a}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:900 clamp(32px,6vw,52px)/1.02 Archivo,Impact,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
+h1 span{color:var(--yel)}
+h2{font:800 26px/1.1 Archivo,sans-serif;margin:0 0 14px}
+.lead{color:var(--dim);max-width:62ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0}
+.stats b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--yel)}
+.stats small{color:var(--dim);font-size:13px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px;margin-top:22px}
+.strip a{flex:none;width:92px;scroll-snap-align:start;text-decoration:none;color:var(--dim);font-size:13px;text-align:center}
+.strip img{width:92px;height:164px;object-fit:cover;border-radius:8px;display:block;border:2px solid transparent}
+.strip a:hover img,.strip a:focus-visible img{border-color:var(--yel)}
+.strip a.has img{border-color:var(--grn)}
+.parts{display:flex;gap:6px;height:12px;margin-top:6px}
+.parts div{border-radius:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.shot{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;scroll-margin-top:16px}
+.shot>.ph,.shot>img{width:200px;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.num{font:900 30px/1 Archivo,sans-serif;color:var(--yel)}
+.time{color:var(--dim);font-size:14px}
+.part{font-size:13px;padding:2px 9px;border-radius:99px;background:#2b3040;color:var(--ink)}
+.line{font:500 20px/1.35 Archivo,sans-serif;margin:4px 0 14px}
+.line q{quotes:"\201C" "\201D"}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:0}
+dt{color:var(--dim);font-size:14px;padding-top:1px}
+dd{margin:0}
+.who{display:grid;gap:6px}
+.who div{background:#262a33;border-radius:10px;padding:8px 12px}
+.who b{color:var(--yel);font-weight:600}
+.mv{display:inline-block;font-size:13px;background:#33394a;border-radius:6px;padding:1px 7px;margin:0 4px 2px 0}
+.note{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.note label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:76px;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:#111318;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+button{font:700 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--yel);color:#111;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.st{font-size:14px;color:var(--dim)}
+.st.ok{color:var(--grn)}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.moves div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.moves b{display:block;margin-bottom:6px;color:var(--yel)}
+.moves p{margin:0;color:var(--dim);font-size:14px}
+.off{background:#3a2420;color:#ffb4a6;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
+@media(max-width:640px){.shot{grid-template-columns:minmax(0,1fr)}.shot>.ph,.shot>img{width:100%;max-width:260px;margin:0 auto}dl{grid-template-columns:minmax(0,1fr);gap:2px}dt{margin-top:8px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.ph{display:flex;flex-direction:column;justify-content:flex-end;color:#111;border-radius:10px}
+.ph.sm{width:92px;height:164px;align-items:center;justify-content:center;font:900 30px Archivo,sans-serif;border:2px solid transparent;border-radius:8px}
+.strip a.has .ph{border-color:var(--grn)}
+.ph.big{width:200px;aspect-ratio:9/16;padding:16px;background-image:linear-gradient(transparent 40%,rgba(0,0,0,.25))!important}
+.ph.big b{font:900 64px/1 Archivo,sans-serif;margin-bottom:auto}
+.ph.big span{font:800 20px/1.1 Archivo,sans-serif}
+.ph.big small{font-size:13px;margin-top:6px}
+@media(max-width:640px){.ph.big{width:100%;max-width:260px;aspect-ratio:3/2;margin:0 auto}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>Borrower friend: <span>director's board</span></h1>
+  <p class="lead">The plan for every shot, before anything is built: the words, the set and props, the light, what each character does and their face, the camera, the sounds and the text on screen. Write what you want changed under any shot and press Save. I read your notes, change the plan, and only then build the video. The coloured cards stand in for pictures until it's built.</p>
+  <div class="stats"><div><b>34</b><small>shots</small></div><div><b>75 s</b><small>length</small></div><div><b>7</b><small>places</small></div><div><b>6</b><small>characters</small></div></div>
+  <nav class="strip" id="strip" aria-label="All shots"></nav>
+  <div class="parts" id="parts"></div>
+  <div class="legend" id="legend"></div>
+  <div class="off" id="off" hidden>Saving notes isn't available in this view. You can still read everything, and send me your changes in chat as "Shot 12: …".</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="shots"></div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Anything else</h2>
+  <div class="shot" style="grid-template-columns:minmax(0,1fr)"><div class="note" style="border:0;margin:0;padding:0">
+    <label for="n-general">Notes for the whole video (pace, voice, music, sounds, ending)</label>
+    <textarea id="n-general" placeholder="For example: make the roommate look sneakier the whole time"></textarea>
+    <div class="row"><button data-id="general">Save</button><span class="st" id="st-general"></span></div></div></div>
+  <h2 style="margin-top:28px">Moves you can ask for</h2>
+  <div class="moves" id="moves"></div>
+  <p class="lead" style="margin-top:14px">Not on the list? Ask anyway: a backflip, a kick, a fall, a dance. I can usually download it.</p>
+</div></section>
+
+<script>
+{
+const P={street:["Lagos street",'#e2412a'],room:["Aj's room",'#f29d38'],phone:["Phone screen",'#3e8cd6'],shop:["Network shop",'#2fb37a'],map:["Map",'#c9a24a'],london:["London",'#8a98b0'],tibet:["Tibet",'#9b6ad6'],card:["Graphic",'#ffd23f']};
+const S=[
+["0:00","You know that one friend who never seems to have money.","street","Busy Lagos street: shop fronts, a yellow danfo bus parked, a kiosk. Title card sits over the top half (this frame is the thumbnail).","Bright midday sun.",[["The Friend","Leans on a wall, turns his empty pockets inside out and shrugs.",["Searching pockets","Shrug"],"Cheeky smile","Loud shirt, empty pockets"],["Aj","Walks past on the pavement.",["Walking"],"Straight face","Red cap, grey hoodie"]],"Wide, both of them head to toe, slow push in.","Street noise, car horns.","Title: HOW TO ESCAPE THAT FRIEND WHO ALWAYS BORROWS MONEY (fully visible from the very first frame = thumbnail)."],
+["0:03","Every time he looks at you, all he sees is money and not your face,","street","Same street. From the Friend's eyes: Aj's head is covered by a big floating banknote with ₦ signs sparkling around it.","Bright sun, a little glow on the note.",[["Aj","Stands talking, not knowing his face is a banknote.",["Talking"],"Straight face",""],["The Friend","Stares at him, dreamy.",["Happy idle"],"Big smile, heart eyes",""]],"Over the Friend's shoulder onto Aj, then push in on the banknote face.","Cash register 'ka-ching'.","₦ signs pop around the note."],
+["0:06","so he loves borrowing money from you without paying back.","street","Same street. Cash goes from Aj's hand to the Friend's.","Bright sun.",[["The Friend","Holds his hand out, takes the cash and strolls off happily.",["Talking","Walking"],"Smiling","Holding cash"],["Aj","Hands over the money, then watches him go.",["Putting down","Sad idle"],"Unsure",""]],"Medium wide, side on.","Cash rustle, footsteps.","Counter in the corner: OWES YOU ₦0 → ₦50,000 (counts up)."],
+["0:09","You see his name pop up on your phone,","room","Aj's bedroom: bed, ceiling fan turning, window, light on.","Warm evening.",[["Aj","Lying on the bed, lifts the phone as it buzzes.",["Lying down","Texting"],"Straight face","Phone in hand"]],"High angle over the bed, push in to the phone.","Phone vibrating.","Phone screen: incoming call 'Guy 💸' with a buzzing ring."],
+["0:11","and before you even answer, you're already checking your account balance.","phone","Close on the phone: the banking app, balance counting down.","Phone glow.",[["Aj","Thumb taps fast to open the bank app.",["Texting"],"Worried",""]],"Straight on the phone screen, slight handheld shake.","Phone taps.","Bank app: BALANCE ₦3,450.20."],
+["0:14","So you stop picking his calls.","room","Bedroom. The phone keeps buzzing on the bed, face down.","Warm evening.",[["Aj","Flips the phone face down and shakes his head, arms crossed.",["Shaking head no"],"Firm",""]],"Medium, eye level by the bed.","Phone buzzing, muffled.","Captions only."],
+["0:16","Small wahala:","street","Lagos street at dusk, Friend under a street light.","Orange dusk.",[["The Friend","Pulls out a phone and smirks.",["Texting"],"Sly smile","Phone"]],"Low angle, quick push in.","A sly 'dun' sting.","Captions only."],
+["0:17","he starts calling you from different numbers.","phone","Phone screen fills with unknown numbers: +234 803…, +234 909…, +234 701… stacking up.","Phone glow.",[["Aj","Stares at the flood of calls.",["Stunned"],"Shocked",""]],"Close on the phone, then cut to Aj's face.","Overlapping ringtones.","Number cards slide in one after another."],
+["0:19","You block those numbers.","phone","Phone screen: each number gets a red BLOCKED stamp.","Phone glow.",[["Aj","Taps hard on each one, then nods.",["Texting","Head nod yes"],"Determined",""]],"Close on the phone.","Stamp thumps, one per number.","BLOCKED stamps."],
+["0:20","He borrows another person's phone.","street","Market street: a mama selling tomatoes at her stall.","Bright sun.",[["The Friend","Walks up, takes her phone with a big smile and dials.",["Walking","Talking phone"],"Smiling","Phone"],["Mama (Kaya)","Looks surprised as her phone is taken.",["Surprised"],"Shocked",""]],"Wide, then push in on the Friend.","Market chatter, dial tone.","Captions only."],
+["0:22","You change your number.","shop","Network provider shop: counter, posters, a SIM card stand, an attendant with a computer.","Cool shop light.",[["Aj","Gets a shiny new SIM card and gives a thumbs up.",["Picking up","Thumbs up"],"Smiling",""],["Attendant (Elizabeth)","Hands over the SIM.",["Putting down"],"Smiling","Company shirt"]],"Medium, across the counter.","Shop bell, SIM card 'click'.","A big SIM card pops up: NEW NUMBER."],
+["0:24","Somehow, he gets the new one before your network provider finishes registering it.","shop","Same shop. The attendant's screen shows 'Registering… 47%'. Aj's phone lights up in his hand.","Cool shop light.",[["Aj","Phone rings, he jumps back.",["Surprised"],"Shocked","New phone"],["Attendant (Elizabeth)","Keeps typing slowly.",["Texting"],"Bored",""]],"Over the counter onto Aj, quick push in when it rings.","Ringtone, keyboard clicks.","Progress bar stuck at 47%; phone shows 'Guy 💸 calling…'."],
+["0:27","At this point, you decide the problem is your location.","map","A paper map of Nigeria on a wall, a red pin 'YOU ARE HERE' in Lagos.","Room light.",[["Aj","Stands in front of the map, hand on chin.",["Thinking"],"Serious",""]],"Medium, from beside the map.","Map rustle.","Red pin drops: YOU ARE HERE."],
+["0:30","So you move to London.","map","Map pulls out to the world; a plane draws a dotted line from Lagos to London.","Map light.",[],"Camera follows the plane up the map.","Plane whoosh.","Tag: LAGOS → LONDON"],
+["0:32","New country, new currency, fresh start.","london","London street: red double-decker bus, red phone box, a tall clock tower, grey sky, light drizzle.","Grey, soft daylight.",[["Aj","Walks in with a suitcase, breathes in happily, waves at the street.",["Walking","Waving"],"Big smile","Suitcase, scarf over hoodie"]],"Wide, low, slow push in.","Light rain, a bus passing.","A £ banknote flips in next to him."],
+["0:34","Three weeks later, your phone rings.","london","London flat: window with rain, a mug of tea on the table, the phone on the table.","Grey rainy light.",[["Aj","Sits on the sofa sipping tea, relaxed, then turns to the phone.",["Sitting","Drinking"],"Calm",""]],"Medium, from across the room.","Rain on the window, then the phone ringing.","Tag: 3 WEEKS LATER"],
+["0:36","\"Guy, how far? Abeg, can you lend me £50? I'll send it back tomorrow.\"","street","Lagos street, sunny. The Friend on the phone (in his own voice).","Bright sun.",[["The Friend","Paces up and down on the phone, all smiles.",["Phone call pacing"],"Talking, cheeky","Phone at ear"]],"Medium, gentle handheld.","Street noise (quiet under his voice).","Caption in quote marks. Small phone icon showing LAGOS ↔ LONDON."],
+["0:39","(end of his call)","london","London flat.","Grey rainy light.",[["Aj","Frozen on the sofa with the phone at his ear, tea mug tipping.",["Stunned"],"Shocked","Phone at ear"]],"Slow push in on his face.","Tea spill drip.","Captions only."],
+["0:41","You realise international borders are no longer protecting you.","map","World map; the border lines between Nigeria and the UK glow, then crack and fall away.","Map light.",[],"Slow pull back over the map.","Glass crack.","Border lines crack."],
+["0:44","So you sell your belongings,","london","Outside the flat: a table of Aj's things with price tags (TV, sofa, speaker) and a big SALE sign.","Grey daylight.",[["Aj","Hands a TV to a buyer and takes the cash.",["Carrying","Putting down"],"Determined",""],["Buyer (The Boss)","Takes the TV away.",["Carrying"],"Pleased",""]],"Wide, side on.","Cash rustle.","Price tags pop on."],
+["0:45","delete your social media,","phone","Phone screen: 'Delete account?' → YES. App icons fall off the screen one by one.","Phone glow.",[["Aj","Taps YES.",["Texting"],"Firm",""]],"Close on the phone.","Pops as each icon falls.","Captions only."],
+["0:47","and disappear into the mountains of Tibet to become a monk.","tibet","Snowy mountains, a small red-and-gold monastery on a ridge, prayer flags waving in the wind.","Cold clear morning light.",[["Aj","Walks up the mountain path with a walking stick, now in orange monk robes.",["Walking"],"Calm","Monk robes, no cap"]],"Very wide, slowly rising up the mountain.","Wind, distant temple bell.","Tag: TIBET"],
+["0:49","You abandon money, technology, relationships and every form of modern communication,","tibet","Monastery courtyard: Aj throws each thing into a bonfire as it's named: cash, a laptop, a framed photo with a heart, a phone.","Cold light, fire glow.",[["Aj","Throws each item in, one per word.",["Putting down","Lifting"],"Peaceful","Monk robes"]],"Medium, low by the fire; each item gets a quick close-up.","Whoosh and crackle per item.","Each item gets a small label as it flies: MONEY, TECHNOLOGY, RELATIONSHIPS, PHONE."],
+["0:54","just to stop him from reaching you.","tibet","Aj alone on a mountain peak above the clouds.","Golden morning light.",[["Aj","Stands still with his eyes closed.",["Breathing idle"],"Peaceful","Monk robes"]],"Huge wide shot, slow pull back.","Wind only.","Captions only."],
+["0:55","Ten years pass.","tibet","Monastery: the sun and moon race across the sky, snow comes and goes, prayer flags fade.","Day-night cycle.",[["Aj","Sits meditating the whole time.",["Sitting"],"Eyes closed","Monk robes"]],"Locked wide shot (time-lapse).","Wind rushing.","Tag: 10 YEARS LATER"],
+["0:57","You've found inner peace. You've mastered meditation.","tibet","Monastery terrace. Aj floats a little off the ground with a soft glow.","Soft gold light.",[["Aj","Meditates, floating gently up and down.",["Sitting (floating)"],"Serene","Monk robes"]],"Slow orbit around him.","Soft chime.","Captions only."],
+["1:00","You no longer care about material possessions.","tibet","A banknote blows past his face in the wind; he doesn't open his eyes.","Soft gold light.",[["Aj","Keeps meditating, ignores the money.",["Sitting"],"Serene","Monk robes"]],"Close, following the banknote past him.","Paper flutter.","Captions only."],
+["1:03","One morning, a new monk approaches you,","tibet","Monastery steps in morning mist.","Misty morning.",[["New monk (the Friend, hidden)","Walks up the steps toward Aj; we only see his back and robes.",["Walking"],"Hidden","Monk robes, hood"]],"From behind the new monk, so his face stays hidden.","Footsteps on stone.","Captions only."],
+["1:05","bows respectfully and whispers:","tibet","Terrace.","Misty morning.",[["New monk","Bows low to Aj, then leans in close.",["Bow"],"Hidden","Monk robes"],["Aj","Sits meditating.",["Sitting"],"Calm","Monk robes"]],"Side on, both in frame, push in.","Soft robe rustle.","Captions only."],
+["1:07","\"Brother, abeg… lend me five thousand. I'll send it back tomorrow.\"","tibet","Close on Aj with the new monk whispering in his ear (the Friend's voice).","Misty morning.",[["Aj","Eyes still closed; one eye twitches open.",["Sitting"],"Calm, then twitch","Monk robes"],["New monk","Whispers in his ear.",["Talking"],"Hidden","Monk robes"]],"Tight close-up on Aj's face.","Whisper only.","Caption in quote marks."],
+["1:10","You look up.","tibet","Same.","Misty morning.",[["Aj","Slowly opens his eyes and looks up.",["Looking right"],"Dread",""]],"Very close on his eyes.","Low rumble.","Captions only."],
+["1:11","It's your friend.","tibet","The new monk lifts his head: it's the Friend, grinning, holding out an alms bowl.","Misty light, a dramatic light flash.",[["The Friend","Reveals his face, grins and holds out the bowl.",["Happy idle"],"Huge grin","Monk robes, alms bowl"]],"Fast zoom onto his face.","Dramatic 'dun dun' hit.","Captions only."],
+["1:12","And somehow, he's now a monk too.","tibet","Wide on the terrace, both monks.","Misty morning.",[["The Friend","Waves at the camera with the bowl.",["Waving"],"Grinning","Monk robes"],["Aj","Falls back flat in defeat.",["Defeated","Falling down"],"Broken","Monk robes"]],"Wide, slow pull back.","Temple bell.","Captions only."],
+["1:14","(silence, then cut to black)","tibet","Close on Aj lying on the ground.","Misty morning.",[["Aj","Stares at the sky, not blinking.",["Lying down"],"Blank stare","Monk robes"]],"Very close, slow push.","Silence. No end card (as you asked).","Nothing: the video ends here."]
+];
+const MOVES=[["Moving around","Walk, run, jog, sneak, tiptoe carry, sad walk, old-man walk, stumble, crawl, climb"],["Talking","Talk, phone call, point, point forward, shrug, nod yes, shake head no, acknowledge"],["Happy","Cheer, clap, victory, thumbs up, wave, bow, salute, dance"],["Sad or scared","Cry, sad stand, defeated, terrified, duck, nervous look around, look over shoulder"],["Shocked","Surprised, stunned, hit reaction, fall down, knocked out, dizzy"],["Thinking","Think, count on fingers, search pockets, rummage"],["Hands busy","Pick up, put down, lift, carry, open a lid, eat or drink, text, write"],["Sitting and lying","Sit, sit and talk, sit and laugh, sit and yell, sit in disbelief, lie down, sleep, wake up, get up"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=i=>"s"+String(i).padStart(2,"0");
+document.getElementById("strip").innerHTML=S.map((s,i)=>`<a href="#${id(i)}" id="t-${id(i)}"><span class="ph sm" style="background:${P[s[2]][1]}">${i+1}</span>${i+1}</a>`).join("");
+const runs=[];S.forEach(s=>{const l=runs[runs.length-1];if(l&&l.p===s[2])l.n++;else runs.push({p:s[2],n:1})});
+document.getElementById("parts").innerHTML=runs.map(r=>`<div style="flex:${r.n};background:${P[r.p][1]}" title="${P[r.p][0]}"></div>`).join("");
+document.getElementById("legend").innerHTML=Object.values(P).map(p=>`<span><i style="background:${p[1]}"></i>${p[0]}</span>`).join("");
+document.getElementById("moves").innerHTML=MOVES.map(m=>`<div><b>${m[0]}</b><p>${m[1]}</p></div>`).join("");
+document.getElementById("shots").innerHTML=S.map((s,i)=>{const k=id(i);return `<article class="shot" id="${k}">
+<div class="ph big" style="background:${P[s[2]][1]}"><b>${i+1}</b><span>${P[s[2]][0]}</span><small>${s[5].map(c=>esc(c[0])).join(" · ")||"No characters"}</small></div>
+<div><div class="top"><span class="num">Shot ${i+1}</span><span class="time">${s[0]}</span><span class="part" style="box-shadow:inset 4px 0 0 ${P[s[2]][1]}">${P[s[2]][0]}</span></div>
+<p class="line">${s[1].startsWith("(")?"<em>"+esc(s[1].slice(1,-1))+"</em>":"<q>"+esc(s[1])+"</q>"}</p>
+<dl><dt>Set and props</dt><dd>${esc(s[3])}</dd><dt>Light</dt><dd>${esc(s[4])}</dd>
+<dt>Characters</dt><dd>${s[5].length?`<div class="who">${s[5].map(c=>`<div><b>${esc(c[0])}</b>: ${esc(c[1])}<br>${c[2].map(m=>`<span class="mv">${esc(m)}</span>`).join("")}<span class="mv">Face: ${esc(c[3])}</span>${c[4]?`<span class="mv">${esc(c[4])}</span>`:""}</div>`).join("")}</div>`:"Nobody: the object is the star"}</dd>
+<dt>Camera</dt><dd>${esc(s[6])}</dd><dt>Sound</dt><dd>${esc(s[7])}</dd><dt>On screen</dt><dd>${esc(s[8])}</dd></dl>
+<div class="note"><label for="n-${k}">Your changes for shot ${i+1}</label><textarea id="n-${k}" placeholder="For example: Aj jumps and points at the camera"></textarea>
+<div class="row"><button data-id="${k}">Save</button><span class="st" id="st-${k}"></span></div></div></div></article>`}).join("");
+
+let db=null;const saved={};
+const show=(k,t)=>{const st=document.getElementById("st-"+k);if(!st)return;st.textContent=t?"Saved":"";st.className="st"+(t?" ok":"");const th=document.getElementById("t-"+k);if(th)th.classList.toggle("has",!!t)};
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-id]");if(!b)return;const k=b.dataset.id;const st=document.getElementById("st-"+k);
+  if(!db){st.textContent="Saving isn't available here: send it to me in chat";return}
+  const text=document.getElementById("n-"+k).value.trim();b.disabled=true;st.className="st";st.textContent="Saving…";
+  try{await db.doc("notes/"+k).set({text,updated:Date.now()});saved[k]=text;show(k,text);if(!text)st.textContent="Cleared"}
+  catch(err){st.textContent="Couldn't save. Try again, or send it in chat."}finally{b.disabled=false}});
+document.addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;const k=t.id.slice(2);const st=document.getElementById("st-"+k);if(st&&t.value.trim()!==(saved[k]||"")){st.textContent="Not saved yet";st.className="st"}});
+(async()=>{const timer=setTimeout(()=>{if(!db)document.getElementById("off").hidden=false},10000);
+  try{db=await window.claude?.use?.("db")}catch(_){db=null}
+  clearTimeout(timer);if(!db){document.getElementById("off").hidden=false;return}
+  db.collection("notes").onSnapshot(snap=>{snap.docs.forEach(d=>{const k=d.id,t=(d.data().text||"");saved[k]=t;const ta=document.getElementById("n-"+k);if(ta&&document.activeElement!==ta)ta.value=t;show(k,t)})},()=>{});
+})();
+}
+</script>
