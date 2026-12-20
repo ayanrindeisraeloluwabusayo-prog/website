@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { SnoozeShort, SnoozeSfx, SnoozeVoice, SnoozeMusic, SnoozeSheet, SZ_FRAMES, SZ_SHEET } from "./Snooze";
 import { BorrowShort, BorrowSfx, BorrowVoice, BorrowMusic, BorrowSheet, BF_FRAMES, BF_SHEET } from "./Borrow";
 import { RoommateEndA, RoommateEndB, RoommateSheet, RM_END_LEN, RM_SHEET, RoommateShort, RoommateSfx, RoommateVoice, RoommateMusic, RM_FRAMES } from "./Roommate";
 import { NeighbourShort, NeighbourSfx, NeighbourVoice, NeighbourMusic, NB_FRAMES, NeighbourTest, NeighbourTestSfx, NeighbourTestVoice, NeighbourTestMusic, NeighbourSheet, NB_TEST, NB_SHEET } from "./Neighbour";
@@ -32,6 +33,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Snooze" component={SnoozeShort} width={1080} height={1920} fps={24} durationInFrames={SZ_FRAMES} />
+    <Composition id="SnoozeSheet" component={SnoozeSheet} width={1080} height={1920} fps={24} durationInFrames={SZ_SHEET} />
+    <Composition id="SnoozeSfx" component={SnoozeSfx} width={320} height={180} fps={24} durationInFrames={SZ_FRAMES} />
+    <Composition id="SnoozeVoice" component={SnoozeVoice} width={320} height={180} fps={24} durationInFrames={SZ_FRAMES} />
+    <Composition id="SnoozeMusic" component={SnoozeMusic} width={320} height={180} fps={24} durationInFrames={SZ_FRAMES} />
     <Composition id="Borrow" component={BorrowShort} width={1080} height={1920} fps={24} durationInFrames={BF_FRAMES} />
     <Composition id="BorrowSheet" component={BorrowSheet} width={1080} height={1920} fps={24} durationInFrames={BF_SHEET} />
     <Composition id="BorrowSfx" component={BorrowSfx} width={320} height={180} fps={24} durationInFrames={BF_FRAMES} />
