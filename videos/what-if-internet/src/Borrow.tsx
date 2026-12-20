@@ -26,8 +26,7 @@ const S: Shot[] = []; const add = (sh: Shot) => S.push(sh);
 const c = (m: string, act: ActFn): CastM => ({ m, act });
 const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
 const TagAt: React.FC<{ s: number; at: number; text: string; top?: number; bg?: string }> = ({ s, at, text, top = 260, bg = YEL }) => { const f = useCurrentFrame() + s - at; if (f < 0) return null;
-  return <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", ...pop(f, 0, 7) }}><span style={{ display: "inline-block", background: bg, color: "#111", fontFamily: FONT, fontWeight: 900, fontSize: 54, padding: "10px 30px", borderRadius: 14, transform: "rotate(-3deg)" }}>{text}</span></div>; };
-const BG = (col = "#0d1426") => () => <color attach="background" args={[col]} />;
+  return <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", ...pop(f, 0, 7) }}><span style={{ display: "inline-block", background: bg, color: "#111", fontFamily: FONT, fontWeight: 900, fontSize: 40, padding: "8px 22px", borderRadius: 12, transform: "rotate(-3deg)" }}>{text}</span></div>; };
 
 // ---------------- the friend and the monks ----------------
 const FRIEND = "Big_Vegas";
@@ -36,11 +35,12 @@ const FMONK = { robe: true, robeK: 1.9 };
 
 // ---------------- phone screens (2D, on the floating stage) ----------------
 const NUMS = ["+234 803 555 0142", "+234 909 555 0177", "+234 701 555 0123", "+234 816 555 0190", "+234 813 555 0165"];
-const Phone: React.FC<{ s: number; mode: "call" | "balance" | "numbers" | "blocked" | "delete" | "newcall"; stamp?: number[] }> = ({ s, mode, stamp = [] }) => {
+const Phone: React.FC<{ s: number; mode: "call" | "balance" | "numbers" | "blocked" | "delete" | "newcall"; stamp?: number[]; small?: boolean }> = ({ s, mode, stamp = [], small }) => {
   const g = useCurrentFrame() + s; const k = ease((g - s) / 14); const buzz = mode === "call" || mode === "newcall" ? 6 * Math.sin(g * 2.4) * (Math.floor(g / 10) % 2) : 0;
   const tilt = (1 - k) * 18;
   return <AbsoluteFill style={{ pointerEvents: "none" }}>
-    <StageBG glow={mode === "blocked" || mode === "delete" ? "#e5484d" : "#3b6cff"} />
+    {!small && <StageBG glow={mode === "blocked" || mode === "delete" ? "#e5484d" : "#3b6cff"} />}
+    <div style={{ position: "absolute", inset: 0, transform: small ? "scale(0.48)" : undefined, transformOrigin: "1010px 210px" }}>
     <div style={{ position: "absolute", left: 300, top: 190 + (1 - k) * 60, width: 480, height: 980, borderRadius: 64, background: "#121318", boxShadow: "0 60px 120px rgba(0,0,0,0.6), 0 0 0 6px #2a2d35 inset", transform: `perspective(1400px) rotateY(${tilt}deg) rotateZ(${buzz * 0.4}deg) translateX(${buzz}px)`, opacity: k, padding: 22 }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 46, overflow: "hidden", background: mode === "balance" ? "#f4f6fa" : "#0f1726", fontFamily: FONT, color: "#fff", position: "relative" }}>
         <div style={{ position: "absolute", top: 14, left: "50%", width: 120, height: 30, marginLeft: -60, borderRadius: 20, background: "#000" }} />
@@ -70,7 +70,7 @@ const Phone: React.FC<{ s: number; mode: "call" | "balance" | "numbers" | "block
               <div style={{ display: "flex", gap: 20 }}><div style={{ flex: 1, padding: 18, borderRadius: 16, background: "#2a3a58", fontSize: 28 }}>Cancel</div>
                 <div style={{ flex: 1, padding: 18, borderRadius: 16, background: "#e5484d", fontSize: 28, fontWeight: 900, transform: `scale(${g >= s + 14 && g < s + 18 ? 0.9 : 1})` }}>YES</div></div></div></div>; })()}
       </div></div>
-    {(mode === "numbers" || mode === "blocked") && <div style={{ position: "absolute", left: 590, top: 1000, width: 230, height: 230, ...pop(g - s, 2, 8) }} />}
+    </div>
   </AbsoluteFill>; };
 
 // ---------------- maps (2D) ----------------
@@ -83,11 +83,12 @@ const MapCard: React.FC<{ s: number }> = ({ s }) => { const g = useCurrentFrame(
     <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#c8202a", opacity: pin }}>YOU ARE HERE</div></div>; };
 // a simple world: Africa and Europe as soft shapes, Lagos and London as pins, a plane on a dashed curve
 const WORLD = { lagos: [360, 990], london: [520, 560] };
-const World: React.FC<{ s: number; mode: "fly" | "crack" }> = ({ s, mode }) => { const g = useCurrentFrame() + s; const t = ramp(g, s + 6, s + 40);
+const World: React.FC<{ s: number; mode: "fly" | "crack"; small?: boolean }> = ({ s, mode, small }) => { const g = useCurrentFrame() + s; const t = ramp(g, s + 6, s + 40);
   const P = (u: number) => { const [ax, ay] = WORLD.lagos, [bx, by] = WORLD.london; const cx = 820, cy = 860; const x = (1 - u) ** 2 * ax + 2 * (1 - u) * u * cx + u * u * bx, y = (1 - u) ** 2 * ay + 2 * (1 - u) * u * cy + u * u * by; return [x, y]; };
   const [px, py] = P(t); const [qx, qy] = P(Math.min(1, t + 0.02)); const ang = Math.atan2(qy - py, qx - px) * 180 / Math.PI;
   const cr = mode === "crack" ? ramp(g, s + 14, s + 30) : 0;
-  return <AbsoluteFill style={{ background: "#1b4f7a" }}>
+  const box = (x: React.ReactNode) => small ? <div style={{ position: "absolute", right: 40, top: 220, width: 432, height: 768, borderRadius: 28, overflow: "hidden", boxShadow: "0 30px 70px rgba(0,0,0,0.5)", border: "5px solid #fff", ...pop(g - s, 0, 8) }}><div style={{ width: 1080, height: 1920, transform: "scale(0.4)", transformOrigin: "0 0", position: "relative" }}>{x}</div></div> : x;
+  return box(<AbsoluteFill style={{ background: "#1b4f7a" }}>
     <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.1) 2px, transparent 2.5px)", backgroundSize: "40px 40px" }} />
     <svg width={1080} height={1920} style={{ position: "absolute", transform: `scale(${1.04 - 0.04 * t})`, transformOrigin: "50% 50%" }}>
       <path d="M300,880 C380,820 600,830 700,900 C760,980 760,1120 700,1250 C650,1420 600,1560 540,1600 C480,1560 430,1420 380,1300 C300,1200 250,1100 260,1000 C265,940 280,900 300,880Z" fill="#e8d9a8" />
@@ -100,89 +101,89 @@ const World: React.FC<{ s: number; mode: "fly" | "crack" }> = ({ s, mode }) => {
       {[["LAGOS", WORLD.lagos], ["LONDON", WORLD.london]].map(([n, p]) => { const [x, y] = p as number[]; return <g key={n as string}><circle cx={x} cy={y} r={16} fill="#e5484d" stroke="#fff" strokeWidth={5} />
         <text x={x + 30} y={y + 12} fill="#fff" fontFamily={FONT} fontWeight={900} fontSize={44}>{n as string}</text></g>; })}
       {mode === "fly" && <g transform={`translate(${px},${py}) rotate(${ang})`}><path d="M-34,-6 L20,-6 L40,0 L20,6 L-34,6Z M-6,-6 L-20,-36 L-8,-36 L14,-6Z M-6,6 L-20,36 L-8,36 L14,6Z M-34,-4 L-44,-18 L-36,-18 L-26,-4Z M-34,4 L-44,18 L-36,18 L-26,4Z" fill="#fff" /></g>}
-    </svg></AbsoluteFill>; };
+    </svg></AbsoluteFill>); };
 
 // ======================================================================================
 // shots
 // ======================================================================================
 const MS = () => <MarketStreet wares="none" />;
 // "You know that one friend who never seems to have money." (title card on top = thumbnail)
-add({ at: 0, set: MS, cam: { p: [0.4, 3.6, 8.6], l: [0.1, 3.4, -2.0], p2: [0.3, 3.5, 7.8], fov: 46 },
+add({ at: 0, set: MS, cam: { p: [0.6, 5.0, 9.6], l: [0.2, 1.7, -1.4], p2: [0.5, 4.8, 8.8], l2: [0.2, 2.1, -1.4], fov: 48 },
   aj: walk([2.1, 0, -0.6], [1.4, 0, -0.8], 14, { face: "flat" }, "Walking", "Neutral_Idle"),
   cast: [c(FRIEND, seq([-0.9, 0, -1.6], 0.5, [["Searching_Pockets", 0, { face: "smile" }], ["Shrugging", 40, { face: "smile", once: true }]]))] });
 // "Every time he looks at you, all he sees is money and not your face,"
 const AJ_T: V3 = [1.4, 0, -1.0];
 add({ at: W(11), set: (s) => <Live s={s} r={(g) => <><MarketStreet wares="none" />
-    <group position={[AJ_T[0] - 0.55, 2.95 + 0.04 * Math.sin(g / 5), AJ_T[2] + 0.2]} rotation={[0, -1.15, 0]} scale={ramp(g, W(19), W(21))}><Sign p={[0, 0, 0]} w={1.3} h={0.68} text="₦1000" bg="#2f9a5a" fg="#f4f1e0" size={0.55} e={0.4} /></group></>} />,
-  cam: { p: [-3.6, 3.4, 1.2], l: [1.4, 2.8, -1.0], p2: [-3.0, 3.3, 0.6], fov: 40 },
+    <group position={[AJ_T[0], 3.0 + 0.04 * Math.sin(g / 5), AJ_T[2] + 0.45]} rotation={[0, 0, 0]} scale={ramp(g, W(19), W(21))}><Sign p={[0, 0, 0]} w={1.3} h={0.68} text="₦1000" bg="#2f9a5a" fg="#f4f1e0" size={0.55} e={0.4} /></group></>} />,
+  cam: { p: [0.2, 4.0, 8.8], l: [0, 2.4, -1.2], p2: [0.1, 3.9, 8.0], fov: 48 },
   aj: seq(AJ_T, -1.4, [["Talking", 0, { face: "talk" }]]), cast: [c(FRIEND, seq([-1.8, 0, -1.4], 1.45, [["Happy_Idle", 0, { face: "smile" }]]))],
   ui: (s) => <Live s={s} r={(g) => g >= W(19) ? <>{[0, 1, 2, 3, 4].map((i) => <div key={i} style={{ position: "absolute", left: 420 + 140 * Math.cos(i * 1.3), top: 560 + 120 * Math.sin(i * 1.7) - (g - W(19)) * 2, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: YEL, WebkitTextStroke: "4px #111", paintOrder: "stroke fill", ...pop(g - W(19), i * 3, 6) } as React.CSSProperties}>₦</div>)}</> : null} /> });
 // "so he loves borrowing money from you without paying back."
-add({ at: W(26), set: MS, cam: { p: [2.2, 3.4, 7.2], l: [-0.4, 2.6, -1.2], p2: [1.8, 3.3, 6.4], fov: 44 },
+add({ at: W(26), set: MS, cam: { p: [0.6, 4.2, 9.8], l: [0.4, 2.4, -1.0], p2: [0.5, 4.1, 9.0], fov: 50 },
   aj: seq(AJ_T, -1.3, [["Putting_Down", 0, { hold: "cash", face: "flat", once: true }], ["Sad_Idle", 26, { face: "sad" }]]),
   cast: [c(FRIEND, (g, s) => g - s < 30 ? seq([-0.4, 0, -1.2], 1.6, [["Talking", 0, { face: "talk", hold: g - s > 16 ? "cash" : undefined }]])(g, s) : walk([-0.4, 0, -1.2], [-7, 0, 0.6], 50, { hold: "cash", face: "smile" })(g, s))],
   ui: (s) => <Live s={s} r={(g) => { const v = Math.round(50000 * ramp(g, s + 6, s + 40) / 500) * 500; return <div style={{ position: "absolute", right: 70, top: 260, background: "rgba(15,20,30,0.85)", borderRadius: 22, padding: "16px 26px", fontFamily: FONT, color: "#fff", ...pop(g - s, 2, 8) }}>
     <div style={{ fontSize: 26, opacity: 0.7 }}>HE OWES YOU</div><div style={{ fontSize: 58, fontWeight: 900, color: YEL }}>₦{v.toLocaleString("en-NG")}</div></div>; }} /> });
 // "You see his name pop up on your phone,"
-add({ at: W(36), set: () => <NgRoom light="on" fan />, cam: { p: [3.6, 3.8, 3.2], l: [-0.2, 2.5, -1.4], p2: [3.2, 3.7, 2.7], fov: 46 },
+add({ at: W(36), set: () => <NgRoom light="on" fan />, cam: { p: [5.2, 4.0, 6.4], l: [-0.6, 2.2, -2.0], p2: [4.4, 3.8, 5.2], fov: 46 },
   aj: seq([-0.2, 0.95, -1.4], 0.9, [["Sitting_Idle", -30, { phone: 1, look: 0.05, face: "flat", screen: "#e0a020" }]]),
   ui: (s) => <TagAt s={s} at={s + 6} text="GUY IS CALLING…" top={300} /> });
 // "and before you even answer, you're already checking your account balance."
-add({ at: W(45), set: BG(), cam: { p: [0, 0, 6], l: [0, 0, 0], fov: 30, hand: 0 }, ui: (s) => <Phone s={s} mode="balance" /> });
+add({ at: W(45), set: () => <NgRoom light="on" fan />, cam: { p: [4.6, 4.0, 6.6], l: [-0.4, 2.2, -2.4], p2: [3.9, 3.8, 5.6], fov: 48 }, aj: seq([0.3, 0, -2.6], 0.6, [["Texting", 0, { face: "flat", hold: "phone" }]]), ui: (s) => <Phone s={s} mode="balance" small /> });
 // "So you stop picking his calls."
-add({ at: W(56), set: () => <NgRoom light="on" fan />, cam: { p: [3.4, 3.4, 1.6], l: [1.2, 2.6, -3.0], p2: [3.1, 3.3, 1.1], fov: 46 },
-  aj: seq([1.8, 0, -3.2], 0.5, [["Shaking_Head_No", 0, { face: "flat" }]]),
+add({ at: W(56), set: () => <NgRoom light="on" fan />, cam: { p: [4.6, 4.0, 6.6], l: [-0.4, 2.2, -2.4], p2: [3.9, 3.8, 5.6], fov: 48 },
+  aj: seq([0.3, 0, -2.6], 0.6, [["Shaking_Head_No", 0, { face: "flat" }]]),
   ui: (s) => <Live s={s} r={(g) => <div style={{ position: "absolute", left: 600, top: 380, ...pop(g - s, 4, 8) }}><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, color: "#fff", background: "#e5484d", borderRadius: 18, padding: "12px 22px", transform: `rotate(${4 * Math.sin(g * 2.2)}deg)` }}>Guy · Declined (12)</div></div>} /> });
 // "Small wahala:"
-add({ at: W(62), set: MS, cam: { p: [-1.6, 1.4, 3.4], l: [-1.4, 2.9, -1.4], p2: [-1.5, 1.6, 2.4], fov: 40 },
+add({ at: W(62), set: MS, cam: { p: [1.0, 3.8, 7.8], l: [-1.2, 2.4, -1.4], p2: [0.7, 3.7, 7.0], fov: 46 },
   cast: [c(FRIEND, seq([-1.4, 0, -1.4], 0.3, [["Texting", 0, { face: "smile", hold: "phone" }]]))] });
 // "he starts calling you from different numbers."
-add({ at: W(64), set: BG(), cam: { p: [0, 0, 6], l: [0, 0, 0], fov: 30, hand: 0 }, ui: (s) => <Phone s={s} mode="numbers" /> });
+add({ at: W(64), set: () => <NgRoom light="on" fan />, cam: { p: [4.6, 4.0, 6.6], l: [-0.4, 2.2, -2.4], p2: [3.9, 3.8, 5.6], fov: 48 }, aj: seq([0.3, 0, -2.6], 0.6, [["Stunned", 0, { face: "shock" }]]), ui: (s) => <Phone s={s} mode="numbers" small /> });
 // "You block those numbers."
-add({ at: W(71), set: BG(), cam: { p: [0, 0, 6], l: [0, 0, 0], fov: 30, hand: 0 }, ui: (s) => <Phone s={s} mode="blocked" stamp={[0, 1, 2, 3, 4].map((i) => W(72) + i * 4)} /> });
+add({ at: W(71), set: () => <NgRoom light="on" fan />, cam: { p: [4.6, 4.0, 6.6], l: [-0.4, 2.2, -2.4], p2: [3.9, 3.8, 5.6], fov: 48 }, aj: seq([0.3, 0, -2.6], 0.6, [["Texting", 0, { face: "flat", hold: "phone" }], ["Head_Nod_Yes", 26, { face: "smile", once: true }]]), ui: (s) => <Phone s={s} small mode="blocked" stamp={[0, 1, 2, 3, 4].map((i) => W(72) + i * 4)} /> });
 // "He borrows another person's phone."
-add({ at: W(75), set: MS, cam: { p: [7.5, 3.8, 3.0], l: [1.0, 2.3, -3.4], p2: [6.8, 3.7, 2.4], fov: 46 },
+add({ at: W(75), set: MS, cam: { p: [5.4, 4.2, 7.4], l: [1.2, 2.2, -3.0], p2: [4.8, 4.0, 6.6], fov: 50 },
   cast: [c("Kaya", seq([0.6, 0, -3.8], 0.2, [["Talking", 0, { face: "talk", hold: "phone" }], ["Surprised", 22, { face: "shock", once: true }]])),
     c(FRIEND, (g, s) => g - s < 20 ? walk([5.2, 0, -1.2], [1.8, 0, -3.0], 20, { face: "smile" })(g, s) : seq([1.8, 0, -3.0], -0.9, [["Talking_Phone_Pacing", 20, { face: "smile", phoneEar: true }]])(g, s))] });
 // "You change your number."
-add({ at: W(80), set: () => <NetShop pct={12} />, cam: { p: [4.4, 3.3, 2.6], l: [0.6, 2.3, -1.6], p2: [3.8, 3.2, 2.0], fov: 44 },
+add({ at: W(80), set: () => <NetShop pct={12} />, cam: { p: [5.4, 4.2, 5.6], l: [0.4, 2.0, -1.8], p2: [4.8, 4.0, 4.8], fov: 48 },
   aj: seq([0.3, 0, -0.5], Math.PI, [["Picking_Up", 0, { face: "flat", once: true }], ["Standing_Thumbs_Up", 18, { face: "smile", once: true }]]),
   cast: [c("Elizabeth", seq([0.6, 0, -3.0], 0, [["Putting_Down", 0, { face: "smile", once: true }], ["Happy_Idle", 24, { face: "smile" }]]))],
   ui: (s) => <TagAt s={s} at={s + 10} text="NEW NUMBER" /> });
 // "Somehow, he gets the new one before your network provider finishes registering it."
-add({ at: W(84), set: (s) => <Live s={s} r={(g) => <NetShop pct={Math.min(47, 20 + (g - s) * 1.4)} />} />, cam: { p: [3.0, 3.1, 1.0], l: [1.6, 2.1, -1.9], p2: [2.6, 3.0, 0.6], fov: 40 },
+add({ at: W(84), set: (s) => <Live s={s} r={(g) => <NetShop pct={Math.min(47, 20 + (g - s) * 1.4)} />} />, cam: { p: [4.8, 4.0, 5.0], l: [0.8, 2.0, -1.8], p2: [4.3, 3.9, 4.4], fov: 48 },
   aj: seq([0.3, 0, -0.5], Math.PI * 0.75, [["Neutral_Idle", 0, { face: "flat" }], ["Surprised", W(90) - W(84), { face: "shock", once: true, phone: 0.6, screen: "#e0a020" }]]),
   cast: [c("Elizabeth", seq([0.6, 0, -3.0], 0.3, [["Texting", 0, { face: "flat" }]]))],
   ui: (s) => <TagAt s={s} at={W(90)} text="GUY IS CALLING…" top={300} bg="#e5484d" /> });
 // "At this point, you decide the problem is your location."
-add({ at: W(97), set: () => <NgRoom light="on" />, cam: { p: [3.4, 3.4, 1.6], l: [1.2, 2.6, -3.0], p2: [3.1, 3.3, 1.1], fov: 46 },
-  aj: seq([1.8, 0, -3.2], 0.5, [["Thinking", 0, { face: "flat" }]]), ui: (s) => <MapCard s={s} /> });
+add({ at: W(97), set: () => <NgRoom light="on" />, cam: { p: [4.6, 4.0, 6.6], l: [-0.4, 2.2, -2.4], p2: [3.9, 3.8, 5.6], fov: 48 },
+  aj: seq([0.3, 0, -2.6], 0.6, [["Thinking", 0, { face: "flat" }]]), ui: (s) => <MapCard s={s} /> });
 // "So you move to London."
-add({ at: W(107), set: BG("#1b4f7a"), cam: { p: [0, 0, 6], l: [0, 0, 0], fov: 30, hand: 0 }, ui: (s) => <><World s={s} mode="fly" /><TagAt s={s} at={s + 4} text="LAGOS → LONDON" top={300} /></> });
+add({ at: W(107), set: () => <NgRoom light="on" />, cam: { p: [4.6, 4.0, 6.6], l: [0.6, 2.2, -1.8], p2: [3.9, 3.8, 5.6], fov: 48 }, aj: walk([-0.6, 0, -2.8], [3.4, 0, -0.6], 44, { hold: "case", face: "smile" }), ui: (s) => <World s={s} mode="fly" small /> });
 // "New country, new currency, fresh start."
-add({ at: W(112), set: (s) => <Live s={s} r={(g) => <LondonStreet s={s} busX={-30 + (g - s) * 0.45} />} />, cam: { p: [3.2, 3.2, 9.4], l: [-0.6, 2.6, -1.0], p2: [2.6, 3.1, 8.2], fov: 46 },
+add({ at: W(112), set: (s) => <Live s={s} r={(g) => <LondonStreet s={s} busX={-30 + (g - s) * 0.45} />} />, cam: { p: [3.0, 4.0, 11.0], l: [-1.0, 2.4, -1.8], p2: [2.6, 3.9, 10.0], fov: 48 },
   aj: walk([-5.0, 0.16, -2.2], [0.2, 0.16, -2.0], 36, { hold: "case", face: "smile" }, "Walking", "Waving"),
   ui: (s) => <TagAt s={s} at={W(114)} text="£ NEW CURRENCY" top={300} /> });
 // "Three weeks later, your phone rings."
 const SOFA: V3 = [-0.4, 0.95, -3.0];
-add({ at: W(118), set: () => <LondonFlat />, cam: { p: [2.4, 3.0, 3.6], l: [-0.4, 2.0, -2.4], p2: [2.0, 2.9, 3.0], fov: 44 },
+add({ at: W(118), set: () => <LondonFlat />, cam: { p: [4.0, 4.0, 5.0], l: [-0.6, 1.8, -2.6], p2: [3.6, 3.9, 4.4], fov: 48 },
   aj: seq(SOFA, 0, [["Sitting_Idle", -30, { hold: "mug", face: "smile" }], ["Sitting_Idle", W(121) - W(118), { hold: "mug", face: "flat", look: 0.35 }]]),
   ui: (s) => <><TagAt s={s} at={s + 2} text="3 WEEKS LATER" /><Live s={s} r={(g) => g >= W(121) ? <div style={{ position: "absolute", left: 600, top: 1040, fontFamily: FONT, fontWeight: 900, fontSize: 40, color: "#fff", background: "#2fb37a", borderRadius: 18, padding: "10px 20px", transform: `rotate(${5 * Math.sin(g * 2.3)}deg)` }}>RING RING</div> : null} /></> });
 // "Guy, how far? Abeg, can you lend me £50?" (the friend, in his own voice)
-add({ at: W(124), set: MS, cam: { p: [3.6, 3.8, 7.0], l: [-0.6, 2.6, -1.4], p2: [3.2, 3.7, 6.2], fov: 46, hand: 0.01 },
+add({ at: W(124), set: MS, cam: { p: [2.2, 4.0, 8.2], l: [-0.6, 2.4, -1.4], p2: [1.9, 3.9, 7.4], fov: 48 },
   cast: [c(FRIEND, seq([-0.6, 0, -1.4], 0.4, [["Talking_Phone_Pacing", 0, { face: "talk", phoneEar: true }]]))],
   ui: (s) => <TagAt s={s} at={s + 2} text="LAGOS → LONDON ☎" top={260} bg="#9fd8ff" /> });
 // "I'll send it back tomorrow."
-add({ at: W(135), set: () => <LondonFlat />, cam: { p: [1.8, 3.0, 0.6], l: [-0.4, 2.4, -3.0], p2: [1.5, 2.95, 0.1], fov: 44, hand: 0.005 },
+add({ at: W(135), set: () => <LondonFlat />, cam: { p: [3.6, 3.8, 4.2], l: [-0.6, 1.9, -2.8], p2: [3.2, 3.7, 3.6], fov: 48 },
   aj: seq(SOFA, 0, [["Sitting_Idle", -30, { phone: 0.8, face: "shock", screen: "#e0a020" }]]) });
 // "You realise international borders are no longer protecting you."
-add({ at: W(140), set: BG("#1b4f7a"), cam: { p: [0, 0, 6], l: [0, 0, 0], fov: 30, hand: 0 }, ui: (s) => <World s={s} mode="crack" /> });
+add({ at: W(140), set: () => <LondonFlat />, cam: { p: [4.0, 4.0, 5.0], l: [-0.6, 1.8, -2.6], p2: [3.6, 3.9, 4.4], fov: 48 }, aj: seq(SOFA, 0, [["Sitting_Idle", -30, { face: "sad", look: 0.3 }]]), ui: (s) => <World s={s} mode="crack" small /> });
 // "So you sell your belongings,"
-add({ at: W(149), set: () => <LondonStreet rain={false}><SaleTable p={[1.2, 0.16, -2.6]} /></LondonStreet>, cam: { p: [4.2, 3.2, 5.6], l: [0.6, 2.2, -2.0], p2: [3.6, 3.1, 4.6], fov: 44 },
+add({ at: W(149), set: () => <LondonStreet rain={false}><SaleTable p={[1.2, 0.16, -2.6]} /></LondonStreet>, cam: { p: [5.0, 4.0, 7.4], l: [0.4, 2.0, -1.8], p2: [4.4, 3.9, 6.6], fov: 48 },
   aj: seq([-0.6, 0.16, -1.6], 1.2, [["Talking", 0, { face: "talk" }], ["Head_Nod_Yes", 14, { hold: "cash", face: "smile", once: true }]]),
   cast: [c("The_Boss", (g, s) => g - s < 12 ? seq([1.0, 0.16, -0.6], -2.0, [["Neutral_Idle", 0, { face: "smile" }]])(g, s) : walk([1.0, 0.16, -0.6], [6.5, 0.16, 1.0], 40, { face: "smile" }, "Carrying", "Neutral_Idle")(g, s))] });
 // "delete your social media,"
-add({ at: W(154), set: BG(), cam: { p: [0, 0, 6], l: [0, 0, 0], fov: 30, hand: 0 }, ui: (s) => <Phone s={s} mode="delete" /> });
+add({ at: W(154), set: () => <LondonStreet rain={false}><SaleTable p={[1.2, 0.16, -2.6]} tv={false} /></LondonStreet>, cam: { p: [2.6, 3.8, 8.6], l: [0, 2.2, -2.0], p2: [2.3, 3.7, 7.8], fov: 48 }, aj: seq([-0.6, 0.16, -1.6], 0.3, [["Texting", 0, { face: "flat", hold: "phone" }]]), ui: (s) => <Phone s={s} mode="delete" small /> });
 // "and disappear into the mountains of Tibet to become a monk."
 add({ at: W(158), set: () => <Monastery tod={0.3} />, cam: { p: [7, 1.2, 24], l: [0, 1.0, 2], p2: [5.5, 2.4, 18], l2: [0, 1.6, 0], fov: 46 },
   aj: walk([0, -5.7, 13.2], [0, 0, 3.2], 60, { hold: "stick", face: "flat", ...MONK }, "Walking", "Neutral_Idle"), ui: (s) => <TagAt s={s} at={W(164)} text="TIBET" top={300} /> });
@@ -192,11 +193,11 @@ const THROWS: ["cash" | "laptop" | "heart" | "phone", number, string][] = [["cas
 add({ at: W(169), set: (s) => <Live s={s} r={(g) => <Monastery tod={0.45}><Bonfire p={FIRE} s={s} k={1.2} />
     {THROWS.map(([k, wi], i) => { const t = (g - W(wi)) / 12; if (t < 0 || t > 1) return null; const p: V3 = [HAND[0] + (FIRE[0] - HAND[0]) * t, HAND[1] + (1.0 - HAND[1]) * t + 1.6 * Math.sin(t * Math.PI), HAND[2] + (FIRE[2] - HAND[2]) * t];
       return <Thing key={i} kind={k} p={p} r={[t * 4, t * 3, 0]} k={1.2} />; })}</Monastery>} />,
-  cam: { p: [-2.0, 2.8, 7.0], l: [1.0, 1.7, 0.8], p2: [-1.6, 2.7, 6.0], fov: 42 },
+  cam: { p: [-3.4, 3.8, 9.0], l: [1.0, 1.6, 0.6], p2: [-3.0, 3.7, 8.0], fov: 48 },
   aj: seq([0.0, 0, 1.2], Math.PI / 2, THROWS.map(([, wi], i) => ["Putting_Down", W(wi) - W(169) - 8 - (i ? 0 : 0), { face: "flat", once: true, ...MONK }] as [string, number, object]), MONK),
   ui: (s) => <>{THROWS.map(([, wi, label], i) => <Live key={i} s={s} r={(g) => g >= W(wi) && g < W(wi) + 30 ? <TagAt s={s} at={W(wi)} text={label} top={300 + (i % 2) * 120} /> : null} />)}</> });
 // "just to stop him from reaching you."
-add({ at: W(180), set: (s) => <Summit s={s} />, cam: { p: [3.4, 2.4, 5.4], l: [0, 1.6, 0], p2: [9, 5, 16], fov: 44 },
+add({ at: W(180), set: (s) => <Summit s={s} />, cam: { p: [5.0, 3.0, 8.0], l: [0, 1.4, 0], p2: [10, 5.5, 17], fov: 46 },
   aj: seq([0, 0, 0], 0.5, [["Neutral_Idle", 0, { face: "flat", ...MONK }]]) });
 // "Ten years pass." (time-lapse)
 const SEAT: V3 = [0, 0, -1.0];
@@ -204,33 +205,33 @@ add({ at: W(187), set: (s) => <Live s={s} r={(g) => <Monastery tod={((g - s) / 1
   aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...MONK }]]), ui: (s) => <TagAt s={s} at={s + 2} text="10 YEARS LATER" /> });
 // "You've found inner peace. You've mastered meditation." (floating)
 add({ at: W(190), set: (s) => <Live s={s} r={() => <Monastery tod={0.6}><pointLight position={[0, 1.6, 0]} intensity={12} distance={5} color="#ffd98a" /></Monastery>} />,
-  cam: { p: [4.2, 2.4, 3.4], l: [0, 1.6, -1.0], p2: [-3.6, 2.6, 3.6], fov: 42 },
+  cam: { p: [5.0, 3.2, 6.0], l: [0, 1.4, -1.0], p2: [-4.4, 3.4, 6.2], fov: 46 },
   aj: (g, s) => ({ ...seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...MONK }]])(g, s), pos: [SEAT[0], 0.45 + 0.12 * Math.sin((g - s) / 9), SEAT[2]] as V3 }) });
 // "You no longer care about material possessions." (a banknote blows past)
 add({ at: W(197), set: (s) => <Live s={s} r={(g) => { const t = (g - s) / 40; return <Monastery tod={0.6}>
     <group position={[-2.6 + 5 * t, 2.0 + 0.3 * Math.sin(t * 9), -0.3]} rotation={[Math.sin(t * 7), t * 6, Math.cos(t * 5) * 0.6]}><Sign p={[0, 0, 0]} w={0.5} h={0.26} text="₦1000" bg="#2f9a5a" fg="#f4f1e0" size={0.55} e={0.3} /></group></Monastery>; }} />,
-  cam: { p: [0.9, 2.2, 2.2], l: [0, 1.9, -1.0], p2: [0.7, 2.15, 1.8], fov: 40, hand: 0.004 }, aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...MONK }]]) });
+  cam: { p: [3.0, 2.8, 5.2], l: [0, 1.5, -1.0], p2: [2.6, 2.7, 4.6], fov: 46 }, aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...MONK }]]) });
 // "One morning, a new monk approaches you," (his back to us)
 add({ at: W(204), set: () => <Monastery tod={0.15} mist />, cam: { p: [0.9, 2.4, 16], l: [0, 1.4, 0], p2: [0.6, 2.6, 11], fov: 44 },
   aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...FMONK }]]), cast: [c(FRIEND, walk([0.4, -4.5, 11.4], [0.2, 0, 1.6], 46, { face: "smile", ...FMONK }, "Walking", "Neutral_Idle"))] });
 // "bows respectfully and whispers:"
-add({ at: W(211), set: () => <Monastery tod={0.15} mist />, cam: { p: [5.5, 3.0, -3.5], l: [0, 1.8, 0.6], p2: [4.9, 2.9, -3.1], fov: 46 },
+add({ at: W(211), set: () => <Monastery tod={0.15} mist />, cam: { p: [7.0, 3.4, -4.0], l: [0, 1.6, 0.4], p2: [6.4, 3.3, -3.6], fov: 48 },
   aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...FMONK }]]), cast: [c(FRIEND, seq([0.2, 0, 1.4], Math.PI, [["Quick_Informal_Bow", 0, { face: "flat", once: true, ...FMONK }]]))] });
 // "Brother, abeg… lend me five thousand. I'll send it back tomorrow." (whisper in his ear; the monk's face stays hidden)
-add({ at: W(215), set: () => <Monastery tod={0.15} mist />, cam: { p: [-0.5, 2.0, 1.6], l: [0, 1.75, -1.0], p2: [-0.35, 1.95, 1.2], fov: 38, hand: 0.004 },
+add({ at: W(215), set: () => <Monastery tod={0.15} mist />, cam: { p: [-3.2, 3.0, 4.4], l: [0.2, 1.6, -0.6], p2: [-2.8, 2.9, 3.8], fov: 46 },
   aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...FMONK }]]), cast: [c(FRIEND, seq([0.75, 0, -0.55], -Math.PI / 2 - 0.4, [["Talking", 0, { face: "talk", ...FMONK }]]))] });
 // "You look up."
-add({ at: W(227), set: () => <Monastery tod={0.15} mist />, cam: { p: [0, 2.1, 1.4], l: [0, 2.4, -1.0], p2: [0, 2.12, 1.1], fov: 36, hand: 0.004 },
+add({ at: W(227), set: () => <Monastery tod={0.15} mist />, cam: { p: [2.4, 2.6, 3.6], l: [0, 1.7, -1.0], p2: [2.1, 2.5, 3.1], fov: 44 },
   aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "flat", ...MONK, look: 0 }], ["Sitting_Cross", 8, { face: "shock", ...MONK, look: -0.35 }]]) });
 // "It's your friend." (the reveal)
-add({ at: W(230), set: () => <Monastery tod={0.15} mist />, cam: { p: [0.4, 3.5, -3.0], l: [0.2, 3.4, 1.6], p2: [0.35, 3.45, -2.2], fov: 36, hand: 0.006 }, flash: true,
+add({ at: W(230), set: () => <Monastery tod={0.15} mist />, cam: { p: [0.8, 3.6, -5.2], l: [0.2, 2.6, 1.6], p2: [0.7, 3.5, -4.4], fov: 46 }, flash: true,
   cast: [c(FRIEND, seq([0.2, 0, 1.6], Math.PI, [["Happy_Idle", 0, { face: "smile", hold: "bowl", ...FMONK }]]))] });
 // "And somehow, he's now a monk too."
-add({ at: W(233), set: () => <Monastery tod={0.15} mist />, cam: { p: [6.4, 3.0, 4.6], l: [0, 1.4, 0.2], p2: [8.0, 3.6, 6.0], fov: 44 },
+add({ at: W(233), set: () => <Monastery tod={0.15} mist />, cam: { p: [6.4, 3.0, 4.6], l: [0, 1.4, 0.2], p2: [8.0, 3.6, 6.0], fov: 46 },
   aj: seq(SEAT, 0, [["Sitting_Cross", 0, { face: "shock", ...MONK }], ["Falling_Back_Death", 10, { face: "shock", once: true, ...MONK }]]),
   cast: [c(FRIEND, seq([0.2, 0, 1.6], Math.PI * 0.75, [["Waving", 0, { face: "smile", hold: "bowl", ...FMONK }]]))] });
 // the silent stare, then black (no end card)
-add({ at: BF_VOICE_END, set: () => <Monastery tod={0.15} mist />, cam: { p: [0.4, 4.2, -0.6], l: [0, 0.3, -2.6], p2: [0.35, 3.6, -1.2], fov: 40, hand: 0.003 },
+add({ at: BF_VOICE_END, set: () => <Monastery tod={0.15} mist />, cam: { p: [1.6, 4.6, 0.6], l: [0, 0.3, -2.2], p2: [1.4, 4.3, 0.2], fov: 46 },
   aj: seq(SEAT, 0, [["Falling_Back_Death", -400, { face: "flat", once: true, blinkOff: 20, ...MONK }]]) });
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : BF_FRAMES }));
 
@@ -249,15 +250,14 @@ const Captions: React.FC = () => { const f = useCurrentFrame();
       return show ? <span key={j} style={{ color: KEY.test(show) ? YEL : "#fff" }}>{show} </span> : null; })}</div>; };
 
 // ---------------- the title (= thumbnail: fully on screen at frame 0) ----------------
-const HOOK_END = W(11) + 10;
+const HOOK_END = 40; // about 1.5 s, fully on screen from frame 0 so it is the cover
 const Hook: React.FC = () => { const f = useCurrentFrame(); const out = 1 - ramp(f, HOOK_END - 6, HOOK_END);
-  return <AbsoluteFill style={{ opacity: out, pointerEvents: "none" }}>
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,12,22,0.85) 0%, rgba(8,12,22,0.7) 36%, rgba(8,12,22,0) 54%)" }} />
-    <div style={{ position: "absolute", top: 250, left: 50, right: 50, textAlign: "center", fontFamily: FONT, color: "#fff", fontWeight: 900, lineHeight: 1.0, WebkitTextStroke: "7px #111", paintOrder: "stroke fill" } as React.CSSProperties}>
-      <div style={{ fontSize: 64 }}>HOW TO ESCAPE THAT</div>
-      <div style={{ fontSize: 132, color: YEL, margin: "6px 0" }}>FRIEND</div>
-      <div style={{ fontSize: 64 }}>WHO ALWAYS BORROWS</div>
-      <div style={{ fontSize: 96, color: "#7ee0a0", marginTop: 6 }}>MONEY</div></div></AbsoluteFill>; };
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 270, opacity: out, pointerEvents: "none" }}>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,12,22,0.7) 0%, rgba(8,12,22,0.55) 22%, rgba(8,12,22,0) 34%)" }} />
+    <div style={{ position: "relative", textAlign: "center", fontFamily: FONT, color: "#fff", fontWeight: 800, lineHeight: 1.05, WebkitTextStroke: "5px #111", paintOrder: "stroke fill" } as React.CSSProperties}>
+      <div style={{ fontSize: 46 }}>HOW TO ESCAPE THAT</div>
+      <div style={{ fontSize: 72, color: YEL }}>FRIEND</div>
+      <div style={{ fontSize: 46 }}>WHO ALWAYS BORROWS MONEY</div></div></AbsoluteFill>; };
 
 // ---------------- sound ----------------
 const SPEAK = (() => { const n = 2400; const a = new Float32Array(n); WD.forEach((w) => { for (let g = w.at - 2; g <= w.end + 2; g++) if (g >= 0 && g < n) a[g] = 1; });
@@ -300,7 +300,7 @@ export const BorrowShort: React.FC = () => { const f = useCurrentFrame(); const 
   const vis = SHOTS.filter((s) => f >= s.at - 1 && f < s.end + 1);
   return <AbsoluteFill style={{ background: "#000" }}>
     {vis.map((s, i) => <Sequence key={`${s.at}-${i}`} from={s.at} durationInFrames={s.end - s.at} layout="none"><ShotView s={s} /></Sequence>)}
-    {f >= HOOK_END - 4 && f < BF_VOICE_END + 6 && <Captions />}
+    {f < BF_VOICE_END + 6 && <Captions />}
     <Sequence from={0} durationInFrames={HOOK_END} layout="none"><Hook /></Sequence>
     <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [BF_FRAMES - BLACK - 6, BF_FRAMES - BLACK], [0, 1], clamp), pointerEvents: "none" }} />
     <Sounds /><Music />
