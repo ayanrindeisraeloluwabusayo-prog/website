@@ -260,6 +260,9 @@ The "How to…" cartoon Shorts with Aj (`videos/what-if-internet/src/OnePercent.
 - **The title is the thumbnail.** The opening title card is fully visible on frame 0 (no pop-in), over a well-composed first
   shot, so platforms pick it as the cover automatically; also export it as `final/<name>-thumbnail.jpg`.
 - **No end card.** No closing "follow / subscribe" or slogan card: end on the last story beat.
+- **Narrator speed (owner's fixed rule, 20 Dec 2026; keep it unless the owner changes it):** record Voice E at Kokoro speed
+  **1.32**, then speed the whole track up **1.1x** (`atempo=1.1`). Other characters' lines: their own voice at 1.1, then the
+  same 1.1x. Never pick a different base speed on your own.
 - Voice E for the narrator, the owner's script word for word (respell only behind the scenes), the owner's dun-dun track
   (`public/music/dundun.mp3`) about 20 LU under the voice, effects about 24 LU under. Check every word with a transcription
   before delivery.
