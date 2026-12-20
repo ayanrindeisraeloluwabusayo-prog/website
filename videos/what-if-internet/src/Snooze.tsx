@@ -72,7 +72,7 @@ add({ at: W(98), set: (s) => <Live s={s} r={(g) => room("4:00", { medal: true })
   ui: (s) => <TagAt s={s} at={s + 4} text="4:00 AM" /> });
 // "Eventually, he develops such a strong morning routine that he starts exercising,"
 add({ at: W(112), set: () => <Compound table={false} gens={0} morning />, cam: COMPOUND_CAM,
-  cast: [c(BOSS, (g, s) => g - W(121) < 0 ? seq([0.5, 0, 1.0], Math.PI / 2, [["Push_Up", 0, { face: "flat" }]])(g, s) : walk([0.5, 0, 1.0], [6, 0, 2.5], 40, { face: "smile" }, "Jogging", "Neutral_Idle")(g, W(121)))] });
+  cast: [c(BOSS, (g, s) => g - W(121) < 0 ? seq([0.5, 0, 1.0], Math.PI / 2, [["Push_Up", 0, { face: "flat" }]])(g, s) : walk([0.5, 0, 1.0], [6, 0, 2.5], 40, { face: "smile" }, "Running", "Neutral_Idle")(g, W(121)))] });
 // "reading books"
 add({ at: W(124), set: room("4:30", { medal: true }), cam: ROOMCAM2, cast: [c(BOSS, seq(SIT, 0.9, [["Sitting_Idle", -30, { face: "flat", hold: "book", look: 0.35 }]]))] });
 // "and attending business meetings before sunrise."
