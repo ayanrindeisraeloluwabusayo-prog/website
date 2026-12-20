@@ -10,3 +10,10 @@ __pycache__/
 .claude/skills/cartoon-3d-short/references/frames/
 .claude/skills/cartoon-3d-short/references/sheets/
 assets-private/
+
+# backwards preview: raw Blender layers, plates and work renders (rebuild with the scripts)
+videos/sci-fi-series/preview-backwards/plates/
+videos/sci-fi-series/preview-backwards/public/plates/
+videos/sci-fi-series/preview-backwards/out/
+videos/sci-fi-series/preview-backwards/node_modules/
+videos/sci-fi-series/preview-backwards/voice/head75.wav
