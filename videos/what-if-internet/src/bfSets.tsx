@@ -207,11 +207,11 @@ export const Thing: React.FC<{ kind: "cash" | "laptop" | "heart" | "phone"; p: V
 </group>;
 
 // ---------------- the sale table ----------------
-export const SaleTable: React.FC<{ p: V3; tv?: boolean }> = ({ p, tv = true }) => <group position={p}>
+export const SaleTable: React.FC<{ p: V3; tv?: boolean; prices?: string[] }> = ({ p, tv = true, prices = ["£40", "£15", "£5"] }) => <group position={p}>
   <B p={[0, 0.8, 0]} s={[3.4, 0.1, 1.2]} c="#8a6a4a" />{[[-1.6, -0.5], [1.6, -0.5], [-1.6, 0.5], [1.6, 0.5]].map(([x, z]) => <B key={`${x}${z}`} p={[x, 0.4, z]} s={[0.08, 0.8, 0.08]} c="#5a4030" />)}
   {tv && <group position={[-0.8, 1.35, 0]}><B p={[0, 0, 0]} s={[1.2, 0.8, 0.12]} c="#16171a" /><B p={[0, 0, 0.065]} s={[1.08, 0.68, 0.01]} c="#2a3442" rough={0.15} /><B p={[0, -0.45, 0]} s={[0.4, 0.1, 0.3]} c="#16171a" /></group>}
   <group position={[0.5, 1.15, 0]}><B p={[0, 0, 0]} s={[0.4, 0.6, 0.4]} c="#2a2c30" /><Cyl p={[0, 0.08, 0.21]} r1={0.13} h={0.02} c="#555" rot={[Math.PI / 2, 0, 0]} /></group>
   <group position={[1.2, 0.85, 0.2]}><Cyl p={[0, 0.02, 0]} r1={0.25} h={0.04} c="#e0a020" /><Cyl p={[0, 0.4, 0]} r1={0.03} h={0.8} c="#e0a020" /><mesh position={[0, 0.85, 0]}><coneGeometry args={[0.25, 0.3, 12, 1, true]} /><meshStandardMaterial color="#f4f1ea" side={THREE.DoubleSide} /></mesh></group>
-  {[[-0.8, 1.9], [0.5, 1.6], [1.2, 1.9]].map(([x, y], i) => <Sign key={i} p={[x, y, 0.3]} w={0.6} h={0.28} text={["£40", "£15", "£5"][i]} bg="#ffd23f" fg="#111" size={0.7} e={0.3} />)}
+  {[[-0.8, 1.9], [0.5, 1.6], [1.2, 1.9]].map(([x, y], i) => <Sign key={i} p={[x, y, 0.3]} w={0.6} h={0.28} text={prices[i]} bg="#ffd23f" fg="#111" size={0.7} e={0.3} />)}
   <group position={[2.4, 0, 0.3]}><Cyl p={[0, 0.8, 0]} r1={0.05} h={1.6} c="#5a4030" /><Sign p={[0, 1.8, 0.03]} w={1.6} h={0.8} text="SALE" bg="#c8202a" fg="#fff" size={0.6} e={0.3} /></group>
 </group>;

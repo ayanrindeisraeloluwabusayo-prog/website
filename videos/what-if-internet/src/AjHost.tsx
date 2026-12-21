@@ -89,7 +89,7 @@ export type Act = {
   robe?: boolean;            // saffron monk robe (chest, skirt, sleeves, maroon sash)
   robeK?: number;            // robe and monk-hood size for models built in other units (1 = Aj)
 };
-export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof" | "bowl" | "case" | "stick" | "mug" | "clock" | "book" | "box";
+export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof" | "bowl" | "case" | "stick" | "mug" | "clock" | "book" | "box" | "pouch" | "charger" | "bible" | "gift";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
@@ -275,6 +275,16 @@ const makeProps = (): Props => {
   const cv2 = new THREE.Mesh(new THREE.BoxGeometry(23, 16, 0.6), std("#1e6bb8", 0.6)); cv2.position.z = -1; bk.add(cv2); bk.position.set(4, 8, 10); bk.rotation.x = -0.7; add("book", bk);
   // cardboard box carried in both hands (Carrying)
   const bx = new THREE.Mesh(new THREE.BoxGeometry(34, 24, 24), std("#b08a5a", 0.9)); bx.position.set(-14, 4, 8); add("box", bx);
+  // phone pouch (small zipped case), phone charger (plug + cable), black Bible, wrapped gift
+  const pu = new THREE.Mesh(new THREE.BoxGeometry(11, 18, 3), std("#2a2c30", 0.7)); pu.position.set(0, 10, 6); add("pouch", pu);
+  const chg = new THREE.Group(); const cbx = new THREE.Mesh(new THREE.BoxGeometry(7, 7, 7), std("#f4f4f2", 0.4)); chg.add(cbx);
+  [-1.5, 1.5].forEach((x) => { const pin = new THREE.Mesh(new THREE.BoxGeometry(0.8, 3, 0.4), std("#c9ced6", 0.3, 0.8)); pin.position.set(x, 5, 0); chg.add(pin); });
+  const cab = new THREE.Mesh(new THREE.TorusGeometry(6, 0.6, 6, 16, Math.PI * 1.4), std("#f4f4f2", 0.5)); cab.position.set(0, -7, 0); chg.add(cab); chg.position.set(0, 10, 6); add("charger", chg);
+  const bbl = new THREE.Group(); const bcv = new THREE.Mesh(new THREE.BoxGeometry(14, 19, 4), std("#16171a", 0.6)); bbl.add(bcv);
+  const cr1 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 8, 0.3), std("#e0b84a", 0.3, 0.8)); cr1.position.set(0, 1, 2.1); bbl.add(cr1); const cr2 = new THREE.Mesh(new THREE.BoxGeometry(5, 1.2, 0.3), std("#e0b84a", 0.3, 0.8)); cr2.position.set(0, 3, 2.1); bbl.add(cr2);
+  bbl.position.set(0, 10, 7); add("bible", bbl);
+  const gf = new THREE.Group(); const gb = new THREE.Mesh(new THREE.BoxGeometry(20, 16, 20), std("#c8202a", 0.5)); gf.add(gb); const rb1 = new THREE.Mesh(new THREE.BoxGeometry(21, 16.4, 3), std("#e0b84a", 0.4)); gf.add(rb1);
+  const rb2 = new THREE.Mesh(new THREE.BoxGeometry(3, 16.4, 21), std("#e0b84a", 0.4)); gf.add(rb2); gf.position.set(0, 8, 12); add("gift", gf);
   // folded paper note
   const note = new THREE.Mesh(new THREE.BoxGeometry(18, 24, 0.6), std("#f4efe2", 0.9)); note.position.set(0, 12, 4); add("note", note);
   // power bank (dark, four blue lights, yellow label)
