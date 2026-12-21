@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { RatShort, RatSfx, RatVoice, RatMusic, RatSheet, RT_FRAMES, RT_SHEET } from "./Rat";
 import { SnoozeShort, SnoozeSfx, SnoozeVoice, SnoozeMusic, SnoozeSheet, SZ_FRAMES, SZ_SHEET } from "./Snooze";
 import { BorrowShort, BorrowSfx, BorrowVoice, BorrowMusic, BorrowSheet, BF_FRAMES, BF_SHEET } from "./Borrow";
 import { RoommateEndA, RoommateEndB, RoommateSheet, RM_END_LEN, RM_SHEET, RoommateShort, RoommateSfx, RoommateVoice, RoommateMusic, RM_FRAMES } from "./Roommate";
@@ -33,6 +34,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Rat" component={RatShort} width={1080} height={1920} fps={24} durationInFrames={RT_FRAMES} />
+    <Composition id="RatSheet" component={RatSheet} width={1080} height={1920} fps={24} durationInFrames={RT_SHEET} />
+    <Composition id="RatSfx" component={RatSfx} width={320} height={180} fps={24} durationInFrames={RT_FRAMES} />
+    <Composition id="RatVoice" component={RatVoice} width={320} height={180} fps={24} durationInFrames={RT_FRAMES} />
+    <Composition id="RatMusic" component={RatMusic} width={320} height={180} fps={24} durationInFrames={RT_FRAMES} />
     <Composition id="Snooze" component={SnoozeShort} width={1080} height={1920} fps={24} durationInFrames={SZ_FRAMES} />
     <Composition id="SnoozeSheet" component={SnoozeSheet} width={1080} height={1920} fps={24} durationInFrames={SZ_SHEET} />
     <Composition id="SnoozeSfx" component={SnoozeSfx} width={320} height={180} fps={24} durationInFrames={SZ_FRAMES} />
