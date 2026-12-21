@@ -254,6 +254,10 @@ Its master stickman is rigged in code onto Aj's real Mixamo skeleton (`videos/wh
 new session download Aj.fbx and his moves first (steps in `videos/what-if-backwards/model/README.md`, kept out of git).
 
 ## Aj comedy Shorts (owner's rules, 20 Dec 2026)
+- **Global audience (owner, 22 Dec 2026):** most viewers are outside Nigeria (Canada, France, Europe, other African
+  countries). Write scripts everyone gets: plain everyday English, no pidgin, no Nigeria-only places, foods, slang or money;
+  the turn line is "Small problem:". Universal people and situations (the friend, the mum, the guest) are what work best
+  (the borrowing-friend Short is the owner's most engaged video).
 
 The "How to…" cartoon Shorts with Aj (`videos/what-if-internet/src/OnePercent.tsx` engine; roommate, mosquito, neighbour):
 - **Director's board first.** Before building, publish a shot-by-shot board (picture, words, set and props, light, each
