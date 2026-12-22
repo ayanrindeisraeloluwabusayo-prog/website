@@ -80,6 +80,17 @@ pillow numpy`) and ffmpeg. Transcription uses the ElevenLabs Scribe API: ask the
 `ELEVENLABS_API_KEY` through the environment's credential form, never in chat or in a committed file.
 Use Remotion (above) to build videos from data and templates; use video-use to cut and polish footage.
 
+## Editing in a learned style (recut)
+
+The `recut` skill (from github.com/Romeoonchain/recut, MIT licence, by @Romeo_Onchain, commit 8d1c006, code reviewed before
+install: it sends nothing anywhere) studies a reference video (cuts, captions, colour, motion, sound), saves it as a style card,
+then edits the owner's own clips in that style. Use it when the owner sends a video they like and wants their clips edited
+like it, or asks for a style breakdown. Learn the technique only. The owner's standing rules here (Voice E, no background
+music, thumbnails, delivery) win over the skill's defaults.
+Setup in a cloud session: `pip install --break-system-packages opencv-python-headless faster-whisper 'av<16' playwright` (newer `av`
+breaks transcription). Do not run its `playwright install`: `scripts/render_motion.py` was changed to use the browser
+already on the machine. Its captions want the free fonts Anton and Poppins.
+
 ## HyperFrames (HTML rendered to video)
 
 The HyperFrames skills (from github.com/heygen-com/hyperframes, by HeyGen; start with `hyperframes`,
