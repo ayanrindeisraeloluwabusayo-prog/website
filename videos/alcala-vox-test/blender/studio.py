@@ -181,6 +181,44 @@ cd.dof.use_dof = True; cd.dof.focus_object = foc; cd.dof.aperture_fstop = 1.8
 
 for o in sc.objects:
     if o.type == 'LIGHT' and o.name != 'topspot': o.data.volume_factor = 0.0
-sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
-print("hips", hz, "saved", OUT)
+SHOT = argv[5] if len(argv) > 5 else None
+if not SHOT:
+    sc.render.filepath = OUT
+    bpy.ops.render.render(write_still=True)
+    print("hips", hz, "saved", OUT)
+else:
+    # moving shots for the video (24 fps); saved as .blend and rendered frame by frame by render_shot.py
+    sc.render.fps = 24; sc.frame_start = 1
+    def cam_key(f, loc, tgt, lens=None):
+        co.location = loc; aim(co, tgt); co.keyframe_insert("location", frame=f); co.keyframe_insert("rotation_euler", frame=f)
+        if lens: cd.lens = lens; cd.keyframe_insert("lens", frame=f)
+    def ease_all(o):
+        ad = o.animation_data
+        if ad and ad.action:
+            for fc in ad.action.fcurves:
+                for k in fc.keyframe_points: k.interpolation = "BEZIER"; k.easing = "AUTO"
+    if SHOT == "push":
+        sc.frame_end = 205
+        cam_key(1, (hx - 1.65, hy - 4.7, 0.95), (hx - 0.55, hy, 1.15))
+        cam_key(205, (hx - 0.95, hy - 2.55, 1.08), (hx - 0.15, hy, 1.32))
+    elif SHOT in ("wide", "lightsoff"):
+        cd.dof.aperture_fstop = 3.5
+        if SHOT == "wide":
+            sc.frame_end = 92
+            cam_key(1, (hx + 0.9, hy - 5.6, 1.6), (hx - 0.45, hy + 0.5, 1.1), 30)
+            cam_key(92, (hx + 0.6, hy - 6.3, 1.7), (hx - 0.45, hy + 0.5, 1.1), 30)
+        else:
+            sc.frame_end = 136
+            cam_key(1, (hx + 0.6, hy - 6.3, 1.7), (hx - 0.45, hy + 0.5, 1.1), 30)
+            cam_key(136, (hx + 0.75, hy - 5.9, 1.65), (hx - 0.4, hy + 0.5, 1.1), 30)
+            # the show ends: bulbs and pools go out, the tally light dies, the top spot dims to a glow
+            def key_light(name, f0, f1, v0, v1):
+                L = bpy.data.objects[name].data; L.energy = v0; L.keyframe_insert("energy", frame=f0); L.energy = v1; L.keyframe_insert("energy", frame=f1)
+            key_light("pool0", 26, 30, 220, 0); key_light("pool1", 30, 34, 220, 0)
+            key_light("topspot", 36, 46, 7000, 900); key_light("rim", 36, 50, 140, 40); key_light("rim2", 36, 50, 70, 10)
+            for m, (f0, f1, v0) in (("bulb", (20, 26, 6)), ("tally", (24, 26, 25))):
+                b = bpy.data.materials[m].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+                b.default_value = v0; b.keyframe_insert("default_value", frame=f0); b.default_value = 0; b.keyframe_insert("default_value", frame=f1)
+    ease_all(co)
+    bpy.ops.wm.save_as_mainfile(filepath=OUT)
+    print("saved blend", OUT, sc.frame_end)

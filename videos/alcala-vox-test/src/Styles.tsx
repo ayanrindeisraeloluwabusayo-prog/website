@@ -38,10 +38,10 @@ export const StyleA: React.FC<{ label?: boolean }> = ({ label = true }) => (
 );
 
 // ---------------- B: evidence wall ----------------
-const Pin: React.FC<{ x: number; y: number; c?: string }> = ({ x, y, c = RED }) => (
+export const Pin: React.FC<{ x: number; y: number; c?: string }> = ({ x, y, c = RED }) => (
   <div style={{ position: "absolute", left: x - 13, top: y - 13, width: 26, height: 26, borderRadius: 13, background: `radial-gradient(circle at 35% 35%, #fff8, ${c} 45%, #3a0a06)`, boxShadow: "3px 5px 6px rgba(0,0,0,0.5)" }} />
 );
-const ransom = (word: string, seed: number) => word.split("").map((ch, i) => {
+export const ransom = (word: string, seed: number) => word.split("").map((ch, i) => {
   const k = (i * 7 + seed * 13) % 6;
   const bg = ["#F4EEDF", "#111", "#E9D9A8", "#fff", "#C62B1E", "#DCD3C2"][k];
   const fg = k === 1 || k === 4 ? "#fff" : "#111";
@@ -111,16 +111,16 @@ export const StyleC: React.FC<{ label?: boolean }> = ({ label = true }) => (
 );
 
 // ---------------- D: isometric miniature (anatomy-style diorama) ----------------
-const ISO = { x: 1000, y: 545, s: 72 };
-const P = (x: number, y: number, z: number) => [ISO.x + (x - y) * ISO.s * 0.866, ISO.y + (x + y) * ISO.s * 0.5 - z * ISO.s] as const;
-const poly = (pts: (readonly [number, number])[]) => pts.map((p) => p.join(",")).join(" ");
-const Box: React.FC<{ x: number; y: number; z?: number; w: number; d: number; h: number; c: [string, string, string]; stroke?: string }> = ({ x, y, z = 0, w, d, h, c, stroke = "#0E1020" }) => {
+export const ISO = { x: 1000, y: 545, s: 72 };
+export const P = (x: number, y: number, z: number) => [ISO.x + (x - y) * ISO.s * 0.866, ISO.y + (x + y) * ISO.s * 0.5 - z * ISO.s] as const;
+export const poly = (pts: (readonly [number, number])[]) => pts.map((p) => p.join(",")).join(" ");
+export const Box: React.FC<{ x: number; y: number; z?: number; w: number; d: number; h: number; c: [string, string, string]; stroke?: string }> = ({ x, y, z = 0, w, d, h, c, stroke = "#0E1020" }) => {
   const top = [P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)];
   const left = [P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)];
   const right = [P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)];
   return <g strokeWidth={1.6} stroke={stroke} strokeLinejoin="round"><polygon points={poly(left)} fill={c[1]} /><polygon points={poly(right)} fill={c[2]} /><polygon points={poly(top)} fill={c[0]} /></g>;
 };
-const Fig: React.FC<{ x: number; y: number; z?: number; c?: string; hi?: boolean }> = ({ x, y, z = 0.9, c = "#1A1C2E", hi }) => {
+export const Fig: React.FC<{ x: number; y: number; z?: number; c?: string; hi?: boolean }> = ({ x, y, z = 0.9, c = "#1A1C2E", hi }) => {
   const [px, py] = P(x, y, z);
   return (
     <g>
@@ -130,11 +130,11 @@ const Fig: React.FC<{ x: number; y: number; z?: number; c?: string; hi?: boolean
     </g>
   );
 };
-const Stool: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+export const Stool: React.FC<{ x: number; y: number }> = ({ x, y }) => {
   const [ax, ay] = P(x, y, 0), [bx, by] = P(x, y, 0.9);
   return <g><line x1={ax} y1={ay} x2={bx} y2={by} stroke="#C9CCD8" strokeWidth={4} /><ellipse cx={bx} cy={by} rx={20} ry={10} fill="#3A2A22" stroke="#0E1020" strokeWidth={1.5} /></g>;
 };
-const Callout: React.FC<{ from: readonly [number, number]; to: [number, number]; text: string; red?: boolean }> = ({ from, to, text, red }) => (
+export const Callout: React.FC<{ from: readonly [number, number]; to: [number, number]; text: string; red?: boolean }> = ({ from, to, text, red }) => (
   <g>
     <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={red ? RED : "#E8E2D2"} strokeWidth={2} />
     <circle cx={from[0]} cy={from[1]} r={5} fill={red ? RED : "#E8E2D2"} />

@@ -1,10 +1,12 @@
 import { Composition } from "remotion";
 import { Sample, FPS, FRAMES } from "./Sample";
 import { StyleA, StyleB, StyleC, StyleD } from "./Styles";
+import { Mix, MIX_FRAMES } from "./Mix";
 
 export const RemotionRoot = () => (
   <>
     <Composition id="Sample" component={Sample} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="Mix" component={Mix} durationInFrames={MIX_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="StyleA" component={StyleA} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="StyleB" component={StyleB} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="StyleC" component={StyleC} durationInFrames={1} fps={FPS} width={1920} height={1080} />
