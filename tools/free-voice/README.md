@@ -12,3 +12,9 @@ Samples: videos/voice-samples/kokoro/ (all read the test line word-perfect when 
 - **Voice E (the owner's standard narrator, 17 Dec 2026): `paced_v.py`.** Kokoro blend `am_liam:0.5,bm_george:0.5` at speed
   1.15, each sentence voiced separately, short even gaps (0.22 s, 0.45 s between paragraphs), "7:42" spoken as a time.
   `python3 -I paced_v.py <model_dir> <script.txt> <out.wav>`, then `hear.py small.en <out.wav> --json` for word timings.
+- **Storyteller voice (true crime, 23 Dec 2026): `storyteller.sh <script.txt> <out.wav> [1|2]`.** Free, matched by feel to the
+  deep cinematic narrator style the owner liked (median pitch 96 Hz, wide 16-17 semitone rise and fall, about 3.6 words a second,
+  warm dark tone). Voice 1 = am_onyx 0.45 + am_fenrir 0.35 + am_liam 0.2, pitch range x1.3; voice 2 = am_onyx 0.6 + am_liam 0.4,
+  x1.45. Needs `pip install praat-parselmouth`. Not a clone of anyone: Kokoro blend, Praat "Change gender" pitch shaping
+  (`shape.py`), and an overall EQ match (`tone_match.py`). Pitch shaping in Praat does not change the words, but check every line
+  with `hear.py` anyway: the engine slurs some single words (voice 2 says "free" like "fray"); fix those with phonemes.
