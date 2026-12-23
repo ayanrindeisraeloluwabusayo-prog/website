@@ -18,3 +18,7 @@ Samples: videos/voice-samples/kokoro/ (all read the test line word-perfect when 
   x1.45. Needs `pip install praat-parselmouth`. Not a clone of anyone: Kokoro blend, Praat "Change gender" pitch shaping
   (`shape.py`), and an overall EQ match (`tone_match.py`). Pitch shaping in Praat does not change the words, but check every line
   with `hear.py` anyway: the engine slurs some single words (voice 2 says "free" like "fray"); fix those with phonemes.
+  **Owner's pick (24 Dec 2026): voice 1 at the base pace (0.98, gaps 0.5 / 0.75).** The pace is not one speed for the whole video:
+  mark the script like a director with `directed.py` tags (`[slow] [fast] [tense] [low] [soft] [pause 0.8]`, `|` for a beat,
+  `@fast` alone on a paragraph's first line for the whole paragraph). Fast for build-ups and lists, slow and low for reveals, a
+  pause before a big line. Example: `videos/alcala-vox-test/voice/own/cold-directed.txt`.
