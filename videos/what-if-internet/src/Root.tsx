@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { BulbShort, BulbSfx, BulbVoice, BulbMusic, BulbSheet, XB_FRAMES, XB_SHEET } from "./Bulb";
 import { XmasShort, XmasSfx, XmasVoice, XmasMusic, XmasSheet, XM_FRAMES, XM_SHEET } from "./Xmas";
 import { RatShort, RatSfx, RatVoice, RatMusic, RatSheet, RT_FRAMES, RT_SHEET } from "./Rat";
 import { SnoozeShort, SnoozeSfx, SnoozeVoice, SnoozeMusic, SnoozeSheet, SZ_FRAMES, SZ_SHEET } from "./Snooze";
@@ -35,6 +36,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Bulb" component={BulbShort} width={1080} height={1920} fps={24} durationInFrames={XB_FRAMES} />
+    <Composition id="BulbSheet" component={BulbSheet} width={1080} height={1920} fps={24} durationInFrames={XB_SHEET} />
+    <Composition id="BulbSfx" component={BulbSfx} width={320} height={180} fps={24} durationInFrames={XB_FRAMES} />
+    <Composition id="BulbVoice" component={BulbVoice} width={320} height={180} fps={24} durationInFrames={XB_FRAMES} />
+    <Composition id="BulbMusic" component={BulbMusic} width={320} height={180} fps={24} durationInFrames={XB_FRAMES} />
     <Composition id="Xmas" component={XmasShort} width={1080} height={1920} fps={24} durationInFrames={XM_FRAMES} />
     <Composition id="XmasSheet" component={XmasSheet} width={1080} height={1920} fps={24} durationInFrames={XM_SHEET} />
     <Composition id="XmasSfx" component={XmasSfx} width={320} height={180} fps={24} durationInFrames={XM_FRAMES} />
