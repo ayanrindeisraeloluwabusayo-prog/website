@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { FamGroupShort, FamGroupSfx, FamGroupVoice, FamGroupMusic, FamGroupSheet, FG_FRAMES, FG_SHEET } from "./FamGroup";
 import { BulbShort, BulbSfx, BulbVoice, BulbMusic, BulbSheet, XB_FRAMES, XB_SHEET } from "./Bulb";
 import { XmasShort, XmasSfx, XmasVoice, XmasMusic, XmasSheet, XM_FRAMES, XM_SHEET } from "./Xmas";
 import { RatShort, RatSfx, RatVoice, RatMusic, RatSheet, RT_FRAMES, RT_SHEET } from "./Rat";
@@ -36,6 +37,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="FamGroup" component={FamGroupShort} width={1080} height={1920} fps={24} durationInFrames={FG_FRAMES} />
+    <Composition id="FamGroupSheet" component={FamGroupSheet} width={1080} height={1920} fps={24} durationInFrames={FG_SHEET} />
+    <Composition id="FamGroupSfx" component={FamGroupSfx} width={320} height={180} fps={24} durationInFrames={FG_FRAMES} />
+    <Composition id="FamGroupVoice" component={FamGroupVoice} width={320} height={180} fps={24} durationInFrames={FG_FRAMES} />
+    <Composition id="FamGroupMusic" component={FamGroupMusic} width={320} height={180} fps={24} durationInFrames={FG_FRAMES} />
     <Composition id="Bulb" component={BulbShort} width={1080} height={1920} fps={24} durationInFrames={XB_FRAMES} />
     <Composition id="BulbSheet" component={BulbSheet} width={1080} height={1920} fps={24} durationInFrames={XB_SHEET} />
     <Composition id="BulbSfx" component={BulbSfx} width={320} height={180} fps={24} durationInFrames={XB_FRAMES} />
