@@ -144,7 +144,11 @@ design must work on TikTok, YouTube Shorts and Instagram alike (rules in the `bl
 **Standard voice for every new video: "Voice E"**, a free Kokoro blend `am_liam:0.5,bm_george:0.5` at speed 1.15
 (made with the `paced_v.py` method: each sentence voiced separately, short even gaps). The owner chose it after matching a
 reference narrator they like by feel (fast, mid-deep, very expressive storyteller), never by cloning another creator's voice.
-Sample: `videos/voice-match/E-liam-george-half.mp3`. This replaces Fenrir in the recipe, the what-if-cartoon skill and older
+Sample: `videos/voice-match/E-liam-george-half.mp3`.
+
+**No ElevenLabs voices for the owner's YouTube channel (owner, 23 Dec 2026):** no money for a paid plan, the free plan can't be
+used on a monetised channel, and the owner doesn't want a stock voice that thousands of other channels use. Use free Kokoro
+blends that are ours alone (for true crime: `videos/alcala-vox-test/voice/own/README.md`), or the owner's own recorded voice. This replaces Fenrir in the recipe, the what-if-cartoon skill and older
 notes; use Fenrir only to finish videos already voiced with it.
 
 ## Music choice
