@@ -1,0 +1,6 @@
+clips/*.mp4
+work/*.mov
+work/*.mp4
+work/*.wav
+work/*.log
+__pycache__/

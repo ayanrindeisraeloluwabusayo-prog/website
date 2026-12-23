@@ -50,3 +50,4 @@ Made (27 Nov 2026): night owls smarter? (Imperial 2024 BMJ Public Health; Kanaza
 Made (10 Dec 2026, new What If style): what if the internet went off for a whole week (owner's script).
 
 what-if-davido: "What if Davido was a Lapo baby?" (owner script), Made (preview)
+Made (23 Dec 2026): the liking gap (Boothby, Cooney, Sandstrom & Clark 2018), first video made with the recut skill.

@@ -1,0 +1,258 @@
+{
+ "size": "1080x1920",
+ "fps": 30,
+ "out": "work/built.mp4",
+ "clips": [
+  {
+   "src": "clips/41820.mp4",
+   "in": 9.6,
+   "out": 11.5333,
+   "x": 0.58,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/286879.mp4",
+   "in": 0.6,
+   "out": 1.2333,
+   "x": 0.85,
+   "move": "drift",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/19706.mp4",
+   "in": 6.6,
+   "out": 7.2333,
+   "x": 0.35,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/46284.mp4",
+   "in": 1.2,
+   "out": 2.4333,
+   "x": 0.5,
+   "move": "pull",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/11285.mp4",
+   "in": 7.7,
+   "out": 9.3667,
+   "x": 0.8,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "work/blue.mp4",
+   "in": 0,
+   "out": 2.4,
+   "mute": true
+  },
+  {
+   "src": "clips/122389.mp4",
+   "in": 0.2,
+   "out": 1.6333,
+   "x": 0.55,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/209855.mp4",
+   "in": 0,
+   "out": 2.0,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "work/blue.mp4",
+   "in": 0,
+   "out": 2.8333,
+   "mute": true
+  },
+  {
+   "src": "clips/6409.mp4",
+   "in": 9.5,
+   "out": 11.4667,
+   "x": 0.75,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/159024.mp4",
+   "in": 8,
+   "out": 10.3,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "work/blue.mp4",
+   "in": 0,
+   "out": 6.6667,
+   "mute": true
+  },
+  {
+   "src": "clips/45283.mp4",
+   "in": 3.2,
+   "out": 4.5,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "work/blue.mp4",
+   "in": 0,
+   "out": 6.9667,
+   "mute": true
+  },
+  {
+   "src": "clips/159029.mp4",
+   "in": 20,
+   "out": 22.9667,
+   "x": 0.4,
+   "move": "drift",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/43459.mp4",
+   "in": 1,
+   "out": 2.5667,
+   "x": 0.3,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "work/blue.mp4",
+   "in": 0,
+   "out": 1.4667,
+   "mute": true
+  },
+  {
+   "src": "clips/73711.mp4",
+   "in": 9,
+   "out": 10.5333,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/43631.mp4",
+   "in": 3.4,
+   "out": 5.1,
+   "x": 0.4,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/80615.mp4",
+   "in": 1.0,
+   "out": 3.6,
+   "x": 0.09,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/171044.mp4",
+   "in": 0,
+   "out": 1.6,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "work/blue.mp4",
+   "in": 0,
+   "out": 2.4,
+   "mute": true
+  },
+  {
+   "src": "clips/160975.mp4",
+   "in": 3,
+   "out": 4.5,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/202743.mp4",
+   "in": 5,
+   "out": 6.6333,
+   "x": 0.5,
+   "move": "drift",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/3681.mp4",
+   "in": 1.2,
+   "out": 4.2,
+   "x": 0.5,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/174008.mp4",
+   "in": 2,
+   "out": 2.9667,
+   "x": 0.45,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/45132.mp4",
+   "in": 2.2,
+   "out": 5.3,
+   "x": 0.45,
+   "move": "push",
+   "mute": true,
+   "transition": "cut"
+  }
+ ],
+ "overlays": [
+  {
+   "src": "work/ov0.mov",
+   "start": 0
+  },
+  {
+   "src": "work/ov1.mov",
+   "start": 15
+  },
+  {
+   "src": "work/ov2.mov",
+   "start": 30
+  },
+  {
+   "src": "work/ov3.mov",
+   "start": 45
+  }
+ ],
+ "music": {
+  "src": "work/mix.wav",
+  "start": 0,
+  "gain_db": 0,
+  "duck": false,
+  "fade_out": 0.3
+ },
+ "master": true
+}

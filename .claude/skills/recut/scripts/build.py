@@ -100,9 +100,9 @@ def render_clip(c, i, W, H, fps, tmp, scale):
     else:
         ain = ["-f", "lavfi", "-t", f"{length:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
                "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "1:a"]
-    out = os.path.join(tmp, f"clip{i:03d}.mp4")
+    out = os.path.join(tmp, f"clip{i:03d}.mov")  # local fix: PCM in .mov; AAC padding made every cut drift ~8 ms late
     run(["ffmpeg", "-v", "error", "-y", "-i", src, *ain, "-t", f"{length:.3f}", "-c:v", "libx264",
-         "-crf", "16", "-preset", "veryfast", "-c:a", "aac", "-b:a", "256k", out])
+         "-crf", "16", "-preset", "veryfast", "-c:a", "pcm_s16le", out])
     return out, probe(out)[2]
 
 

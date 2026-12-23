@@ -89,7 +89,8 @@ like it, or asks for a style breakdown. Learn the technique only. The owner's st
 music, thumbnails, delivery) win over the skill's defaults.
 Setup in a cloud session: `pip install --break-system-packages opencv-python-headless faster-whisper 'av<16' playwright` (newer `av`
 breaks transcription). Do not run its `playwright install`: `scripts/render_motion.py` was changed to use the browser
-already on the machine. Its captions want the free fonts Anton and Poppins.
+already on the machine, and `scripts/build.py` to stop cuts drifting late. Its captions want the free fonts Anton and Poppins.
+The owner's own look is saved as `styles/blue-serif.md`; the first finished video is `videos/liking-gap` (copy its captions and graphics layer).
 
 ## HyperFrames (HTML rendered to video)
 
