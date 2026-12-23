@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Poppins,60,&H00FFFFFF,&H00FFFFFF,&H64000000,&H96000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.14,0:00:01.62,Base,,0,0,0,,{\an5\pos(540,576)\fnPoppins Medium\fs54\c&H00141414\bord0\shad2\4a&HB0&}nothing
+Dialogue: 1,0:00:00.42,0:00:01.62,Base,,0,0,0,,{\an5\pos(540,960)\fnAnton\fs288\c&H001F14E5\bord0\shad4\4a&H90&}BOUNCES
+Dialogue: 0,0:00:01.62,0:00:02.96,Base,,0,0,0,,{\an5\pos(540,576)\fnPoppins Medium\fs54\c&H00141414\bord0\shad2\4a&HB0&}nothing
+Dialogue: 1,0:00:01.94,0:00:02.96,Base,,0,0,0,,{\an5\pos(540,960)\fnAnton\fs288\c&H001F14E5\bord0\shad4\4a&H90&}GLOWS
+Dialogue: 0,0:00:02.96,0:00:04.13,Base,,0,0,0,,{\an5\pos(540,576)\fnPoppins Medium\fs54\c&H00141414\bord0\shad2\4a&HB0&}just
+Dialogue: 1,0:00:03.26,0:00:04.13,Base,,0,0,0,,{\an5\pos(540,960)\fnAnton\fs288\c&H001F14E5\bord0\shad4\4a&H90&}SPACE

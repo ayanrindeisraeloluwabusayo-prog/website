@@ -144,7 +144,9 @@ def main():
             cur_len += parts[i][1]
         else:
             off = cur_len - d
-            fc.append(f"[{cur_v}][{i}:v]xfade=transition={XF[t]}:duration={d:.3f}:offset={off:.3f}[{nv}]")
+            # local fix: concat changes the timebase, and xfade refuses inputs whose timebases differ
+            fc.append(f"[{cur_v}]fps={fps},settb=1/{fps}[xa{i}];[{i}:v]fps={fps},settb=1/{fps}[xb{i}]")
+            fc.append(f"[xa{i}][xb{i}]xfade=transition={XF[t]}:duration={d:.3f}:offset={off:.3f}[{nv}]")
             fc.append(f"[{cur_a}][{i}:a]acrossfade=d={d:.3f}:c1=tri:c2=tri[{na}]")
             cur_len += parts[i][1] - d
         cur_v, cur_a = nv, na

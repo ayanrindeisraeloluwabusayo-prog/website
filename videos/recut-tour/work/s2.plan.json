@@ -1,0 +1,49 @@
+{
+ "size": "1080x1920",
+ "fps": 30,
+ "out": "s2.mp4",
+ "clips": [
+  {
+   "src": "d55527.mp4",
+   "in": 0,
+   "out": 2.2,
+   "speed": 1,
+   "x": 0.5,
+   "move": "drift",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "d186845.mp4",
+   "in": 0,
+   "out": 1.8,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "d32246.mp4",
+   "in": 0,
+   "out": 1.6,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  }
+ ],
+ "master": false,
+ "overlays": [
+  {
+   "src": "tag2.mov",
+   "start": 0.3
+  }
+ ],
+ "lut": "grade.cube",
+ "lut_mix": 0.5
+}

@@ -1,0 +1,64 @@
+{
+ "size": "1080x1920",
+ "fps": 30,
+ "out": "s3.mp4",
+ "clips": [
+  {
+   "src": "d83859.mp4",
+   "in": 0,
+   "out": 4.0,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "d177164.mp4",
+   "in": 0,
+   "out": 2.5,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "d209420.mp4",
+   "in": 0,
+   "out": 2.2,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "blur",
+   "tdur": 0.4,
+   "mute": true
+  },
+  {
+   "src": "wipe2.mp4",
+   "in": 0,
+   "out": 3.5,
+   "speed": 1,
+   "x": 0.5,
+   "move": "none",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  }
+ ],
+ "master": false,
+ "overlays": [
+  {
+   "src": "tag3.mov",
+   "start": 0.3
+  }
+ ],
+ "captions": {
+  "words": "cw3.json",
+  "style": "premium",
+  "accent": "#E5141F",
+  "y": 0.62
+ }
+}

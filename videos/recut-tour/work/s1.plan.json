@@ -1,0 +1,175 @@
+{
+ "size": "1080x1920",
+ "fps": 30,
+ "out": "s1.mp4",
+ "clips": [
+  {
+   "src": "../clips/211188.mp4",
+   "in": 3.5,
+   "out": 4.5,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/52101.mp4",
+   "in": 3.2,
+   "out": 4.2,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/275516.mp4",
+   "in": 4.2,
+   "out": 5.2,
+   "speed": 1,
+   "x": 0.6,
+   "move": "drift",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/110734.mp4",
+   "in": 0.4,
+   "out": 1.6,
+   "speed": 1,
+   "x": 0.28,
+   "move": "push",
+   "transition": "whip",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/203719.mp4",
+   "in": 6,
+   "out": 6.5,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/15748.mp4",
+   "in": 10,
+   "out": 10.5,
+   "speed": 1,
+   "x": 0.8,
+   "move": "drift",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/208442.mp4",
+   "in": 6,
+   "out": 6.66,
+   "speed": 1,
+   "x": 0.25,
+   "move": "push",
+   "transition": "flash",
+   "tdur": 0.16,
+   "mute": true
+  },
+  {
+   "src": "../clips/213622.mp4",
+   "in": 7.8,
+   "out": 9.4,
+   "speed": 1.6,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/21827.mp4",
+   "in": 1.4,
+   "out": 1.9,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/42479.mp4",
+   "in": 12.6,
+   "out": 13.3,
+   "speed": 1,
+   "x": 0.85,
+   "move": "push",
+   "transition": "zoom",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/123748.mp4",
+   "in": 11.6,
+   "out": 12.1,
+   "speed": 1,
+   "x": 0.7,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/29507.mp4",
+   "in": 8,
+   "out": 8.5,
+   "speed": 1,
+   "x": 0.5,
+   "move": "drift",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/283533.mp4",
+   "in": 12,
+   "out": 12.5,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/286082.mp4",
+   "in": 1.2,
+   "out": 2.2,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  }
+ ],
+ "master": false,
+ "overlays": [
+  {
+   "src": "tag1.mov",
+   "start": 4.7
+  }
+ ],
+ "lut": "grade.cube",
+ "lut_mix": 1.0,
+ "captions": {
+  "words": "cw1.json",
+  "style": "pop",
+  "accent": "#E5141F"
+ }
+}

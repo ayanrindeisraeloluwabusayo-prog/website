@@ -1,0 +1,70 @@
+{
+ "size": "1080x1920",
+ "fps": 30,
+ "out": "s5.mp4",
+ "clips": [
+  {
+   "src": "../clips/99890.mp4",
+   "in": 4,
+   "out": 4.5,
+   "speed": 1,
+   "x": 0.46,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/24153.mp4",
+   "in": 10,
+   "out": 10.5,
+   "speed": 1,
+   "x": 0.1,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/129424.mp4",
+   "in": 2,
+   "out": 2.5,
+   "speed": 1,
+   "x": 0.2,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/79087.mp4",
+   "in": 2,
+   "out": 2.5,
+   "speed": 1,
+   "x": 0.4,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  },
+  {
+   "src": "../clips/211188.mp4",
+   "in": 6.2,
+   "out": 7.2,
+   "speed": 1,
+   "x": 0.5,
+   "move": "push",
+   "transition": "cut",
+   "tdur": 0.2,
+   "mute": true
+  }
+ ],
+ "master": false,
+ "lut": "grade.cube",
+ "lut_mix": 1.0,
+ "captions": {
+  "words": "cw5.json",
+  "style": "pop",
+  "accent": "#E5141F"
+ }
+}

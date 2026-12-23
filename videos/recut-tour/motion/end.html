@@ -1,0 +1,7 @@
+<!doctype html><!-- 5.5 s: Recut starter.html end card -->
+<meta charset=utf-8><meta name="recut-duration" content="5.5"><style>*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#141414;color:#F2F1EF;font-family:Poppins}
+.s{position:absolute;top:560px;left:120px;right:120px;display:flex;justify-content:space-between;font-weight:500;font-size:50px}.s span{visibility:hidden}.k{position:absolute;left:0;right:0;text-align:center;top:690px;font:400 330px/1.12 Anton;color:#E5141F}.k div{visibility:hidden}
+#e{position:absolute;inset:0;background:#F2F1EF;color:#141414;display:grid;place-items:center}#e h1{font-weight:600;font-size:170px;letter-spacing:-.04em;text-align:center}#u{height:8px;background:#E5141F;margin:16px auto 0}#z{font-weight:500;font-size:38px;color:#6B655D;text-align:center;margin-top:34px}</style>
+<div class=s><span>now</span><span>give</span><span>it</span></div><div class=k><div>YOUR</div><div>CLIPS</div></div><div id=e><div><h1>Recut</h1><div id=u></div><div id=z>4 looks &nbsp; 1 tool</div></div></div><script>
+const c=x=>Math.min(1,Math.max(0,x)),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,o=x=>1-Math.pow(1-x,4),W=[.02,.2,.42,.56,.70];
+window.recutSeek=t=>{document.querySelectorAll('.s span,.k div').forEach((e,i)=>e.style.visibility=t>=W[i]?'visible':'hidden');e.style.clipPath=`inset(${100-100*io(c((t-1.75)/.6))}% 0 0 0)`;u.style.width=440*o(c((t-2.35)/.7))+'px';z.style.opacity=o(c((t-2.8)/.5))}</script>
