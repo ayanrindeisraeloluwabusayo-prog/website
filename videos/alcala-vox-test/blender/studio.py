@@ -2,7 +2,7 @@
 usage: blender -b --python studio.py -- <out.png> <char.fbx> <pose.fbx> [res_pct] [samples]
 A Mixamo man sits on Bachelor No. 1's stool in a hazy spotlight, backlit so his face stays in shadow. Two empty-looking
 stools behind him, the patterned divider wall to his right, an old studio camera in the foreground, red rim light."""
-import bpy, math, sys
+import bpy, math, sys, os
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -100,16 +100,28 @@ if ROCKET:
         R = q.to_matrix().to_4x4(); M2 = R @ M; M2.translation = hd; pb.matrix = M2
         bpy.context.view_layer.update()
     FWD = Vector((0, -1, 0))   # Rocketbox faces -Y here
-    for sd, sx in (("L", 1), ("R", -1)):
+    MOTION = os.environ.get("MOTION")   # a Mixamo move (animation-only FBX) to act out instead of the still seated pose
+    if MOTION:
+        bpy.ops.object.mode_set(mode="OBJECT")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from retarget import retarget
+        NFR = retarget(arm, MOTION, int(os.environ.get("MOTION_START", "1")), float(os.environ.get("MOTION_SECS", "6")))
+        bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode="POSE")
+    for sd, sx in (() if MOTION else (("L", 1), ("R", -1))):
         aim_bone(f"Bip01 {sd} Thigh", f"Bip01 {sd} Calf", (0.07 * sx, -1.0, -0.12))
         aim_bone(f"Bip01 {sd} Calf", f"Bip01 {sd} Foot", (0.02 * sx, -0.18, -1.0))
         aim_bone(f"Bip01 {sd} UpperArm", f"Bip01 {sd} Forearm", (0.12 * sx, -0.32, -1.0))
         aim_bone(f"Bip01 {sd} Forearm", f"Bip01 {sd} Hand", (-0.12 * sx, -1.0, -0.42))
-    aim_bone("Bip01 Spine1", "Bip01 Neck", (0, -0.12, 1.0))
+    if not MOTION: aim_bone("Bip01 Spine1", "Bip01 Neck", (0, -0.12, 1.0))
     aim_bone("Bip01 Head", None, (0.08, -0.05, 1.0)) if False else None
     bpy.ops.object.mode_set(mode="OBJECT")
     arm.rotation_euler[2] = math.radians(-30)
     bpy.context.view_layer.update()
+    if MOTION:   # turn him so he faces where the still pose faced (towards camera left), whatever the move's own facing
+        sc.frame_set(1); bpy.context.view_layer.update(); W = arm.matrix_world
+        lft = (W @ PB["Bip01 L Thigh"].head) - (W @ PB["Bip01 R Thigh"].head); upv = (W @ PB["Bip01 Neck"].head) - (W @ PB["Bip01 Pelvis"].head)
+        fw = upv.cross(lft); fw.z = 0; fw.normalize(); want = Vector((0.866, -0.5, 0))
+        arm.rotation_euler[2] += math.atan2(fw.x * want.y - fw.y * want.x, fw.dot(want)); bpy.context.view_layer.update()
     hips = PB["Bip01 Pelvis"]
     lowest = min((arm.matrix_world @ b.head).z for b in PB if "Toe" in b.name or "Foot" in b.name)
     arm.location.z -= lowest - 0.03
@@ -183,6 +195,7 @@ for o in sc.objects:
     if o.type == 'LIGHT' and o.name != 'topspot': o.data.volume_factor = 0.0
 SHOT = argv[5] if len(argv) > 5 else None
 if not SHOT:
+    sc.frame_set(int(os.environ.get("STILL_FRAME", "1")))
     sc.render.filepath = OUT
     bpy.ops.render.render(write_still=True)
     print("hips", hz, "saved", OUT)
@@ -219,6 +232,10 @@ else:
             for m, (f0, f1, v0) in (("bulb", (20, 26, 6)), ("tally", (24, 26, 25))):
                 b = bpy.data.materials[m].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
                 b.default_value = v0; b.keyframe_insert("default_value", frame=f0); b.default_value = 0; b.keyframe_insert("default_value", frame=f1)
+    elif SHOT == "act":   # medium shot of him acting out the Mixamo move, slow drift in
+        sc.frame_end = NFR
+        cam_key(1, (hx - 1.25, hy - 3.3, 1.05), (hx - 0.3, hy, 1.15))
+        cam_key(NFR, (hx - 1.0, hy - 2.7, 1.1), (hx - 0.2, hy, 1.22))
     ease_all(co)
     bpy.ops.wm.save_as_mainfile(filepath=OUT)
     print("saved blend", OUT, sc.frame_end)
