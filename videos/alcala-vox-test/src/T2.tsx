@@ -225,7 +225,7 @@ const A6: React.FC<{ t: number }> = ({ t }) => {
 // 28.6-30.6  C: "She smiles."
 const A7: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
-    <BlueGrade zoom={interpolate(t, [28.6, 30.6], [1.15, 1.22])} blur={5} side={0.5}><Vid name="t2wide" from={2.5} /></BlueGrade>
+    <BlueGrade zoom={interpolate(t, [28.6, 30.6], [1.15, 1.22])} blur={5} side={0.5}><Vid name="t2wide" from={2.2} /></BlueGrade>
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
       <div style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 220, color: "#fff", opacity: ramp(t, 28.62, 29.1), transform: `translateY(${(1 - ramp(t, 28.62, 29.2)) * 30}px)`,
         letterSpacing: `${0.04 * (1 - ramp(t, 28.62, 30.0))}em` }}>She smiles.</div>
@@ -279,7 +279,7 @@ const A10: React.FC<{ t: number }> = ({ t }) => {
   const items: [string, number][] = [["not her,", 40.32], ["not the host,", 40.86], ["not the crew,", 41.52], ["not the people watching at home,", 42.14]];
   return (
     <AbsoluteFill>
-      <BlueGrade zoom={interpolate(t, [38.34, 43.64], [1.05, 1.18])} blur={4} side={0.85}><Vid name="t2wide" from={0.2} rate={0.8} /></BlueGrade>
+      <BlueGrade zoom={interpolate(t, [38.34, 43.64], [1.05, 1.18])} blur={4} side={0.85}><Vid name="t2wide" from={0} rate={0.8} /></BlueGrade>
       <div style={{ position: "absolute", left: 140, top: 210 }}>
         <div style={{ fontFamily: SANS, fontSize: 62, color: "#fff", letterSpacing: "-0.02em" }}>
           {words(t, [["What", 38.5], ["nobody", 38.64], ["in", 38.94], ["that", 39.28], ["studio", 39.4]])}
