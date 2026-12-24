@@ -9,7 +9,7 @@ import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile } 
 import { useCurrentFrame } from "remotion";
 import { FPS } from "./Sample";
 import {
-  BLUE, Bars, BlueGrade, Board, CREAM, Card, Clip, Diorama, Flash, GOLD, Grain, INK, NARROW, Polaroid, RED, RedString, SANS, SERIF, Silhouette,
+  Bars, BlueGrade, Board, CREAM, Card, Clip, Diorama, Flash, GOLD, Grain, INK, NARROW, Polaroid, RED, RedString, SANS, SERIF, Silhouette,
   Small, Static, TYPE, Typed, Vig, W, cam, clamp, on, pop, ramp, words,
 } from "./Mix";
 import { Box, Callout, Fig, P, Pin, ransom } from "./Styles";
@@ -18,17 +18,17 @@ export const T2_FRAMES = Math.round(144.5 * FPS);
 const GAP = 1.6;
 
 // a 3D shot that starts at its own beginning when its scene starts
-const Vid: React.FC<{ name: string; from?: number; rate?: number; style?: React.CSSProperties }> = ({ name, from = 0, rate = 1, style }) => (
+export const Vid: React.FC<{ name: string; from?: number; rate?: number; style?: React.CSSProperties }> = ({ name, from = 0, rate = 1, style }) => (
   <OffthreadVideo src={staticFile(`media/shot_${name}.mp4`)} muted startFrom={Math.round(from * FPS)} playbackRate={rate}
     style={{ width: "100%", height: "100%", objectFit: "cover", ...style }} />
 );
 // a scene: mounted only in its window, inside a Sequence so its videos start at 0
-const Sc: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => {
+export const Sc: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => {
   const f0 = Math.round(a * FPS), f1 = Math.round(b * FPS);
   return <Sequence from={f0} durationInFrames={f1 - f0} layout="none">{children}</Sequence>;
 };
 // iso camera: focus point (screen px) and zoom
-const isoCam = (fx: number, fy: number, z: number) => `translate(960 540) scale(${z}) translate(${-fx} ${-fy})`;
+export const isoCam = (fx: number, fy: number, z: number) => `translate(960 540) scale(${z}) translate(${-fx} ${-fy})`;
 
 export const T2: React.FC = () => {
   const t = useCurrentFrame() / FPS;
@@ -154,7 +154,7 @@ const A4: React.FC<{ t: number }> = ({ t }) => (
     <Vig o={0.4} />
   </AbsoluteFill>
 );
-const OnAir: React.FC<{ t: number; a: number }> = ({ t, a }) => (
+export const OnAir: React.FC<{ t: number; a: number }> = ({ t, a }) => (
   <div style={{ position: "absolute", right: 120, top: 140, display: "flex", alignItems: "center", gap: 14, background: "rgba(0,0,0,0.5)", padding: "10px 20px", borderRadius: 4,
     border: `2px solid ${RED}`, opacity: ramp(t, a, a + 0.3) }}>
     <div style={{ width: 18, height: 18, borderRadius: 9, background: Math.floor(t * 2) % 2 ? "#FF3B2A" : "#6E1A12" }} />
@@ -642,7 +642,7 @@ const A20: React.FC<{ t: number }> = ({ t }) => (
 
 // ---------------------------------------------------------------- chapter one (u = voice time)
 // D: Sunset Boulevard, 1968, as a painted miniature. Road along x, buildings behind (y < -1.4), the girl on the near pavement (y = 1.8).
-const Kid: React.FC<{ x: number; y: number; walk: number; o?: number }> = ({ x, y, walk, o = 1 }) => {
+export const Kid: React.FC<{ x: number; y: number; walk: number; o?: number }> = ({ x, y, walk, o = 1 }) => {
   const [px, py] = P(x, y, 0.15);
   const sw = Math.sin(walk * 9) * 5;
   return (
@@ -656,22 +656,22 @@ const Kid: React.FC<{ x: number; y: number; walk: number; o?: number }> = ({ x, 
     </g>
   );
 };
-const Car: React.FC<{ x: number; y: number; door?: number }> = ({ x, y, door = 0 }) => {
+export const Car: React.FC<{ x: number; y: number; door?: number; c?: [string, string, string] }> = ({ x, y, door = 0, c: col = ["#2F5A4A", "#1E3C31", "#26483B"] }) => {
   const w1 = P(x + 0.45, y + 1, 0.18), w2 = P(x + 1.75, y + 1, 0.18);
   return (
     <g>
       <ellipse cx={P(x + 1.1, y + 0.5, 0)[0]} cy={P(x + 1.1, y + 0.5, 0)[1]} rx={110} ry={34} fill="rgba(0,0,0,0.3)" />
-      <Box x={x} y={y} z={0.18} w={2.2} d={1} h={0.42} c={["#2F5A4A", "#1E3C31", "#26483B"]} />
-      <Box x={x + 0.5} y={y + 0.08} z={0.6} w={1.1} d={0.84} h={0.36} c={["#2F5A4A", "#9BB4C0", "#7E98A6"]} />
+      <Box x={x} y={y} z={0.18} w={2.2} d={1} h={0.42} c={col} />
+      <Box x={x + 0.5} y={y + 0.08} z={0.6} w={1.1} d={0.84} h={0.36} c={[col[0], "#9BB4C0", "#7E98A6"]} />
       <circle cx={w1[0]} cy={w1[1]} r={11} fill="#111" /><circle cx={w2[0]} cy={w2[1]} r={11} fill="#111" />
       {door > 0 && (() => { const a = P(x + 0.95, y + 1, 0.2), b = P(x + 0.95 + 0.55 * (1 - door * 0.6), y + 1 + 0.5 * door, 0.2), c = P(x + 0.95 + 0.55 * (1 - door * 0.6), y + 1 + 0.5 * door, 0.9), d = P(x + 0.95, y + 1, 0.9);
-        return <polygon points={[a, b, c, d].map((p) => p.join(",")).join(" ")} fill="#24483A" stroke="#0E1020" strokeWidth={1.5} />; })()}
+        return <polygon points={[a, b, c, d].map((p) => p.join(",")).join(" ")} fill={col[1]} stroke="#0E1020" strokeWidth={1.5} />; })()}
       {/* headlight */}
       {(() => { const h = P(x + 2.2, y + 0.75, 0.42); return <circle cx={h[0]} cy={h[1]} r={6} fill="#FFF2C0" />; })()}
     </g>
   );
 };
-const Palm: React.FC<{ x: number; y: number; h?: number }> = ({ x, y, h = 3.2 }) => {
+export const Palm: React.FC<{ x: number; y: number; h?: number }> = ({ x, y, h = 3.2 }) => {
   const [ax, ay] = P(x, y, 0.15), [bx, by] = P(x, y, h);
   return (
     <g>
@@ -808,7 +808,7 @@ const B4: React.FC<{ u: number }> = ({ u }) => {
     [136.4, carC[0] + 30, carC[1] + 10, 1.7], [138.2, carC[0] + 30, carC[1] + 10, 1.4], [140.6, 980, 520, 0.95], [142.9, 980, 520, 0.92]]);
   const sc = (p: readonly [number, number]) => [960 + (p[0] - fx) * z, 540 + (p[1] - fy) * z] as const;
   const kS = sc(kid), cS = sc(P(-0.1, 0.6, 1.1));
-  const talk = (a: number, b: number) => on(u, a, b) && Math.floor((u - a) * 3) % 3;
+  const talk = (a: number, b: number) => (on(u, a, b) ? Math.floor((u - a) * 3) % 3 : -1);
   const fade = ramp(u, 141.6, 142.7);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#F2C58A 0%, #E9A86E 45%, #C98A5A 100%)" }}>

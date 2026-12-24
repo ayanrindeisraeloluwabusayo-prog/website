@@ -1,0 +1,884 @@
+[
+{
+"p": 0,
+"text": "You're at home, and the TV is on.",
+"start": 0.0,
+"end": 1.906
+},
+{
+"p": 0,
+"text": "It's September 1978.",
+"start": 2.446,
+"end": 4.779
+},
+{
+"p": 1,
+"text": "A young woman is sitting on a stool.",
+"start": 5.379,
+"end": 7.263
+},
+{
+"p": 1,
+"text": "On the other side of a wall are three men she can't see.",
+"start": 7.643,
+"end": 10.573
+},
+{
+"p": 1,
+"text": "She asks them cheeky questions.",
+"start": 10.953,
+"end": 12.795
+},
+{
+"p": 1,
+"text": "They make the audience laugh.",
+"start": 13.175,
+"end": 14.74
+},
+{
+"p": 1,
+"text": "And then she makes her choice.",
+"start": 15.36,
+"end": 16.861
+},
+{
+"p": 2,
+"text": "Bachelor Number One.",
+"start": 17.781,
+"end": 19.281
+},
+{
+"p": 3,
+"text": "He's handsome.",
+"start": 19.881,
+"end": 20.806
+},
+{
+"p": 3,
+"text": "He's quick.",
+"start": 21.186,
+"end": 21.897
+},
+{
+"p": 3,
+"text": "The host calls him a successful photographer.",
+"start": 22.277,
+"end": 24.759
+},
+{
+"p": 4,
+"text": "And what nobody in that studio knew, not her, not the host, not the people watching at home, is that the man she just picked",
+"start": 25.519,
+"end": 31.756
+},
+{
+"p": 4,
+"text": "had already killed",
+"start": 32.106,
+"end": 33.052
+},
+{
+"p": 4,
+"text": "at least five women.",
+"start": 33.402,
+"end": 34.668
+},
+{
+"p": 4,
+"text": "His face had been on an FBI wanted poster.",
+"start": 35.048,
+"end": 37.722
+},
+{
+"p": 4,
+"text": "He'd been to prison.",
+"start": 38.102,
+"end": 39.325
+},
+{
+"p": 4,
+"text": "Twice.",
+"start": 39.705,
+"end": 40.459
+},
+{
+"p": 4,
+"text": "And there he was, on national television.",
+"start": 40.839,
+"end": 43.257
+},
+{
+"p": 4,
+"text": "Completely free.",
+"start": 43.877,
+"end": 45.378
+},
+{
+"p": 5,
+"text": "It would take three trials and more than forty years to stop him for good.",
+"start": 46.218,
+"end": 49.98
+},
+{
+"p": 5,
+"text": "And the strangest moment of all happens in a courtroom in 2010, when this man stands up",
+"start": 50.36,
+"end": 55.85
+},
+{
+"p": 5,
+"text": "and starts asking himself questions.",
+"start": 56.2,
+"end": 58.426
+},
+{
+"p": 6,
+"text": "We'll get there.",
+"start": 59.346,
+"end": 60.271
+},
+{
+"p": 6,
+"text": "But first, we go back ten years, to a little girl, a passing car,",
+"start": 60.651,
+"end": 63.943
+},
+{
+"p": 6,
+"text": "and a stranger who refused to look away.",
+"start": 64.293,
+"end": 66.839
+},
+{
+"p": 7,
+"text": "Los Angeles, September 1968.",
+"start": 68.399,
+"end": 71.201
+},
+{
+"p": 7,
+"text": "Rodney Alcala is twenty-five, a fine arts graduate from U.C.L.A.",
+"start": 71.581,
+"end": 76.047
+},
+{
+"p": 7,
+"text": "Charming, and never without his camera.",
+"start": 76.427,
+"end": 78.525
+},
+{
+"p": 8,
+"text": "One morning on Sunset Boulevard, he pulls up beside an eight-year-old girl on her way to school.",
+"start": 79.125,
+"end": 84.679
+},
+{
+"p": 8,
+"text": "Her name is Tali Shapiro.",
+"start": 85.059,
+"end": 86.923
+},
+{
+"p": 8,
+"text": "He offers her a ride.",
+"start": 87.303,
+"end": 88.761
+},
+{
+"p": 8,
+"text": "She says she isn't supposed to talk to strangers.",
+"start": 89.141,
+"end": 91.751
+},
+{
+"p": 8,
+"text": "But he keeps talking.",
+"start": 92.131,
+"end": 93.418
+},
+{
+"p": 8,
+"text": "And she gets into his car.",
+"start": 94.038,
+"end": 95.731
+},
+{
+"p": 9,
+"text": "One driver saw it, and something felt wrong.",
+"start": 96.651,
+"end": 99.069
+},
+{
+"p": 9,
+"text": "His name was Donald Haines.",
+"start": 99.449,
+"end": 101.269
+},
+{
+"p": 9,
+"text": "Instead of driving on, he followed them, and called the police.",
+"start": 101.649,
+"end": 104.665
+},
+{
+"p": 9,
+"text": "Officers forced their way into Alcala's apartment in Hollywood and found Tali badly hurt.",
+"start": 105.045,
+"end": 110.193
+},
+{
+"p": 9,
+"text": "But alive.",
+"start": 110.813,
+"end": 111.93
+},
+{
+"p": 9,
+"text": "She would survive.",
+"start": 112.31,
+"end": 113.427
+},
+{
+"p": 10,
+"text": "And while they were helping her, Alcala slipped out the back door.",
+"start": 114.267,
+"end": 117.346
+},
+{
+"p": 11,
+"text": "Gone.",
+"start": 118.346,
+"end": 119.057
+},
+{
+"p": 12,
+"text": "He ran to New York and enrolled at New York University's film school, as John Berger.",
+"start": 120.617,
+"end": 125.574
+},
+{
+"p": 13,
+"text": "In the summer of 1971, he was working as a counselor at an arts camp for children in New Hampshire.",
+"start": 126.174,
+"end": 132.475
+},
+{
+"p": 13,
+"text": "Now he called himself John Burger.",
+"start": 132.855,
+"end": 134.91
+},
+{
+"p": 13,
+"text": "One letter different.",
+"start": 135.29,
+"end": 136.812
+},
+{
+"p": 13,
+"text": "A man wanted for nearly killing a child, hiding at a camp full of children.",
+"start": 137.192,
+"end": 141.466
+},
+{
+"p": 14,
+"text": "But the people who caught him weren't detectives.",
+"start": 142.306,
+"end": 144.511
+},
+{
+"p": 14,
+"text": "They were kids.",
+"start": 144.891,
+"end": 146.007
+},
+{
+"p": 14,
+"text": "Two girls from the camp walked into the post office in town, and there on the wall was an FBI wanted poster.",
+"start": 146.387,
+"end": 152.709
+},
+{
+"p": 14,
+"text": "It was their counselor.",
+"start": 153.329,
+"end": 154.894
+},
+{
+"p": 15,
+"text": "In August 1971, he was arrested.",
+"start": 155.494,
+"end": 158.552
+},
+{
+"p": 15,
+"text": "So that's it, right?",
+"start": 159.172,
+"end": 160.459
+},
+{
+"p": 16,
+"text": "He was out in about three years.",
+"start": 161.459,
+"end": 163.515
+},
+{
+"p": 17,
+"text": "Tali's family had moved to Mexico, and they would not let her testify.",
+"start": 165.075,
+"end": 169.157
+},
+{
+"p": 17,
+"text": "Without her, there was no attempted murder case.",
+"start": 169.537,
+"end": 172.04
+},
+{
+"p": 17,
+"text": "So prosecutors made a deal: he pleaded guilty to a lesser charge, and in 1974 the parole board let him go.",
+"start": 172.42,
+"end": 179.83
+},
+{
+"p": 18,
+"text": "Within weeks he was caught with a thirteen-year-old girl and sent back.",
+"start": 180.43,
+"end": 183.979
+},
+{
+"p": 18,
+"text": "Then, in June 1977, he was released again,",
+"start": 184.359,
+"end": 187.95
+},
+{
+"p": 18,
+"text": "with permission to travel to New York.",
+"start": 188.3,
+"end": 190.611
+},
+{
+"p": 19,
+"text": "That July, in New York, a young woman named Ellen Hover disappeared.",
+"start": 191.531,
+"end": 195.4
+},
+{
+"p": 19,
+"text": "And back in 1971, a young flight attendant named Cornelia Crilley had been killed in her Manhattan apartment.",
+"start": 195.78,
+"end": 202.955
+},
+{
+"p": 19,
+"text": "Decades later, he would plead guilty to both murders.",
+"start": 203.335,
+"end": 206.564
+},
+{
+"p": 20,
+"text": "Back in Los Angeles, a registered sex offender got a job as a typesetter at the Los Angeles Times.",
+"start": 208.124,
+"end": 214.019
+},
+{
+"p": 20,
+"text": "Nobody checked.",
+"start": 214.639,
+"end": 215.969
+},
+{
+"p": 21,
+"text": "In his spare time, he walked up to young women with his camera and told them he was a fashion photographer.",
+"start": 216.569,
+"end": 221.995
+},
+{
+"p": 22,
+"text": "Between November 1977 and June 1978, three women were killed around Los Angeles: Jill Barcomb, Georgia Wixted, and Charlotte Lamb.",
+"start": 222.595,
+"end": 231.904
+},
+{
+"p": 23,
+"text": "That's five.",
+"start": 232.824,
+"end": 233.834
+},
+{
+"p": 24,
+"text": "Three months later, he walked into a television studio.",
+"start": 234.674,
+"end": 237.625
+},
+{
+"p": 25,
+"text": "On The Dating Game, the bachelorette was Cheryl Bradshaw.",
+"start": 239.185,
+"end": 242.094
+},
+{
+"p": 25,
+"text": "She picked Bachelor Number One.",
+"start": 242.474,
+"end": 244.167
+},
+{
+"p": 26,
+"text": "And then the cameras stopped.",
+"start": 245.007,
+"end": 246.422
+},
+{
+"p": 26,
+"text": "And off camera, Cheryl did something that may have saved her life.",
+"start": 246.802,
+"end": 250.009
+},
+{
+"p": 27,
+"text": "She said no.",
+"start": 250.929,
+"end": 252.089
+},
+{
+"p": 28,
+"text": "Something about him felt off.",
+"start": 252.689,
+"end": 254.381
+},
+{
+"p": 28,
+"text": "Reports say she found him creepy.",
+"start": 254.761,
+"end": 256.646
+},
+{
+"p": 28,
+"text": "No evidence.",
+"start": 257.026,
+"end": 258.143
+},
+{
+"p": 28,
+"text": "Just a feeling, and she listened to it.",
+"start": 258.523,
+"end": 260.791
+},
+{
+"p": 28,
+"text": "In 2024, that one decision became the Netflix film Woman of the Hour.",
+"start": 261.171,
+"end": 266.064
+},
+{
+"p": 29,
+"text": "Think about it.",
+"start": 266.904,
+"end": 267.807
+},
+{
+"p": 29,
+"text": "A wanted poster.",
+"start": 268.187,
+"end": 269.347
+},
+{
+"p": 29,
+"text": "Prison, twice.",
+"start": 269.727,
+"end": 270.737
+},
+{
+"p": 29,
+"text": "Five women dead.",
+"start": 271.117,
+"end": 272.255
+},
+{
+"p": 29,
+"text": "And his face was beamed into homes all over America, and nothing happened.",
+"start": 272.635,
+"end": 277.229
+},
+{
+"p": 29,
+"text": "Because nobody was looking.",
+"start": 277.609,
+"end": 279.451
+},
+{
+"p": 30,
+"text": "And he wasn't finished.",
+"start": 280.371,
+"end": 281.85
+},
+{
+"p": 31,
+"text": "June 1979.",
+"start": 283.41,
+"end": 285.465
+},
+{
+"p": 31,
+"text": "In Burbank, twenty-one-year-old Jill Parenteau was killed in her apartment.",
+"start": 285.845,
+"end": 289.906
+},
+{
+"p": 31,
+"text": "Her killer climbed in through a window, cut himself, and left his blood behind.",
+"start": 290.286,
+"end": 294.24
+},
+{
+"p": 32,
+"text": "Six days later, in Huntington Beach, a man with a camera asked twelve-year-old Robin Samsoe and her friend if he could take their pictures.",
+"start": 295.08,
+"end": 302.682
+},
+{
+"p": 32,
+"text": "That afternoon, Robin borrowed a friend's bike to get to her ballet class.",
+"start": 303.062,
+"end": 306.995
+},
+{
+"p": 33,
+"text": "She never got there.",
+"start": 307.995,
+"end": 309.453
+},
+{
+"p": 34,
+"text": "A police sketch went out, and someone recognised it:",
+"start": 310.293,
+"end": 313.073
+},
+{
+"p": 34,
+"text": "Alcala's own parole officer.",
+"start": 313.423,
+"end": 315.585
+},
+{
+"p": 34,
+"text": "In a storage locker in Seattle, detectives found hundreds of photographs, and a pair of gold ball earrings.",
+"start": 315.965,
+"end": 321.754
+},
+{
+"p": 34,
+"text": "Robin's mother said they were her daughter's.",
+"start": 322.134,
+"end": 324.637
+},
+{
+"p": 35,
+"text": "In July 1979, he was arrested for murder.",
+"start": 325.477,
+"end": 329.026
+},
+{
+"p": 36,
+"text": "In 1980: guilty, and a death sentence.",
+"start": 330.586,
+"end": 333.324
+},
+{
+"p": 36,
+"text": "In 1984, the California Supreme Court threw it out: the jury had heard about his past crimes in a way the court called unfair.",
+"start": 333.704,
+"end": 341.114
+},
+{
+"p": 36,
+"text": "In 1986: guilty again.",
+"start": 341.494,
+"end": 343.677
+},
+{
+"p": 36,
+"text": "Then a federal judge found his lawyer had failed him, and in 2003 an appeals court agreed.",
+"start": 344.057,
+"end": 349.377
+},
+{
+"p": 36,
+"text": "Thrown out.",
+"start": 349.757,
+"end": 350.745
+},
+{
+"p": 36,
+"text": "Again.",
+"start": 351.125,
+"end": 351.794
+},
+{
+"p": 37,
+"text": "Robin's family had heard \"guilty\" twice, and twice it was taken away.",
+"start": 352.634,
+"end": 356.481
+},
+{
+"p": 37,
+"text": "But those rules exist to protect the innocent, so they apply to everyone.",
+"start": 356.861,
+"end": 360.922
+},
+{
+"p": 37,
+"text": "Even him.",
+"start": 361.302,
+"end": 362.355
+},
+{
+"p": 38,
+"text": "And while the lawyers argued, science caught up.",
+"start": 363.195,
+"end": 365.591
+},
+{
+"p": 38,
+"text": "DNA linked him to the murders of Jill Barcomb, Georgia Wixted, Charlotte Lamb, and Jill Parenteau.",
+"start": 365.971,
+"end": 371.568
+},
+{
+"p": 39,
+"text": "So the third trial wasn't about one girl anymore.",
+"start": 372.408,
+"end": 375.21
+},
+{
+"p": 39,
+"text": "It was about five.",
+"start": 375.59,
+"end": 377.048
+},
+{
+"p": 40,
+"text": "2010.",
+"start": 378.608,
+"end": 379.917
+},
+{
+"p": 40,
+"text": "Santa Ana, California.",
+"start": 380.297,
+"end": 382.032
+},
+{
+"p": 40,
+"text": "Alcala is sixty-six, and he decides to be his own lawyer.",
+"start": 382.412,
+"end": 385.939
+},
+{
+"p": 40,
+"text": "He even plays the jury his Dating Game clip.",
+"start": 386.319,
+"end": 388.929
+},
+{
+"p": 41,
+"text": "On the stand, he asks the questions in a deeper, formal voice, \"Mister Alcala\",",
+"start": 389.769,
+"end": 394.299
+},
+{
+"p": 41,
+"text": "and then answers them as himself.",
+"start": 394.649,
+"end": 396.555
+},
+{
+"p": 41,
+"text": "Question.",
+"start": 396.935,
+"end": 397.881
+},
+{
+"p": 41,
+"text": "Answer.",
+"start": 398.261,
+"end": 398.951
+},
+{
+"p": 41,
+"text": "Back and forth, while the families of the women he killed sat and watched.",
+"start": 399.331,
+"end": 403.029
+},
+{
+"p": 42,
+"text": "On February 25th, 2010, the jury found him guilty of all five murders.",
+"start": 403.949,
+"end": 409.311
+},
+{
+"p": 43,
+"text": "And at sentencing, a woman stood up to speak.",
+"start": 410.231,
+"end": 412.713
+},
+{
+"p": 43,
+"text": "Forty-two years earlier, she was the eight-year-old on Sunset Boulevard.",
+"start": 413.093,
+"end": 416.941
+},
+{
+"p": 43,
+"text": "Tali Shapiro.",
+"start": 417.561,
+"end": 418.827
+},
+{
+"p": 44,
+"text": "He was sentenced to death.",
+"start": 419.747,
+"end": 421.269
+},
+{
+"p": 44,
+"text": "For the third time.",
+"start": 421.649,
+"end": 423.085
+},
+{
+"p": 45,
+"text": "That same year, police released more than a hundred of the photos from his locker and asked: do you recognise anyone?",
+"start": 424.645,
+"end": 430.989
+},
+{
+"p": 45,
+"text": "At least twenty-one women identified themselves.",
+"start": 431.369,
+"end": 434.107
+},
+{
+"p": 45,
+"text": "Alive.",
+"start": 434.647,
+"end": 435.55
+},
+{
+"p": 46,
+"text": "In 2012, he pleaded guilty in New York to the murders of Cornelia Crilley and Ellen Hover.",
+"start": 436.39,
+"end": 441.88
+},
+{
+"p": 46,
+"text": "And in 2013, a woman looking at the photos recognised her sister, Christine Thornton, who had disappeared in 1977.",
+"start": 442.26,
+"end": 450.609
+},
+{
+"p": 46,
+"text": "Wyoming charged him.",
+"start": 450.989,
+"end": 452.425
+},
+{
+"p": 46,
+"text": "He never stood trial.",
+"start": 452.805,
+"end": 454.434
+},
+{
+"p": 47,
+"text": "On July 24th, 2021, Rodney Alcala died of natural causes, still on death row, at seventy-seven.",
+"start": 455.354,
+"end": 462.849
+},
+{
+"p": 47,
+"text": "He was convicted of seven murders.",
+"start": 463.229,
+"end": 465.263
+},
+{
+"p": 47,
+"text": "Investigators believe there were more.",
+"start": 465.643,
+"end": 467.955
+},
+{
+"p": 48,
+"text": "Go back to that studio one more time.",
+"start": 469.515,
+"end": 472.039
+},
+{
+"p": 48,
+"text": "Three chairs.",
+"start": 472.419,
+"end": 473.387
+},
+{
+"p": 48,
+"text": "A wall.",
+"start": 473.767,
+"end": 474.542
+},
+{
+"p": 48,
+"text": "Bright lights.",
+"start": 474.922,
+"end": 475.868
+},
+{
+"p": 49,
+"text": "A wanted poster didn't stop him.",
+"start": 476.708,
+"end": 478.657
+},
+{
+"p": 49,
+"text": "Prison didn't stop him.",
+"start": 479.037,
+"end": 480.495
+},
+{
+"p": 49,
+"text": "National television didn't stop him.",
+"start": 480.875,
+"end": 482.994
+},
+{
+"p": 50,
+"text": "But two people did the one thing that mattered.",
+"start": 483.914,
+"end": 486.204
+},
+{
+"p": 50,
+"text": "A driver who saw something wrong, and didn't drive on.",
+"start": 486.584,
+"end": 489.343
+},
+{
+"p": 50,
+"text": "And a woman who felt that something was off, and said no.",
+"start": 489.723,
+"end": 492.952
+},
+{
+"p": 51,
+"text": "So if someone ever gives you that feeling, however charming they are, don't argue with it.",
+"start": 493.872,
+"end": 498.871
+},
+{
+"p": 52,
+"text": "And tell me in the comments: in Cheryl's place, would you have trusted your gut, or gone on the date?",
+"start": 499.951,
+"end": 504.844
+}
+]

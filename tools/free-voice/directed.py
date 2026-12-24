@@ -64,13 +64,14 @@ for pi, para in enumerate(paras):
     sents = [s for s in re.split(r'(?<=[.?!])\s+(?=[\[A-Z"])', para) if s.strip()]
     for si, s in enumerate(sents):
         tg, s = tags_of(s)
-        tg = {**ptag, **tg}
+        base = {k: v for k, v in ptag.items() if not (k in PACE and any(x in PACE for x in tg))}  # a sentence's own pace beats the paragraph's
+        tg = {**base, **tg}
         if tg.get("pause"):
             parts.append(np.zeros(int(tg["pause"] * sr))); t += tg["pause"]
         pieces = [x.strip() for x in s.split("|") if x.strip()]
         for qi, q in enumerate(pieces):
             qt, q = tags_of(q)                      # a piece after "|" can carry its own tags
-            qt = {**tg, **qt} if qi else tg
+            qt = {**{k: v for k, v in tg.items() if not (k in PACE and any(x in PACE for x in qt))}, **qt} if qi else tg
             if qi and qt.get("pause") and qt["pause"] != tg.get("pause"):
                 parts.append(np.zeros(int(qt["pause"] * sr))); t += qt["pause"]
             tg_next = qt

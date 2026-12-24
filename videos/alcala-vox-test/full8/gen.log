@@ -1,0 +1,5 @@
+/home/user/website/tools/free-voice/shape.py:7: PraatWarning: Writing samples to audio file: 32 out of 12116256 samples have been clipped.
+Advice: you could scale the amplitudes or write to a binary file.
+  r.save(out, "WAV")
+done: voice.wav (check every line with hear.py; redo any misheard word)
+DONE
