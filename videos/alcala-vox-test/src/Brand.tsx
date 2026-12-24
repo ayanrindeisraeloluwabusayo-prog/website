@@ -5,6 +5,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { CREAM, GOLD, INK, NARROW, RED, SANS, TYPE } from "./Mix";
 import { torn } from "./V8";
+import { Scene, Storyteller } from "./Mascot";
 
 const PAPER = "#EDE5D3", DARK = "#0E0C10";
 const grain = "repeating-radial-gradient(circle at 30% 40%, rgba(0,0,0,0.03) 0 1px, rgba(0,0,0,0) 1px 3px)";
@@ -137,6 +138,32 @@ export const MSBanner: React.FC = () => {
       <svg width="2560" height="1440" style={{ position: "absolute", inset: 0 }}><Marker cx={1535} cy={640} rx={330} ry={130} w={14} rot={-5} /></svg>
       <div style={{ position: "absolute", left: 470, top: 810, width: 1620, textAlign: "center", fontFamily: TYPE, fontWeight: 700, fontSize: 50, letterSpacing: 4, color: INK }}>The small details behind big stories.</div>
       <div style={{ position: "absolute", left: 1700, top: 440, transform: "rotate(4deg)", background: GOLD, color: INK, fontFamily: TYPE, fontWeight: 700, fontSize: 38, padding: "6px 24px", letterSpacing: 4 }}>WITH AJ</div>
+    </AbsoluteFill>
+  );
+};
+
+// Banner with the chosen character (owner picked logo 3, the storyteller): he sits on the left of the paper strip,
+// inside the centre every screen shows, so phone viewers see him next to the name.
+export const MSBanner2: React.FC = () => {
+  const pins: [number, number][] = [[300, 260], [640, 1180], [2260, 230], [1960, 1210], [150, 760], [2420, 780]];
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, #2A211A, ${DARK} 75%)` }}>
+      <Polaroid x={160} y={160} r={-8} /><Polaroid x={520} y={1040} r={6} w={230} /><Polaroid x={2140} y={120} r={7} />
+      <Polaroid x={1860} y={1060} r={-5} w={230} /><Polaroid x={40} y={640} r={4} w={220} /><Polaroid x={2300} y={640} r={-6} w={220} />
+      <svg width="2560" height="1440" style={{ position: "absolute", inset: 0 }}>
+        {[[0, 4], [2, 5], [4, 1], [5, 3]].map(([a, b], i) => (
+          <line key={i} x1={pins[a][0]} y1={pins[a][1]} x2={pins[b][0]} y2={pins[b][1]} stroke={RED} strokeWidth="4" opacity="0.5" />
+        ))}
+      </svg>
+      {pins.map(([x, y], i) => <Pin key={i} x={x} y={y} />)}
+      <div style={{ position: "absolute", left: 470, top: 470, width: 1620, height: 500, background: PAPER, clipPath: torn(1620, 500, 11, 14, 34) }} />
+      <div style={{ position: "absolute", left: 560, top: 517, width: 406, height: 406, borderRadius: 203, overflow: "hidden" }}>
+        <Scene bg={RED} size={406}><Storyteller /></Scene>
+      </div>
+      <div style={{ position: "absolute", left: 1010, top: 540, width: 1060, textAlign: "center", whiteSpace: "nowrap", fontFamily: NARROW, fontStyle: "italic", fontSize: 196, lineHeight: 1, color: INK }}>Missed Signs</div>
+      <svg width="2560" height="1440" style={{ position: "absolute", inset: 0 }}><Marker cx={1790} cy={648} rx={250} ry={104} w={12} rot={-5} /></svg>
+      <div style={{ position: "absolute", left: 1010, top: 790, width: 1060, textAlign: "center", fontFamily: TYPE, fontWeight: 700, fontSize: 40, letterSpacing: 3, color: INK }}>The small details behind big stories.</div>
+      <div style={{ position: "absolute", left: 1760, top: 445, transform: "rotate(4deg)", background: GOLD, color: INK, fontFamily: TYPE, fontWeight: 700, fontSize: 38, padding: "6px 24px", letterSpacing: 4 }}>WITH AJ</div>
     </AbsoluteFill>
   );
 };

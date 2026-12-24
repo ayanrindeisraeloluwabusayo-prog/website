@@ -107,10 +107,13 @@ const Hood = () => (
   </group>
 );
 // 3: the storyteller: red hoodie, headphones, a studio mic
-const Storyteller = () => (
+export const Storyteller = () => (
   <group>
     <Body c={RED} />
-    <Cyl p={[0, 1.38, 0.5]} rt={0.05} rb={0.05} h={0.5} c={CREAM} rot={[0.3, 0, 0]} />
+    <mesh position={[0, 1.58, -0.05]} rotation={[Math.PI / 2 - 0.2, 0, 0]}><torusGeometry args={[0.42, 0.14, 16, 48]} /><M c="#A8241A" /></mesh>
+    <Cyl p={[-0.14, 1.3, 0.55]} rt={0.03} rb={0.03} h={0.42} c={CREAM} rot={[0.25, 0, 0]} />
+    <Cyl p={[0.14, 1.3, 0.55]} rt={0.03} rb={0.03} h={0.42} c={CREAM} rot={[0.25, 0, 0]} />
+    <Ball p={[-0.14, 1.08, 0.6]} r={0.045} c={CREAM} /><Ball p={[0.14, 1.08, 0.6]} r={0.045} c={CREAM} />
     <Arm side={-1} c={RED} rz={0.22} />
     <Arm side={1} c={RED} rz={0.22} />
     <Head eyes="normal" />
@@ -147,9 +150,9 @@ const Watcher = () => (
 );
 
 const Look: React.FC<{ y: number }> = ({ y }) => { const cam = useThree((st) => st.camera); cam.lookAt(0, y, 0); cam.updateProjectionMatrix(); return null; };
-const Scene: React.FC<{ bg: string; children: React.ReactNode; rim?: string }> = ({ bg, children, rim = "#FFD9A8" }) => (
+export const Scene: React.FC<{ bg: string; children: React.ReactNode; rim?: string; size?: number }> = ({ bg, children, rim = "#FFD9A8", size = 800 }) => (
   <AbsoluteFill style={{ background: bg }}>
-    <ThreeCanvas width={800} height={800} camera={{ position: [0.5, 2.3, 6.8], fov: 30 }} flat>
+    <ThreeCanvas width={size} height={size} camera={{ position: [0.5, 2.3, 6.8], fov: 30 }} flat>
       <Look y={1.8} />
       <hemisphereLight args={["#FFF4E2", "#3A2A20", 0.9]} />
       <directionalLight position={[3, 5, 6]} intensity={2.2} />

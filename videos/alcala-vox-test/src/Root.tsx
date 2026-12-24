@@ -10,12 +10,13 @@ import { P2, P2_FRAMES } from "./P2";
 import { V8, V8_FRAMES } from "./V8";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { Mascot1, Mascot2, Mascot3, Mascot4 } from "./Mascot";
-import { Banner, Logo1, Logo2, Logo3, Logo4, MS1, MS2, MS3, MS4, MSBanner } from "./Brand";
+import { Banner, Logo1, Logo2, Logo3, Logo4, MS1, MS2, MS3, MS4, MSBanner, MSBanner2 } from "./Brand";
 
 export const RemotionRoot = () => (
   <>
     <Composition id="Sample" component={Sample} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
     {[["Mascot1", Mascot1], ["Mascot2", Mascot2], ["Mascot3", Mascot3], ["Mascot4", Mascot4], ["MS1", MS1], ["MS2", MS2], ["MS3", MS3], ["MS4", MS4], ["Logo1", Logo1], ["Logo2", Logo2], ["Logo3", Logo3], ["Logo4", Logo4]].map(([id, C]) => <Composition key={id as string} id={id as string} component={C as React.FC} durationInFrames={1} fps={FPS} width={800} height={800} />)}
+    <Composition id="MSBanner2" component={MSBanner2} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="MSBanner" component={MSBanner} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="Banner" component={Banner} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     {[["ThumbA", ThumbA], ["ThumbB", ThumbB], ["ThumbC", ThumbC], ["ThumbD", ThumbD]].map(([id, C]) => <Composition key={id as string} id={id as string} component={C as React.FC} durationInFrames={1} fps={FPS} width={1920} height={1080} />)}
