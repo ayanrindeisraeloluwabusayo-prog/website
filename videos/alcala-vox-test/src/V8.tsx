@@ -1,7 +1,7 @@
-// The 2-minute preview in the owner's new look (24 Dec 2026): real photos cut out like torn paper, highlighter, tape labels,
-// a map, kinetic type and a moving camera, cutting every few seconds. Voice: p2/ (expressive engine, our own voice).
-// Every scene starts on a spoken line (S) and its pieces land on spoken words (at), from p2/voice.wav.words.json.
-// Photos and their sources: CREDITS.md ("2-minute photo preview"). Victims are shown with care: portraits only.
+// The full 8-minute Alcala video (Script 4, approved) in the owner's new look (24 Dec 2026): real photos cut out like torn
+// paper, stock footage from Pixabay, highlighter, tape labels, maps, kinetic type and a moving camera, cutting every few seconds.
+// Voice: v8/ (expressive engine, our own voice). Every scene starts on a spoken line (S) and its pieces land on spoken words (at),
+// from v8/voice.wav.words.json. Photos and their sources: CREDITS.md. Victims are shown with care: portraits or name cards only.
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { CREAM, Clip, GOLD, Grain, INK, K, NARROW, RED, SANS, SERIF, TYPE, Vig, cam, clamp, on, pop, ramp } from "./Mix";
@@ -10,7 +10,7 @@ import { Sc } from "./T2";
 import { S, SS, at, kw } from "./V8cue";
 
 const END = SS[SS.length - 1].end;
-export const V8_FRAMES = Math.ceil((END + 2.6) * FPS);
+export const V8_FRAMES = Math.ceil((END + 3.4) * FPS);
 type P = { t: number; a: number; b: number };
 const PAPER = "#EDE5D3";
 // a word's time; "twenty|25" tries each spelling (the word checker writes some numbers as digits)
@@ -1648,7 +1648,7 @@ export const V8: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {SCENES.map(([, C], i) => {
-        const a = TIMES[i], b = i + 1 < SCENES.length ? TIMES[i + 1] : END + 2.6;
+        const a = TIMES[i], b = i + 1 < SCENES.length ? TIMES[i + 1] : END + 3.4;
         return <Sc key={i} a={a} b={b}><C t={t} a={a + 0.12} b={b} /></Sc>;
       })}
       {CHAPTERS.map(([lead, title], i) => <ChapterCard key={i} t={t} a={CH[i]} n={`CHAPTER ${["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"][i]}`} title={title} />)}
@@ -1658,3 +1658,4 @@ export const V8: React.FC = () => {
     </AbsoluteFill>
   );
 };
+export { torn, Photo, Stamp, TV, Tape, Hi, Paper, PAPER };
