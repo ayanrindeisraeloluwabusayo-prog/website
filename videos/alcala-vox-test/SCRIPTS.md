@@ -433,3 +433,159 @@ Cheryl Bradshaw had no evidence. No warning. Just a feeling. And she listened to
 So if someone ever gives you that feeling, however charming they are, however good they look on camera, don't argue with it.
 
 And tell me in the comments: in Cheryl's place, would you have trusted your gut, or gone on the date?
+
+## Script 4: The YouTube version, compressed (about 1,225 words, about 8 minutes 10 seconds)
+
+The whole of Script 3, all nine chapters, in about half the words: same cold open, same open loops, same ending. Only facts
+already checked in FACTS.md. Aimed at just over 8 minutes, because YouTube only allows ads in the middle of videos 8 minutes and longer.
+
+### Cold open
+
+You're at home, and the TV is on. It's September 1978. A young woman is sitting on a stool. On the other side of a wall are three
+men she can't see. She asks them cheeky questions. They make the audience laugh. And then she makes her choice.
+
+Bachelor Number One.
+
+He's handsome. He's quick. The host calls him a successful photographer.
+
+And what nobody in that studio knew, not her, not the host, not the people watching at home, is that the man she just picked had
+already killed at least five women. His face had been on an FBI wanted poster. He'd been to prison. Twice. And there he was, on
+national television. Completely free.
+
+It would take three trials and more than forty years to stop him for good. And the strangest moment of all happens in a courtroom
+in 2010, when this man stands up... and starts asking himself questions.
+
+We'll get there. But first, we go back ten years, to a little girl, a passing car, and a stranger who refused to look away.
+
+### Chapter 1: The driver who didn't look away
+
+Los Angeles, September 1968. Rodney Alcala is twenty-five, a fine arts graduate from UCLA. Charming, and never without his camera.
+
+One morning on Sunset Boulevard, he pulls up beside an eight-year-old girl on her way to school. Her name is Tali Shapiro. He offers
+her a ride. She says she isn't supposed to talk to strangers. But he keeps talking. And she gets into his car.
+
+One driver saw it, and something felt wrong. His name was Donald Haines. Instead of driving on, he followed them, and called the
+police. Officers forced their way into Alcala's apartment in Hollywood and found Tali badly hurt. But alive. She would survive.
+
+And while they were helping her, Alcala slipped out the back door.
+
+Gone.
+
+### Chapter 2: The man with two names
+
+He ran to New York and enrolled at New York University's film school, as John Berger.
+
+In the summer of 1971, he was working as a counselor at an arts camp for children in New Hampshire. Now he called himself John
+Burger. One letter different. A man wanted for nearly killing a child, hiding at a camp full of children.
+
+But the people who caught him weren't detectives. They were kids. Two girls from the camp walked into the post office in town, and
+there on the wall was an FBI wanted poster. It was their counselor.
+
+In August 1971, he was arrested. So that's it, right?
+
+He was out in about three years.
+
+### Chapter 3: The deal
+
+Tali's family had moved to Mexico, and they would not let her testify. Without her, there was no attempted murder case. So
+prosecutors made a deal: he pleaded guilty to a lesser charge, and in 1974 the parole board let him go.
+
+Within weeks he was caught with a thirteen-year-old girl and sent back. Then, in June 1977, he was released again, with permission
+to travel to New York.
+
+That July, in New York, a young woman named Ellen Hover disappeared. And back in 1971, a young flight attendant named Cornelia Crilley had been killed in her Manhattan apartment. Decades later, he would plead
+guilty to both murders.
+
+### Chapter 4: The photographer
+
+Back in Los Angeles, a registered sex offender got a job as a typesetter at the Los Angeles Times. Nobody checked.
+
+In his spare time, he walked up to young women with his camera and told them he was a fashion photographer.
+
+Between November 1977 and June 1978, three women were killed around Los Angeles: Jill Barcomb, Georgia Wixted and Charlotte Lamb.
+
+That's five.
+
+Three months later, he walked into a television studio.
+
+### Chapter 5: Bachelor Number One
+
+On The Dating Game, the bachelorette was Cheryl Bradshaw. She picked Bachelor Number One.
+
+And then the cameras stopped. And off camera, Cheryl did something that may have saved her life.
+
+She said no.
+
+Something about him felt off. Reports say she found him creepy. No evidence. Just a feeling, and she listened to it. In
+2024, that one decision became the Netflix film Woman of the Hour.
+
+Think about it. A wanted poster. Prison, twice. Five women dead. And his face was beamed into homes all over America, and nothing
+happened. Because nobody was looking.
+
+And he wasn't finished.
+
+### Chapter 6: The girl with the borrowed bike
+
+June 1979. In Burbank, twenty-one-year-old Jill Parenteau was killed in her apartment. Her killer climbed in through a window, cut
+himself, and left his blood behind.
+
+Six days later, in Huntington Beach, a man with a camera asked twelve-year-old Robin Samsoe and her friend if he could take their
+pictures. That afternoon, Robin borrowed a friend's bike to get to her ballet class.
+
+She never got there.
+
+A police sketch went out, and someone recognised it: Alcala's own parole officer. In a storage locker in Seattle, detectives found
+hundreds of photographs, and a pair of gold ball earrings. Robin's mother said they were her daughter's.
+
+In July 1979, he was arrested for murder.
+
+### Chapter 7: Three trials
+
+In 1980: guilty, and a death sentence. In 1984, the California Supreme Court threw it out: the jury had heard about his past crimes
+in a way the court called unfair. In 1986: guilty again. Then a federal judge found his lawyer had failed him, and in 2003 an
+appeals court agreed. Thrown out. Again.
+
+Robin's family had heard "guilty" twice, and twice it was taken away. But those rules exist to protect the innocent, so they apply to
+everyone. Even him.
+
+And while the lawyers argued, science caught up. DNA linked him to the murders of Jill Barcomb, Georgia Wixted, Charlotte Lamb and
+Jill Parenteau.
+
+So the third trial wasn't about one girl anymore. It was about five.
+
+### Chapter 8: Mr. Alcala, meet Mr. Alcala
+
+2010. Santa Ana, California. Alcala is sixty-six, and he decides to be his own lawyer. He even plays the jury his Dating Game clip.
+
+On the stand, he asks the questions in a deeper, formal voice, "Mr. Alcala...", and then
+answers them as himself. Question. Answer. Back and forth, while the families of the women he killed sat and watched.
+
+On February 25, 2010, the jury found him guilty of all five murders.
+
+And at sentencing, a woman stood up to speak. Forty-two years earlier, she was the eight-year-old on Sunset Boulevard. Tali Shapiro.
+
+He was sentenced to death. For the third time.
+
+### Chapter 9: The photographs
+
+That same year, police released more than a hundred of the photos from his locker and asked: do you recognise anyone? At least
+twenty-one women identified themselves. Alive.
+
+In 2012, he pleaded guilty in New York to the murders of Cornelia Crilley and Ellen Hover. And in 2013, a woman looking at the photos
+recognised her sister, Christine Thornton, who had disappeared in 1977. Wyoming charged him. He never stood trial.
+
+On July 24, 2021, Rodney Alcala died of natural causes, still on death row, at seventy-seven. He was convicted of seven murders.
+Investigators believe there were more.
+
+### Close
+
+Go back to that studio one more time. Three chairs. A wall. Bright lights.
+
+A wanted poster didn't stop him. Prison didn't stop him. National television didn't stop him.
+
+But two people did the one thing that mattered. A driver who saw something wrong, and didn't drive on. And a woman who felt that
+something was off, and said no.
+
+So if someone ever gives you that feeling, however charming they are, don't argue with it.
+
+And tell me in the comments: in Cheryl's place, would you have trusted your gut, or gone on the date?
