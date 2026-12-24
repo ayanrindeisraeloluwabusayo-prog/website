@@ -57,3 +57,20 @@ an LA street from the air, a hot rod close-up, a car's side mirror, TV static. T
 (from the earlier tests).
 Voice: our own, made with Chatterbox (Resemble AI, MIT licence) using our earlier Kokoro voice as the reference
 (`tools/free-voice/expressive.py`). Sounds: Freesound CC0, as listed in `sfx_src*/_sounds.txt`.
+
+## The full video (24 Dec 2026, `src/V8.tsx`, voice and timings in `v8/`) → `final/alcala-full-youtube.mp4`
+
+Script 4 (approved), about 7 min 40 s. Everything in the 2-minute preview above, plus:
+
+- Photos: the same files as the preview, now also the 1979 police sketch (`Alcala-sketch.jpg`), the 1979 arrest photo and
+  the later prison photo, and `place_huntington_pier.jpg` (Huntington Beach pier, Wikimedia Commons, free licence as listed
+  there). Victims are shown only as portraits (Barcomb, Wixted, Lamb, Parenteau, Samsoe) or as name cards (Crilley, Hover,
+  Christine Thornton, whose only known photo was taken by Alcala, so it is never shown). Tali Shapiro: name only.
+- Stock footage (Pixabay Content License, logged in `public/stock/_pixabay.txt`): New York street (1044), summer camp lake
+  from the air (132863), vintage camera (5598), rain on a night window (11722), beach and pier at sunset (19609), Seattle
+  skyline at night (15810), gavel in a courtroom (1985), plus the preview's clips.
+- Sounds: Freesound CC0 only, no credit needed, listed in `sfx_src*/_sounds.txt` (new for this video: `sfx_src5`, `sfx_src6`:
+  drones, impacts, risers, whooshes, page turns, typewriter, clock tick, camera shutters, newspaper press, beach, wind,
+  rain, a bicycle wheel, lake water). No music, as the owner asked.
+- Thumbnail: option 3 ("Same man"), `final/alcala-8min-thumbnail.jpg` (`src/Thumbs.tsx`).
+- Mix: `v8/mix.py` + `v8/cues_rest.py`; -14 LUFS, true peak under -1.5 dBTP, effects about 24 LU under the voice.
