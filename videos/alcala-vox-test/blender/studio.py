@@ -217,9 +217,9 @@ else:
     elif SHOT in ("wide", "lightsoff"):
         cd.dof.aperture_fstop = 3.5
         if SHOT == "wide":
-            sc.frame_end = 92
+            sc.frame_end = 110
             cam_key(1, (hx + 0.9, hy - 5.6, 1.6), (hx - 0.45, hy + 0.5, 1.1), 30)
-            cam_key(92, (hx + 0.6, hy - 6.3, 1.7), (hx - 0.45, hy + 0.5, 1.1), 30)
+            cam_key(110, (hx + 0.6, hy - 6.3, 1.7), (hx - 0.45, hy + 0.5, 1.1), 30)
         else:
             sc.frame_end = 136
             cam_key(1, (hx + 0.6, hy - 6.3, 1.7), (hx - 0.45, hy + 0.5, 1.1), 30)

@@ -14,26 +14,26 @@ export const MIX_FRAMES = Math.round(67.6 * FPS);
 loadFont({ family: "Instrument Serif", url: staticFile("fonts/instrument-serif-latin-400-normal.woff2"), weight: "400", format: "woff2" });
 loadFont({ family: "Instrument Serif", url: staticFile("fonts/instrument-serif-latin-400-italic.woff2"), weight: "400", style: "italic", format: "woff2" });
 
-const SANS = "'Inter Tight', Arial, sans-serif";
-const SERIF = "Newsreader, 'Times New Roman', serif";
-const NARROW = "'Instrument Serif', Newsreader, serif";
-const TYPE = "'Courier Prime', 'Courier New', monospace";
-const RED = "#C62B1E", CREAM = "#F6F0E2", INK = "#16130F", GOLD = "#F3C21D", BLUE = "#0243F1";
+export const SANS = "'Inter Tight', Arial, sans-serif";
+export const SERIF = "Newsreader, 'Times New Roman', serif";
+export const NARROW = "'Instrument Serif', Newsreader, serif";
+export const TYPE = "'Courier Prime', 'Courier New', monospace";
+export const RED = "#C62B1E", CREAM = "#F6F0E2", INK = "#16130F", GOLD = "#F3C21D", BLUE = "#0243F1";
 
 // ---------- time helpers (seconds) ----------
-const clamp = (x: number) => Math.max(0, Math.min(1, x));
-const ease = Easing.bezier(0.22, 1, 0.36, 1);
-const inout = Easing.bezier(0.65, 0, 0.35, 1);
-const ramp = (t: number, a: number, b: number) => ease(clamp((t - a) / (b - a)));
-const pop = (t: number, a: number, d = 0.35) => {
+export const clamp = (x: number) => Math.max(0, Math.min(1, x));
+export const ease = Easing.bezier(0.22, 1, 0.36, 1);
+export const inout = Easing.bezier(0.65, 0, 0.35, 1);
+export const ramp = (t: number, a: number, b: number) => ease(clamp((t - a) / (b - a)));
+export const pop = (t: number, a: number, d = 0.35) => {
   const x = clamp((t - a) / d);
   if (x <= 0) return 0;
   return 1 + Math.sin(x * Math.PI) * 0.12 * (1 - x) - Math.pow(1 - x, 3);
 };
-const on = (t: number, a: number, b = 1e9) => t >= a && t < b;
+export const on = (t: number, a: number, b = 1e9) => t >= a && t < b;
 // keyframed camera: [time, x, y, zoom][] with eased moves between holds
-type K = [number, number, number, number];
-const cam = (t: number, ks: K[]) => {
+export type K = [number, number, number, number];
+export const cam = (t: number, ks: K[]) => {
   if (t <= ks[0][0]) return ks[0].slice(1) as [number, number, number];
   for (let i = 0; i < ks.length - 1; i++) {
     const [a, ...p] = ks[i], [b, ...q] = ks[i + 1];
@@ -43,49 +43,49 @@ const cam = (t: number, ks: K[]) => {
 };
 
 // ---------- shared pieces ----------
-const Grain: React.FC<{ t: number; o?: number }> = ({ t, o = 0.1 }) => (
+export const Grain: React.FC<{ t: number; o?: number }> = ({ t, o = 0.1 }) => (
   <AbsoluteFill style={{ pointerEvents: "none", opacity: o, mixBlendMode: "overlay" }}>
     <Img src={staticFile(`media/grain${Math.floor(t * 12) % 4}.png`)} style={{ width: "100%", height: "100%" }} />
   </AbsoluteFill>
 );
-const Vig: React.FC<{ o?: number }> = ({ o = 0.55 }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,${o}) 100%)` }} />;
-const Bars: React.FC<{ h?: number }> = ({ h = 96 }) => (
+export const Vig: React.FC<{ o?: number }> = ({ o = 0.55 }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,${o}) 100%)` }} />;
+export const Bars: React.FC<{ h?: number }> = ({ h = 96 }) => (
   <>
     <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: h, background: "#000" }} />
     <div style={{ position: "absolute", left: 0, bottom: 0, width: 1920, height: h, background: "#000" }} />
   </>
 );
-const Shot: React.FC<{ name: string; from?: number; style?: React.CSSProperties }> = ({ name, from = 0, style }) => (
+export const Shot: React.FC<{ name: string; from?: number; style?: React.CSSProperties }> = ({ name, from = 0, style }) => (
   <OffthreadVideo src={staticFile(`media/shot_${name}.mp4`)} muted startFrom={Math.round(from * FPS)} style={{ width: "100%", height: "100%", objectFit: "cover", ...style }} />
 );
-const Clip: React.FC<{ src: string; from?: number; style?: React.CSSProperties }> = ({ src, from = 0, style }) => (
+export const Clip: React.FC<{ src: string; from?: number; style?: React.CSSProperties }> = ({ src, from = 0, style }) => (
   <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(from * FPS)} style={{ width: "100%", height: "100%", objectFit: "cover", ...style }} />
 );
 // a word that rises in on its spoken time
-const W: React.FC<{ t: number; a: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, a, children, style }) => {
+export const W: React.FC<{ t: number; a: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ t, a, children, style }) => {
   const p = ramp(t, a, a + 0.28);
   return <span style={{ display: "inline-block", opacity: p, transform: `translateY(${(1 - p) * 26}px)`, filter: `blur(${(1 - p) * 6}px)`, marginRight: "0.26em", ...style }}>{children}</span>;
 };
-const words = (t: number, list: [string, number][], style?: React.CSSProperties) => list.map(([w, a], i) => <W key={i} t={t} a={a} style={style}>{w}</W>);
-const Typed: React.FC<{ t: number; a: number; text: string; cps?: number; style?: React.CSSProperties }> = ({ t, a, text, cps = 24, style }) => {
+export const words = (t: number, list: [string, number][], style?: React.CSSProperties) => list.map(([w, a], i) => <W key={i} t={t} a={a} style={style}>{w}</W>);
+export const Typed: React.FC<{ t: number; a: number; text: string; cps?: number; style?: React.CSSProperties }> = ({ t, a, text, cps = 24, style }) => {
   if (t < a) return null;
   const n = Math.floor((t - a) * cps);
   return <span style={{ fontFamily: TYPE, whiteSpace: "pre", ...style }}>{text.slice(0, n)}<span style={{ opacity: n < text.length && Math.floor(t * 6) % 2 ? 1 : 0 }}>▌</span></span>;
 };
-const Small: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+export const Small: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: "0.32em", textTransform: "uppercase", ...style }}>{children}</div>
 );
 // blue serif-cinema grade over any picture
-const BlueGrade: React.FC<{ children: React.ReactNode; zoom?: number; blur?: number; side?: number }> = ({ children, zoom = 1, blur = 0, side = 0.85 }) => (
+export const BlueGrade: React.FC<{ children: React.ReactNode; zoom?: number; blur?: number; side?: number }> = ({ children, zoom = 1, blur = 0, side = 0.85 }) => (
   <AbsoluteFill style={{ background: "#020A2A" }}>
     <AbsoluteFill style={{ transform: `scale(${zoom})`, filter: `grayscale(1) contrast(1.25) brightness(0.85) blur(${blur}px)` }}>{children}</AbsoluteFill>
     <AbsoluteFill style={{ background: BLUE, mixBlendMode: "multiply", opacity: 0.88 }} />
     <AbsoluteFill style={{ background: `linear-gradient(90deg, rgba(1,10,60,${side}) 0%, rgba(1,10,60,0.15) 70%)` }} />
   </AbsoluteFill>
 );
-const Flash: React.FC<{ t: number; a: number; d?: number; c?: string }> = ({ t, a, d = 0.3, c = "#fff" }) =>
+export const Flash: React.FC<{ t: number; a: number; d?: number; c?: string }> = ({ t, a, d = 0.3, c = "#fff" }) =>
   on(t, a - 0.05, a + d) ? <AbsoluteFill style={{ background: c, opacity: 1 - clamp((t - a) / d) }} /> : null;
-const Static: React.FC<{ t: number; a: number; b: number; from?: number }> = ({ t, a, b, from = 0 }) =>
+export const Static: React.FC<{ t: number; a: number; b: number; from?: number }> = ({ t, a, b, from = 0 }) =>
   on(t, a, b) ? <AbsoluteFill style={{ opacity: 0.8 }}><Clip src="media/static.mp4" from={from} /></AbsoluteFill> : null;
 
 // ================= the edit =================
@@ -151,10 +151,10 @@ const M1: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------- D: the isometric miniature of the studio ----------
-const MEN: [number, number][] = [[1.4, -2.2], [1.9, -0.5], [2.4, 1.2]];
-type DioProps = { t: number; plat: number; stripes: number; woman: number; wall: number; men: [number, number, number]; cam?: number;
+export const MEN: [number, number][] = [[1.4, -2.2], [1.9, -0.5], [2.4, 1.2]];
+export type DioProps = { t: number; plat: number; stripes: number; woman: number; wall: number; men: [number, number, number]; cam?: number;
   sight?: number; stoolHi?: [number, number, number]; wallHi?: number; cards?: number; dimMen?: number };
-const Diorama: React.FC<DioProps> = ({ t, plat, stripes, woman, wall, men, cam: z = 1, sight = 1e9, stoolHi, wallHi = 1e9, cards = 1e9, dimMen = 0 }) => {
+export const Diorama: React.FC<DioProps> = ({ t, plat, stripes, woman, wall, men, cam: z = 1, sight = 1e9, stoolHi, wallHi = 1e9, cards = 1e9, dimMen = 0 }) => {
   const drop = (a: number, h = 90) => { const p = pop(t, a, 0.45); return { transform: `translate(0px, ${-(1 - Math.min(1, p)) * h}px)`, opacity: clamp((t - a) / 0.15) }; };
   const wallP = ramp(t, wall, wall + 0.5);
   const sp = ramp(t, sight, sight + 0.5);
@@ -330,7 +330,7 @@ const M6: React.FC<{ t: number }> = ({ t }) => (
 );
 
 // ---------- B: the evidence wall (one big board, a moving camera) ----------
-const Board: React.FC<{ w: number; h: number; x: number; y: number; z: number; blur?: number; children: React.ReactNode }> = ({ w, h, x, y, z, blur = 0, children }) => (
+export const Board: React.FC<{ w: number; h: number; x: number; y: number; z: number; blur?: number; children: React.ReactNode }> = ({ w, h, x, y, z, blur = 0, children }) => (
   <AbsoluteFill style={{ background: "#5E4529", overflow: "hidden" }}>
     <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h, transformOrigin: "0 0", transform: `translate(${960 - x * z}px, ${540 - y * z}px) scale(${z})`, filter: blur ? `blur(${blur}px)` : undefined }}>
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 40% 35%, #8E6E48, #5A4128 80%)" }} />
@@ -340,7 +340,7 @@ const Board: React.FC<{ w: number; h: number; x: number; y: number; z: number; b
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(255,228,180,0.16), rgba(0,0,0,0.6) 88%)" }} />
   </AbsoluteFill>
 );
-const Polaroid: React.FC<{ x: number; y: number; w: number; h: number; rot: number; t: number; a: number; caption?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, t, a, caption, children }) => {
+export const Polaroid: React.FC<{ x: number; y: number; w: number; h: number; rot: number; t: number; a: number; caption?: string; children: React.ReactNode }> = ({ x, y, w, h, rot, t, a, caption, children }) => {
   const p = pop(t, a, 0.4);
   if (p <= 0) return null;
   return (
@@ -351,7 +351,7 @@ const Polaroid: React.FC<{ x: number; y: number; w: number; h: number; rot: numb
     </div>
   );
 };
-const Card: React.FC<{ x: number; y: number; w: number; rot: number; t: number; a: number; children: React.ReactNode; bg?: string }> = ({ x, y, w, rot, t, a, children, bg = "#FBF8EF" }) => {
+export const Card: React.FC<{ x: number; y: number; w: number; rot: number; t: number; a: number; children: React.ReactNode; bg?: string }> = ({ x, y, w, rot, t, a, children, bg = "#FBF8EF" }) => {
   const p = pop(t, a, 0.4);
   if (p <= 0) return null;
   return (
@@ -359,14 +359,14 @@ const Card: React.FC<{ x: number; y: number; w: number; rot: number; t: number; 
       boxShadow: "8px 14px 26px rgba(0,0,0,0.45)", backgroundImage: bg === "#FBF8EF" ? "repeating-linear-gradient(180deg, transparent 0 50px, #9CC3E6 50px 52px)" : undefined }}>{children}</div>
   );
 };
-const RedString: React.FC<{ t: number; a: number; from: [number, number]; to: [number, number]; sag?: number }> = ({ t, a, from, to, sag = 80 }) => {
+export const RedString: React.FC<{ t: number; a: number; from: [number, number]; to: [number, number]; sag?: number }> = ({ t, a, from, to, sag = 80 }) => {
   const p = ramp(t, a, a + 0.6);
   if (p <= 0) return null;
   const d = `M${from[0]},${from[1]} Q${(from[0] + to[0]) / 2},${(from[1] + to[1]) / 2 + sag} ${to[0]},${to[1]}`;
   const len = Math.hypot(to[0] - from[0], to[1] - from[1]) * 1.15;
   return <path d={d} fill="none" stroke="#B3140C" strokeWidth={5} strokeDasharray={len} strokeDashoffset={len * (1 - p)} />;
 };
-const Silhouette: React.FC<{ woman?: boolean }> = ({ woman }) => (
+export const Silhouette: React.FC<{ woman?: boolean }> = ({ woman }) => (
   <AbsoluteFill style={{ background: "linear-gradient(180deg,#C98A3E,#6E4326)", alignItems: "center", justifyContent: "flex-end" }}>
     <svg width={260} height={330} viewBox="-130 -330 260 330">
       {woman && <path d="M-62,-210 Q-70,-320 0,-324 Q70,-320 62,-210 Q50,-180 36,-220 L-36,-220 Q-50,-180 -62,-210 Z" fill="#1A120C" />}
@@ -470,7 +470,7 @@ const M9: React.FC<{ t: number }> = ({ t }) => (
 
 // 54.28-65.35  B: the 40-year timeline on the wall, three trials, then a whip back to 1968:
 //              "a little girl, a passing car, and a stranger who refused to look away."
-const YX = (yr: number) => 500 + (yr - 1968) * 130;
+export const YX = (yr: number) => 500 + (yr - 1968) * 130;
 const M10: React.FC<{ t: number }> = ({ t }) => {
   const [x, y, z] = cam(t, [[54.28, 1800, 900, 0.95], [55.1, 1800, 900, 0.95], [55.7, 3230, 700, 0.31], [58.1, 3230, 700, 0.32], [58.6, 5960, 980, 0.85],
     [60.28, 5980, 980, 0.88], [60.9, 560, 900, 0.95], [61.55, 560, 920, 1.0], [62.1, 1040, 1990, 0.82], [65.35, 1040, 1990, 0.86]]);

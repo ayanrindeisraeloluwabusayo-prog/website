@@ -170,9 +170,9 @@ just picked had already killed at least five women.
 
 And he was sitting there, under the studio lights, on national television. Completely free.
 
-Here's what makes it worse. He'd been caught before, ten years earlier. His face had been on an FBI wanted poster. He'd been to
-prison. Twice. And after this show, it would take three separate trials, two overturned convictions, and from the first time
-he was caught, more than forty years, to stop him for good.
+Here's what makes it worse. He'd been caught before, seven years earlier. His face had been on an FBI wanted poster. He'd been to
+prison. Twice. And after this show, it would take three separate trials, two overturned convictions, and from his first known attack,
+more than forty years, to stop him for good.
 
 But the strangest moment in this whole story doesn't happen in a TV studio. It happens in a courtroom in 2010, when this man
 stands up... and starts asking himself questions.
