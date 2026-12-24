@@ -4,7 +4,8 @@ usage: python3 -I directed.py <model_dir> <script.txt> <out.wav> [voices] [speed
 Untagged text reads exactly like paced_v.py (each sentence voiced separately, even gaps). Tags change ONE sentence when
 written in front of it, or a whole paragraph when written alone on the paragraph's first line (e.g. "@fast"):
   [slow] [fast] [tense]   pace for that sentence (x0.86, x1.12, x1.06 of the base speed)
-  [low]                   darker and a little quieter (1.5 semitones down, -2 dB): reveals, grim facts
+  [low]                   a little quieter (-2 dB) only. The owner rejected the old pitch drop (sounded scary, 24 Dec 2026):
+                          never change the voice's pitch line by line.
   [soft]                  quieter (-5 dB): an aside, a hush
   [pause 0.8]             extra silence in seconds before the sentence (a beat before a reveal)
   |                       inside a sentence: a short dramatic break (0.35 s), e.g. "had already killed | at least five women."
@@ -45,7 +46,7 @@ def voice(text, tg):
     a, sr = k.create(text, voice=style, speed=sp, lang="en-us")
     a, _ = librosa.effects.trim(a, top_db=40)
     if tg.get("low"):
-        a = librosa.effects.pitch_shift(a, sr=sr, n_steps=-1.5) * 10 ** (-2 / 20)
+        a = a * 10 ** (-2 / 20)  # no pitch change: the owner found it scary
     if tg.get("soft"):
         a = a * 10 ** (-5 / 20)
     return np.concatenate([np.zeros(int(0.02 * sr)), a, np.zeros(int(0.03 * sr))]), sr

@@ -1,7 +1,7 @@
 # Test 2: script, pace and sound, line by line
 
 The first 2:24 of the YouTube version (Script 3, cold open to "And she gets into his car.").
-Voice: our storyteller voice 1, directed with pace and mood tags (`voice.txt`). Sounds: real Freesound recordings,
+Voice: our storyteller voice 1, directed with pace tags (`voice.txt`). No pitch drops: the owner found them scary (24 Dec 2026). Sounds: real Freesound recordings,
 all CC0 (free for any use, no credit needed), ducked about 14 dB while the voice speaks; no music.
 
 | Time | Line | Pace / mood | Picture | Sound |
@@ -16,8 +16,8 @@ all CC0 (free for any use, no credit needed), ducked about 14 dB while the voice
 | 0:30 | Remember when a dating show was just three chairs…? | normal | the miniature, numbered stools | tacks, paper |
 | 0:35 | That show was The Dating Game. | | ransom letters, TV listing | paper, typing |
 | 0:38 | And what nobody in that studio knew… | [tense] | blue studio, the "not her…" list | a low electrical hum creeps in |
-| 0:43 | …the man she just picked had already killed at least five women. | [low] [slow], short breaks | red brackets on him; a huge "5" | thump on the cut and on "five" |
-| 0:49 | And he was sitting there… Completely free. | [slow]; "Completely free" [slow] [low] | the wide studio, ON AIR, "free." | studio murmur |
+| 0:43 | …the man she just picked had already killed at least five women. | [slow], short breaks | red brackets on him; a huge "5" | thump on the cut and on "five" |
+| 0:49 | And he was sitting there… Completely free. | [slow]; "Completely free" [slow] | the wide studio, ON AIR, "free." | studio murmur |
 | 0:56 | Here's what makes it worse. | [pause] | black, "worse." in red | whoosh, thump |
 | 0:59 | He'd been caught before, seven years earlier… FBI wanted poster. | [tense] | evidence board, our own wanted poster | paper, typing, stamp |
 | 1:05 | He'd been to prison. Twice. | [tense] [slow] | prison bars slam down, twice | cell door, gate slam |
@@ -32,4 +32,4 @@ all CC0 (free for any use, no credit needed), ducked about 14 dB while the voice
 | 1:56 | One morning on Sunset Boulevard… on her way to school. | | the car pulls up beside the girl | car arriving, engine idling |
 | 2:02 | Her name is Tali Shapiro. Her family is staying at a hotel nearby… | | her name; the hotel; her walk to class | birds, idle |
 | 2:09 | He offers her a ride… not supposed to talk to strangers… keeps talking | [tense] on "keeps talking" | talk bubbles from the car | idle |
-| 2:18 | And she gets into his car. | [pause] [slow] [low] | she gets in, the door shuts, the car drives off; fade to black | door, old-car door chime, door shut, car driving away |
+| 2:18 | And she gets into his car. | [pause] [slow] | she gets in, the door shuts, the car drives off; fade to black | door, old-car door chime, door shut, car driving away |
