@@ -13,7 +13,7 @@ cue(a + 0.1, "whoosh4", -12); [cue(a + d, "tack", -12) for d in (0.0, 0.9)]
 nyu = at("enrolled", a); bed(nyu - 0.2, b, "traffic", -18, 0.4, 0.5); cue(nyu, "paper_drop", -8)
 jb = at("John Berger", a); cue(jb, "typewriter", -12, 0.0, 1.0); cue(jb + 0.5, "stamp", -6)
 a = b; b = nxt("But the people who caught")
-bed(a, b, "birds", -22, 0.6, 0.6); bed(a, at("A man wanted", a), "waves", -26, 0.6, 0.6)
+bed(a, b, "birds", -22, 0.6, 0.6); bed(a, at("A man wanted", a), "lake", -22, 0.6, 0.6)
 for k in ("counselor", "New Hampshire"): cue(at(k, a), "key", -12)
 cue(at("John Burger", a), "typewriter", -10, 0.0, 1.2); cue(at("One letter", a), "marker", -8, 0.0, 0.5)
 w = at("A man wanted", a); cue(w - 0.1, "paper_drop", -6); bed(w, b + 0.3, "drone", -22, 0.8, 0.6); cue(w, "heart", -10, 0.0, 3.5, 0.3, 1.0)
@@ -87,7 +87,7 @@ bed(a, b + 0.2, "drone", -14, 0.8, 0.4); cue(a + 0.3, "low", -16, 0.0, 3.0, 0.3,
 
 # ---------- chapter 6: the girl with the borrowed bike ----------
 a = SC("June 1979"); b = nxt("Six days later")
-bed(a, b, "wind", -20, 0.8, 0.6); bed(a, b, "rain" if "rain" in F else "hum", -18 if "rain" in F else -30, 0.8, 0.6)
+bed(a, b, "wind", -20, 0.8, 0.6); bed(a, b, "rain", -16, 0.8, 0.6)
 cue(a + 0.1, "key", -12); cue(at("Jill Parenteau", a), "paper_drop", -8)
 cue(at("window", a), "key", -12); bl = at("his blood", a); cue(bl, "thump", -8); cue(bl, "heart", -12, 0.0, 2.0, 0.05, 0.8)
 a = b; b = nxt("She never got there")
@@ -96,7 +96,7 @@ bed(a, af, "beach", -20, 0.6, 0.5); bed(a, af + 0.3, "waves", -20, 0.6, 0.5); cu
 cue(a + 0.4, "paper_drop", -10); cm = at("a man with a camera", a); cue(cm, "key", -12); cue(cm + 0.5, "pentax", -2)
 cue(at("Robin Samsoe", a), "paper_drop", -6)
 cue(af - 0.1, "whoosh4", -14); cue(af, "paper_drop", -10); bk = at("bike", a); cue(bk, "click2", -10); cue(bk + 0.1, "key", -12)
-bed(bk, b, "birds", -26, 0.5, 0.5)
+bed(bk, b, "birds", -26, 0.5, 0.5); bed(bk - 0.1, b + 0.25, "bike", -16, 0.3, 0.12)  # the wheel ticks, then stops dead on "She never got there"
 a = b; b = nxt("A police sketch")
 bed(a, b, "drone", -16, 0.3, 0.6); cue(a + 0.2, "low", -14, 0.0, 2.6, 0.3, 1.0)
 a = b; b = nxt("In July 1979")

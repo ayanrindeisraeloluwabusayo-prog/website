@@ -83,6 +83,7 @@ F = {
     "page": S5 + "667180_Turned_page.mp3", "page2": S5 + "457916_Turn_over_the_book_page_2.mp3", "typewriter": S5 + "742884_Rythmic_next_gen_typewriter_sfx.mp3",
     "phone": S5 + "556499_Rotary_Phone_Ring_loopable.mp3", "tick": S5 + "790019_Foley_Object_Clock_Old_Tick_Sequence_Ste.mp3", "click2": S5 + "94134_SqueakyClick2_wav.mp3",
     "pentax": S5 + "337229_pentax_me_shutter_04_wav.mp3", "beach": S5 + "479528_R01_23_Beach_Scene_wav.mp3", "press": S5 + "637767_printing_press_room_rythmic_machine_soun.mp3",
+    "rain": S6 + "679176_rain_loop_wav.mp3", "bike": S6 + "545520_bike_sounds_click_tick_wav.mp3", "lake": S6 + "432553_LightSurfLakeErie2_WAV.mp3",
     "cheer": S5 + "333405_Cheer_1_short_wav.mp3", "wind": S5 + "693461_wind4_wav.mp3", "low": S5 + "638265_TwoFortySixBase_wav.mp3",
 }
 
