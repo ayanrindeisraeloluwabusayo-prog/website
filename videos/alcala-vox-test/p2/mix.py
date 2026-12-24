@@ -88,7 +88,7 @@ a = SC("And what nobody"); cue(a, "static", -10, 0.0, 0.3); bed(a, SC("His face 
 for k in ("not her", "not the host", "not the people"): cue(at(k, a), "key", -12)
 cue(at("already killed", a) - 0.1, "heart", -6, 0.0, 3.0, 0.05, 0.8)
 f5 = at("at least five", a)
-for i in range(5): cue(f5 + 0.25 + i * 0.32, "paper", -12)
+for i in range(5): cue(f5 - 0.2 + i * 0.22, "paper", -12)
 a = SC("His face had been"); cue(a, "paper_drop", -4); cue(at("FBI", a) + 0.6, "stamp", -4)
 a = SC("He'd been to prison"); cue(a + 0.15, "cell_door", -6, 1.2, 2.0, 0.05, 0.5); cue(at("Twice", a), "stamp", -2)
 a = SC("And there he was"); cue(a, "tv_on", -4); bed(a, SC("It would take"), "murmur", -18, 0.3, 0.4)
@@ -96,7 +96,7 @@ cue(at("Completely free", a) - 0.05, "thump", -2)
 a = SC("It would take"); [cue(at("three trials", a) + 0.3 + d, "gavel", -8, 0.85, 0.7) for d in (0, 0.3, 0.6)]
 cue(at("courtroom", a) - 0.3, "whoosh", -8); bed(at("courtroom", a), SC("We'll get there"), "room", -22, 0.5, 0.5)
 qa = at("asking himself", a); [cue(qa + d, "key", -14) for d in (0, 0.45, 0.9, 1.3)]
-a = SC("We'll get there"); cue(at("back ten years", a), "rewind", -8, 0.0, 1.0, 0.02, 0.2)
+a = SC("We'll get there"); cue(at("back 10 years", a), "rewind", -8, 0.0, 1.0, 0.02, 0.2)
 for k in ("little girl", "passing car", "stranger"): cue(at(k, a), "kodak", -6)
 # ---------- chapter one ----------
 a = SC("Los Angeles, September"); cue(a - 1.0, "whoosh", -8); bed(a, SC("Rodney Alcala is"), "traffic", -16, 0.5, 0.6)
@@ -105,7 +105,7 @@ a = SC("Rodney Alcala is"); cue(a, "paper_drop", -6); cue(a + 0.1, "typing", -14
 for k in ("fine arts", "Charming"): cue(at(k, a), "typing", -16, 0.0, 0.8)
 cue(at("camera", a) + 0.05, "shutter", -4); cue(at("camera", a) + 0.5, "stamp", -6)
 a = SC("One morning on Sunset"); bed(a, SC("He offers her"), "kids", -24, 0.8, 0.6); cue(a + 0.3, "idle", -16, 0.0, 3.5, 0.3, 0.8)
-cue(at("Tali", a) - 0.1, "thump", -8)
+cue(at("Talisha", a) - 0.1, "thump", -8)
 a = SC("He offers her"); bed(a, SC("One driver saw"), "idle", -16, 0.3, 0.4)
 cue(at("gets into", a) + 0.1, "door_close", -4)
 a = SC("One driver saw"); bed(a, SC("Instead of driving"), "traffic", -18, 0.3, 0.4); cue(at("Donald", a), "key", -10)
@@ -113,7 +113,7 @@ a = SC("Instead of driving"); cue(a, "car_arrive", -12, 0.0, 3.0, 0.2, 0.8); cue
 a = SC("Officers forced"); cue(a - 0.1, "siren", -8, 0.0, (SC("And while they were") - a) + 0.2, 0.3, 0.6)
 cue(at("alive", a) - 0.05, "thump", -2); cue(at("survive", a), "key", -10)
 a = SC("And while they were"); cue(at("back door", a) - 0.3, "door_open", -6)
-a = SC("Gone"); cue(a, "car_away", -16, 0.0, 2.5, 0.05, 1.5)
+a = at("gone", 100) - 0.12; cue(a, "car_away", -16, 0.0, 2.5, 0.05, 1.5)
 
 def place(total):
     bus = np.zeros((int(total * SR), 2), np.float32)
@@ -150,7 +150,7 @@ def true_peak(path):
 voice = rd(f"{D}/voice.wav")
 total = len(voice) / SR + 2.6  # the video runs 2.6 s past the last word (the end card)
 voice = np.concatenate([voice, np.zeros((int(2.6 * SR), 2), np.float32)])
-fx = place(total)[: len(voice)]
+fx = place(total + 0.1)[: len(voice)]
 # duck under the voice: -14 dB while it speaks, fast down, slower back up
 hop = SR // 100
 v = voice.mean(1)

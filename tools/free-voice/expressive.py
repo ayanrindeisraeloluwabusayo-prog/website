@@ -61,6 +61,8 @@ for pi, para in enumerate(paras):
         if m: sil(float(m.group(1))); continue
         txt = re.sub(r"\[[a-z ]+\]|\|", " ", piece)
         txt = re.sub(r"\s+", " ", txt).strip()
+        # initials like U.C.L.A. are one word, not four sentences
+        txt = re.sub(r"\b(?:[A-Z]\.){2,}", lambda m: m.group(0)[:-1].replace(".", "") + ".", txt)
         for s in re.findall(r"[^.!?]+[.!?]+[\"”]?|[^.!?]+$", txt):
             s = s.strip()
             if not s: continue

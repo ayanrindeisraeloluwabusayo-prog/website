@@ -237,7 +237,7 @@ const P5: React.FC<P> = ({ t, a, b }) => {
       <Paper dark />
       <Cam t={t} k={[[a, 960, 540, 1.06], [b, 960, 540, 0.98]]}>
         <Photo t={t} a={a} src={PORTRAIT} x={1180} y={170} w={520} h={660} rot={3} seed={6} bw pos="50% 25%" tint={ramp(t, a, b) * 0.35} />
-        <Say t={t} text="What nobody knew" after={a} style={{ position: "absolute", left: 140, top: 160, fontFamily: NARROW, fontStyle: "italic", fontSize: 130, color: CREAM, width: 1000, lineHeight: 1 }} />
+        <Say t={t} text="what nobody in that studio knew," after={a - 0.3} style={{ position: "absolute", left: 140, top: 130, fontFamily: NARROW, fontStyle: "italic", fontSize: 110, color: CREAM, width: 1000, lineHeight: 1 }} />
         {ns.map(([s, w], i) => <Tape key={i} t={t} a={w} text={s} x={150 + i * 30} y={520 + i * 120} size={48} rot={i % 2 ? 1.5 : -1.5} bg={CREAM} fg={INK} />)}
       </Cam>
     </AbsoluteFill>
@@ -257,7 +257,7 @@ const P6: React.FC<P> = ({ t, a, b }) => {
   return (
     <AbsoluteFill>
       <Paper dark />
-      <Cam t={t} k={[[a, 960, 540, 1.0], [five, 960, 540, 1.0], [b, 960, 600, 1.08]]}>
+      <Cam t={t} k={[[a, 960, 540, 1.0], [five, 960, 560, 1.0], [b, 960, 580, 1.04]]}>
         <div style={{ position: "absolute", left: 960 - 330 + -560 * up, top: 120 - 40 * up, transform: `scale(${1 - 0.5 * up})`, transformOrigin: "50% 0" }}>
           <Photo t={t} a={a} src={PORTRAIT} x={0} y={0} w={660} h={820} rot={-2} seed={8} bw pos="50% 25%" tint={0.25 + 0.3 * up}>
             <Tape t={t} a={a + 0.4} text="THE MAN SHE PICKED" x={120} y={760} size={40} bg={CREAM} fg={INK} />
@@ -265,7 +265,7 @@ const P6: React.FC<P> = ({ t, a, b }) => {
         </div>
         {t >= killed && <Say t={t} text="had already killed" after={killed - 0.2} style={{ position: "absolute", left: 560, top: 140, fontFamily: NARROW, fontStyle: "italic", fontSize: 140, color: RED, whiteSpace: "nowrap" }} />}
         {VICTIMS.map(([name, sub, src], i) => {
-          const w0 = five + 0.25 + i * 0.32, x = 110 + i * 350, y = 430;
+          const w0 = five - 0.2 + i * 0.22, x = 110 + i * 350, y = 430;
           if (t < w0) return null;
           return (
             <React.Fragment key={i}>
@@ -295,7 +295,7 @@ const P7: React.FC<P> = ({ t, a, b }) => {
         <Photo t={t} a={a} src="photos/Alcala-FBI-Wanted1971.png" x={340} y={60} w={w} h={h} rot={-1} seed={11} pos="50% 50%">
           {t >= fbi && <div style={{ position: "absolute", left: w * 0.25, top: h * 0.085, width: (w * 0.52) * ramp(t, fbi, fbi + 0.35), height: h * 0.085, background: GOLD, mixBlendMode: "multiply", opacity: 0.85 }} />}
         </Photo>
-        <Stamp t={t} a={fbi + 0.6} text="1971" x={1330} y={130} size={80} rot={12} />
+        <Stamp t={t} a={fbi + 0.6} text="1971" x={1300} y={560} size={80} rot={-8} />
       </Cam>
     </AbsoluteFill>
   );
@@ -349,7 +349,7 @@ const ChapterCard: React.FC<{ t: number; a: number; n: string; title: string }> 
     <AbsoluteFill style={{ background: `rgba(14,12,16,${v})`, alignItems: "center", justifyContent: "center" }}>
       <div style={{ opacity: v, transform: `rotate(-1.5deg) scale(${0.96 + 0.04 * v})`, background: PAPER, clipPath: torn(1200, 300, 41, 12, 24), width: 1200, height: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: TYPE, fontWeight: 700, fontSize: 30, letterSpacing: "0.3em", color: RED }}>{n}</div>
-        <div style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 120, color: INK, lineHeight: 1.05 }}>{title}</div>
+        <div style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 86, color: INK, lineHeight: 1.05, whiteSpace: "nowrap" }}>{title}</div>
       </div>
     </AbsoluteFill>
   );
@@ -400,7 +400,7 @@ const MapStreets: React.FC = () => (
     {Array.from({ length: 9 }).map((_, i) => <line key={"h" + i} x1={0} y1={100 + i * 160} x2={2400} y2={60 + i * 160} stroke="#CDBF9E" strokeWidth={12} />)}
     <path d="M0 760 C 500 700, 900 820, 1300 720 S 2000 640, 2400 700" fill="none" stroke="#F7F1E2" strokeWidth={60} />
     <path d="M0 760 C 500 700, 900 820, 1300 720 S 2000 640, 2400 700" fill="none" stroke={INK} strokeWidth={4} strokeDasharray="30 20" />
-    <text x={1500} y={640} fontFamily="'Courier Prime', monospace" fontWeight={700} fontSize={40} fill={INK} letterSpacing={6}>SUNSET BLVD</text>
+    <text x={1560} y={860} fontFamily="'Courier Prime', monospace" fontWeight={700} fontSize={40} fill={INK} letterSpacing={6}>SUNSET BLVD</text>
     <text x={460} y={700} fontFamily="'Courier Prime', monospace" fontWeight={700} fontSize={44} fill={INK} letterSpacing={6}>SUNSET BOULEVARD</text>
   </svg>
 );
@@ -418,7 +418,7 @@ const CarDot: React.FC<{ u: number; c: string; label?: string; show?: boolean }>
 };
 // "One morning on Sunset Boulevard, he pulls up beside an eight-year-old girl on her way to school. Her name is Tali Shapiro."
 const C3: React.FC<P> = ({ t, a, b }) => {
-  const beside = A("beside", a), girl = A("eight|8", a), tali = A("Tali", a);
+  const beside = A("beside", a), girl = A("eight|8", a), tali = A("Tali|Talisha", a);
   const u = 0.05 + 0.5 * ramp(t, a + 0.3, beside + 0.3);
   const [gx, gy] = road(0.6);
   return (
@@ -454,7 +454,7 @@ const C4: React.FC<P> = ({ t, a, b }) => {
         <Bubble t={t} a={str - 0.6} text="I'm not supposed to talk to strangers." x={1040} y={300} w={700} tail="r" />
         {[0, 1, 2].map((i) => <Bubble key={i} t={t} a={keeps + i * 0.22} text="…" x={180 + i * 90} y={360 + i * 120} w={180} dark />)}
       </>}
-      {t >= gets && <Say t={t} text="And she gets into his car." after={gets - 0.3} style={{ position: "absolute", left: 0, right: 0, top: 440, textAlign: "center", fontFamily: NARROW, fontStyle: "italic", fontSize: 130, color: CREAM }} />}
+      {t >= gets && <Say t={t} text="And she gets into his car." after={gets - 1.2} style={{ position: "absolute", left: 0, right: 0, top: 440, textAlign: "center", fontFamily: NARROW, fontStyle: "italic", fontSize: 130, color: CREAM }} />}
     </AbsoluteFill>
   );
 };
@@ -575,7 +575,7 @@ const P10: React.FC<P> = ({ t, a, b }) => {
       ) : (
         <Cam t={t} k={[[court - 0.3, 960, 540, 1.0], [stands, 960, 520, 1.12], [b, 960, 500, 1.22]]}>
           <Photo t={t} a={court - 0.3} src="photos/Rodney_Alcala_CDCR.jpg" x={690} y={170} w={540} h={620} rot={-1} seed={51} bw pos="50% 30%" />
-          <Tape t={t} a={court} text="COURTROOM · 2010" x={200} y={140} size={44} bg={CREAM} fg={INK} />
+          <Tape t={t} a={court} text="2010 · HIS THIRD TRIAL" x={200} y={140} size={44} bg={CREAM} fg={INK} />
           <Tape t={t} a={stands} text="HIS OWN LAWYER" x={1300} y={820} size={40} bg={GOLD} fg={INK} rot={2} />
           <Bubble t={t} a={asks} text="Q" x={330} y={360} w={150} dark />
           <Bubble t={t} a={asks + 0.45} text="A" x={1400} y={300} w={150} tail="r" />
@@ -588,7 +588,7 @@ const P10: React.FC<P> = ({ t, a, b }) => {
 };
 // "We'll get there. But first, we go back ten years, to a little girl, a passing car, | and a stranger who refused to look away."
 const P11: React.FC<P> = ({ t, a, b }) => {
-  const back = A("back ten years", a), girl = A("little girl", a), car = A("passing car", a), str = A("stranger", a);
+  const back = A("back ten years|back 10 years", a), girl = A("little girl", a), car = A("passing car", a), str = A("stranger", a);
   const yr = Math.round(1978 - 10 * ramp(t, back, back + 1.0));
   const items: [string, number][] = [["A LITTLE GIRL", girl], ["A PASSING CAR", car], ["A STRANGER WHO WOULDN'T LOOK AWAY", str]];
   return (
@@ -622,7 +622,7 @@ const SCENES: [string, React.FC<P>][] = [
   ["Instead of driving on", C6],
   ["Officers forced", C7],
   ["And while they were helping", C8],
-  ["Gone", C9],
+  ["@gone", C9],
 ];
 const TIMES = (() => {
   let last = 0;
@@ -641,7 +641,7 @@ export const P2: React.FC = () => {
       })}
       <ChapterCard t={t} a={P2_CHAPTER} n="CHAPTER ONE" title="The driver who didn't look away" />
       {/* a white flash on the hardest cuts */}
-      {[S("He's handsome"), at("at least five", 20), S("His face had been"), S("Gone")].map((x, i) => on(t, x - 0.1, x + 0.25) ? <AbsoluteFill key={i} style={{ background: i === 1 ? RED : "#fff", opacity: 0.8 * (1 - clamp((t - x + 0.1) / 0.35)) }} /> : null)}
+      {[S("He's handsome"), at("at least five", 20), S("His face had been"), at("gone", 100)].map((x, i) => on(t, x - 0.1, x + 0.25) ? <AbsoluteFill key={i} style={{ background: i === 1 ? RED : "#fff", opacity: 0.8 * (1 - clamp((t - x + 0.1) / 0.35)) }} /> : null)}
       <Grain t={t} o={0.12} />
     </AbsoluteFill>
   );
