@@ -774,7 +774,7 @@ const D3: React.FC<P> = ({ t, a, b }) => {
 };
 // "In August 1971, he was arrested. So that's it, right?"
 const D4: React.FC<P> = ({ t, a, b }) => {
-  const right = A("So that's it", a);
+  const right = A("So that's it|But that's it|that's it", a);
   return (
     <Light>
       <Cam t={t} k={[[a, 960, 540, 1.0], [b, 960, 540, 1.06]]}>
@@ -914,7 +914,7 @@ const F2: React.FC<P> = ({ t, a, b }) => {
 // "Between November 1977 and June 1978, three women were killed around Los Angeles: Jill Barcomb, Georgia Wixted, and Charlotte Lamb."
 const LA_PINS: [string, number, number][] = [["LOS ANGELES", 980, 430], ["MALIBU", 470, 470], ["EL SEGUNDO", 820, 720]];
 const F3: React.FC<P> = ({ t, a, b }) => {
-  const ws = [A("Jill Barcomb", a), A("Georgia Wixted", a), A("Charlotte Lamb", a)];
+  const ws = [A("Jill Barcomb|Jill Barkham|Barcomb|Barkham|Jill", a), A("Georgia Wixted", a), A("Charlotte Lamb", a)];
   const srcs = [V.barcomb, V.wixted, V.lamb], dates = ["Nov 1977", "Dec 1977", "June 1978"], names = ["Jill Barcomb", "Georgia Wixted", "Charlotte Lamb"];
   return (
     <AbsoluteFill style={{ background: "#E9DFC6" }}>
@@ -1210,7 +1210,7 @@ const Verdict: React.FC<{ t: number; a: number; tear: number; yr: string; x: num
   return <div style={{ position: "absolute", left: x, top: 330, width: 360, height: 460, transform: `scale(${pop(t, a, 0.35)})` }}>{half(0)}{tr > 0 && half(1)}</div>;
 };
 const I1: React.FC<P> = ({ t, a, b }) => {
-  const y84 = A("In 1984", a), y86 = A("In 1986", a), y03 = A("in 2003", a), again = A("Thrown out", a);
+  const y84 = A("In 1984", a), y86 = A("In 1986", a), y03 = A("in 2003", a), again = A("Thrown out|ran out|out again", a);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ opacity: 0.35 }}><Footage src="stock/1985_courtroom.mp4" grade="grayscale(0.6) contrast(1.2) brightness(0.6)" /></AbsoluteFill>
@@ -1260,7 +1260,7 @@ const Helix: React.FC<{ t: number; x: number; y: number; h: number }> = ({ t, x,
   </svg>
 );
 const I3: React.FC<P> = ({ t, a, b }) => {
-  const sci = A("science caught up", a), ws = [A("Jill Barcomb", a), A("Georgia Wixted", a), A("Charlotte Lamb", a), A("and Jill Parenteau", a) + 0.15];
+  const sci = A("science caught up", a), ws = [A("Jill Barcomb|Jill Barkham|Barcomb|Barkham|Jill", a), A("Georgia Wixted", a), A("Charlotte Lamb", a), A("and Jill Parenteau", a) + 0.15];
   const srcs = [V.barcomb, V.wixted, V.lamb, V.parenteau], names = ["Jill Barcomb", "Georgia Wixted", "Charlotte Lamb", "Jill Parenteau"];
   return (
     <Dark>
@@ -1363,7 +1363,7 @@ const J3: React.FC<P> = ({ t, a, b }) => {
 };
 // "And at sentencing, a woman stood up to speak. Forty-two years earlier, she was the eight-year-old on Sunset Boulevard. Tali Shapiro."
 const J4: React.FC<P> = ({ t, a, b }) => {
-  const fy = A("Forty-two years", a), sun = A("Sunset Boulevard", a), tali = A("Tali Shapiro", a);
+  const fy = A("Forty-two years", a), sun = A("Sunset Boulevard", a), tali = A("Tali Shapiro|Tally Shapiro|Shapiro", a);
   const [gx, gy] = road(0.6);
   return (
     <AbsoluteFill style={{ background: "#E9DFC6" }}>

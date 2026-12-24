@@ -74,7 +74,9 @@ export const at = (phrase: string, after = 0) => find(phrase, after).s[0];
 export const endAt = (phrase: string, after = 0) => find(phrase, after).e;
 export const kw = (text: string, after = 0): [string, number][] => {
   const ws = text.split(/\s+/).filter(Boolean);
-  const r = find(ws.join(" "), after).s;
+  // if the word checker misheard the first word ("But" for "So"), let that one word be anything
+  let r: number[];
+  try { r = find(ws.join(" "), after).s; } catch { r = find(["*", ...ws.slice(1)].join(" "), after).s; }
   return ws.map((w, i) => [w, r[i]] as [string, number]);
 };
 export const LAST_END = TOK[TOK.length - 1].e;

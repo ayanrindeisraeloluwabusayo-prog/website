@@ -15,13 +15,20 @@ groups = [(int(sys.argv[i]), int(sys.argv[i + 1]), sys.argv[i + 2]) for i in ran
 tts = ChatterboxTTS.from_pretrained(device="cpu"); SR = tts.sr
 ASR = WhisperModel("small.en", device="cpu", compute_type="int8")
 norm = lambda x: " ".join(re.sub(r"[^a-z0-9 ]", " ", x.lower()).split())
+FILLERS = {"oh", "ooh", "ah", "ahh", "huh", "heh", "hmm", "mm", "uh", "um", "whoa", "wow", "yeah", "idiot", "golly"}
+SEED = int(__import__("os").environ.get("RSEED", "7"))
 def take(s):
     best = (-1, None)
-    for k in range(6):
-        torch.manual_seed(7 + 101 * k)
+    for k in range(int(__import__("os").environ.get("TAKES", "6"))):
+        torch.manual_seed(SEED + 101 * k)
         w = tts.generate(s, audio_prompt_path=ref, exaggeration=EX, cfg_weight=CFG).squeeze(0).numpy()
         got = " ".join(x.text for x in ASR.transcribe(librosa.resample(w, orig_sr=SR, target_sr=16000), language="en", beam_size=1)[0])
         r = SequenceMatcher(None, norm(got).replace(" ", ""), norm(s).replace(" ", "")).ratio()
+        if set(norm(got).split()) & (FILLERS - set(norm(s).split())): r = min(r, 0.5)  # an invented "Hmm" or "Oh" fails the take
+        # every word of the line must be heard (a near miss like "He said" for "She said" fails)
+        must = __import__("os").environ.get("MUST", "")
+        if must and must not in norm(got).split(): r = min(r, 0.9)  # a key word that has to come through ("bike", not "bite")
+        if len(norm(s).split()) <= 8 and not all(w in norm(got).split() for w in norm(s).split()): r = min(r, 0.9)
         print(f"take {k + 1}: {got.strip()!r} ({r:.2f})", flush=True)
         if r > best[0]: best = (r, w)
         if r >= 0.93: break
