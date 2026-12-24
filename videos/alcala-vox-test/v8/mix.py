@@ -175,6 +175,11 @@ def true_peak(path):
     return i, tp
 
 voice = rd(f"{D}/voice.wav")
+# Owner's note (24 Dec 2026): the pictures felt slower than the voice, because each one started on its word and then took a
+# quarter second to land. Fix: pictures and effects keep their times; the voice starts VOICE_DELAY later, so every picture is
+# already in place when its word is heard (editors lead the picture by a few frames).
+VOICE_DELAY = float(__import__("os").environ.get("VOICE_DELAY", "0.3"))
+voice = np.concatenate([np.zeros((int(VOICE_DELAY * SR), 2), np.float32), voice])
 TAIL = 3.4  # the video runs 3.4 s past the last word (the comment card and its click)
 total = len(voice) / SR + TAIL
 voice = np.concatenate([voice, np.zeros((int(TAIL * SR), 2), np.float32)])
