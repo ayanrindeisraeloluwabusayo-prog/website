@@ -1,0 +1,185 @@
+"""Sound for the 2-minute photo preview (p2/), same engine and rules as p2/mix.py: our voice + Freesound effects (CC0), no music.
+Owner's mix rule: every effect ducks about 14 dB under the voice while it speaks and comes back up in the gaps;
+the effects track sits about 24 LU under the voice overall. YouTube delivery: the final mix is -14 LUFS integrated with
+true peaks at or below -1.5 dBTP (measured 4x oversampled), so YouTube neither turns it down hard nor clips it.
+Every cue is placed by words: at("words") is when they are spoken (p2/voice.wav.words.json), S("line") when a line
+starts (p2/voice.wav.sents.json), the same way src/F8.tsx times the pictures.
+Run from videos/alcala-vox-test:  python3 -I p2/mix.py  -> p2/mix.wav (final) and p2/sfx_only.wav
+"""
+import json, re, subprocess, sys
+import numpy as np
+import pyloudnorm as pyln
+import soundfile as sf
+
+SR = 48000
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
+D = f"{ROOT}/p2"
+S1, S2, S3, S4 = (f"{ROOT}/sfx_src{x}/" for x in ("", "2", "3", "4"))
+
+W = json.load(open(f"{D}/voice.wav.words.json"))
+SENTS = json.load(open(f"{D}/voice.wav.sents.json"))
+N = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+TOK = [(N(x["w"]), x["start"]) for x in W if N(x["w"])]
+def at(ph, after=0.0):
+    ps = [N(p) for p in ph.split() if N(p)]
+    for i in range(len(TOK)):
+        if TOK[i][1] < after - 0.6: continue
+        j, ok = i, True
+        for p in ps:
+            acc = ""
+            while len(acc) < len(p) and j < len(TOK): acc += TOK[j][0]; j += 1
+            if acc != p: ok = False; break
+        if ok: return TOK[i][1]
+    raise SystemExit(f"cue not found: {ph!r} after {after}")
+NS = lambda s: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", "", s.lower())).strip()
+def S(lead, after=0.0):
+    for x in SENTS:
+        if x["start"] >= after - 0.01 and NS(x["text"]).startswith(NS(lead)): return x["start"]
+    raise SystemExit(f"line not found: {lead!r}")
+SC = lambda lead, after=0.0: S(lead, after) - 0.12  # the picture cuts 0.12 s before the line
+
+def rd(path):
+    b = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(b, np.float32).reshape(-1, 2).copy()
+
+F = {
+    "tv_on": S1 + "881761_CRT_TV_Turn_On.mp3", "static": S1 + "881756_TV_Static_Burst.mp3", "shutter": S1 + "579876_Canon_A1_Camera_Shutter_wav.mp3",
+    "kodak": S1 + "579881_Kodak_Box_620_Camera_Shutter_wav.mp3", "stamp": S1 + "470710_traditional_stamp_wav.mp3", "thump": S1 + "683031_Thump_mp3.mp3",
+    "marker": S1 + "321137_Sharpie_marker_drawing_circle_01_wav.mp3", "key": S1 + "380142_Computer_Keyboard_single_key_type_1_wav.mp3",
+    "click": S1 + "410359_Torch_Click_1.mp3", "soft": S1 + "843664_StuffedCreatureFur5.mp3",
+    "applause": S2 + "333387_Applause_1_wav.mp3", "paper_drop": S2 + "406586_Picture_Drop_Heavy_Paper_Near_Mono.mp3", "tack": S2 + "446634_ThumbTack.mp3",
+    "whoosh": S2 + "802465_Stick_Whoosh_7_Soft_.mp3", "switch_off": S2 + "886834_Big_Switch_Off_with_Hum.mp3",
+    "murmur": S3 + "333415_Murmur_2_wav.mp3", "laugh": S3 + "242238_LongStockLaughter1_wav.mp3", "idle": S3 + "772236_Old_big_Toyota_car_idle.mp3",
+    "door_close": S3 + "437039_Car_door_close.mp3", "door_open": S3 + "123020_cardooropen_2_wav.mp3", "typing": S3 + "467188_Key_Strokes_wav.mp3",
+    "projector": S3 + "569532_Super_8mm_Film_Camera_Rolling_and_Stop_w.mp3", "rewind": S3 + "613353_16_REWIND_LOOP_wav.mp3", "woosh2": S3 + "737238_Gritty_woosh.mp3",
+    "hum": S3 + "395223_substation1_wav.mp3", "gavel": S3 + "80448_LowerCrunchyHammerGavel_WAV.mp3", "traffic": S3 + "212197_120308_Manhattan59th01_wav.mp3",
+    "car_arrive": S3 + "447974_S04_08_Car_arrive_wav.mp3", "paper": S3 + "551680_Thick_Hard_Hand_Paper_01_wav.mp3", "room": S3 + "457043_Busy_Room_Ambience_Small_crowd_People_ta.mp3",
+    "car_away": S3 + "659547_Car_racing_away_1.mp3", "cell_door": S3 + "613498_Prison_Cell_Door_sound_effect_mp3.mp3", "gate": S3 + "530061_Gates_of_Hell_2_Gate_Slam_2_.mp3",
+    "chime": S3 + "686265_Door_chime_bell_single_old_Ford_GM_and_o.mp3", "birds": S3 + "555407_Birdsong_and_river_Avon_at_dawn.mp3", "scribble": S3 + "761658_Pencil_Scribble_20_.mp3",
+    "power": S3 + "683185_Power_Up.mp3",
+    "siren": S4 + "469363_Distant_Ambulance_Siren.mp3", "waves": S4 + "517945_Ocean_gentle_waves_on_beach_fizzing_bubb.mp3",
+    "pencil": S4 + "632477_Pencil_writing_on_paper_4_strokes_.mp3", "heart": S4 + "390425_249716_daandraait_slow_heartbeat_mezceli.mp3",
+    "metal_door": S4 + "483225_R18_37_Sliding_Metal_Door_Closes_wav.mp3", "kids": S4 + "479845_R29_45_Group_of_Children_Playing_wav.mp3",
+}
+
+# (time, sound, gain dB, offset into file, length or None, fade in, fade out, loop)
+C = []
+def cue(t, s, g=0, off=0.0, ln=None, fi=0.005, fo=0.04, loop=False): C.append((t, s, g, off, ln, fi, fo, loop))
+def bed(a, b, s, g, fi=0.6, fo=0.8): cue(a, s, g, 0.0, b - a, fi, fo, True)
+def gavel(t, g=-4): cue(t - 0.9, "gavel", g, 0.0, 1.5, 0.005, 0.3)   # first hit is 0.9 s into the file
+def cell(t, g=-2): cue(t - 0.65, "cell_door", g, 1.2, 2.6, 0.05, 0.6)  # slam lands 0.65 s into this cut
+
+
+# ---------- cold open ----------
+onT, sepT = at("is on"), at("September")
+cue(onT - 0.05, "tv_on", 2); cue(onT + 0.2, "static", -8, 0.2, 0.4)
+cue(sepT - 0.1, "whoosh", -6)
+bed(sepT + 0.3, SC("And then she makes"), "murmur", -14, 0.5, 0.4)
+a = SC("A young woman is"); cue(a, "paper_drop", -8)
+m = at("three men"); [cue(m + d, "tack", -10) for d in (0, 0.16, 0.32)]
+cue(at("can't see") + 0.35, "stamp", -10)
+cue(at("cheeky questions"), "scribble", -8)
+cue(at("laugh", 10) + 0.1, "laugh", -3, 0.15, 2.4, 0.08, 0.8)
+a = SC("And then she makes"); cue(a, "switch_off", -10, 0.0, 1.2, 0.005, 0.4)
+cue(at("Number One", a), "applause", -6, 0.0, 2.0, 0.02, 0.8)
+a = SC("He's handsome"); cue(a, "paper_drop", -4); cue(a + 0.05, "shutter", -6)
+for k in ("handsome", "quick", "photographer"): cue(at(k, a) + 0.12, "marker", -10, 0.0, 0.35)
+a = SC("And what nobody"); cue(a, "static", -10, 0.0, 0.3); bed(a, SC("His face had been"), "hum", -24, 0.6, 0.4)
+for k in ("not her", "not the host", "not the people"): cue(at(k, a), "key", -12)
+cue(at("already killed", a) - 0.1, "heart", -6, 0.0, 3.0, 0.05, 0.8)
+f5 = at("at least five", a)
+for i in range(5): cue(f5 + 0.25 + i * 0.32, "paper", -12)
+a = SC("His face had been"); cue(a, "paper_drop", -4); cue(at("FBI", a) + 0.6, "stamp", -4)
+a = SC("He'd been to prison"); cue(a + 0.15, "cell_door", -6, 1.2, 2.0, 0.05, 0.5); cue(at("Twice", a), "stamp", -2)
+a = SC("And there he was"); cue(a, "tv_on", -4); bed(a, SC("It would take"), "murmur", -18, 0.3, 0.4)
+cue(at("Completely free", a) - 0.05, "thump", -2)
+a = SC("It would take"); [cue(at("three trials", a) + 0.3 + d, "gavel", -8, 0.85, 0.7) for d in (0, 0.3, 0.6)]
+cue(at("courtroom", a) - 0.3, "whoosh", -8); bed(at("courtroom", a), SC("We'll get there"), "room", -22, 0.5, 0.5)
+qa = at("asking himself", a); [cue(qa + d, "key", -14) for d in (0, 0.45, 0.9, 1.3)]
+a = SC("We'll get there"); cue(at("back ten years", a), "rewind", -8, 0.0, 1.0, 0.02, 0.2)
+for k in ("little girl", "passing car", "stranger"): cue(at(k, a), "kodak", -6)
+# ---------- chapter one ----------
+a = SC("Los Angeles, September"); cue(a - 1.0, "whoosh", -8); bed(a, SC("Rodney Alcala is"), "traffic", -16, 0.5, 0.6)
+cue(at("September", a), "projector", -14, 0.0, 1.6, 0.05, 0.5)
+a = SC("Rodney Alcala is"); cue(a, "paper_drop", -6); cue(a + 0.1, "typing", -14, 0.0, 1.0)
+for k in ("fine arts", "Charming"): cue(at(k, a), "typing", -16, 0.0, 0.8)
+cue(at("camera", a) + 0.05, "shutter", -4); cue(at("camera", a) + 0.5, "stamp", -6)
+a = SC("One morning on Sunset"); bed(a, SC("He offers her"), "kids", -24, 0.8, 0.6); cue(a + 0.3, "idle", -16, 0.0, 3.5, 0.3, 0.8)
+cue(at("Tali", a) - 0.1, "thump", -8)
+a = SC("He offers her"); bed(a, SC("One driver saw"), "idle", -16, 0.3, 0.4)
+cue(at("gets into", a) + 0.1, "door_close", -4)
+a = SC("One driver saw"); bed(a, SC("Instead of driving"), "traffic", -18, 0.3, 0.4); cue(at("Donald", a), "key", -10)
+a = SC("Instead of driving"); cue(a, "car_arrive", -12, 0.0, 3.0, 0.2, 0.8); cue(at("called the police", a), "thump", -8)
+a = SC("Officers forced"); cue(a - 0.1, "siren", -8, 0.0, (SC("And while they were") - a) + 0.2, 0.3, 0.6)
+cue(at("alive", a) - 0.05, "thump", -2); cue(at("survive", a), "key", -10)
+a = SC("And while they were"); cue(at("back door", a) - 0.3, "door_open", -6)
+a = SC("Gone"); cue(a, "car_away", -16, 0.0, 2.5, 0.05, 1.5)
+
+def place(total):
+    bus = np.zeros((int(total * SR), 2), np.float32)
+    cache = {}
+    for t, s, g, off, ln, fi, fo, loop in C:
+        if s not in cache:
+            y = rd(F[s]); pk = np.abs(y).max() + 1e-9
+            act = y[np.abs(y).max(1) > pk * 0.03]
+            rms = np.sqrt((act ** 2).mean()) if len(act) else pk
+            cache[s] = y * (10 ** (-20 / 20) / rms)  # every sound to the same loudness first, then the cue's gain
+        y = cache[s][int(off * SR):]
+        n = int((ln if ln else len(y) / SR) * SR)
+        if loop and len(y) < n:
+            reps = int(np.ceil(n / len(y))) + 1; xf = int(min(0.3, len(y) / SR / 4) * SR)
+            out = y.copy()
+            for _ in range(reps):
+                r = np.linspace(0, 1, xf)[:, None]
+                out = np.concatenate([out[:-xf], out[-xf:] * (1 - r) + y[:xf] * r, y[xf:]])
+            y = out
+        y = y[:n].copy()
+        a_, b_ = int(fi * SR), int(fo * SR)
+        if a_ > 0: y[:a_] *= np.linspace(0, 1, min(a_, len(y)))[:, None]
+        if b_ > 0: y[-b_:] *= np.linspace(1, 0, min(b_, len(y)))[:, None]
+        y *= 10 ** (g / 20)
+        i = max(0, int(t * SR)); j = min(len(bus), i + len(y))
+        bus[i:j] += y[: j - i]
+    return bus
+
+def true_peak(path):
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    i = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]); tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1])
+    return i, tp
+
+voice = rd(f"{D}/voice.wav")
+total = len(voice) / SR + 2.6  # the video runs 2.6 s past the last word (the end card)
+voice = np.concatenate([voice, np.zeros((int(2.6 * SR), 2), np.float32)])
+fx = place(total)[: len(voice)]
+# duck under the voice: -14 dB while it speaks, fast down, slower back up
+hop = SR // 100
+v = voice.mean(1)
+env = np.sqrt(np.convolve(v ** 2, np.ones(hop * 3) / (hop * 3), "same"))[::hop]
+active = (20 * np.log10(env + 1e-9) > 20 * np.log10(env.max()) - 38).astype(float)
+g = np.zeros_like(active); cur = 0.0
+for k, a_ in enumerate(active):
+    cur += (a_ - cur) * (0.5 if a_ > cur else 0.04)
+    g[k] = cur
+duck = 10 ** (-14 * g / 20)
+duck = np.interp(np.arange(len(fx)) / hop, np.arange(len(duck)), duck).astype(np.float32)
+fx *= duck[:, None]
+meter = pyln.Meter(SR)
+lv, lf = meter.integrated_loudness(voice), meter.integrated_loudness(fx)
+fx *= 10 ** (((lv - 24) - lf) / 20)
+mix = voice + fx
+end_i = int((total - 1.0) * SR); mix[end_i:] *= np.linspace(1, 0, len(mix) - end_i)[:, None]
+fx_out = fx.copy()
+# loudness: aim -14 LUFS, then a 4x-oversampled limiter keeps true peaks under -1.5 dBTP; repeat until both hold
+gain_db = -14 - meter.integrated_loudness(mix)
+for it in range(4):
+    sf.write(f"{D}/mix_raw.wav", mix * 10 ** (gain_db / 20), SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/mix_raw.wav", "-af",
+                    "aresample=192000,alimiter=limit=0.82:attack=1:release=60:level=false,aresample=48000",
+                    "-c:a", "pcm_s24le", f"{D}/mix.wav"], check=True)
+    I, TP = true_peak(f"{D}/mix.wav")
+    print(f"pass {it + 1}: integrated {I:.2f} LUFS, true peak {TP:.2f} dBTP")
+    if abs(I + 14) <= 0.2 and TP <= -1.5: break
+    gain_db += -14 - I
+sf.write(f"{D}/sfx_only.wav", fx_out * 10 ** (gain_db / 20), SR, subtype="FLOAT")
+print(f"voice {lv:.1f} LUFS, effects {meter.integrated_loudness(fx):.1f} LUFS (target voice-24); {len(C)} cues; length {total:.2f}s")
+

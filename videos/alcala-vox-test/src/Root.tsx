@@ -5,10 +5,12 @@ import { Mix, MIX_FRAMES } from "./Mix";
 import { T2, T2_FRAMES } from "./T2";
 import { F8, F8_FRAMES } from "./F8";
 import { Thumb8 } from "./Thumb8";
+import { P2, P2_FRAMES } from "./P2";
 
 export const RemotionRoot = () => (
   <>
     <Composition id="Sample" component={Sample} durationInFrames={FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="P2" component={P2} durationInFrames={P2_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="F8" component={F8} durationInFrames={F8_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="Thumb8" component={Thumb8} defaultProps={{ v: 1 }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="T2" component={T2} durationInFrames={T2_FRAMES} fps={FPS} width={1920} height={1080} />
