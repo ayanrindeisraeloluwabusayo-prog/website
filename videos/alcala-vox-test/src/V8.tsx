@@ -1655,6 +1655,8 @@ export const V8: React.FC = () => {
       {/* a white flash on the hardest cuts */}
       {[S("He's handsome"), at("at least five", 20), S("His face had been"), at("gone", 100), S("She said no"), S("In July 1979"), S("A wanted poster didn't")].map((x, i) => on(t, x - 0.1, x + 0.25) ? <AbsoluteFill key={i} style={{ background: i === 1 ? RED : "#fff", opacity: 0.8 * (1 - clamp((t - x + 0.1) / 0.35)) }} /> : null)}
       <Grain t={t} o={0.12} />
+      {/* the chosen thumbnail (option 3, "Same man") baked into the first 2 frames, as the owner's thumbnail rule asks */}
+      {t < 2 / FPS && <AbsoluteFill><Img src={staticFile("photos/alcala-thumbnail.jpg")} style={{ width: "100%", height: "100%" }} /></AbsoluteFill>}
     </AbsoluteFill>
   );
 };
