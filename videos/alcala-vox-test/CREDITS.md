@@ -71,6 +71,8 @@ Script 4 (approved), about 7 min 40 s. Everything in the 2-minute preview above,
   skyline at night (15810), gavel in a courtroom (1985), plus the preview's clips.
 - Sounds: Freesound CC0 only, no credit needed, listed in `sfx_src*/_sounds.txt` (new for this video: `sfx_src5`, `sfx_src6`:
   drones, impacts, risers, whooshes, page turns, typewriter, clock tick, camera shutters, newspaper press, beach, wind,
-  rain, a bicycle wheel, lake water). No music, as the owner asked.
+  rain, a bicycle wheel, lake water).
+- Music: "Spooky Sounds" from the owner's `sound-library/` (the owner asked for background music in this video and chose
+  this track on 24 Dec 2026), built by `v8/music.py`.
 - Thumbnail: option 3 ("Same man"), `final/alcala-8min-thumbnail.jpg` (`src/Thumbs.tsx`).
 - Mix: `v8/mix.py` + `v8/cues_rest.py`; -14 LUFS, true peak under -1.5 dBTP, effects about 24 LU under the voice.

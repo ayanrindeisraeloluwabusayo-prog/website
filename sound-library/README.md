@@ -4,7 +4,7 @@ Music the owner sends to use under their videos. The owner chooses which sound g
 
 | File | What it is | Used in |
 |---|---|---|
-| `spooky-sounds.mp3` | Eerie looping melody, ~86 bpm, 89.8 s. Two loud beeps at ~56.5-58 s (skip them), a big low hit at 85.8 s (good for an end card). | Lyrics-memory Version B (`videos/lyrics-memory/public/music_spooky.wav`) |
+| `spooky-sounds.mp3` | Eerie looping melody, ~86 bpm, 89.8 s. Two loud beeps at ~56.5-58 s (skip them), a big low hit at 85.8 s (good for an end card). | Lyrics-memory Version B (`videos/lyrics-memory/public/music_spooky.wav`); the full Rodney Alcala YouTube video (`videos/alcala-vox-test/v8/music.py`: looped on the beat for 7:41, beeps skipped, silent on five punch lines, 13 LU under the voice) |
 
 ## How a track gets fitted to a video
 1. Find the beat (librosa) and the loud moments (spectrogram).

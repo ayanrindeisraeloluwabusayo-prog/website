@@ -199,7 +199,9 @@ fx *= duck[:, None]
 meter = pyln.Meter(SR)
 lv, lf = meter.integrated_loudness(voice), meter.integrated_loudness(fx)
 fx *= 10 ** (((lv - 24) - lf) / 20)
-mix = voice + fx
+MU = 0
+if __import__("os").environ.get("MUSIC", "1") == "1": exec(open(f"{ROOT}/v8/music.py").read())
+mix = voice + fx + MU
 end_i = int((total - 1.0) * SR); mix[end_i:] *= np.linspace(1, 0, len(mix) - end_i)[:, None]
 fx_out = fx.copy()
 # loudness: aim -14 LUFS, then a 4x-oversampled limiter keeps true peaks under -1.5 dBTP; repeat until both hold
