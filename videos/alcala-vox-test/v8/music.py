@@ -78,4 +78,3 @@ mu *= 10 ** (((lv - 13) - meter.integrated_loudness(mu)) / 20)
 MU = mu
 sf.write(f"{D}/music_only.wav", mu, SR, subtype="FLOAT")
 print(f"music: {len(parts)} pieces, {meter.integrated_loudness(mu):.1f} LUFS (voice {lv:.1f}), drops on {len(DROPS)} lines")
-f"music: {len(parts)} pieces, {meter.integrated_loudness(mu):.1f} LUFS (voice {lv:.1f}), drops on {len(DROPS)} lines")
