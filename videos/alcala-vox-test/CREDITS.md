@@ -15,3 +15,12 @@
 - Extra CC0 sounds from Freesound (sfx_src2/_sounds.txt): "ThumbTack" by Nicolas4677, "Picture Drop_Heavy Paper_Near_Mono" by _stubb,
   "Big Switch Off with Hum" by Qvantor, "lightapplause.mp3" by shelbyshark, "Stick - Whoosh 7 (Soft)" by Sadiquecat,
   "Kodak Box 620 Camera Shutter.wav" by yfjesse. CC0: no credit needed, listed for our records.
+
+## Test 2: YouTube-version opening (final/alcala-test2-youtube-opening.mp4)
+- Script: Script 3 (the YouTube version) in SCRIPTS.md, from the checked facts in FACTS.md.
+- Voice: our own free storyteller voice 1 (Kokoro-82M, Apache-2.0: am_onyx 0.45 + am_fenrir 0.35 + am_liam 0.2, shaped with Praat),
+  directed with pace and mood tags (tools/free-voice/directed.py). No ElevenLabs.
+- 3D: our Blender studio (blender/studio.py) with the Microsoft Rocketbox avatar Business_Male_01 (MIT licence) as a suited stand-in,
+  moved with Mixamo motions (Sitting Talking, Sitting Idle) retargeted by blender/retarget.py.
+- Sound effects: Freesound, all CC0 (no credit needed); list in sfx_src3/_sounds.txt. No music.
+- Miniatures (studio, courtroom, Sunset Boulevard), evidence board, wanted poster and timeline: drawn in code. No photos of real people.
