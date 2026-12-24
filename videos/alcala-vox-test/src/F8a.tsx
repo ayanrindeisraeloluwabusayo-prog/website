@@ -20,7 +20,7 @@ export const Big: React.FC<{ t: number; a: number; children: React.ReactNode; st
 export const Stamp: React.FC<{ t: number; a: number; text: string; rot?: number; size?: number; color?: string; style?: React.CSSProperties }> = ({ t, a, text, rot = -8, size = 80, color = RED, style }) =>
   t < a ? null : (
     <div style={{ display: "inline-block", transform: `rotate(${rot}deg) scale(${1.5 - 0.5 * ramp(t, a, a + 0.16)})`, opacity: ramp(t, a, a + 0.08), border: `${Math.max(6, size / 10)}px solid ${color}`,
-      color, fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: "0.06em", padding: "4px 24px", mixBlendMode: "multiply", ...style }}>{text}</div>
+      color, fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: "0.06em", padding: "4px 24px", mixBlendMode: "multiply", whiteSpace: "nowrap", ...style }}>{text}</div>
   );
 // chapter card: full frame in the pause before a chapter, then a small tag in the corner while it starts
 export const Chapter: React.FC<{ t: number; a: number; n: number; title: string }> = ({ t, a, n, title }) => {
@@ -54,7 +54,7 @@ export const Poster: React.FC<{ hi?: boolean; stamp?: boolean }> = ({ hi, stamp 
     <div style={{ width: 300, height: 380, margin: "24px auto 0", position: "relative", border: "3px solid #16130F", overflow: "hidden" }}><Silhouette /></div>
     <div style={{ fontFamily: TYPE, fontWeight: 700, fontSize: 40, color: INK, marginTop: 22 }}>RODNEY ALCALA</div>
     <div style={{ fontFamily: TYPE, fontSize: 26, color: "#4A3A28", marginTop: 6 }}>1971</div>
-    {stamp && <div style={{ position: "absolute", left: 120, top: 470, transform: "rotate(-14deg)", border: `8px solid ${RED}`, color: RED, fontFamily: SANS, fontWeight: 800, fontSize: 60, padding: "2px 20px", mixBlendMode: "multiply", letterSpacing: "0.08em" }}>TEN MOST WANTED</div>}
+    {stamp && <div style={{ position: "absolute", left: 90, top: 300, transform: "rotate(-14deg)", border: `7px solid ${RED}`, color: RED, fontFamily: SANS, fontWeight: 800, fontSize: 44, padding: "2px 18px", mixBlendMode: "multiply", letterSpacing: "0.06em", whiteSpace: "nowrap" }}>TEN MOST WANTED</div>}
   </div>
 );
 const Dark: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = "#08070B" }) => <AbsoluteFill style={{ background: bg }}>{children}<Vig o={0.6} /></AbsoluteFill>;
@@ -322,14 +322,14 @@ export const O11: React.FC<{ t: number; a: number }> = ({ t, a }) => {
   const span = ramp(t, fy - 0.2, fy + 1.0);
   return (
     <AbsoluteFill>
-      <Board w={6400} h={2000} x={3230} y={800} z={interpolate(t, [a, good + 1], [0.3, 0.34])}>
+      <Board w={6400} h={2000} x={cam(t, [[a, 1500, 1000, 0.5], [tr - 0.25, 1500, 1000, 0.5], [tr + 0.9, 3250, 1000, 0.31], [good + 1, 3300, 1000, 0.32]])[0]} y={cam(t, [[a, 1500, 1000, 0.5], [tr - 0.25, 1500, 1000, 0.5], [tr + 0.9, 3250, 1000, 0.31], [good + 1, 3300, 1000, 0.32]])[1]} z={cam(t, [[a, 1500, 1000, 0.5], [tr - 0.25, 1500, 1000, 0.5], [tr + 0.9, 3250, 1000, 0.31], [good + 1, 3300, 1000, 0.32]])[2]}>
         <svg width={6400} height={2000} style={{ position: "absolute", left: 0, top: 0 }}>
           <path d={`M${YX(1966)},900 L${YX(2012)},900`} stroke="#B3140C" strokeWidth={7} />
           {span > 0 && <path d={`M${YX(1968)},430 L${YX(1968) + (YX(2010) - YX(1968)) * span},430`} stroke={GOLD} strokeWidth={16} />}
         </svg>
         {[[1968, "1968"], [1980, "TRIAL 1"], [1986, "TRIAL 2"], [2010, "TRIAL 3"]].map(([yr, l], i) => (
           i === 0 ? <div key={i} style={{ position: "absolute", left: YX(1968) - 200, top: 960, width: 400, background: "#FBF8EF", padding: 20, textAlign: "center", fontFamily: TYPE, fontWeight: 700, fontSize: 76, boxShadow: "6px 12px 22px rgba(0,0,0,0.45)" }}>1968</div>
-            : <div key={i} style={{ position: "absolute", left: YX(yr as number) - 340, top: 1050 }}><Stamp t={t} a={tr + (i - 1) * 0.22} text={l as string} size={140} /></div>
+            : <div key={i} style={{ position: "absolute", left: YX(yr as number) - 330, top: 1050 + (i === 2 ? 260 : 0), width: 660, display: "flex", justifyContent: "center" }}><Stamp t={t} a={tr + (i - 1) * 0.22} text={l as string} size={150} /></div>
         ))}
         {span > 0 && <div style={{ position: "absolute", left: (YX(1968) + YX(2010)) / 2 - 900, top: 40, width: 1800, textAlign: "center", transform: "scale(2.8)", transformOrigin: "50% 0" }}>{ransom("40+ YEARS", 2)}</div>}
         {t > good && <div style={{ position: "absolute", left: YX(2010) - 900, top: 1500, width: 1100, textAlign: "center", fontFamily: NARROW, fontStyle: "italic", fontSize: 220, color: CREAM, opacity: ramp(t, good, good + 0.4) }}>for good.</div>}
@@ -563,7 +563,7 @@ export const C1c: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
         {on(t, at("felt wrong", a) - 0.1, fol) && <text x={bS[0] + 10} y={bS[1] - 90} fontFamily={NARROW} fontSize={90} fill={RED} textAnchor="middle" opacity={ramp(t, at("felt wrong", a) - 0.1, at("felt wrong", a) + 0.2)}>?</text>}
       </svg>
       <TopLeftWash />
-      <div style={{ position: "absolute", left: 90, top: 80, maxWidth: 1100 }}>
+      <div style={{ position: "absolute", left: 70, top: 60, maxWidth: 1150, background: "rgba(246,228,196,0.9)", padding: "18px 34px 22px", borderRadius: 6, boxShadow: "0 16px 40px rgba(80,40,10,0.25)" }}>
         {on(t, a, name - 0.3) && <>
           <Small style={{ color: "#6E3A1E", opacity: 1 - ramp(t, name - 0.6, name - 0.3) }}>{words(t, kw("One morning", a))}</Small>
           <div style={{ fontFamily: SERIF, fontSize: 60, color: INK, marginTop: 12, opacity: 1 - ramp(t, name - 0.6, name - 0.3) }}>{words(t, kw("on her way to school.", a))}</div></>}
@@ -619,7 +619,7 @@ export const C1e: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
 // "He ran to New York and enrolled at New York University's film school, as John Berger."
 export const C2a: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
   const ny = at("New York and", a), nyu = at("University's", a), jb = at("as John", a);
-  const [x, y, z] = cam(t, [[a, 1300, 650, 0.62], [nyu - 0.3, 1300, 650, 0.62], [nyu + 0.4, 1650, 760, 0.85], [b, 1680, 780, 0.9]]);
+  const [x, y, z] = cam(t, [[a, 1300, 700, 0.72], [nyu - 0.3, 1300, 700, 0.74], [nyu + 0.4, 1500, 800, 0.86], [b, 1520, 810, 0.9]]);
   return (
     <AbsoluteFill>
       <Board w={2600} h={1400} x={x} y={y} z={z}>
@@ -692,8 +692,8 @@ export const C2c: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
       <svg width={1920} height={1080} style={{ position: "absolute", opacity: ramp(t, kids - 0.1, kids + 0.3) * (1 - ramp(t, coun - 0.4, coun)) }}>
         {[[820, 0], [1040, 1]].map(([x, i]) => <g key={x} transform={`translate(${x},${1080})`}><ellipse cx={0} cy={-330} rx={58} ry={66} fill="#2A2018" /><path d={`M-90,0 Q-96,-180 -50,-250 Q0,-270 50,-250 Q96,-180 90,0 Z`} fill={i ? "#6E3A2A" : "#3A4E6E"} /></g>)}
       </svg>
-      {t < kids + 1.2 && <div style={{ position: "absolute", left: 0, top: 820, width: 1920, textAlign: "center" }}><Line t={t} text="They were kids." after={a} style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 140, color: INK }} /></div>}
-      {t > coun && <div style={{ position: "absolute", left: 0, top: 880, width: 1920, textAlign: "center", fontFamily: NARROW, fontStyle: "italic", fontSize: 120, color: RED, textShadow: "0 4px 20px rgba(255,255,255,0.6)", opacity: ramp(t, coun, coun + 0.3) }}>It was their counselor.</div>}
+      {t < kids + 1.2 && <div style={{ position: "absolute", left: 0, top: 300, width: 1920, textAlign: "center" }}><Line t={t} text="They were kids." after={a} style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 140, color: INK }} /></div>}
+      {t > coun && <div style={{ position: "absolute", left: 0, top: 850, width: 1920, height: 170, background: "rgba(10,8,6,0.82)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: NARROW, fontStyle: "italic", fontSize: 120, color: GOLD, opacity: ramp(t, coun, coun + 0.3) }}>It was their counselor.</div>}
       <Vig o={0.4} />
     </AbsoluteFill>
   );
@@ -719,7 +719,7 @@ export const C2d: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
 // "Tali's family had moved to Mexico, and they would not let her testify. Without her, there was no attempted murder case. So prosecutors made a deal…"
 export const C3a: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
   const mex = at("Mexico", a), test = at("let her testify", a), wo = at("Without her", a), deal = at("made a deal", a), less = at("lesser charge", a), pb = at("parole board", a);
-  const [x, y, z] = cam(t, [[a, 900, 650, 0.8], [wo - 0.2, 900, 650, 0.82], [wo + 0.4, 1500, 600, 0.95], [deal - 0.1, 1500, 620, 0.95], [deal + 0.5, 1700, 900, 0.8], [b, 1720, 900, 0.84]]);
+  const [x, y, z] = cam(t, [[a, 1000, 700, 0.82], [wo - 0.2, 1100, 700, 0.82], [deal - 0.1, 1250, 760, 0.72], [b, 1300, 800, 0.75]]);
   return (
     <AbsoluteFill>
       <Board w={2600} h={1500} x={x} y={y} z={z}>

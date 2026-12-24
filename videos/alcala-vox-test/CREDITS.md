@@ -24,3 +24,13 @@
   moved with Mixamo motions (Sitting Talking, Sitting Idle) retargeted by blender/retarget.py.
 - Sound effects: Freesound, all CC0 (no credit needed); list in sfx_src3/_sounds.txt. No music.
 - Miniatures (studio, courtroom, Sunset Boulevard), evidence board, wanted poster and timeline: drawn in code. No photos of real people.
+
+## The 8-minute YouTube video (final/alcala-8min-youtube.mp4)
+- Script: Script 4 (the compressed YouTube version, approved by the owner on 24 Dec 2026) in SCRIPTS.md, from the checked facts in FACTS.md.
+- Voice: our own free storyteller voice 1 (Kokoro-82M, Apache-2.0), directed (full8/voice.txt). No ElevenLabs, no pitch drops.
+- 3D: the three test-2 Blender shots (our studio, the Microsoft Rocketbox avatar, MIT licence; Mixamo motions).
+- Sound effects: Freesound, all CC0 (no credit needed); lists in sfx_src/, sfx_src2/, sfx_src3/ and sfx_src4/_sounds.txt. No music.
+- "Woman of the Hour" is named as a fact only (as text); no poster, footage or logo from the film.
+- Miniatures (studio, street, camp, post office, beach, courtroom), evidence boards, posters, timelines and the photo wall: drawn in code.
+  No photos of real people; victims appear by name only.
+- Loudness for YouTube: -14 LUFS integrated, true peak at or under -1.5 dBTP (full8/mix.py measures it).

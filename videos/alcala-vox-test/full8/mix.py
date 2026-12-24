@@ -235,7 +235,7 @@ a = SC("But two people did"); cue(at("a driver who saw", a), "kodak", -8); cue(a
 cue(at("said no", at("and a woman who", a)), "stamp", -2)
 a = SC("So if someone ever"); bed(a, SC("And tell me in the"), "hum", -26, 0.8, 0.5)
 a = SC("And tell me in the"); cue(a + 0.1, "whoosh", -10)
-end = at("gone on the date", a) + 1.2
+end = at("gone on the date", a) + 0.3
 cue(end + 0.85, "click", -4)
 
 def place(total):

@@ -38,8 +38,10 @@ export const C4b: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
   return (
     <AbsoluteFill>
       <BlueGrade zoom={interpolate(t, [a, b], [1.0, 1.15])} side={0.85}><Clip src="media/camera.mp4" from={2} /></BlueGrade>
-      <div style={{ position: "absolute", left: 140, top: 260 }}>
-        <Line t={t} text="told them he was a" after={a} style={{ fontFamily: SANS, fontSize: 56, color: "#C9D6FF" }} />
+      <div style={{ position: "absolute", left: 140, top: 200 }}>
+        <Small style={{ color: GOLD, opacity: ramp(t, a, a + 0.3) }}>In his spare time</Small>
+        <Line t={t} text="he walked up to young women with his camera" after={a} style={{ fontFamily: SERIF, fontSize: 60, color: "#fff", marginTop: 16, maxWidth: 1300 }} />
+        <Line t={t} text="and told them he was a" after={a} style={{ fontFamily: SANS, fontSize: 56, color: "#C9D6FF", marginTop: 26 }} />
         <div style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 200, color: GOLD, lineHeight: 1 }}>{words(t, [["fashion", ph], ["photographer.", ph + 0.35]])}</div>
       </div>
       <Vig o={0.5} />
@@ -51,10 +53,13 @@ export const C4c: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
   const g = at("Georgia", a), c = at("Charlotte", a), j = g - 0.9;
   return (
     <AbsoluteFill style={{ background: NAVY }}>
-      <div style={{ position: "absolute", left: 140, top: 110 }}><Line t={t} text="three women were killed around Los Angeles" after={a} style={{ fontFamily: SANS, fontSize: 44, color: "#C9D6FF" }} /></div>
-      <NameCard t={t} a={j} name="Jill Barcomb" sub="Hollywood Hills · November 1977" x={140} y={330} w={560} />
-      <NameCard t={t} a={g} name="Georgia Wixted" sub="Malibu · December 1977" x={720} y={330} w={560} />
-      <NameCard t={t} a={c} name="Charlotte Lamb" sub="El Segundo · June 1978" x={1300} y={330} w={560} />
+      <div style={{ position: "absolute", left: 140, top: 110 }}>
+        <div style={{ fontFamily: NARROW, fontSize: 120, color: GOLD, lineHeight: 1, opacity: ramp(t, a, a + 0.4) }}>Nov 1977 <span style={{ color: "#5D6AA8" }}>→</span> June 1978</div>
+        <Line t={t} text="three women were killed around Los Angeles" after={a} style={{ fontFamily: SANS, fontSize: 48, color: "#C9D6FF", marginTop: 20 }} />
+      </div>
+      <NameCard t={t} a={j} name="Jill Barcomb" sub="Hollywood Hills · November 1977" x={140} y={520} w={560} />
+      <NameCard t={t} a={g} name="Georgia Wixted" sub="Malibu · December 1977" x={720} y={520} w={560} />
+      <NameCard t={t} a={c} name="Charlotte Lamb" sub="El Segundo · June 1978" x={1300} y={520} w={560} />
       <Vig o={0.5} />
     </AbsoluteFill>
   );
@@ -199,8 +204,8 @@ export const C6a: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
 export const C6b: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
   const man = at("a man with a camera", a), robin = at("Robin", a), bike = at("borrowed a friend's bike", a), ballet = at("ballet class", a);
   const mx = interpolate(t, [man - 0.3, man + 1.6], [6, 1.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const bx = interpolate(t, [bike, b], [-0.5, -8], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const [fx, fy, z] = cam(t, [[a, 1000, 520, 0.82], [man, 1000, 520, 0.9], [bike, 960, 520, 1.0], [b, 760, 520, 0.95]]);
+  const bx = interpolate(t, [bike, b], [-0.5, -8.5], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const [fx, fy, z] = cam(t, [[a, 960, 520, 2.0], [man, 1000, 570, 2.1], [bike - 0.3, 990, 570, 2.1], [bike + 1.2, 620, 650, 1.7], [b, 360, 520, 1.6]]);
   const kidS = P(-0.5, 0.6, 0.6);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#FBD9A8,#F1B884 60%,#E3A070)" }}>
@@ -217,7 +222,7 @@ export const C6b: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
           {t >= bike && (() => { const [px, py] = P(bx, 5.6, 0.2); return <g><circle cx={px - 16} cy={py} r={12} fill="none" stroke="#2A241E" strokeWidth={4} /><circle cx={px + 16} cy={py} r={12} fill="none" stroke="#2A241E" strokeWidth={4} /><path d={`M${px - 16},${py} L${px},${py - 14} L${px + 16},${py} M${px},${py - 14} L${px - 2},${py - 34}`} stroke={RED} strokeWidth={4} fill="none" /><circle cx={px - 2} cy={py - 44} r={8} fill="#E8D9B8" /></g>; })()}
           {t > man - 0.3 && <g opacity={t < bike ? 1 : 1 - ramp(t, bike, bike + 0.5)}><Fig x={mx} y={0.8} z={0.12} c="#0E0F1A" />{(() => { const [px, py] = P(mx, 0.8, 1.0); return <rect x={px - 18} y={py - 22} width={20} height={14} fill="#444" />; })()}</g>}
         </g>
-        {on(t, robin, bike) && (() => { const sx = 960 + (kidS[0] - fx) * z, sy = 540 + (kidS[1] - fy) * z; return <g opacity={ramp(t, robin, robin + 0.3)}><line x1={sx} y1={sy - 50} x2={sx - 200} y2={sy - 260} stroke="#2A241E" strokeWidth={2} /><text x={sx - 210} y={sy - 270} textAnchor="end" fontFamily={SANS} fontWeight={800} fontSize={27} letterSpacing="2" fill={INK}>ROBIN SAMSOE, 12</text></g>; })()}
+        {on(t, robin, bike) && (() => { const sx = 960 + (kidS[0] - fx) * z, sy = 540 + (kidS[1] - fy) * z; return <g opacity={ramp(t, robin, robin + 0.3)}><line x1={sx + 10} y1={sy - 50} x2={sx + 230} y2={sy - 200} stroke="#2A241E" strokeWidth={2} /><text x={sx + 240} y={sy - 208} textAnchor="start" fontFamily={SANS} fontWeight={800} fontSize={27} letterSpacing="2" fill={INK}>ROBIN SAMSOE, 12</text></g>; })()}
       </svg>
       <div style={{ position: "absolute", left: 90, top: 80 }}>
         <Small style={{ color: "#6E3A1E" }}>Huntington Beach · June 1979</Small>
@@ -412,7 +417,7 @@ export const C9a: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) 
 };
 export const C9b: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
   const y13 = at("in 2013", a), wy = at("Wyoming charged", a), nev = at("never stood trial", a);
-  const [x, y, z] = cam(t, [[a, 800, 650, 0.85], [y13 - 0.2, 800, 650, 0.85], [y13 + 0.4, 1700, 650, 0.85], [b, 1720, 660, 0.9]]);
+  const [x, y, z] = cam(t, [[a, 1250, 650, 0.76], [b, 1300, 680, 0.82]]);
   return (
     <AbsoluteFill>
       <Board w={2600} h={1300} x={x} y={y} z={z}>
@@ -453,8 +458,8 @@ export const K1: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) =
       <AbsoluteFill style={{ filter: `brightness(${1 - 0.5 * ramp(t, list - 0.3, list + 0.3)})` }}><Vid name="t2wide" rate={0.5} /></AbsoluteFill>
       {t < list - 0.2 && <div style={{ position: "absolute", left: 150, bottom: 170, fontFamily: NARROW, fontStyle: "italic", fontSize: 110, color: CREAM, textShadow: "0 8px 30px rgba(0,0,0,0.7)" }}>{words(t, [["Three chairs.", three], ["A wall.", at("a wall", three)], ["Bright lights.", at("bright lights", three)]])}</div>}
       {t > list - 0.2 && <div style={{ position: "absolute", left: 150, top: 260 }}>
-        {items.map(([s, k], i) => { const q = at(k, a), p = ramp(t, q, q + 0.25), x = ramp(t, q + 0.6, q + 0.9); return <div key={i} style={{ position: "relative", display: "inline-block", fontFamily: SERIF, fontSize: 90, color: CREAM, opacity: p, marginBottom: 20 }}>{s}
-          <div style={{ position: "absolute", left: -10, top: "52%", height: 8, width: `${110 * x}%`, background: RED }} /><br /></div>; })}
+        {items.map(([s, k], i) => { const q = at(k, a), p = ramp(t, q, q + 0.25), x = ramp(t, q + 0.6, q + 0.9); return <div key={i} style={{ position: "relative", display: "table", fontFamily: SERIF, fontSize: 90, color: CREAM, opacity: p, marginBottom: 20 }}>{s}
+          <div style={{ position: "absolute", left: -10, top: "52%", height: 8, width: `${108 * x}%`, background: RED }} /></div>; })}
         <div style={{ fontFamily: NARROW, fontStyle: "italic", fontSize: 80, color: GOLD, opacity: ramp(t, list + 0.8, list + 1.2) }}>didn't stop him.</div>
       </div>}
       <Bars /><Vig o={0.45} />
@@ -493,7 +498,7 @@ export const K3: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) =
 };
 // end card: the question, typed into a comment box; a big cursor clicks "Comment"
 export const K4: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
-  const gut = at("trusted your gut", a), date = at("gone on the date", a), end = date + 1.2;
+  const gut = at("trusted your gut", a), date = at("gone on the date", a), end = date + 0.3;
   const box = pop(t, a + 0.1, 0.5);
   const cx = interpolate(t, [end, end + 0.8], [1700, 1235], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) }), cy = interpolate(t, [end, end + 0.8], [1000, 742], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
   const click = ramp(t, end + 0.85, end + 0.95) * (1 - ramp(t, end + 0.95, end + 1.1));
