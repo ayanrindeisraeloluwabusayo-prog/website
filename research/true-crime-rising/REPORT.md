@@ -29,3 +29,27 @@ Non-English, horror-fiction, movie-recap and meme channels were left out. Thumbn
 - Titles: irony formula in our own words, e.g. "She Picked Him on TV. Then She Refused the Date."
 - Thumbnails: one real face + case-file frame (polaroid / paper / red marker circle) + 2-4 words.
 - Length: grow from 8 min toward 15-25 min; schedule: one video a week.
+
+## Inside the videos: how the stories are told
+Sources: each top video's description and chapter list (the story's structure) and its 25 most relevant comments (what hooked
+viewers), via the official YouTube Data API. YouTube blocks transcript downloads from this cloud computer, so the spoken words
+themselves were not read.
+
+1. **Open on the ending, then rewind.** Intros are 25-60 s: the most shocking moment or question first ("Four shots were fired.
+   Nothing was stolen. The killer was there for Jared."), then back to the start.
+2. **One small ordinary detail carries the story** and often the title: the cap she borrowed, the tire in the road, "one comment
+   about her purse gave him away". Viewers quote these details back in the comments.
+3. **Told in the order the investigation happened** (bodycam channels): officers arrive, first story, interviews, a discovery,
+   the lie cracks, the truth, justice, then an aftermath beat (a jail call, the family). The title already says who did it, so
+   the tension is *how* they get caught.
+4. **The viewer plays detective.** Top comments are viewers naming the moment they knew ("That should be a red flag", "as soon as
+   the kid said 'she's still alive'..."). One channel pins a question: "What was the moment you knew he was lying?"
+   This is exactly the Missed Signs idea: the warning signs, and the viewer spotting them.
+5. **Rise and fall with a lesson** (Dark Silk): early days, peak, consequences, then the bigger problem behind it. Its own description
+   says "moments that had once meant nothing suddenly looked like warnings".
+6. **Emotion comes from the "if only".** Comments on cold cases: "always listen to your gut", "if only he'd walked her home".
+7. **A human voice is a selling point.** Several channels say "Human narrated" / "NO AI WAS USED"; viewers thank them and complain
+   about "AI slop". Our narrator is a computer voice: the owner's own voice could become a strength later.
+8. **They state their sources** (public bodycam, court records) in every description.
+9. Crime Of Opportunity's tagline is already close to ours ("stories told through the details others might have missed"):
+   our edge must be the signs *before* the crime, said clearly in every title and thumbnail.
