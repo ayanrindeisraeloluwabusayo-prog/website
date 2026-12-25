@@ -20,7 +20,8 @@ WORDS = ["true crime", "true crime documentary", "true crime story", "serial kil
          "missing person case", "unsolved mystery case", "murder case documentary", "crime story explained",
          "case that shocked", "killer caught", "dark story true", "true crime case breakdown", "disappearance case"]
 chan = {}
-for w in WORDS:
+REUSE = os.path.exists("channels.json") and os.environ.get("RESCAN") != "1"
+for w in ([] if REUSE else WORDS):
     tok = None
     for page in range(2):
         q = dict(part="snippet", q=w, type="video", order="viewCount", publishedAfter=after, maxResults=50,
@@ -33,7 +34,7 @@ for w in WORDS:
         tok = r.get("nextPageToken")
         if not tok: break
 print("channels seen:", len(chan))
-ids = list(chan); info = {}
+ids = list(chan); info = json.load(open("channels.json")) if REUSE else {}
 for i in range(0, len(ids), 50):
     r = api("channels", part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50]))
     for it in r.get("items", []):
@@ -42,9 +43,11 @@ for i in range(0, len(ids), 50):
             created=sn["publishedAt"], subs=int(s.get("subscriberCount", 0)), views=int(s.get("viewCount", 0)),
             videos=int(s.get("videoCount", 0)), uploads=it["contentDetails"]["relatedPlaylists"]["uploads"],
             hits=chan[it["id"]]["hits"], words=sorted(chan[it["id"]]["words"]), desc=sn.get("description", "")[:400])
-json.dump(info, open("channels.json", "w"), indent=1)
+if not REUSE: json.dump(info, open("channels.json", "w"), indent=1)
 def dur(s):
-    m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or ""); d, h, mi, se = [int(x or 0) for x in m.groups()]
+    m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or "")
+    if not m: return 0
+    d, h, mi, se = [int(x or 0) for x in m.groups()]
     return d * 86400 + h * 3600 + mi * 60 + se
 # rising = not a giant (under 600k subs), at least 5k, enough uploads to judge
 pool = [c for c in info.values() if 5_000 <= c["subs"] <= 600_000 and c["videos"] >= 5]
@@ -58,7 +61,7 @@ for c in pool:
     rows = []
     for it in v.get("items", []):
         st = it["statistics"]; sn = it["snippet"]
-        rows.append(dict(id=it["id"], title=sn["title"], published=sn["publishedAt"], secs=dur(it["contentDetails"]["duration"]),
+        rows.append(dict(id=it["id"], title=sn["title"], published=sn["publishedAt"], secs=dur(it["contentDetails"].get("duration")),
             views=int(st.get("viewCount", 0)), likes=int(st.get("likeCount", 0)), comments=int(st.get("commentCount", 0)),
             thumb=(sn["thumbnails"].get("maxres") or sn["thumbnails"].get("high") or {}).get("url", "")))
     first = min((x["published"] for x in rows), default=c["created"])
