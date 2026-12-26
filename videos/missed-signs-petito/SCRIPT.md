@@ -13,7 +13,7 @@ YouTube can place mid-roll ads).
 September 19th, 2021. Wyoming. Search teams are walking through a campsite at the edge of Grand Teton National Park, a place
 called Spread Creek. And there, a few weeks too late, they find her.
 
-Gabby Petito. Twenty-two years old.
+Her name was Gabby Petito. Twenty-two years old.
 
 By then, millions of people knew her face. Her disappearance had taken over the internet. Strangers were studying her
 videos frame by frame, looking for clues.

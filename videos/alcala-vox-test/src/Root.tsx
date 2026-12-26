@@ -10,6 +10,8 @@ import { P2, P2_FRAMES } from "./P2";
 import { V8, V8_FRAMES } from "./V8";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { Mascot1, Mascot2, Mascot3, Mascot4 } from "./Mascot";
+import { MapTest } from "./petito/Test";
+import { PT, PT_FRAMES } from "./petito/PT";
 import { Banner, Logo1, Logo2, Logo3, Logo4, MS1, MS2, MS3, MS4, MSBanner, MSBanner2 } from "./Brand";
 
 export const RemotionRoot = () => (
@@ -26,6 +28,8 @@ export const RemotionRoot = () => (
     <Composition id="Thumb8" component={Thumb8} defaultProps={{ v: 1 }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="T2" component={T2} durationInFrames={T2_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="Mix" component={Mix} durationInFrames={MIX_FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="PT" component={PT} durationInFrames={PT_FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="MapTest" component={MapTest} durationInFrames={3} fps={FPS} width={1920} height={1080} />
     <Composition id="StyleA" component={StyleA} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="StyleB" component={StyleB} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="StyleC" component={StyleC} durationInFrames={1} fps={FPS} width={1920} height={1080} />

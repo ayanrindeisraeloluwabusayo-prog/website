@@ -1,0 +1,4 @@
+src_media/
+voice/*.wav
+!voice/ref-voice1.wav
+out/

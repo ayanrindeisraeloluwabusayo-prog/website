@@ -27,8 +27,9 @@ for h in data.get("hits", []):
         if h.get("imageWidth", 0) < minw: continue
         link, ext, info = h.get("largeImageURL"), "jpg", f'{h["imageWidth"]}x{h["imageHeight"]}'
     fn = f'{out}/{h["id"]}_{slug}.{ext}'
-    with urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"}), timeout=120) as r, open(fn, "wb") as f:
-        f.write(r.read())
+    # the file CDN refuses Python's own downloader (HTTP 429) but serves curl
+    import subprocess
+    if subprocess.run(["curl", "-sfL", "--max-time", "180", "-o", fn, link]).returncode != 0: continue
     line = f'{os.path.basename(fn)} | {h.get("tags", "")} | by {h.get("user", "")} | {h.get("pageURL", "")} | {info} | Pixabay Content License'
     open(f"{out}/_pixabay.txt", "a").write(line + "\n"); print(line); got += 1
 print(f"{got} file(s) for {q!r}")
