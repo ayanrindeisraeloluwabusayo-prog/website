@@ -662,6 +662,8 @@ export const PT: React.FC = () => {
       {t < HIDE && <Counter t={t} show={HUD + 1.0} found={FOUND} />}
       {CHAPS.map(([c, n, ti]) => <Chapter key={n + ti} t={t} a={c - 1.3} n={n} title={ti} />)}
       <Grain t={t} o={0.09} />
+      {/* the chosen thumbnail (option 2, "Police saw it") in the first 2 frames, as the owner's thumbnail rule asks */}
+      {t < 2 / FPS && <AbsoluteFill><Img src={staticFile("petito/photos/petito-thumbnail.jpg")} style={{ width: "100%", height: "100%" }} /></AbsoluteFill>}
     </AbsoluteFill>
   );
 };

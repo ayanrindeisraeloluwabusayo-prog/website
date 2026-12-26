@@ -54,12 +54,12 @@ export const PTThumb: React.FC<{ v: number }> = ({ v }) => {
   if (v === 2) // real Moab police bodycam: the stop two weeks before
     return (
       <AbsoluteFill style={{ background: "#000" }}>
-        <Img src={ph("nbc-bodycam-moab.jpg")} style={{ position: "absolute", left: 40, top: -120, width: 2688, height: 1512, objectFit: "cover", filter: "contrast(1.12) saturate(0.9) brightness(0.95)" }} />
+        <Img src={ph("nbc-bodycam-moab.jpg")} style={{ position: "absolute", left: 0, top: -120, width: 2688, height: 1512, objectFit: "cover", filter: "contrast(1.12) saturate(0.9) brightness(0.95)" }} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.9) 80%)" }} />
         <div style={{ position: "absolute", left: 60, top: 50, display: "flex", alignItems: "center", gap: 18, fontFamily: SANS, fontWeight: 800, fontSize: 40, color: "#fff", letterSpacing: "0.12em" }}>
           <div style={{ width: 30, height: 30, borderRadius: 15, background: "#FF2A2A", boxShadow: "0 0 22px #FF2A2A" }} />REC · POLICE BODYCAM
         </div>
-        <Loop x={300} y={150} w={560} h={700} sw={18} rot={-4} />
+        <Loop x={260} y={150} w={560} h={700} sw={18} rot={-4} />
         <div style={{ position: "absolute", right: 70, top: 300, textAlign: "right" }}>
           <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 150, color: "#fff", lineHeight: 0.95 }}>POLICE</div>
           <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 150, color: "#fff", lineHeight: 0.95 }}>SAW IT</div>
