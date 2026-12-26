@@ -661,12 +661,13 @@ const CamTag: React.FC<{ t: number }> = ({ t }) => (
     <div style={{ width: 16, height: 16, borderRadius: 8, background: Math.floor(t * 2) % 2 ? "#FF2A2A" : "rgba(255,42,42,0.3)" }} />REAL FOOTAGE · MOAB CITY POLICE BODYCAM · AUG 12, 2021
   </div>
 );
-type R = { a: number; b: number; src: string; from: number; cam?: boolean };
+type Sub = { who: string; w: [string, number][] }; // words with their time in the clip
+type R = { a: number; b: number; src: string; from: number; cam?: boolean; subs?: Sub[] };
 const gT0 = L0("Gabby is in the passenger"), T0 = lead("She tells them", 0) - 0.12; // the narrator stops; her own voice takes over
-export const PV_END = T0 + 6.6;
+export const PV_END = T0 + 12.9; // the officer's question and her answer, about 12 s of the real audio
 const ROLL: R[] = (() => {
   const r: R[] = [];
-  const add = (a: number, b: number, src: string, from = 0, cam = false) => r.push({ a, b, src, from, cam });
+  const add = (a: number, b: number, src: string, from = 0, cam = false, subs?: Sub[]) => r.push({ a, b, src, from, cam, subs });
   add(L0("Search teams"), L0("Search teams") + 4.3, "search_walk", 0.5);
   add(L0("One was caught"), L0("One was a fight"), "bc_gabby", 3.0, true);
   add(L0("And in the summer"), L0("A white Ford"), "van_mountain", 1);
@@ -680,9 +681,32 @@ const ROLL: R[] = (() => {
   add(ml, ml + 2.6, "bc_drive", 1, true); add(ml + 2.6, L0("The officers' cameras"), "bc_approach", 3, true);
   add(L0("The officers' cameras"), gT0, "bc_window", 1, true);
   add(gT0, gT0 + 1.9, "bc_window", 8, true);
-  add(gT0 + 1.9, PV_END + 1, "bc_gabby", 10.8 - (T0 - (gT0 + 1.9)), true);
+  // what they say, subtitled word by word (times in the clip, from the speech checker, checked by ear-test cuts)
+  const sp = (who: string, txt: string, ts: number[]): Sub => ({ who, w: txt.split(" ").map((x, i) => [x, ts[i]] as [string, number]) });
+  add(gT0 + 1.9, PV_END + 1, "bc_gabby", 8.3 - (T0 - (gT0 + 1.9)), true, [
+    sp("OFFICER", "You want to tell me what's going on?", [8.52, 8.84, 8.94, 9.02, 9.14, 9.24, 9.42, 9.54]),
+    sp("GABBY", "Yeah, I don't know.", [10.68, 11.06, 11.16, 11.32]),
+    sp("GABBY", "It's just... some days I have really bad OCD,", [11.92, 12.08, 12.32, 13.2, 13.54, 14.38, 15.22, 15.5, 15.74]),
+    sp("GABBY", "and I was just cleaning and straightening up...", [16.22, 16.86, 17.32, 17.74, 18.84, 19.34, 19.62, 20.16]),
+  ]);
   return r;
 })();
+// bodycam subtitles: speaker name, then the words appear as they are said; each line stays until the next one starts
+const Subs: React.FC<{ ct: number; subs: Sub[] }> = ({ ct, subs }) => {
+  const k = subs.findIndex((x, i) => ct >= x.w[0][1] - 0.1 && (i === subs.length - 1 || ct < subs[i + 1].w[0][1] - 0.1));
+  if (k < 0) return null;
+  const x = subs[k], gab = x.who === "GABBY";
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 96, display: "flex", justifyContent: "center" }}>
+      <div style={{ maxWidth: 1500, background: "rgba(6,8,12,0.82)", padding: "16px 30px 18px", borderRadius: 8, textAlign: "center" }}>
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24, letterSpacing: "0.2em", color: gab ? "#FFD84A" : "rgba(246,240,226,0.7)", marginBottom: 6 }}>{x.who}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 52, lineHeight: 1.22, color: "#fff" }}>
+          {x.w.map(([w, s], i) => <span key={i} style={{ opacity: ct >= s - 0.04 ? 1 : 0.18, marginRight: "0.26em" }}>{w}</span>)}
+        </div>
+      </div>
+    </div>
+  );
+};
 const Roll: React.FC<{ t: number }> = ({ t }) => {
   const c = ROLL.find((x) => t >= x.a && t < x.b);
   if (!c) return null;
@@ -695,6 +719,7 @@ const Roll: React.FC<{ t: number }> = ({ t }) => {
       <Vig o={0.45} />
       <AbsoluteFill style={{ background: "#fff", opacity: 0.5 * (1 - ramp(t, c.a, c.a + 0.12)) }} />
       <CamTag t={t} />
+      {c.subs && <Subs ct={c.from + (t - c.a)} subs={c.subs} />}
     </AbsoluteFill>
   );
 };
