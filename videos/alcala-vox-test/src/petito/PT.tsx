@@ -5,7 +5,7 @@
 // Every scene starts on a spoken line (S) and its pieces land on spoken words (A), from pt/voice.wav.words.json.
 // Photos (news-published, used for commentary) and footage sources: videos/missed-signs-petito/CREDITS.md.
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
 import { CREAM, Grain, NARROW, RED, SANS, SERIF, TYPE, clamp, inout, pop, ramp } from "../Mix";
 import { FPS } from "../Sample";
 import { S, SS, at } from "./cue";
@@ -513,7 +513,7 @@ const Chip: React.FC<{ t: number; a: number; text: string; x: number; y: number;
   );
 };
 const E3: React.FC<P> = ({ t, a, b }) => {
-  const cp = A("a couple", a), wv = A("white van", a), fp = A("Florida plates", a);
+  const cp = A("a couple", a), wv = A("white van", a), fp = A("Florida plates|four to plates|plates", a);
   return (
     <AbsoluteFill>
       <StageBg c="rgba(70,110,220,0.16)" />
@@ -651,6 +651,53 @@ const CHAPS: [number, string, string][] = [[c1, "CHAPTER 1", "The Dream Trip"], 
 // the counter fills on each "That's sign ..." line
 const FOUND = ["one", "two", "three", "four", "five", "six", "seven"].map((n) => { try { return at(`sign ${n}`, 0); } catch { return lead(`That's sign ${n}`, 0) + 0.6; } });
 const HIDE = lead("And if any part", 0) - 0.12;
+
+// ---------- real video between the motion design (owner, 26 Dec 2026: "a little bit of video and pictures") ----------
+// stock clips (Pixabay) and the real Moab police bodycam (public record, released by Moab City Police), each placed on its words
+const L0 = (l: string) => lead(l, 0) - 0.12;
+const W0 = (w: string, after: number, fb: number) => { try { return at(w, after) - 0.12; } catch { return fb; } };
+const CamTag: React.FC<{ t: number }> = ({ t }) => (
+  <div style={{ position: "absolute", left: 70, top: 64, display: "flex", alignItems: "center", gap: 14, fontFamily: SANS, fontWeight: 800, fontSize: 24, letterSpacing: "0.16em", color: CREAM, background: "rgba(8,10,14,0.72)", padding: "9px 16px" }}>
+    <div style={{ width: 16, height: 16, borderRadius: 8, background: Math.floor(t * 2) % 2 ? "#FF2A2A" : "rgba(255,42,42,0.3)" }} />REAL FOOTAGE · MOAB CITY POLICE BODYCAM · AUG 12, 2021
+  </div>
+);
+type R = { a: number; b: number; src: string; from: number; cam?: boolean };
+const gT0 = L0("Gabby is in the passenger"), T0 = lead("She tells them", 0) - 0.12; // the narrator stops; her own voice takes over
+export const PV_END = T0 + 6.6;
+const ROLL: R[] = (() => {
+  const r: R[] = [];
+  const add = (a: number, b: number, src: string, from = 0, cam = false) => r.push({ a, b, src, from, cam });
+  add(L0("Search teams"), L0("Search teams") + 4.3, "search_walk", 0.5);
+  add(L0("One was caught"), L0("One was a fight"), "bc_gabby", 3.0, true);
+  add(L0("And in the summer"), L0("A white Ford"), "van_mountain", 1);
+  add(L0("A white Ford"), L0("A white Ford") + 2.6, "van_coast", 2);
+  const fe = L0("Gabby filmed everything"), sr = W0("Sunrises", fe, fe + 1.6), mr = W0("Mountain roads", sr, sr + 2.6);
+  add(sr, mr, "sunrise2", 1); add(mr, L0("The two of them"), "mountain_road", 0);
+  add(L0("A man picks up"), L0("He tells the dispatcher"), "caller", 1);
+  const td = L0("He tells the dispatcher"), wv = W0("white van", td, td + 2.4);
+  add(wv, L0("And he says the man"), "bc_approach", 4, true);
+  const ml = L0("Minutes later");
+  add(ml, ml + 2.6, "bc_drive", 1, true); add(ml + 2.6, L0("The officers' cameras"), "bc_approach", 3, true);
+  add(L0("The officers' cameras"), gT0, "bc_window", 1, true);
+  add(gT0, gT0 + 1.9, "bc_window", 8, true);
+  add(gT0 + 1.9, PV_END + 1, "bc_gabby", 10.8 - (T0 - (gT0 + 1.9)), true);
+  return r;
+})();
+const Roll: React.FC<{ t: number }> = ({ t }) => {
+  const c = ROLL.find((x) => t >= x.a && t < x.b);
+  if (!c) return null;
+  const k = clamp((t - c.a) / Math.max(1, c.b - c.a));
+  if (!c.cam) return <AbsoluteFill><Foot t={t} a={c.a} src={c.src} from={c.from} dur={Math.max(2, c.b - c.a)} /><Vig o={0.55} /></AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <OffthreadVideo src={staticFile(`petito/stock/${c.src}.mp4`)} muted startFrom={Math.round(c.from * FPS)}
+        style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.06) saturate(0.92)", transform: `scale(${1.0 + 0.05 * k})` }} />
+      <Vig o={0.45} />
+      <AbsoluteFill style={{ background: "#fff", opacity: 0.5 * (1 - ramp(t, c.a, c.a + 0.12)) }} />
+      <CamTag t={t} />
+    </AbsoluteFill>
+  );
+};
 export const PT: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const i = Math.max(0, STARTS.findIndex((s, k) => t >= s && (k === STARTS.length - 1 || t < STARTS[k + 1])));
@@ -659,7 +706,8 @@ export const PT: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Cmp t={t} a={a} b={b} />
-      {t < HIDE && <Counter t={t} show={HUD + 1.0} found={FOUND} />}
+      <Roll t={t} />
+      {t < HIDE && !ROLL.some((x) => x.cam && t >= x.a && t < x.b) && <Counter t={t} show={HUD + 1.0} found={FOUND} />}
       {CHAPS.map(([c, n, ti]) => <Chapter key={n + ti} t={t} a={c - 1.3} n={n} title={ti} />)}
       <Grain t={t} o={0.09} />
       {/* the chosen thumbnail (option 2, "Police saw it") in the first 2 frames, as the owner's thumbnail rule asks */}

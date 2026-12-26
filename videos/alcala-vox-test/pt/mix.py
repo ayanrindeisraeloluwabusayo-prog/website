@@ -136,7 +136,7 @@ a = c2; cue(a + 0.1, "whoosh4", -10); cue(at("Moab|Emoab|Utah", a), "ui", -8); c
 a = SC("A man picks up"); n9 = at("nine|911", a); [cue(n9 - 0.05 + d, "key", -8) for d in (0, 0.35, 0.65)]
 cue(n9 + 0.9, "ring", -12, 0.0, 1.6, 0.005, 0.4)
 a = SC("He tells the dispatcher"); bed(a, SC("That's sign one"), "radio", -20, 0.3, 0.3)
-[cue(at(k, a), "ui", -10) for k in ("a couple", "white van", "Florida plates")]
+[cue(at(k, a), "ui", -10) for k in ("a couple", "white van", "Florida plates|four to plates|plates")]
 a = SC("And he says the man"); cue(at("slapping", a), "thump", -10); cue(at("ran up", a), "steps", -12, 0.0, 2.2, 0.05, 0.4)
 cue(at("he hit her", a), "thump", -6); cue(at("drove off", a) - 0.1, "car_away", -10, 0.0, 2.5, 0.05, 1.2)
 a = SC("That's sign one"); o1 = at("sign one", a); cue(o1 - 0.02, "impact", -2); cue(o1, "glitch", -12, 0.0, 0.3); cue(o1 + 0.3, "marker", -6, 0.0, 0.6)
@@ -261,14 +261,24 @@ def true_peak(path):
     return i, tp
 
 voice = rd(f"{D}/voice.wav")
+import os
+CUT = float(os.environ.get("PREVIEW_CUT", "0"))  # preview: the narrator stops here (voice timeline)
+if CUT: k = int(CUT * SR); voice = voice[:k].copy(); voice[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))[:, None]; C[:] = [c for c in C if c[0] < CUT + 0.2]
+CAM = [float(x) for x in os.environ["CAM"].split(",")[:3]] if os.environ.get("CAM") else None  # at, from, length (seconds)
 # Owner's note (24 Dec 2026): the pictures felt slower than the voice, because each one started on its word and then took a
 # quarter second to land. Fix: pictures and effects keep their times; the voice starts VOICE_DELAY later, so every picture is
 # already in place when its word is heard (editors lead the picture by a few frames).
 VOICE_DELAY = float(__import__("os").environ.get("VOICE_DELAY", "0.3"))
 voice = np.concatenate([np.zeros((int(VOICE_DELAY * SR), 2), np.float32), voice])
 TAIL = 9.0  # the end card (YouTube end-screen room)
+if CUT: TAIL = float(os.environ.get("TAIL", "7"))
 total = len(voice) / SR + TAIL
 voice = np.concatenate([voice, np.zeros((int(TAIL * SR), 2), np.float32)])
+if CAM:  # real bodycam audio, at dialogue level, in sync with its picture (absolute time, not delayed)
+    cam = rd(f"{ROOT}/public/petito/stock/bc_gabby.mp4")[int(CAM[1] * SR): int((CAM[1] + CAM[2]) * SR)].copy()
+    r_ = int(0.15 * SR); cam[:r_] *= np.linspace(0, 1, r_)[:, None]; cam[-r_:] *= np.linspace(1, 0, r_)[:, None]
+    mtr = pyln.Meter(SR); cam *= 10 ** ((mtr.integrated_loudness(voice) - 1 - mtr.integrated_loudness(cam)) / 20)
+    i0 = int(CAM[0] * SR); voice[i0:i0 + len(cam)] += cam[: len(voice) - i0]
 fx = place(total + 0.1)[: len(voice)]
 # duck under the voice: -14 dB while it speaks, fast down, slower back up
 hop = SR // 100

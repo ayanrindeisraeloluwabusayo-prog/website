@@ -35,3 +35,15 @@ Code: `videos/alcala-vox-test/src/petito/` (PT.tsx scenes, Map3D.tsx 3D map, cue
   click, quiet room tone.
 - End card: the channel mascot (`brand-mascot.png`, our own logo).
 - Hotline shown and read: National Domestic Violence Hotline (US), 1-800-799-7233, thehotline.org.
+
+## Preview 2 (26 Dec 2026, owner's notes: more real video, slower narrator, music) → `final/missed-signs-petito-preview2.mp4`
+- Narrator slowed from about 175 to 150 words a minute (`voice/slow_voice.py`: a little more air before each line, then 0.9x
+  tempo with the voice kept, via rubberband). 150 words a minute is the usual pace for documentary narration; the top channels'
+  own pace could not be measured from this computer (YouTube refuses automated transcript and audio downloads).
+- Real footage: the Moab City Police bodycam video of 12 Aug 2021 (released by the police as a public record), full copy from
+  archive.org item `gabby-petito-case-full-utah-bodycam-video` (`src_media/real/bodycam-full.mp4`, not in git). Clips:
+  bc_drive (14 s+14), bc_approach (72 s+16), bc_window (88 s+18), bc_gabby (145 s+26, its audio used at the end of the preview).
+- New stock (Pixabay Content License), map in `src_media/stock_map.txt`: search_walk, search_walk2, steps_trail, campsite,
+  van_coast, van_mountain, sunrise2, caller, police_rain.
+- Music: "Slow Spooky" from the owner's `sound-library/` (sent by the owner; it came from TikTok, so check YouTube's copyright
+  check before publishing), 14 LU under the voice, dipping 6 dB under speech, silent under the real bodycam audio.
