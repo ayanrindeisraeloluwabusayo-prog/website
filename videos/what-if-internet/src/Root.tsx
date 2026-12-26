@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { BffSeat, BffSeat30, BffSeatSfx, BffSeatVoice, BffSeatMusic, BffSeatSheet, BS_FRAMES, BS30_FRAMES, BS_SHEET } from "./Bs";
 import { FamGroupShort, FamGroupSfx, FamGroupVoice, FamGroupMusic, FamGroupSheet, FG_FRAMES, FG_SHEET } from "./FamGroup";
 import { BulbShort, BulbSfx, BulbVoice, BulbMusic, BulbSheet, XB_FRAMES, XB_SHEET } from "./Bulb";
 import { XmasShort, XmasSfx, XmasVoice, XmasMusic, XmasSheet, XM_FRAMES, XM_SHEET } from "./Xmas";
@@ -37,6 +38,12 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="BffSeat" component={BffSeat} width={1080} height={1920} fps={24} durationInFrames={BS_FRAMES} />
+    <Composition id="BffSeat30" component={BffSeat30} width={1080} height={1920} fps={24} durationInFrames={BS30_FRAMES} />
+    <Composition id="BffSeatSheet" component={BffSeatSheet} width={1080} height={1920} fps={24} durationInFrames={BS_SHEET} />
+    <Composition id="BffSeatSfx" component={BffSeatSfx} width={320} height={180} fps={24} durationInFrames={BS_FRAMES} />
+    <Composition id="BffSeatVoice" component={BffSeatVoice} width={320} height={180} fps={24} durationInFrames={BS_FRAMES} />
+    <Composition id="BffSeatMusic" component={BffSeatMusic} width={320} height={180} fps={24} durationInFrames={BS_FRAMES} />
     <Composition id="FamGroup" component={FamGroupShort} width={1080} height={1920} fps={24} durationInFrames={FG_FRAMES} />
     <Composition id="FamGroupSheet" component={FamGroupSheet} width={1080} height={1920} fps={24} durationInFrames={FG_SHEET} />
     <Composition id="FamGroupSfx" component={FamGroupSfx} width={320} height={180} fps={24} durationInFrames={FG_FRAMES} />
