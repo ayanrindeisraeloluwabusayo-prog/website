@@ -19,6 +19,10 @@ export const LL: Record<string, [number, number]> = {
   "SALT LAKE CITY": [-111.89, 40.76],
   "JACKSON, WY": [-110.76, 43.48],
   "SPREAD CREEK, WY": [-110.44, 43.77],
+  "COLTER BAY, WY": [-110.64, 43.90],
+  "ARCHES ENTRANCE, UT": [-109.60, 38.62],
+  "YOSEMITE, CA": [-119.54, 37.75],
+  "CARLTON RESERVE, FL": [-82.30, 27.16],
 };
 const K = 0.1, LON0 = -98, LAT0 = 38.5, CL = Math.cos((LAT0 * Math.PI) / 180);
 export const P = (lon: number, lat: number, y = 0): [number, number, number] => [(lon - LON0) * CL * K, y, -(lat - LAT0) * K];
@@ -42,6 +46,9 @@ export const uAt = (name: string) => {
   return best;
 };
 void LENS;
+// the drive home, Wyoming to Florida (schematic)
+const HOME_PTS: [number, number][] = [[-110.44, 43.77], [-108.0, 42.6], [-104.8, 41.1], [-100.5, 39.4], [-96.5, 37.4], [-93.0, 35.3], [-90.0, 33.4], [-87.0, 31.4], [-84.6, 29.8], [-82.24, 27.04]];
+export const homeCurve = new THREE.CatmullRomCurve3(HOME_PTS.map(([lo, la]) => new THREE.Vector3(...P(lo, la, 0.075))), false, "catmullrom", 0.3);
 
 type Geo = { features: { properties: { name: string }; geometry: { type: string; coordinates: number[][][] | number[][][][] } }[] };
 const GEO = GEOJ as unknown as Geo;
@@ -109,24 +116,32 @@ const States: React.FC<{ hi: string[]; hiGlow: number }> = ({ hi, hiGlow }) => {
     </group>
   );
 };
-const Route: React.FC<{ u: number }> = ({ u }) => {
+const Route: React.FC<{ u: number; cv?: THREE.CatmullRomCurve3; color?: string }> = ({ u, cv = curve, color = "#FF3B2A" }) => {
   const geo = useMemo(() => {
     if (u <= 0.002) return null;
     const n = Math.max(2, Math.round(300 * u));
-    const pts = Array.from({ length: n + 1 }, (_, i) => curve.getPointAt((i / n) * u));
+    const pts = Array.from({ length: n + 1 }, (_, i) => cv.getPointAt((i / n) * u));
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, 0.012, 8, false);
-  }, [u]);
+  }, [u, cv]);
   if (!geo) return null;
-  return (
-    <group>
-      <mesh geometry={geo}><meshBasicMaterial color="#FF3B2A" /></mesh>
-      <mesh geometry={geo} scale={[1, 1, 1]}><meshBasicMaterial color="#FF6A50" transparent opacity={0.18} depthWrite={false} /></mesh>
-    </group>
-  );
+  return <mesh geometry={geo}><meshBasicMaterial color={color} /></mesh>;
+};
+// a lifted arc between two places (distance lines), drawn as it grows
+const Arc: React.FC<{ from: string; to: string; p: number; color?: string }> = ({ from, to, p, color = "#F6F0E2" }) => {
+  const geo = useMemo(() => {
+    if (p <= 0.01) return null;
+    const a = new THREE.Vector3(...PL(from, 0.08)), b = new THREE.Vector3(...PL(to, 0.08));
+    const mid = a.clone().add(b).multiplyScalar(0.5); mid.y += a.distanceTo(b) * 0.35;
+    const q = new THREE.QuadraticBezierCurve3(a, mid, b);
+    const m = Math.max(2, Math.round(80 * p));
+    const pts: THREE.Vector3[] = Array.from({ length: m + 1 }, (_, i) => q.getPoint((i / m) * p));
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length, 0.008, 6, false);
+  }, [from, to, p]);
+  return geo ? <mesh geometry={geo}><meshBasicMaterial color={color} /></mesh> : null;
 };
 // a small white van built from boxes, facing along the route
-export const Van: React.FC<{ u: number; scale?: number }> = ({ u, scale = 0.06 }) => {
-  const p = curve.getPointAt(clamp(u)), d = curve.getTangentAt(clamp(Math.min(u, 0.999)));
+export const Van: React.FC<{ u: number; scale?: number; cv?: THREE.CatmullRomCurve3 }> = ({ u, scale = 0.06, cv = curve }) => {
+  const p = cv.getPointAt(clamp(u)), d = cv.getTangentAt(clamp(Math.min(u, 0.999)));
   const yaw = Math.atan2(d.x, d.z);
   return (
     <group position={[p.x, p.y + 0.01, p.z]} rotation={[0, yaw, 0]} scale={scale}>
@@ -152,8 +167,9 @@ const Pin: React.FC<{ at: [number, number, number]; p: number; color?: string }>
 };
 
 export type MapPin = { name: string; a: number; label?: string; sub?: string };
-export const Map3D: React.FC<{ t: number; cams: CK[]; route?: [number, number][]; van?: [number, number][]; pins?: MapPin[]; hi?: string[]; hiA?: number; dim?: number }> =
-  ({ t, cams, route = [], van, pins = [], hi = [], hiA = 0, dim = 0 }) => {
+export type MapArc = { from: string; to: string; a: number; d?: number; color?: string };
+export const Map3D: React.FC<{ t: number; cams: CK[]; route?: [number, number][]; van?: [number, number][]; home?: [number, number][]; vanHome?: [number, number][]; arcs?: MapArc[]; pins?: MapPin[]; hi?: string[]; hiA?: number; dim?: number }> =
+  ({ t, cams, route = [], van, home = [], vanHome, arcs = [], pins = [], hi = [], hiA = 0, dim = 0 }) => {
     const c = camAt(t, cams);
     const key = (ks: [number, number][]) => {
       if (!ks.length) return 0;
@@ -161,7 +177,7 @@ export const Map3D: React.FC<{ t: number; cams: CK[]; route?: [number, number][]
       for (let i = 0; i < ks.length - 1; i++) if (t <= ks[i + 1][0]) return ks[i][1] + (ks[i + 1][1] - ks[i][1]) * inout(clamp((t - ks[i][0]) / (ks[i + 1][0] - ks[i][0])));
       return ks[ks.length - 1][1];
     };
-    const u = key(route), vu = van ? key(van) : -1;
+    const u = key(route), vu = van ? key(van) : -1, hu = key(home), hv = vanHome ? key(vanHome) : -1;
     return (
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #18202B 0%, #090C11 75%)" }}>
         <ThreeCanvas width={1920} height={1080} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: FOV, position: [0, 4, 4], near: 0.05, far: 200 }}>
@@ -173,6 +189,9 @@ export const Map3D: React.FC<{ t: number; cams: CK[]; route?: [number, number][]
           <States hi={hi} hiGlow={hiA} />
           <Route u={u} />
           {van && vu >= 0 && <Van u={vu} />}
+          <Route u={hu} cv={homeCurve} color="#F6F0E2" />
+          {vanHome && hv >= 0 && <Van u={hv} cv={homeCurve} />}
+          {arcs.map((r) => <Arc key={r.from + r.to} from={r.from} to={r.to} p={ramp(t, r.a, r.a + (r.d ?? 1.2))} color={r.color} />)}
           {pins.map((p) => <Pin key={p.name} at={PL(p.name, 0)} p={ramp(t, p.a, p.a + 0.5)} />)}
         </ThreeCanvas>
         {/* labels */}

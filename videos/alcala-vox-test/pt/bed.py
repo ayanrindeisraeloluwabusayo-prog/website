@@ -12,8 +12,10 @@ def hole(t0, t1, depth=0.0, ramp_s=0.25):
     gb[i:j] = np.minimum(gb[i:j], depth)
     if i - r > 0: gb[i - r:i] = np.minimum(gb[i - r:i], np.linspace(1, depth, r))
     if j + r < n: gb[j:j + r] = np.minimum(gb[j:j + r], np.linspace(depth, 1, r))
-for k in ("Wyoming", "missed", "Seven", "sign one"):
-    tt = at(k); hole(tt - 0.1, tt + 0.9, 0.15)
+for k in ("Wyoming", "missed", "Seven", "sign one", "sign two", "sign three", "sign four", "sign five", "sign six", "sign seven"):
+    try: tt = at(k)
+    except SystemExit: continue
+    hole(tt - 0.1, tt + 0.9, 0.15)
 bedv *= gb[:, None]
 bedv *= (10 ** (-8 * g / 20)).repeat(hop)[:n, None] if False else np.interp(np.arange(n) / hop, np.arange(len(g)), 10 ** (-8 * g / 20)).astype(np.float32)[:, None]
 fi = int(2.5 * SR); bedv[:fi] *= np.linspace(0, 1, fi)[:, None]

@@ -17,3 +17,21 @@ Code: `videos/alcala-vox-test/src/petito/` (PT.tsx scenes, Map3D.tsx 3D map, cue
 - Ambient bed: "PADs Menacing Suspense Scene" by Karma-Ron (Freesound 628032, CC0) — copyright-safe, unlike the TikTok track
   used in the Alcala video.
 - The 911 caller's words "the gentleman was slapping the girl" are quoted from the released 911 recording (public record).
+
+## Full video (26 Dec 2026) → `final/missed-signs-petito-full.mp4` (+ `-720p.mp4` phone copy)
+- Voice: same engine and settings; the second half (sign two to the end) voiced from `voice/rest.txt` and joined by
+  `voice/join_full.py`. Re-voiced lines: "Gabby keeps the van.", "August 27th, Jackson Hole.", "He walks out, comes back in,
+  walks out again.", "Seven signs. A stranger who called."
+- Bodycam still: Moab City Police bodycam frame (AXON BODY 3) as published by NBC New York (`nbc-bodycam-moab.jpg`); the
+  hi-res couple selfie (`nbc-couple-hd.jpg`) from NBC too. Brian's portrait `nbc-brian-inset.jpg` is cropped from an NBC still.
+- Quotes: the officer's line to Brian (bodycam, public record); the independent review of the Moab stop (Captain Brian Ratcliffe,
+  Price City Police, Jan 2022): "several unintentional mistakes", "very likely" a long-term victim of domestic violence; the FBI
+  statement of 21 Jan 2022 on Brian Laundrie's notebook. Danger-question study: Glass et al., Journal of Emergency Medicine, 2008
+  (non-fatal strangulation raises the odds of later homicide about sevenfold).
+- New stock (Pixabay Content License): restaurant (used blurred), cafe, hitchhiker, yosemite, swamp, swamp aerial, hotel, candle,
+  rain window, texting, night drive, dark woods — logged in `src_media/stock2/_pixabay.txt`.
+- New sounds (Freesound CC0, logged in `alcala-vox-test/sfx_pt/_sounds.txt`): cafe ambience (AlexanderChe), filing cabinet
+  drawer, phone vibrate (mobaudio), swamp frogs and crickets, page turn, clock ticks, distant police siren (TuneSeeker), mouse
+  click, quiet room tone.
+- End card: the channel mascot (`brand-mascot.png`, our own logo).
+- Hotline shown and read: National Domestic Violence Hotline (US), 1-800-799-7233, thehotline.org.

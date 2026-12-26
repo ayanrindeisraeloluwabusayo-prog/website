@@ -1,181 +1,20 @@
-// Missed Signs, episode 2 (Gabby Petito): the 2-minute preview (cold open, "The dream trip", "Sign one").
+// Missed Signs, episode 2 (Gabby Petito): the full video. This file: cold open, "The dream trip", "Sign one" (the approved preview); PT2.tsx: sign two to the end.
 // The upgraded look (25 Dec 2026, owner: "more crazy, more creative, nothing but the best"): a night palette instead of paper,
 // a real 3D road-trip map with a driving van, a sign counter that fills as the story goes, real photos floating in depth,
 // phone screens on a lit stage, film-camera viewfinders, kinetic serif type, and graded stock footage, cutting every few seconds.
 // Every scene starts on a spoken line (S) and its pieces land on spoken words (A), from pt/voice.wav.words.json.
 // Photos (news-published, used for commentary) and footage sources: videos/missed-signs-petito/CREDITS.md.
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { CREAM, Grain, NARROW, RED, SANS, SERIF, TYPE, clamp, inout, pop, ramp } from "../Mix";
 import { FPS } from "../Sample";
-import { S, SS, at, kw } from "./cue";
+import { S, SS, at } from "./cue";
 import { CK, Map3D, PL, uAt } from "./Map3D";
+import { CHAPTERS2, SCENES2 } from "./PT2";
+import { A, PINK, Bars, Big, Black, Chapter, Counter, Flash, Foot, Glitch, ICONS, Icon, Leak, Loop, NIGHT, P, Phone, Photo3D, Say, StageBg, Tag, Vig, ph, shakeAt } from "./blocks";
 
 const END = SS[SS.length - 1].end;
-export const PT_FRAMES = Math.ceil((END + 3.2) * FPS);
-type P = { t: number; a: number; b: number };
-const NIGHT = "#0B0E13", PINK = "#F0B8A8";
-const A = (w: string, after: number) => {
-  for (const alt of w.split("|")) { try { return at(alt, after); } catch { /* next spelling */ } }
-  throw new Error(`cue not found: "${w}" after ${after}`);
-};
-const ph = (f: string) => `petito/photos/${f}`;
-
-// ---------- building blocks ----------
-const Vig: React.FC<{ o?: number }> = ({ o = 0.7 }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,${o}) 100%)`, pointerEvents: "none" }} />;
-const Bars: React.FC<{ p?: number }> = ({ p = 1 }) => (
-  <>
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 110 * p, background: "#000" }} />
-    <div style={{ position: "absolute", left: 0, bottom: 0, width: 1920, height: 110 * p, background: "#000" }} />
-  </>
-);
-// stock footage, graded cold and cinematic, with a slow push
-const Foot: React.FC<{ t: number; a: number; src: string; from?: number; z0?: number; z1?: number; dur?: number; grade?: string; x?: number; y?: number }> =
-  ({ t, a, src, from = 0, z0 = 1.04, z1 = 1.16, dur = 7, grade = "saturate(0.72) contrast(1.12) brightness(0.78) hue-rotate(-6deg)", x = 0, y = 0 }) => {
-    const k = clamp((t - a) / dur);
-    return (
-      <AbsoluteFill style={{ overflow: "hidden" }}>
-        <OffthreadVideo src={staticFile(`petito/stock/${src}.mp4`)} muted startFrom={Math.round(from * FPS)}
-          style={{ width: "100%", height: "100%", objectFit: "cover", filter: grade, transform: `scale(${z0 + (z1 - z0) * k}) translate(${x * k}px, ${y * k}px)` }} />
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,14,24,0.35), rgba(8,10,14,0.05) 40%, rgba(10,6,4,0.35))", mixBlendMode: "multiply" }} />
-      </AbsoluteFill>
-    );
-  };
-// a hand-drawn red marker loop that draws itself
-const Loop: React.FC<{ t: number; a: number; cx: number; cy: number; rx: number; ry: number; w?: number; rot?: number; d?: number; c?: string }> =
-  ({ t, a, cx, cy, rx, ry, w = 10, rot = -6, d = 0.45, c = RED }) => {
-    if (t < a) return null;
-    const p = ramp(t, a, a + d);
-    return (
-      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
-        <g transform={`rotate(${rot} ${cx} ${cy})`} fill="none" stroke={c} strokeLinecap="round" strokeWidth={w}>
-          <path pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} style={{ filter: "drop-shadow(0 0 10px rgba(255,60,40,0.55))" }}
-            d={`M ${cx + rx * 0.55} ${cy - ry * 1.02} C ${cx + rx * 1.15} ${cy - ry * 0.7}, ${cx + rx * 1.08} ${cy + ry * 0.95}, ${cx} ${cy + ry}
-            C ${cx - rx * 1.1} ${cy + ry * 0.98}, ${cx - rx * 1.06} ${cy - ry * 1.0}, ${cx + rx * 0.05} ${cy - ry * 1.02}
-            C ${cx + rx * 0.45} ${cy - ry * 1.03}, ${cx + rx * 0.8} ${cy - ry * 0.9}, ${cx + rx * 0.92} ${cy - ry * 0.62}`} />
-        </g>
-      </svg>
-    );
-  };
-// a typewriter label on a dark strip with a red edge
-const Tag: React.FC<{ t: number; a: number; text: string; x: number; y: number; size?: number; sub?: string; align?: "l" | "r" }> = ({ t, a, text, x, y, size = 30, sub, align = "l" }) => {
-  if (t < a) return null;
-  const n = Math.floor((t - a) * 34);
-  return (
-    <div style={{ position: "absolute", left: align === "l" ? x : undefined, right: align === "r" ? 1920 - x : undefined, top: y, textAlign: align === "l" ? "left" : "right" }}>
-      <div style={{ display: "inline-block", fontFamily: TYPE, fontWeight: 700, fontSize: size, color: CREAM, background: "rgba(8,10,14,0.8)", padding: "5px 14px", borderLeft: `5px solid ${RED}`, whiteSpace: "pre" }}>
-        {text.slice(0, n)}<span style={{ opacity: n < text.length ? 1 : 0 }}>▌</span>
-      </div>
-      {sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: size * 0.62, letterSpacing: "0.22em", color: PINK, marginTop: 8, opacity: ramp(t, a + 0.4, a + 0.8) }}>{sub}</div>}
-    </div>
-  );
-};
-// words that rise in, one by one, on their spoken time
-const Say: React.FC<{ t: number; text: string; after: number; style?: React.CSSProperties; hi?: string[]; hc?: string }> = ({ t, text, after, style, hi = [], hc = RED }) => (
-  <div style={style}>
-    {kw(text, after).map(([s, a0], i) => {
-      const p = ramp(t, a0 - 0.05, a0 + 0.25), h = hi.some((x) => s.toLowerCase().replace(/[^a-z0-9]/g, "") === x);
-      return <span key={i} style={{ display: "inline-block", opacity: p, transform: `translateY(${(1 - p) * 30}px)`, filter: `blur(${(1 - p) * 6}px)`, marginRight: "0.24em", color: h ? hc : undefined }}>{s}</span>;
-    })}
-  </div>
-);
-// a real photo on a card, floating in depth: it tilts in from the dark and settles, then drifts
-const Photo3D: React.FC<{ t: number; a: number; src: string; x: number; y: number; w: number; h: number; rot?: number; ry?: number; pos?: string; bw?: boolean; z?: number; out?: number; children?: React.ReactNode }> =
-  ({ t, a, src, x, y, w, h, rot = -2, ry = 18, pos = "50% 35%", bw, z = 0, out = 1e9, children }) => {
-    if (t < a) return null;
-    const p = ramp(t, a, a + 0.7), o = 1 - ramp(t, out, out + 0.3), drift = (t - a) * 6;
-    return (
-      <div style={{ position: "absolute", left: x, top: y, width: w, height: h, perspective: 1400, opacity: clamp((t - a) / 0.15) * o }}>
-        <div style={{ width: w, height: h, transform: `translateZ(${z + (1 - p) * -300}px) rotateY(${(1 - p) * ry}deg) rotateZ(${rot + (1 - p) * 4}deg) translateY(${-drift}px)`, background: "#F4F1EA", padding: 14, boxSizing: "border-box",
-          boxShadow: "0 40px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08)" }}>
-          <div style={{ width: "100%", height: "100%", overflow: "hidden", position: "relative" }}>
-            <Img src={staticFile(ph(src))} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: bw ? "grayscale(1) contrast(1.15)" : "contrast(1.04) saturate(0.92)", transform: `scale(${1.08 - 0.06 * clamp((t - a) / 6)})` }} />
-            <AbsoluteFill style={{ background: "linear-gradient(130deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%)" }} />
-          </div>
-          {children}
-        </div>
-      </div>
-    );
-  };
-// a phone on a lit stage: glow, dot grid, long soft shadow, a 3D tilt that settles
-const Phone: React.FC<{ t: number; a: number; x?: number; y?: number; s?: number; children: React.ReactNode; tilt?: number }> = ({ t, a, x = 960, y = 560, s = 1, children, tilt = 24 }) => {
-  const p = ramp(t, a, a + 0.9);
-  return (
-    <div style={{ position: "absolute", left: x - 230 * s, top: y - 470 * s, width: 460 * s, height: 940 * s, perspective: 1800 }}>
-      <div style={{ width: "100%", height: "100%", transform: `rotateX(${(1 - p) * tilt}deg) rotateY(${(1 - p) * -tilt}deg) translateY(${(1 - p) * 120}px) rotateZ(${(1 - p) * 4 - 1}deg)`, opacity: clamp((t - a) / 0.2) }}>
-        <div style={{ position: "absolute", inset: 0, borderRadius: 70 * s, background: "#0D0F13", boxShadow: `0 ${60 * s}px ${120 * s}px rgba(0,0,0,0.75), 0 0 0 ${3 * s}px #2B2F36, inset 0 0 0 ${2 * s}px #444A53` }} />
-        <div style={{ position: "absolute", left: 18 * s, top: 18 * s, right: 18 * s, bottom: 18 * s, borderRadius: 54 * s, overflow: "hidden", background: "#0F1217" }}>{children}</div>
-        <div style={{ position: "absolute", left: "50%", top: 34 * s, width: 120 * s, height: 34 * s, marginLeft: -60 * s, borderRadius: 20 * s, background: "#000" }} />
-      </div>
-    </div>
-  );
-};
-const StageBg: React.FC<{ c?: string }> = ({ c = "rgba(200,60,40,0.22)" }) => (
-  <AbsoluteFill style={{ background: NIGHT }}>
-    <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 1.6px)", backgroundSize: "34px 34px", maskImage: "radial-gradient(ellipse at 50% 50%, #000 20%, transparent 70%)", WebkitMaskImage: "radial-gradient(ellipse at 50% 50%, #000 20%, transparent 70%)" }} />
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 52%, ${c}, rgba(0,0,0,0) 55%)` }} />
-  </AbsoluteFill>
-);
-const Black: React.FC = () => <AbsoluteFill style={{ background: "#050608" }} />;
-const shakeAt = (t: number, a: number, amt = 12) => (t >= a && t < a + 0.3 ? Math.sin((t - a) * 80) * amt * (1 - (t - a) / 0.3) : 0);
-const Flash: React.FC<{ t: number; a: number; d?: number; c?: string }> = ({ t, a, d = 0.25, c = "#fff" }) =>
-  t >= a && t < a + d ? <AbsoluteFill style={{ background: c, opacity: 1 - (t - a) / d, mixBlendMode: "screen" }} /> : null;
-// light leak: a warm film burn that sweeps across at a cut
-const Leak: React.FC<{ t: number; a: number; d?: number }> = ({ t, a, d = 0.8 }) => {
-  if (t < a || t > a + d) return null;
-  const k = (t - a) / d;
-  return <AbsoluteFill style={{ background: `radial-gradient(ellipse at ${-20 + 140 * k}% 40%, rgba(255,140,60,${0.7 * Math.sin(k * Math.PI)}), rgba(255,60,30,0) 45%)`, mixBlendMode: "screen" }} />;
-};
-// glitch: RGB split and slice offsets for a few frames
-const Glitch: React.FC<{ t: number; a: number; d?: number; children: React.ReactNode }> = ({ t, a, d = 0.22, children }) => {
-  const g = t >= a && t < a + d;
-  if (!g) return <>{children}</>;
-  const k = Math.floor((t - a) * 48);
-  return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ transform: `translateX(${(k % 3) * 14 - 14}px)`, filter: "drop-shadow(8px 0 0 rgba(255,0,40,0.7)) drop-shadow(-8px 0 0 rgba(0,220,255,0.6))" }}>{children}</AbsoluteFill>
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent ${20 + (k * 17) % 60}%, rgba(255,255,255,0.14) ${21 + (k * 17) % 60}%, transparent ${24 + (k * 17) % 60}%)` }} />
-    </AbsoluteFill>
-  );
-};
-const Big: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <div style={{ position: "absolute", left: 0, width: 1920, textAlign: "center", fontFamily: NARROW, color: CREAM, lineHeight: 1.0, ...style }}>{children}</div>
-);
-
-// ---------- the sign counter (series signature) ----------
-const ICONS: string[] = ["phone", "cam", "fork", "text", "thumb", "pin", "van"];
-const Icon: React.FC<{ k: string; s?: number; c?: string }> = ({ k, s = 60, c = CREAM }) => {
-  const st = { fill: "none", stroke: c, strokeWidth: 4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return (
-    <svg width={s} height={s} viewBox="0 0 64 64">
-      {k === "phone" && <path {...st} d="M18 10l8 2 3 10-5 4c3 7 7 11 14 14l4-5 10 3 2 8c-1 4-5 7-9 6C27 49 15 37 12 19c-1-4 2-8 6-9z" />}
-      {k === "cam" && <><rect {...st} x="8" y="18" width="36" height="28" rx="4" /><path {...st} d="M44 27l12-7v24l-12-7z" /><circle cx="17" cy="26" r="3.5" fill={RED} /></>}
-      {k === "fork" && <><path {...st} d="M20 8v18c0 4 3 6 6 6v24M14 8v14M26 8v14" /><path {...st} d="M44 8c-6 4-7 14-7 22h7v26" /></>}
-      {k === "text" && <><path {...st} d="M10 14h44v28H30l-12 10v-10h-8z" /><path {...st} d="M18 24h28M18 32h18" /></>}
-      {k === "thumb" && <path {...st} d="M22 56V30l8-18c4 0 6 3 5 7l-2 9h15c4 0 6 3 5 7l-4 16c-1 3-3 5-6 5z M10 30h12v26H10z" />}
-      {k === "pin" && <><path {...st} d="M32 58S14 38 14 25a18 18 0 0136 0c0 13-18 33-18 33z" /><circle {...st} cx="32" cy="25" r="6" /></>}
-      {k === "van" && <><path {...st} d="M6 42V20h34l10 10h8v12z" /><circle {...st} cx="18" cy="44" r="5" /><circle {...st} cx="46" cy="44" r="5" /></>}
-    </svg>
-  );
-};
-const Counter: React.FC<{ t: number; show: number; found: number[] }> = ({ t, show, found }) => {
-  if (t < show) return null;
-  const p = ramp(t, show, show + 0.6), n = found.filter((f) => t >= f).length;
-  return (
-    <div style={{ position: "absolute", right: 56, top: 46, opacity: p, transform: `translateY(${(1 - p) * -20}px)`, textAlign: "right" }}>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 18, letterSpacing: "0.32em", color: PINK }}>MISSED SIGNS <span style={{ color: CREAM }}>{n}/7</span></div>
-      <div style={{ display: "flex", gap: 12, marginTop: 10, justifyContent: "flex-end" }}>
-        {Array.from({ length: 7 }, (_, i) => {
-          const f = found[i] ?? 1e9, q = ramp(t, f, f + 0.4);
-          return (
-            <div key={i} style={{ width: 30, height: 30, borderRadius: 15, border: `2px solid rgba(246,240,226,${0.35 + 0.65 * q})`, background: q > 0 ? `rgba(198,43,30,${0.9 * q})` : "rgba(0,0,0,0.3)", transform: `scale(${1 + 0.4 * Math.sin(q * Math.PI)})`,
-              display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 800, fontSize: 14, color: CREAM }}>{i + 1}</div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
+export const PT_FRAMES = Math.ceil((END + 9) * FPS); // 9 s end card: room for YouTube end-screen elements
 
 // ================= COLD OPEN =================
 // "September 19th, 2021. Wyoming."
@@ -422,18 +261,6 @@ const C15: React.FC<P> = ({ t, a }) => {
           <Say t={t} text="Which sign would you have caught?" after={a} hi={["you"]} style={{ position: "absolute", left: 200, width: 1520, top: 380, textAlign: "center", fontFamily: NARROW, fontSize: 150, color: CREAM, lineHeight: 1.0 }} />
         </AbsoluteFill>
       )}
-    </AbsoluteFill>
-  );
-};
-// chapter card, e.g. "THE DREAM TRIP"
-const Chapter: React.FC<{ t: number; a: number; n: string; title: string }> = ({ t, a, n, title }) => {
-  if (t < a || t > a + 1.6) return null;
-  const p = ramp(t, a, a + 0.35), o = 1 - ramp(t, a + 1.25, a + 1.6);
-  return (
-    <AbsoluteFill style={{ background: `rgba(5,6,8,${0.92 * o})`, alignItems: "center", justifyContent: "center", opacity: o }}>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: "0.5em", color: PINK, opacity: p }}>{n}</div>
-      <div style={{ fontFamily: NARROW, fontSize: 150, color: CREAM, marginTop: 16, letterSpacing: `${0.12 - 0.12 * p}em`, opacity: p }}>{title}</div>
-      <div style={{ width: 600 * p, height: 3, background: RED, marginTop: 22 }} />
     </AbsoluteFill>
   );
 };
@@ -803,14 +630,6 @@ const E6: React.FC<P> = ({ t, a, b }) => {
     </AbsoluteFill>
   );
 };
-// end card of the preview: "6 signs left"
-const Outro: React.FC<P> = ({ t, a }) => (
-  <AbsoluteFill style={{ background: "#050608", alignItems: "center", justifyContent: "center" }}>
-    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28, letterSpacing: "0.5em", color: PINK, opacity: ramp(t, a, a + 0.4) }}>MISSED SIGNS</div>
-    <div style={{ fontFamily: NARROW, fontSize: 170, color: CREAM, marginTop: 10, opacity: ramp(t, a + 0.2, a + 0.6) }}>6 signs left.</div>
-  </AbsoluteFill>
-);
-
 // ---------- the timeline ----------
 type Sc = [string, React.FC<P>];
 const SCENES: Sc[] = [
@@ -822,25 +641,26 @@ const SCENES: Sc[] = [
   ["August 12th", E1], ["A man picks up", E2], ["He tells the dispatcher", E3], ["And he says the man", E4], ["That's sign one", E5], ["Remember him", E6],
 ];
 const lead = (l: string, after: number) => { for (const alt of l.split("|")) { try { return S(alt, after); } catch { /* next */ } } throw new Error(`line not found: ${l}`); };
+SCENES.push(...SCENES2);
 const STARTS: number[] = [];
 SCENES.forEach(([l], i) => STARTS.push(Math.max(0, lead(l, i ? STARTS[i - 1] + 0.1 : 0) - 0.12)));
-// scenes that are cut by later lines inside them (several sentences share one scene) are handled by the S() leads above
-const MERGE: Record<number, true> = {};
-void MERGE;
 
+const c1 = lead("Gabby grew up", 0) - 0.12, c2 = lead("August 12th", 0) - 0.12, HUD = at("count them", 0);
+const CHAPS: [number, string, string][] = [[c1, "CHAPTER 1", "The Dream Trip"], [c2, "SIGN 01", "The Phone Call"],
+  ...CHAPTERS2.map(([l, n, ti]) => [STARTS[SCENES.findIndex(([x]) => x === l)], n, ti] as [number, string, string])];
+// the counter fills on each "That's sign ..." line
+const FOUND = ["one", "two", "three", "four", "five", "six", "seven"].map((n) => { try { return at(`sign ${n}`, 0); } catch { return lead(`That's sign ${n}`, 0) + 0.6; } });
+const HIDE = lead("And if any part", 0) - 0.12;
 export const PT: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const i = Math.max(0, STARTS.findIndex((s, k) => t >= s && (k === STARTS.length - 1 || t < STARTS[k + 1])));
-  const a = STARTS[i], b = i < STARTS.length - 1 ? STARTS[i + 1] : END + 0.6;
+  const a = STARTS[i], b = i < STARTS.length - 1 ? STARTS[i + 1] : END + 9;
   const Cmp = SCENES[i][1];
-  const c1 = lead("Gabby grew up", 0) - 0.12, c2 = lead("August 12th", 0) - 0.12, hud = at("count them", 0);
-  const found = [at("sign one", 0)];
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {t < END + 0.6 ? <Cmp t={t} a={a} b={b} /> : <Outro t={t} a={END + 0.6} b={END + 3.2} />}
-      <Counter t={t} show={hud + 1.0} found={found} />
-      <Chapter t={t} a={c1 - 1.3} n="CHAPTER 1" title="The Dream Trip" />
-      <Chapter t={t} a={c2 - 1.3} n="SIGN 01" title="The Phone Call" />
+      <Cmp t={t} a={a} b={b} />
+      {t < HIDE && <Counter t={t} show={HUD + 1.0} found={FOUND} />}
+      {CHAPS.map(([c, n, ti]) => <Chapter key={n + ti} t={t} a={c - 1.3} n={n} title={ti} />)}
       <Grain t={t} o={0.09} />
     </AbsoluteFill>
   );
