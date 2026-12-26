@@ -5,7 +5,7 @@ First sample script for the owner's possible new channel, in the "theme + list o
 Style: **Full Blend**, adapted for a long video. Each chapter opens on the viewer ("You're…"), tells one flowing story, turns on
 "But here's the twist:" and closes on something hopeful. No gore; every story ends with a survival.
 
-- **Length:** about 1,500 words, about 10 minutes at 150 words a minute
+- **Length:** about 1,400 words, about 9-10 minutes at 150 words a minute
 - **Thumbnail idea:** two drawn faces side by side. "10,000 FT" (a girl falling, still in her plane seat) and "60 HOURS"
   (a man's face in an air bubble under water).
 - **Other title options:** The Most Impossible Survivals Ever / Survivors Who Beat Impossible Odds
