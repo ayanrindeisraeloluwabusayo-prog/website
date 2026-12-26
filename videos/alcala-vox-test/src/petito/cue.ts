@@ -74,7 +74,11 @@ export const kw = (text: string, after = 0): [string, number][] => {
   const ws = text.split(/\s+/).filter(Boolean);
   // if the word checker misheard the first word ("But" for "So"), let that one word be anything
   let r: number[];
-  try { r = find(ws.join(" "), after).s; } catch { r = find(["*", ...ws.slice(1)].join(" "), after).s; }
+  r = (() => {
+    try { return find(ws.join(" "), after).s; } catch { /* one word misheard: let any single word be anything */ }
+    for (let k = 0; k < ws.length; k++) { try { return find(ws.map((w, i) => (i === k ? "*" : w)).join(" "), after).s; } catch { /* next */ } }
+    return ws.map((_, i) => after + 0.4 + i * 0.32); // never stop a render over a misheard line: space the words evenly
+  })();
   return ws.map((w, i) => [w, r[i]] as [string, number]);
 };
 export const LAST_END = TOK[TOK.length - 1].e;
