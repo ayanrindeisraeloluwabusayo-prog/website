@@ -220,11 +220,10 @@ export const Pfp3: React.FC = () => <AbsoluteFill style={{ background: "radial-g
 export const Banner: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 40% at 50% 50%, #4a0709, #070102 80%)" }}>
   <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 2px, transparent 3px)", backgroundSize: "34px 34px" }} />
   <Scene kind="fall" w={560} h={760} tag={false} style={{ left: -20, top: 360, clipPath: "polygon(0 0, 100% 0, 86% 100%, 0 100%)" }} />
-  <Scene kind="sea" w={480} h={760} tag={false} style={{ left: 2150, top: 360, clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)", display: "none" }} />
-  <Scene kind="bomb" w={560} h={760} tag={false} style={{ left: 2020, top: 360, clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }} />
-  <div style={{ position: "absolute", left: 507, width: 1546, top: 540, textAlign: "center" }}>
-    <Ink size={210} stroke={12}>IMPOSSIBLE <span style={{ color: "#e0261b" }}>SURVIVALS</span></Ink>
-    <div style={{ marginTop: 22, fontFamily: A, fontSize: 58, color: CYAN, letterSpacing: 2, textShadow: `5px 5px 0 ${INK}` }}>TRUE STORIES OF PEOPLE WHO SHOULD NOT HAVE SURVIVED</div>
-    <div style={{ display: "inline-block", marginTop: 22, background: "#e0261b", border: `7px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, padding: "0 26px 6px", fontFamily: A, fontSize: 50, color: CREAM }}>NEW EPISODES EVERY WEEK</div>
+  <Scene kind="sea" w={560} h={760} tag={false} style={{ left: 2020, top: 360, clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }} />
+  <div style={{ position: "absolute", left: 507, width: 1546, top: 520, textAlign: "center" }}>
+    <Ink size={196} stroke={12}>SCARY <span style={{ color: "#e0261b" }}>CURIOSITY</span></Ink>
+    <div style={{ marginTop: 18, fontFamily: A, fontSize: 56, color: CYAN, letterSpacing: 2, textShadow: `5px 5px 0 ${INK}` }}>TRUE STORIES THAT SHOULD BE IMPOSSIBLE</div>
+    <div style={{ display: "inline-block", marginTop: 16, background: "#e0261b", border: `7px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, padding: "0 26px 6px", fontFamily: A, fontSize: 46, color: CREAM }}>NEW EPISODES EVERY WEEK</div>
   </div>
 </AbsoluteFill>;
