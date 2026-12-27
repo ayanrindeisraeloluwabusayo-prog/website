@@ -13,7 +13,7 @@ import { Ch3, C3 } from "./ep1/ch3";
 import { Ch1, C1 } from "./ep1/ch1";
 import { Hook, HOOK, Close, CLOSE } from "./ep1/bookends";
 import { chapterFrames } from "./ep1/chapter";
-import { ThumbA, ThumbB, ThumbC, ThumbD, ThumbD2, ThumbE, ThumbF, ThumbG, ThumbH, ThumbI, ThumbJ } from "./ep1/thumbs";
+import { ThumbA, ThumbB, ThumbC, ThumbD, ThumbD2, ThumbE, ThumbF, ThumbG, ThumbH, ThumbI, ThumbJ, Pfp1, Pfp2, Pfp3, Banner } from "./ep1/thumbs";
 import { RichA, RichB, RichC } from "./Rich";
 import { SampleB, SampleBD, Thumb, SAMPLE_FRAMES, FPS } from "./Sample";
 
@@ -23,6 +23,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SampleBD" component={SampleBD} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="Thumb" component={Thumb} width={1920} height={1080} fps={FPS} durationInFrames={1} />
     {([["ThumbA", ThumbA], ["ThumbB", ThumbB], ["ThumbC", ThumbC], ["ThumbD", ThumbD], ["ThumbD2", ThumbD2], ["ThumbE", ThumbE], ["ThumbF", ThumbF], ["ThumbG", ThumbG], ["ThumbH", ThumbH], ["ThumbI", ThumbI], ["ThumbJ", ThumbJ]] as const).map(([id, C]) => <Composition key={id} id={id} component={C} width={1920} height={1080} fps={24} durationInFrames={1} />)}
+    {([["Pfp1", Pfp1], ["Pfp2", Pfp2], ["Pfp3", Pfp3]] as const).map(([id, C]) => <Composition key={id} id={id} component={C} width={800} height={800} fps={24} durationInFrames={1} />)}
+    <Composition id="Banner" component={Banner} width={2560} height={1440} fps={24} durationInFrames={1} />
     <Composition id="Hook" component={Hook} width={1280} height={720} fps={24} durationInFrames={chapterFrames(HOOK.start, HOOK.end)} />
     <Composition id="Close" component={Close} width={1280} height={720} fps={24} durationInFrames={chapterFrames(CLOSE.start, CLOSE.end)} />
     <Composition id="Ch1" component={Ch1} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C1.start, C1.end)} />

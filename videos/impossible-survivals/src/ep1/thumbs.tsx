@@ -198,3 +198,33 @@ export const ThumbJ: React.FC = () => <AbsoluteFill style={{ background: "#e0261
   <div style={{ position: "absolute", left: 0, right: 0, top: 250, height: 250, background: "rgba(5,0,0,0.9)", transform: "rotate(-3deg)", borderTop: `8px solid ${CYAN}`, borderBottom: `8px solid ${CYAN}` }} />
   <Title size={190} oneLine style={{ left: 0, right: 0, top: 270, textAlign: "center", transform: "rotate(-3deg)" }} />
 </AbsoluteFill>;
+
+/* ===== Channel brand: 3 profile picture options (800x800, read as a small circle) and the banner (2560x1440) ===== */
+/** P1: the #1 story's terrified face in front of the red bomb cloud */
+export const Pfp1: React.FC = () => <AbsoluteFill style={{ background: INK }}><Scene kind="bomb" w={800} h={800} tag={false} /></AbsoluteFill>;
+/** P2: IS monogram, white I and red S, a cyan heartbeat running through */
+export const Pfp2: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, #3a0608, #070102 70%)", alignItems: "center", justifyContent: "center" }}>
+  <div style={{ position: "absolute", width: 700, height: 700, borderRadius: 999, border: "22px solid #e0261b", boxShadow: "0 0 40px rgba(224,38,27,0.6), inset 0 0 40px rgba(224,38,27,0.5)" }} />
+  <div style={{ display: "flex", gap: 6, marginTop: -20 }}><Ink size={430} stroke={14}>I</Ink><Ink size={430} stroke={14} color="#e0261b">S</Ink></div>
+  <svg width={800} height={800} style={{ position: "absolute", inset: 0 }}><polyline points="60,560 300,560 340,500 380,640 430,420 470,600 500,560 740,560" fill="none" stroke={CYAN} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 16px ${CYAN})` }} /></svg>
+</AbsoluteFill>;
+/** P3: a flatline that comes back to life, white on red */
+export const Pfp3: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #ff3a28, #b01008 75%)" }}>
+  <svg width={800} height={800} style={{ position: "absolute", inset: 0 }}>
+    <polyline points="40,430 330,430 380,340 440,560 510,200 570,520 610,430 760,430" fill="none" stroke="#0a0d0d" strokeWidth={56} strokeLinejoin="round" strokeLinecap="round" transform="translate(12,12)" />
+    <polyline points="40,430 330,430 380,340 440,560 510,200 570,520 610,430 760,430" fill="none" stroke="#f1ead8" strokeWidth={40} strokeLinejoin="round" strokeLinecap="round" />
+    <circle cx={510} cy={200} r={30} fill={CYAN} stroke="#0a0d0d" strokeWidth={8} />
+  </svg>
+</AbsoluteFill>;
+/** banner: text inside the 1546x423 safe area (x 507-2053, y 508-931); the fall and the bomb as panels at the sides */
+export const Banner: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 40% at 50% 50%, #4a0709, #070102 80%)" }}>
+  <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 2px, transparent 3px)", backgroundSize: "34px 34px" }} />
+  <Scene kind="fall" w={560} h={760} tag={false} style={{ left: -20, top: 360, clipPath: "polygon(0 0, 100% 0, 86% 100%, 0 100%)" }} />
+  <Scene kind="sea" w={480} h={760} tag={false} style={{ left: 2150, top: 360, clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)", display: "none" }} />
+  <Scene kind="bomb" w={560} h={760} tag={false} style={{ left: 2020, top: 360, clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }} />
+  <div style={{ position: "absolute", left: 507, width: 1546, top: 540, textAlign: "center" }}>
+    <Ink size={210} stroke={12}>IMPOSSIBLE <span style={{ color: "#e0261b" }}>SURVIVALS</span></Ink>
+    <div style={{ marginTop: 22, fontFamily: A, fontSize: 58, color: CYAN, letterSpacing: 2, textShadow: `5px 5px 0 ${INK}` }}>TRUE STORIES OF PEOPLE WHO SHOULD NOT HAVE SURVIVED</div>
+    <div style={{ display: "inline-block", marginTop: 22, background: "#e0261b", border: `7px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, padding: "0 26px 6px", fontFamily: A, fontSize: 50, color: CREAM }}>NEW EPISODES EVERY WEEK</div>
+  </div>
+</AbsoluteFill>;

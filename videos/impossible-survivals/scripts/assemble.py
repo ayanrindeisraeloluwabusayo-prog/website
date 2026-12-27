@@ -15,12 +15,18 @@ subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "out/ch/Ch2.mp4", "-frames:
 parts = ["Hook", "Ch7a", "Ch7b", "Ch6", "Ch5", "Ch4", "Ch3", "Ch2cut", "Ch1", "Close"]
 tot = 0
 for p in parts: f = frames(f"out/ch/{p}.mp4"); tot += f; print(p, f, round(tot / 24, 2), flush=True)
-open("out/ch/list.txt", "w").write("".join(f"file '{p}.mp4'\n" for p in parts))
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "out/ch/list.txt", "-c", "copy", "out/ep-video.mp4"], check=True)
+# join by decoding every chapter (concat filter): joining with stream copy froze the re-encoded Ch2cut part on 27 Dec 2026
+ins = sum((["-i", f"out/ch/{p}.mp4"] for p in parts), [])
+fc = "".join(f"[{i}:v]settb=1/24,setpts=N/24/TB[v{i}];" for i in range(len(parts))) + "".join(f"[v{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0[v]"
+subprocess.run(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", fc, "-map", "[v]", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "24", "out/ep-video.mp4"], check=True)
 out = "../../final/impossible-survivals-ep1.mp4"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "out/ep-video.mp4", "-i", "out/ep-mix.wav", "-map", "0:v", "-map", "1:a",
     "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-b:v", "8M", "-maxrate", "10M", "-bufsize", "16M",
     "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "out/ep-video.mp4", "-i", "out/ep-mix.wav", "-map", "0:v", "-map", "1:a",
+    "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-b:v", "4.3M", "-maxrate", "5M", "-bufsize", "8M",
+    "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+    "../../final/impossible-survivals-ep1-YOUTUBE-1080p.mp4"], check=True)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "medium",
     "-b:v", "2.6M", "-maxrate", "3.2M", "-bufsize", "5M", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
     "../../final/impossible-survivals-ep1-720p.mp4"], check=True)
