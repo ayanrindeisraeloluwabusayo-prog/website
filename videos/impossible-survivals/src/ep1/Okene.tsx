@@ -6,6 +6,7 @@ import { FPS, Shot, ShotDef } from "../w/stage";
 import { titleWater, toiletRoom, tugNight } from "./sets1";
 import { airPocket, alive, bell, capsize, chamber, corridor, crew, cutaway, darkRise, deadly, divers, galley, mapDive, search, theHand, sinkDown, surface, tugMorning, twelve } from "./sets2";
 import { Caption, ChapterCard, Counter, InkWipe, TwistCard } from "./overlays";
+import { Chapter } from "./chapter";
 
 export const START = 531.0, END = 637.0;
 export const OKENE_FRAMES = Math.round((END - START) * FPS);
@@ -50,6 +51,17 @@ export const Okene: React.FC = () => {
   const fade = interpolate(T, [635.6, 636.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <AbsoluteFill style={{ background: "#05090a" }}>
     {ready && SHOTS.map((s, i) => <Sequence key={i} from={fr(s.a)} durationInFrames={fr(s.b) - fr(s.a)} premountFor={12}><Shot def={s.def} /></Sequence>)}
+    {okeneOverlays(T)}
+    {/* ink-blot transitions at the big jumps in place or time */}
+    {[545.1, 551.6, 570.4, 589.6, 629.3].map((x) => <InkWipe key={x} T={T} at={x} />)}
+    <AbsoluteFill style={{ background: "#000", opacity: fade }} />
+    <Audio src={staticFile("ep1.wav")} startFrom={Math.round(START * FPS)} />
+  </AbsoluteFill>;
+};
+
+export const OKENE_WIPES = [545.1, 551.6, 570.4, 589.6, 629.3];
+export function okeneOverlays(T: number) {
+  return <>
     {/* comic captions, each one timed to its word */}
     <ChapterCard T={T} a={531.3} b={535.9} num="#2" title="THE BUBBLE AT THE BOTTOM OF THE SEA" />
     <Caption T={T} a={545.26} b={547.3} text="MAY 2013" pos="tl" />
@@ -71,9 +83,6 @@ export const Okene: React.FC = () => {
     <Caption T={T} a={621.9} b={623.0} text="A SEALED CHAMBER" pos="tl" />
     <Counter T={T} a={623.9} b={624.75} until={629.3} from={0} to={2.5} unit=" DAYS" decimals={1} pos="tl" sub="IN A PRESSURE CHAMBER" />
     <Caption T={T} a={633.0} b={636.9} text="1 OF 12 CAME HOME" pos="bl" big />
-    {/* ink-blot transitions at the big jumps in place or time */}
-    {[545.1, 551.6, 570.4, 589.6, 629.3].map((x) => <InkWipe key={x} T={T} at={x} />)}
-    <AbsoluteFill style={{ background: "#000", opacity: fade }} />
-    <Audio src={staticFile("ep1.wav")} startFrom={Math.round(START * FPS)} />
-  </AbsoluteFill>;
-};
+  </>;
+}
+export const OkeneEp: React.FC = () => <Chapter start={START} end={END} shots={SHOTS} wipes={OKENE_WIPES} overlays={okeneOverlays} />;

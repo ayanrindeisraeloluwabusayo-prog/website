@@ -5,7 +5,7 @@
 // Ink, lens and grade come from the cartoon-3d-short engine (src/w/ink.ts, lensblur.ts, grade.ts).
 import { useMemo } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -40,10 +40,10 @@ export class HatchEffect extends Effect {
   set amount(v: number) { (this.uniforms.get("amount") as THREE.Uniform).value = v; }
 }
 
-const makeBloom = () => {
+const makeBloom = (H0: number) => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.7, luminanceThreshold: 0.95, luminanceSmoothing: 0.25, mipmapBlur: true, levels: 6, radius: 0.65 });
   const mip = b.mipmapBlurPass; const setSize = mip.setSize.bind(mip);
-  mip.setSize = (w: number, h: number) => setSize(Math.round((1080 * w) / Math.max(h, 1)), 1080);
+  mip.setSize = (w: number, h: number) => setSize(Math.round((H0 * w) / Math.max(h, 1)), H0);
   return b;
 };
 
@@ -58,16 +58,16 @@ function Inner<T>({ def, from }: { def: ShotDef<T>; from: number }) {
   const f = useCurrentFrame();
   const { camera, scene, gl } = useThree();
   const built = useMemo(() => def.build(), [def]);
-  const cam = camera as THREE.PerspectiveCamera;
+  const cam = camera as THREE.PerspectiveCamera; const { height: VH } = useVideoConfig();
   const fx = useMemo(() => ({
     ink: new InkPass(scene, cam, { widthNear: 9.5, widthFar: 5.5, distNear: 3, distFar: 60, fadeNear: 90, fadeFar: 300 }),
-    lens: new LensBlur({ maxCoC: 26, nearScale: 1.2 }),
-    bloom: makeBloom(),
+    lens: new LensBlur({ maxCoC: Math.round(26 * VH / 1080), nearScale: 1.2 }),
+    bloom: makeBloom(VH),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADE_GN, 1),
     hatch: new HatchEffect(0.55),
     grain: new GrainEffect({ amount: 0.018, cellPx: 1.6 }),
-  }), [scene, cam]);
+  }), [scene, cam, VH]);
   scene.background = new THREE.Color(built.bg ?? "#071012");
   scene.fog = built.fog ?? null;
   const v = def.pose((f - from) / FPS, built.data, built.root);
@@ -82,7 +82,7 @@ function Inner<T>({ def, from }: { def: ShotDef<T>; from: number }) {
   fx.grain.seed = f;
   return <>
     <primitive object={built.root} dispose={null} />
-    <EffectComposer multisampling={4}>
+    <EffectComposer multisampling={VH >= 1080 ? 4 : 2}>
       <primitive object={fx.ink} dispose={null} />
       <primitive object={fx.lens.pre} dispose={null} />
       <primitive object={fx.lens.main} dispose={null} />
@@ -97,8 +97,9 @@ function Inner<T>({ def, from }: { def: ShotDef<T>; from: number }) {
 
 /** one 3D shot; `from` = the composition frame where this shot starts (it is mounted inside a <Sequence>, so frames are local) */
 export function Shot<T>({ def }: { def: ShotDef<T> }) {
+  const { width, height } = useVideoConfig();
   return <AbsoluteFill>
-    <ThreeCanvas width={W} height={H} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.05, far: 600 }}>
+    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.05, far: 600 }}>
       <Inner def={def} from={0} />
     </ThreeCanvas>
   </AbsoluteFill>;

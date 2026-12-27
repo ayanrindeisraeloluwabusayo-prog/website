@@ -6,7 +6,8 @@ import * as THREE from "three";
 import { NOINK } from "./ink";
 
 export type Expr = "neutral" | "worried" | "yawn" | "scream" | "grim" | "relief" | "shut";
-export type Look = { skin: string; hair: string; shirt: string; shorts: string; rim: string; light: -1 | 1; hairStyle?: "short" | "cap" | "helmet"; cap?: string; suit?: boolean };
+export type Look = { skin: string; hair: string; shirt: string; shorts: string; rim: string; light: -1 | 1; hairStyle?: "short" | "cap" | "helmet" | "long" | "scarf" | "wrap" | "hood" | "bald"; cap?: string; suit?: boolean;
+  bib?: string; straps?: string; vest?: string; dress?: boolean; glasses?: boolean; frost?: boolean; beard?: boolean };
 export type Pose = {
   expr: Expr; lookX?: number; lookY?: number; tilt?: number; lean?: number;
   armL: [number, number]; armR: [number, number]; legL?: [number, number]; legR?: [number, number];
@@ -52,11 +53,17 @@ function head(ctx: CanvasRenderingContext2D, L: Look, p: Pose) {
   const face = new Path2D("M-62 -30 Q-66 -104 0 -108 Q66 -104 62 -30 L58 34 Q48 92 0 102 Q-48 92 -58 34 Z");
   const ears = new Path2D("M-62 -8 q-18 4 -12 28 q5 14 15 10 Z M62 -8 q18 4 12 28 q-5 14 -15 10 Z");
   const rim = new Path2D(L.light === -1 ? "M-62 -30 L-58 34 Q-48 92 0 102" : "M62 -30 L58 34 Q48 92 0 102");
-  part(ctx, ears, dark(L.skin, 0.9), L, 0, 0.3);
+  if (L.hairStyle === "long") { const back = new Path2D("M-78 -40 Q-90 -128 0 -130 Q90 -128 78 -40 L92 150 Q60 176 0 160 Q-60 176 -92 150 Z"); part(ctx, back, L.hair, L, 0, 0.2); }
+  if (L.hairStyle === "scarf" || L.hairStyle === "wrap" || L.hairStyle === "hood") { const back = new Path2D("M-84 -30 Q-92 -140 0 -142 Q92 -140 84 -30 L90 110 Q50 150 0 146 Q-50 150 -90 110 Z"); part(ctx, back, L.cap ?? "#3a4a7a", L, 0, 0.2); }
+  if (L.hairStyle !== "scarf" && L.hairStyle !== "wrap" && L.hairStyle !== "hood") part(ctx, ears, dark(L.skin, 0.9), L, 0, 0.3);
   part(ctx, face, L.skin, L, 0, 0.12, 4.5, rim);
   // hair
   ctx.fillStyle = L.hair; ctx.strokeStyle = INKC; ctx.lineWidth = 4;
-  if (L.hairStyle !== "helmet") { const hair = new Path2D(L.hairStyle === "cap" ? "M-66 -40 Q-70 -118 0 -120 Q70 -118 66 -40 Q40 -58 0 -60 Q-40 -58 -66 -40 Z" : "M-64 -34 Q-70 -116 0 -118 Q70 -116 64 -34 Q56 -70 26 -80 Q-4 -68 -34 -82 Q-60 -66 -64 -34 Z");
+  if (L.hairStyle === "scarf" || L.hairStyle === "wrap") { const band = new Path2D("M-68 -28 Q-72 -124 0 -126 Q72 -124 68 -28 Q40 -72 0 -74 Q-40 -72 -68 -28 Z"); part(ctx, band, L.cap ?? "#3a4a7a", L, 0, 0.2); }
+  if (L.hairStyle === "hood") { ctx.save(); ctx.strokeStyle = INKC; ctx.lineWidth = 34; ctx.stroke(face); ctx.strokeStyle = "#d9d2c2"; ctx.lineWidth = 26; ctx.stroke(face); ctx.restore(); }
+  if (L.frost) { ctx.fillStyle = "rgba(20,12,10,0.85)"; ctx.beginPath(); ctx.ellipse(-4, 22, 20, 16, 0, 0, 7); ctx.ellipse(-40, 30, 16, 12, 0.3, 0, 7); ctx.ellipse(40, 28, 15, 12, -0.3, 0, 7); ctx.fill(); }
+  if (L.beard) { const b = new Path2D("M-56 34 Q-48 100 0 108 Q48 100 56 34 Q40 76 0 80 Q-40 76 -56 34 Z"); ctx.fillStyle = L.hair; ctx.fill(b); ctx.lineWidth = 3; ctx.stroke(b); }
+  if (L.hairStyle !== "helmet" && L.hairStyle !== "scarf" && L.hairStyle !== "wrap" && L.hairStyle !== "hood" && L.hairStyle !== "bald") { const hair = new Path2D(L.hairStyle === "cap" ? "M-66 -40 Q-70 -118 0 -120 Q70 -118 66 -40 Q40 -58 0 -60 Q-40 -58 -66 -40 Z" : "M-64 -34 Q-70 -116 0 -118 Q70 -116 64 -34 Q56 -70 26 -80 Q-4 -68 -34 -82 Q-60 -66 -64 -34 Z");
   ctx.fill(hair); ctx.stroke(hair); }
   if (L.hairStyle === "helmet") {
     const hd = new Path2D("M-96 -10 Q-104 -150 0 -154 Q104 -150 96 -10 L88 70 Q60 124 0 128 Q-60 124 -88 70 Z");
@@ -97,6 +104,10 @@ function head(ctx: CanvasRenderingContext2D, L: Look, p: Pose) {
   if (e === "worried" || e === "scream" || e === "grim") { ctx.fillStyle = "#e9b26a"; ctx.lineWidth = 2.5; const d = new Path2D("M50 -60 q7 12 0 19 q-7 -7 0 -19 z"); ctx.fill(d); ctx.stroke(d); }
 }
 
+function headExtras(ctx: CanvasRenderingContext2D, L: Look) {
+  if (L.glasses) { ctx.strokeStyle = INKC; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(-30, -14, 21, 0, 7); ctx.moveTo(51, -14); ctx.arc(30, -14, 21, 0, 7); ctx.moveTo(-9, -16); ctx.lineTo(9, -16); ctx.moveTo(-51, -18); ctx.lineTo(-62, -22); ctx.moveTo(51, -18); ctx.lineTo(62, -22); ctx.stroke(); }
+  if (L.hairStyle === "wrap") { const veil = new Path2D("M-66 8 Q0 -2 66 8 L62 60 Q46 106 0 112 Q-46 106 -62 60 Z"); part(ctx, veil, L.cap ?? "#3a4a7a", L, 0, 0.2); }
+}
 /** draw one character in one pose onto a fresh canvas */
 export function drawPerson(L: Look, p: Pose, cw = 600, ch = 1000): HTMLCanvasElement {
   const c = document.createElement("canvas"); c.width = cw; c.height = ch; const ctx = c.getContext("2d")!;
@@ -125,10 +136,15 @@ export function drawPerson(L: Look, p: Pose, cw = 600, ch = 1000): HTMLCanvasEle
   part(ctx, torso, L.shirt, L, 0, 0.1, 4.5, new Path2D(L.light === -1 ? "M-96 290 L-84 610" : "M96 290 L84 610"));
   ctx.strokeStyle = INKC; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-34, 282); ctx.quadraticCurveTo(0, 316, 34, 282); ctx.stroke(); // collar
   ctx.beginPath(); ctx.moveTo(-20, 420); ctx.quadraticCurveTo(-6, 470, -24, 520); ctx.moveTo(30, 380); ctx.quadraticCurveTo(40, 430, 26, 470); ctx.stroke(); // folds
-  if (!p.bust) part(ctx, new Path2D("M-86 590 L86 590 L88 640 L-88 640 Z"), L.shorts, L, 0, 0.1);
+  if (L.vest) { part(ctx, new Path2D("M-92 300 Q-50 286 -22 300 L-30 560 Q-60 572 -86 560 Z"), L.vest, L, -50, 0.1); part(ctx, new Path2D("M92 300 Q50 286 22 300 L30 560 Q60 572 86 560 Z"), L.vest, L, 50, 0.1);
+    ctx.strokeStyle = INKC; ctx.lineWidth = 3; for (const y of [380, 460]) { ctx.beginPath(); ctx.moveTo(-88, y); ctx.lineTo(88, y); ctx.stroke(); } }
+  if (L.straps) { for (const sx of [-1, 1]) part(ctx, new Path2D(`M${sx * 58} 292 L${sx * 80} 292 L${sx * 70} 520 L${sx * 50} 520 Z`), L.straps, L, sx * 60, 0.3); }
+  if (L.bib) { const b = new Path2D("M-50 400 L50 400 L48 486 L-48 486 Z"); part(ctx, b, "#f4f1ea", L, 0, 0.6, 3.5); ctx.fillStyle = INKC; ctx.font = "bold 52px Anton, sans-serif"; ctx.textAlign = "center"; ctx.fillText(L.bib, 0, 466); }
+  if (L.dress && !p.bust) part(ctx, new Path2D("M-86 560 L86 560 L120 770 Q0 790 -120 770 Z"), L.shorts, L, 0, 0.1);
+  else if (!p.bust) part(ctx, new Path2D("M-86 590 L86 590 L88 640 L-88 640 Z"), L.shorts, L, 0, 0.1);
   const neck = capsule([0, 222], [0, 292], 50, 56); part(ctx, neck, L.skin, L, 0, 0.1);
   front.forEach((i) => arm(i, i === 0 ? p.armL : p.armR));
-  ctx.save(); ctx.translate(0, 150); ctx.rotate(rad(p.tilt ?? 0)); head(ctx, L, p); ctx.restore();
+  ctx.save(); ctx.translate(0, 150); ctx.rotate(rad(p.tilt ?? 0)); head(ctx, L, p); headExtras(ctx, L); ctx.restore();
   return c;
 }
 
