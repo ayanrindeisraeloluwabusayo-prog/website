@@ -11,7 +11,7 @@ todo = [c for c, _, _ in CH if c not in sys.argv[2:] and not os.path.exists(f"ou
 print({c: rng[c] for c in todo}, flush=True)
 while todo:
     ready = [c for c in todo if done(c)]
-    busy = subprocess.run("pgrep -f 'remotion render'", shell=True, capture_output=True).stdout.strip()
+    busy = subprocess.run("pgrep -f '[r]emotion render'", shell=True, capture_output=True).stdout.strip()
     if not ready or busy: time.sleep(30); continue
     c = ready[0]; todo.remove(c)
     subprocess.run(["python3", "scripts/build_c.py"], check=True)
