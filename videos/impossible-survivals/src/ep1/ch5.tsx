@@ -1,4 +1,5 @@
 // Number 5: Left for Dead on Everest (Beck Weathers, May 1996). Times are in the first voice take's seconds (see timeline.ts).
+import { SurvivalFile } from "../w/files";
 import React from "react";
 import * as THREE from "three";
 import { ShotDef } from "../w/stage";
@@ -236,6 +237,7 @@ export const C5_SHOTS: S[] = [
   { a: 311.9, b: 314.6, def: doctor },
 ];
 const c5Overlays = (T: number) => <>
+  <SurvivalFile T={T} a={310.2} b={314.4} i={2} />
   <ChapterCard T={T} a={231.5} b={235.6} num="#5" title="LEFT FOR DEAD ON EVEREST" />
   <Caption T={T} a={244.4} b={246.6} text="MAY 1996" pos="tl" />
   <Caption T={T} a={246.9} b={251.0} text="BECK WEATHERS" sub="A DOCTOR FROM TEXAS" pos="bl" />

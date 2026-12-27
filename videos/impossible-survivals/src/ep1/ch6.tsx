@@ -1,4 +1,5 @@
 // Number 6: 133 Days on a Raft (Poon Lim, 1942-43). Times are in the first voice take's seconds (see timeline.ts).
+import { SurvivalFile } from "../w/files";
 import React from "react";
 import * as THREE from "three";
 import { ShotDef } from "../w/stage";
@@ -227,6 +228,7 @@ export const C6_SHOTS: S[] = [
   { a: 217.4, b: 231.2, def: sunset6 },
 ];
 const c6Overlays = (T: number) => <>
+  <SurvivalFile T={T} a={221.7} b={225.6} i={1} />
   <ChapterCard T={T} a={143.3} b={147.0} num="#6" title="133 DAYS ON A RAFT" />
   <Caption T={T} a={147.4} b={150.6} text="A WOODEN RAFT" sub="ABOUT 2.5 METRES LONG" pos="tr" />
   <Caption T={T} a={150.9} b={153.3} text="THE MIDDLE OF THE ATLANTIC" pos="tl" />
@@ -242,7 +244,7 @@ const c6Overlays = (T: number) => <>
   <Caption T={T} a={209.8} b={212.6} text="APRIL 5, 1943" pos="tl" />
   <Caption T={T} a={213.0} b={217.2} text="NEAR THE MOUTH OF THE AMAZON" sub="BRAZIL" pos="tr" />
   <Counter T={T} a={217.8} b={220.2} until={221.6} from={1} to={133} unit=" DAYS" pos="tl" sub="ALONE AT SEA" />
-  <Caption T={T} a={221.9} b={225.3} text="STILL THE WORLD RECORD" sub="SURVIVING ALONE ON A RAFT" pos="tr" />
+  <Caption T={T} a={221.9} b={225.3} text="STILL THE WORLD RECORD" sub="SURVIVING ALONE ON A RAFT" pos="tl" />
   <QuoteCard T={T} a={225.9} b={231.0} text="I hope no one will ever have to break that record." who="POON LIM" />
 </>;
 export const Ch6: React.FC = () => <Chapter start={C6.start} end={C6.end} shots={C6_SHOTS} wipes={[155.6, 171.0, 186.5, 201.4]} overlays={c6Overlays} />;

@@ -1,4 +1,5 @@
 // Number 7: Lost in the Sahara (Mauro Prosperi, 1994). Times are in the first voice take's seconds (see timeline.ts).
+import { SurvivalFile } from "../w/files";
 import React from "react";
 import * as THREE from "three";
 import { ShotDef } from "../w/stage";
@@ -285,6 +286,7 @@ export const C7_SHOTS: S[] = [
   { a: 136.3, b: 143.0, def: again },
 ];
 const c7Overlays = (T: number) => <>
+  <SurvivalFile T={T} a={138.6} b={142.8} i={0} />
   <ChapterCard T={T} a={49.7} b={53.8} num="#7" title="LOST IN THE SAHARA" />
   <Caption T={T} a={57.2} b={62.4} text="250 KM · 6 DAYS" sub="ACROSS THE SAHARA" pos="tr" />
   <Caption T={T} a={62.7} b={65.3} text="APRIL 1994" pos="tl" />

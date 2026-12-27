@@ -2,7 +2,7 @@
 // The directed take (voice/ep1d.wav) has different pacing, so every time is mapped sentence by sentence: each sentence's start
 // and end in the old take land on the same sentence's start and end in the new one, straight lines in between.
 import OLD from "../../voice/ep1.wav.sents.json";
-import NEW from "../../voice/ep1d.wav.sents.json";
+import NEW from "../../voice/ep1c.wav.sents.json";
 
 const ko: number[] = [0], kn: number[] = [0];
 (OLD as { start: number; end: number }[]).forEach((s, i) => { const n = (NEW as { start: number; end: number }[])[i]; ko.push(s.start, s.end); kn.push(n.start, n.end); });
@@ -13,4 +13,4 @@ const map = (x: number, a: number[], b: number[]) => {
 };
 export const toNew = (tOld: number) => map(tOld, ko, kn);
 export const toOld = (tNew: number) => map(tNew, kn, ko);
-export const VOICE = "ep1d.wav";
+export const VOICE = "ep1c.wav";

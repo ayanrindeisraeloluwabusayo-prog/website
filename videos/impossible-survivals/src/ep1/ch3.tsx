@@ -1,4 +1,5 @@
 // Number 3: The Heart That Stopped Under the Ice (Anna Bågenholm, May 1999). Times are in the first voice take's seconds.
+import { SurvivalFile } from "../w/files";
 import React from "react";
 import * as THREE from "three";
 import { ShotDef } from "../w/stage";
@@ -10,6 +11,7 @@ import { mapShot } from "../w/maps";
 import { L3, lerp, sm } from "./sets1";
 import { Caption, ChapterCard, Counter, QuoteCard, TwistCard } from "./overlays";
 import { Chapter, S } from "./chapter";
+import { mdCold, mdMonitor, mdThermo } from "../w/md";
 
 export const C3 = { start: 431.0, end: 531.0 };
 export const ANNA: Look = { skin: "#f2d2b8", hair: "#d8b878", shirt: "#c0392b", shorts: "#1d2430", rim: "#dfe9ff", light: 1, hairStyle: "long", glasses: false };
@@ -132,7 +134,7 @@ const drawECG = (g: CanvasRenderingContext2D, t: number, mode: "stop" | "back") 
   g.stroke(); g.shadowBlur = 0;
   g.font = "120px Anton"; g.textAlign = "right"; g.fillStyle = "#5af2a0"; g.fillText(alive(Math.min(3.2, t)) ? (mode === "back" ? "42" : "38") : "0", W - 70, 150); g.font = "44px Anton"; g.fillText("BPM", W - 70, 200);
 };
-const ecg = (mode: "stop" | "back"): ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> => ({
+export const ecg = (mode: "stop" | "back"): ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> => ({
   build: () => { const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 900; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const root = new THREE.Group(); root.add(noInk(new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })))); return { root, bg: "#06120e", data: { tex, cv } }; },
   pose: (t, d) => { drawECG(d.cv.getContext("2d")!, t, mode); d.tex.needsUpdate = true; return { pos: [0, 0, lerp(10.4, 9.6, t / 4)], look: [0, 0, 0], fov: 46 }; },
 });
@@ -147,7 +149,7 @@ const cutOut: ShotDef<{ r: Card[]; a: Card }> = {
   },
 };
 // ---- J: the thermometer: 37 down to 13.7
-const thermo: ShotDef<{ fluid: THREE.Mesh; tick: THREE.Group }> = {
+export const thermo: ShotDef<{ fluid: THREE.Mesh; tick: THREE.Group }> = {
   build: () => {
     const root = new THREE.Group(); root.add(new THREE.HemisphereLight("#e0f0ff", "#1a2a3a", 1.3)); const k = new THREE.DirectionalLight("#ffffff", 1.5); k.position.set(3, 4, 5); root.add(k);
     root.add(box(20, 12, 0.1, toon("#1c3a52"), 0, 0, -1));
@@ -202,7 +204,7 @@ const drawCold = (g: CanvasRenderingContext2D, t: number) => {
   g.save(); g.translate(1320, 470); g.rotate(t * 0.3); g.strokeStyle = "#3a86b8"; g.lineWidth = 16; g.lineCap = "round"; for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -150); g.moveTo(0, -95); g.lineTo(-40, -130); g.moveTo(0, -95); g.lineTo(40, -130); g.stroke(); } g.restore();
   g.globalAlpha = k; g.font = "56px Anton"; g.textAlign = "center"; g.fillStyle = "#0a0d0d"; g.fillText("COLD = THE BRAIN NEEDS ALMOST NO OXYGEN", W / 2, 840); g.globalAlpha = 1;
 };
-const coldDiagram: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
+export const coldDiagram: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
   build: () => { const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 900; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const root = new THREE.Group(); root.add(noInk(new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })))); return { root, bg: "#e9eff2", data: { tex, cv } }; },
   pose: (t, d) => { drawCold(d.cv.getContext("2d")!, t); d.tex.needsUpdate = true; return { pos: [0, 0, lerp(10.4, 9.8, t / 5)], look: [0, 0, 0], fov: 46 }; },
 };
@@ -226,20 +228,21 @@ export const C3_SHOTS: S[] = [
   { a: 458.8, b: 466.4, def: boots },
   { a: 466.4, b: 473.1, def: underIce(false) },
   { a: 473.1, b: 475.1, def: underIce(true) },
-  { a: 475.1, b: 477.3, def: ecg("stop") },
+  { a: 475.1, b: 477.3, md: mdMonitor("stop", 2.2) },
   { a: 477.3, b: 485.4, def: cutOut },
-  { a: 485.4, b: 492.9, def: thermo },
+  { a: 485.4, b: 492.9, md: mdThermo(7.5) },
   { a: 492.9, b: 497.2, def: saying },
   { a: 497.2, b: 501.8, def: heli3 },
   { a: 501.8, b: 504.8, def: cpr },
   { a: 504.8, b: 508.0, def: machine },
   { a: 508.0, b: 512.5, def: machine },
-  { a: 512.5, b: 517.6, def: coldDiagram },
-  { a: 517.6, b: 521.3, def: ecg("back") },
+  { a: 512.5, b: 517.6, md: mdCold(5.1) },
+  { a: 517.6, b: 521.3, md: mdMonitor("back", 3.7) },
   { a: 521.3, b: 525.9, def: recovering },
   { a: 525.9, b: 531.0, def: backAtWork },
 ];
 const c3Overlays = (T: number) => <>
+  <SurvivalFile T={T} a={526.6} b={530.8} i={4} />
   <ChapterCard T={T} a={431.3} b={435.5} num="#3" title="THE HEART THAT STOPPED UNDER THE ICE" />
   <Caption T={T} a={438.8} b={440.5} text="A PERFECT DAY" pos="tl" />
   <Caption T={T} a={443.5} b={447.9} text="MAY 1999" sub="NORTHERN NORWAY" pos="tl" />
@@ -252,8 +255,6 @@ const c3Overlays = (T: number) => <>
   <Caption T={T} a={475.3} b={477.2} text="HER HEART STOPS" pos="tl" />
   <Counter T={T} a={477.5} b={480.5} until={481.2} from={0} to={80} unit=" MINUTES" prefix="ABOUT " pos="tl" sub="BEFORE THEY CUT HER OUT" />
   <Caption T={T} a={481.4} b={485.3} text="NOT BREATHING" sub="NO PULSE" pos="tl" />
-  <Counter T={T} a={486.0} b={489.4} until={492.7} from={37} to={13.7} decimals={1} unit="°C" pos="tr" sub="HER BODY TEMPERATURE" />
-  <Caption T={T} a={489.7} b={492.7} text="NORMAL: ABOUT 37°C" pos="bl" />
   <QuoteCard T={T} a={493.1} b={497.0} text="You're not dead until you're warm and dead." who="A SAYING AMONG DOCTORS" />
   <Caption T={T} a={497.4} b={501.6} text="THEY DON'T GIVE UP" pos="tl" />
   <Caption T={T} a={502.0} b={504.7} text="CPR THE WHOLE WAY" pos="tl" />

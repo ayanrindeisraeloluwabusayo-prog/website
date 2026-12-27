@@ -1,5 +1,6 @@
 // Number 1: The Man Who Survived Two Atomic Bombs (Tsutomu Yamaguchi, August 1945). Times are in the first voice take's seconds.
 // Nothing graphic: the bombs are seen from kilometres away, the hurt shown only as bandages.
+import { SurvivalFile } from "../w/files";
 import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import * as THREE from "three";
@@ -13,6 +14,7 @@ import { mapShot } from "../w/maps";
 import { L3, lerp, sm } from "./sets1";
 import { Caption, ChapterCard, Counter, TwistCard } from "./overlays";
 import { Chapter, S } from "./chapter";
+import { mdCert, mdTwoCities } from "../w/md";
 
 export const C1 = { start: 635.2, end: 718.1 };
 export const TOM: Look = { skin: "#e8c49c", hair: "#1a1612", shirt: "#eeeae0", shorts: "#3a3f4a", rim: "#fff2d8", light: 1, hairStyle: "short" };
@@ -134,7 +136,7 @@ const drawTwo = (g: CanvasRenderingContext2D, t: number) => {
   city(430, "HIROSHIMA", "6 AUGUST", sm(t / 0.6)); city(1170, "NAGASAKI", "9 AUGUST", sm((t - 1.0) / 0.6));
   g.globalAlpha = sm((t - 2.0) / 0.5); g.font = "50px Anton"; g.fillStyle = "#0a0d0d"; g.textAlign = "center"; g.fillText("THE SAME MAN, ABOUT 3 KM AWAY, TWICE", W / 2, 840); g.globalAlpha = 1;
 };
-const twoCities: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
+export const twoCities: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
   build: () => { const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 900; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const root = new THREE.Group(); root.add(noInk(new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })))); return { root, bg: "#e9e3d2", data: { tex, cv } }; },
   pose: (t, d) => { drawTwo(d.cv.getContext("2d")!, t); d.tex.needsUpdate = true; return { pos: [0, 0, lerp(10.4, 9.8, t / 3.4)], look: [0, 0, 0], fov: 46 }; },
 };
@@ -158,7 +160,7 @@ const drawDoc = (g: CanvasRenderingContext2D, t: number) => {
   row(-40, "HIROSHIMA · 6 AUG 1945", sm((t - 0.8) / 0.5)); row(80, "NAGASAKI · 9 AUG 1945", sm((t - 1.8) / 0.5));
   g.globalAlpha = sm((t - 3.2) / 0.6); g.fillStyle = "#c0392b"; g.font = "46px Anton"; g.textAlign = "center"; g.fillText("THE ONLY PERSON EVER RECOGNISED THIS WAY", 0, 260); g.globalAlpha = 1; g.restore();
 };
-const document2009: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
+export const document2009: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
   build: () => { const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 900; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const root = new THREE.Group(); root.add(noInk(new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })))); return { root, bg: "#2a2e36", data: { tex, cv } }; },
   pose: (t, d) => { drawDoc(d.cv.getContext("2d")!, t); d.tex.needsUpdate = true; return { pos: [lerp(0.4, -0.2, t / 9), 0, lerp(10.6, 9.4, t / 9)], look: [0, 0, 0], fov: 46 }; },
 };
@@ -189,10 +191,10 @@ export const C1_SHOTS: S[] = [
   { a: 679.9, b: 686.1, def: office() },
   { a: 686.1, b: 691.0, def: office({ glare: true }) },
   { a: 691.0, b: 694.7, def: cloudShot({ harbour: true }) },
-  { a: 694.7, b: 698.1, def: twoCities },
+  { a: 694.7, b: 698.1, md: mdTwoCities(3.4) },
   { a: 698.1, b: 701.0, def: getsUp },
   { a: 701.0, b: 703.4, def: oldAge },
-  { a: 703.4, b: 712.4, def: document2009 },
+  { a: 703.4, b: 712.4, md: mdCert(9) },
   { a: 712.4, b: 718.1, def: speaking },
 ];
 /** a white flash over the whole frame */
@@ -201,6 +203,7 @@ export const Flash: React.FC<{ T: number; at: number; hold?: number; decay?: num
   return o > 0 ? <AbsoluteFill style={{ background: "#fffaf0", opacity: o }} /> : null;
 };
 const c1Overlays = (T: number) => <>
+  <SurvivalFile T={T} a={713.6} b={717.9} i={6} />
   <ChapterCard T={T} a={635.5} b={640.0} num="#1" title="THE MAN WHO SURVIVED TWO ATOMIC BOMBS" />
   <Caption T={T} a={640.3} b={642.0} text="A BUSINESS TRIP" pos="tl" />
   <Caption T={T} a={642.2} b={645.6} text="THE LAST DAY" sub="TOMORROW HE GOES HOME" pos="tl" />

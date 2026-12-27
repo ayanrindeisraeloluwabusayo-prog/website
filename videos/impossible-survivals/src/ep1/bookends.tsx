@@ -9,8 +9,10 @@ import { Specks, box, glow, noInk, textTex, toon } from "../w/kit3d";
 import { L3, lerp, sm } from "./sets1";
 import { Caption, Counter } from "./overlays";
 import { Chapter, S } from "./chapter";
-import { C7_SHOTS, MAURO } from "./ch7";
-import { C6_SHOTS, POON } from "./ch6";
+import { mdBoard, mdCert, mdEndStage, mdMonitor, mdPoll } from "../w/md";
+import { mdCaseBoard } from "../w/files";
+import { MAURO } from "./ch7";
+import { POON } from "./ch6";
 import { C5_SHOTS, BECK } from "./ch5";
 import { C4_SHOTS, JUL } from "./ch4";
 import { C3_SHOTS, ANNA } from "./ch3";
@@ -62,24 +64,24 @@ const drawBoard = (g: CanvasRenderingContext2D, t: number) => {
     g.save(); g.translate(x + 80, y + 120); g.scale(1, k); g.fillStyle = i === 6 ? GOLD : CREAM; g.strokeStyle = INKC; g.lineWidth = 8; g.fillRect(-80, -120, 160, 240); g.strokeRect(-80, -120, 160, 240);
     g.fillStyle = INKC; g.font = "150px Anton"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(7 - i), 0, 8); g.restore(); }
 };
-const board: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
+export const board: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
   build: () => { const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 900; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const root = new THREE.Group(); root.add(noInk(new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })))); return { root, bg: "#0d1016", data: { tex, cv } }; },
   pose: (t, d) => { drawBoard(d.cv.getContext("2d")!, t); d.tex.needsUpdate = true; return { pos: [0, 0, lerp(10.6, 9.6, sm(t / 7))], look: [0, 0, 0], fov: 46 }; },
 };
 
-const pick = (arr: S[], i: number) => arr[i].def;
+const pick = (arr: S[], i: number) => ({ def: arr[i].def, md: arr[i].md });
 export const HOOK_SHOTS: S[] = [
-  { a: 0.0, b: 7.2, def: pick(C4_SHOTS, 6) }, // a girl falls out of the sky, still in her seat
-  { a: 7.2, b: 12.8, def: pick(OK_SHOTS, 12) }, // a cook in the dark at the bottom of the ocean
-  { a: 12.8, b: 15.4, def: pick(C3_SHOTS, 7) }, // under the ice
-  { a: 15.4, b: 17.6, def: pick(C3_SHOTS, 18) }, // her heart starts again
-  { a: 17.6, b: 20.4, def: pick(C5_SHOTS, 1) }, // left for dead on Everest
-  { a: 20.4, b: 22.8, def: pick(C5_SHOTS, 11) }, // walks back into camp
-  { a: 22.8, b: 25.7, def: pick(C1_SHOTS, 5) }, // one bomb
-  { a: 25.7, b: 29.4, def: pick(C1_SHOTS, 14) }, // and another
+  { a: 0.0, b: 7.2, ...pick(C4_SHOTS, 6) }, // a girl falls out of the sky, still in her seat
+  { a: 7.2, b: 12.8, ...pick(OK_SHOTS, 12) }, // a cook in the dark at the bottom of the ocean
+  { a: 12.8, b: 15.4, ...pick(C3_SHOTS, 7) }, // under the ice
+  { a: 15.4, b: 17.6, md: mdMonitor("back", 1.6) }, // her heart starts again
+  { a: 17.6, b: 20.4, ...pick(C5_SHOTS, 1) }, // left for dead on Everest
+  { a: 20.4, b: 22.8, ...pick(C5_SHOTS, 11) }, // walks back into camp
+  { a: 22.8, b: 25.7, ...pick(C1_SHOTS, 5) }, // one bomb
+  { a: 25.7, b: 29.4, ...pick(C1_SHOTS, 14) }, // and another
   { a: 29.4, b: 34.7, def: lineup({ lightAt: 2.3 }) }, // should be dead... made it out
-  { a: 34.7, b: 41.8, def: board }, // counting down the seven
-  { a: 41.8, b: 49.4, def: pick(C1_SHOTS, 18) }, // number one took more than sixty years to make official
+  { a: 34.7, b: 41.8, md: mdBoard(7.1) }, // counting down the seven
+  { a: 41.8, b: 49.4, md: mdCert(7.6) }, // number one took more than sixty years to make official
 ];
 const hookOverlays = (T: number) => <>
   <HookTitle T={T} a={0.0} b={2.4} />
@@ -95,7 +97,6 @@ const hookOverlays = (T: number) => <>
   <Caption T={T} a={29.6} b={31.6} text="EVERY ONE SHOULD BE DEAD" pos="tl" />
   <Caption T={T} a={31.9} b={34.5} text="EVERY ONE MADE IT OUT" pos="tl" />
   <Caption T={T} a={35.0} b={41.6} text="THE 7 MOST IMPOSSIBLE SURVIVALS" sub="AND HOW EACH PERSON DID IT" pos="bl" />
-  <Counter T={T} a={44.0} b={47.0} until={49.2} from={1945} to={2009} unit="" plain pos="tr" sub="64 YEARS TO MAKE IT OFFICIAL" />
 </>;
 /** the opening headline: lands in the first frames */
 const HookTitle: React.FC<{ T: number; a: number; b: number }> = ({ T, a, b }) => {
@@ -110,20 +111,14 @@ export const Hook: React.FC = () => <Chapter start={HOOK.start} end={HOOK.end} s
 
 // ---- the close: one line per survivor, the lineup, the reminder, the question, and the end card
 export const CLOSE_SHOTS: S[] = [
-  { a: 718.1, b: 720.1, def: pick(C7_SHOTS, 8) }, // a runner in the sand
-  { a: 720.1, b: 722.4, def: pick(C6_SHOTS, 1) }, // a sailor alone on his raft
-  { a: 722.4, b: 725.0, def: pick(C5_SHOTS, 11) }, // a doctor who stood up in the snow
-  { a: 725.0, b: 727.3, def: pick(C4_SHOTS, 12) }, // a girl following a stream
-  { a: 727.3, b: 729.5, def: pick(C3_SHOTS, 18) }, // a heart that started again
-  { a: 729.5, b: 731.4, def: pick(OK_SHOTS, 16) }, // a cook in a bubble
-  { a: 731.4, b: 734.3, def: pick(C1_SHOTS, 16) }, // a man who got back up twice
-  { a: 734.3, b: 743.1, def: lineup({ lightAt: null, plates: true, push: true }) },
-  { a: 743.1, b: 750.0, def: pick(OK_SHOTS, 9) }, // sat in the dark at the bottom of the sea
-  { a: 750.0, b: 754.6, def: pick(OK_SHOTS, 22) }, // when help came, he took the hand
-  { a: 754.6, b: 759.0, def: lineup({ lightAt: null, plates: true }) }, // which one had it hardest?
-  { a: 759.0, b: 768.0, def: lineup({ lightAt: null }) }, // end card plays over it
+  // the case board: each survivor's file pins on as the narrator names them, then the pull-back on "none of them had superpowers"
+  { a: 718.1, b: 743.1, md: mdCaseBoard([0.1, 2.05, 4.35, 6.9, 9.15, 11.4, 13.3], 16.2, [19.3, 20.3, 21.2, 22.2], 25) },
+  { a: 743.1, b: 750.0, ...pick(OK_SHOTS, 9) }, // sat in the dark at the bottom of the sea
+  { a: 750.0, b: 754.6, ...pick(OK_SHOTS, 22) }, // when help came, he took the hand
+  { a: 754.6, b: 759.0, md: mdPoll(SEVEN.map((s) => s.name), 4.4) }, // which one had it hardest?
+  { a: 759.0, b: 768.0, md: mdEndStage(9) }, // end card plays over it
 ];
-const Verbs: React.FC<{ T: number; a: number }> = ({ T, a }) => {
+export const Verbs: React.FC<{ T: number; a: number }> = ({ T, a }) => {
   const words = ["WALKING", "FISHING", "BREATHING", "GETTING UP"]; const times = [a, a + 1.0, a + 1.9, a + 2.9];
   if (T < a - 0.2 || T > a + 5.6) return null; const out = interpolate(T, [a + 5.2, a + 5.6], [1, 0], cl);
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 70, opacity: out }}>
@@ -161,10 +156,7 @@ const closeOverlays = (T: number) => <>
   <Caption T={T} a={727.4} b={729.4} text="A HEART THAT STARTED AGAIN" pos="bl" />
   <Caption T={T} a={729.6} b={731.3} text="A COOK IN A BUBBLE" pos="bl" />
   <Caption T={T} a={731.5} b={734.2} text="A MAN WHO GOT BACK UP. TWICE" pos="bl" />
-  <Caption T={T} a={734.5} b={736.6} text="NO SUPERPOWERS" pos="bl" />
-  <Verbs T={T} a={737.4} />
   <Counter T={T} a={744.5} b={748.0} until={753.0} from={0} to={60} unit=" HOURS" pos="tl" sub="IN THE DARK, ON THE SEA FLOOR" />
-  <Caption T={T} a={754.8} b={758.8} text="WHO HAD IT HARDEST?" sub="TELL US IN THE COMMENTS" pos="bl" />
   <EndCard T={T} a={759.0} />
 </>;
-export const Close: React.FC = () => <Chapter start={CLOSE.start} end={CLOSE.end} shots={CLOSE_SHOTS} wipes={[734.3, 743.1]} overlays={closeOverlays} />;
+export const Close: React.FC = () => <Chapter start={CLOSE.start} end={CLOSE.end} shots={CLOSE_SHOTS} wipes={[743.1]} overlays={closeOverlays} />;

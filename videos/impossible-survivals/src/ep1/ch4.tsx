@@ -1,4 +1,5 @@
 // Number 4: The Girl Who Fell From the Sky (Juliane Koepcke, 24 December 1971). Times are in the first voice take's seconds.
+import { SurvivalFile } from "../w/files";
 import React from "react";
 import * as THREE from "three";
 import { ShotDef } from "../w/stage";
@@ -10,6 +11,7 @@ import { mapShot } from "../w/maps";
 import { L3, lerp, sm } from "./sets1";
 import { Caption, ChapterCard, Counter, QuoteCard, TwistCard } from "./overlays";
 import { Chapter, S } from "./chapter";
+import { mdRule, mdSeats } from "../w/md";
 
 export const C4 = { start: 314.6, end: 431.0 };
 export const JUL: Look = { skin: "#f0cfb0", hair: "#6a4a2a", shirt: "#e6e8ea", shorts: "#c8ced6", rim: "#ffe2b8", light: 1, hairStyle: "long", glasses: true, dress: true };
@@ -154,7 +156,7 @@ const drawRule = (g: CanvasRenderingContext2D, t: number) => {
   g.font = "64px Anton"; g.fillStyle = "#0a0d0d"; g.textAlign = "center";
   g.globalAlpha = k1; g.fillText("SMALL STREAMS", 330, 120); g.globalAlpha = k2; g.fillText("BIG RIVER", 960, 380); g.globalAlpha = k3; g.fillText("PEOPLE", 1380, 250); g.globalAlpha = 1;
 };
-const rule: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
+export const rule: ShotDef<{ tex: THREE.CanvasTexture; cv: HTMLCanvasElement }> = {
   build: () => {
     const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 900; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const root = new THREE.Group(); const m = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); root.add(noInk(m));
@@ -214,7 +216,7 @@ const canoe: ShotDef<{ b: THREE.Group; c: Card[]; water: THREE.Group }> = {
   },
 };
 // ---- P: 92 seats; one stays lit
-const survivor: ShotDef<{ seats: THREE.Mesh[]; one: THREE.Mesh }> = {
+export const survivor: ShotDef<{ seats: THREE.Mesh[]; one: THREE.Mesh }> = {
   build: () => {
     const root = new THREE.Group(); root.add(new THREE.HemisphereLight("#c8d0e0", "#202428", 1.4)); const kl = new THREE.DirectionalLight("#ffffff", 1.5); kl.position.set(4, 10, 6); root.add(kl); root.add(box(30, 0.1, 30, toon("#1e232c"), 0, -0.1, 0));
     const seats: THREE.Mesh[] = []; let n = 0;
@@ -245,17 +247,18 @@ export const C4_SHOTS: S[] = [
   { a: 359.0, b: 362.8, def: hurt },
   { a: 362.8, b: 371.5, def: station },
   { a: 371.5, b: 377.2, def: station },
-  { a: 377.2, b: 382.0, def: rule },
+  { a: 377.2, b: 382.0, md: mdRule(4.8) },
   { a: 382.0, b: 386.7, def: wading(false) },
   { a: 386.7, b: 393.7, def: wading(true) },
   { a: 393.7, b: 400.0, def: boatShelter(false) },
   { a: 400.0, b: 408.3, def: boatShelter(true) },
   { a: 408.3, b: 413.3, def: men },
   { a: 413.3, b: 417.5, def: canoe },
-  { a: 417.5, b: 422.5, def: survivor },
+  { a: 417.5, b: 422.5, md: mdSeats(5) },
   { a: 422.5, b: 431.0, def: today },
 ];
 const c4Overlays = (T: number) => <>
+  <SurvivalFile T={T} a={426.4} b={430.8} i={3} />
   <ChapterCard T={T} a={314.9} b={319.1} num="#4" title="THE GIRL WHO FELL FROM THE SKY" />
   <Caption T={T} a={319.4} b={320.8} text="17 YEARS OLD" pos="tl" />
   <Caption T={T} a={321.1} b={325.0} text="CHRISTMAS EVE" sub="FLYING HOME TO HER DAD" pos="tl" />

@@ -1,6 +1,6 @@
-"""old-take seconds -> frame numbers of a chapter composition (which runs on the directed take). usage: frames.py <start_old> t1 t2 ..."""
+"""old-take seconds -> frame numbers of a chapter composition (which runs on the current take (timeline.ts)). usage: frames.py <start_old> t1 t2 ..."""
 import json, sys
-o = json.load(open("voice/ep1.wav.sents.json")); n = json.load(open("voice/ep1d.wav.sents.json"))
+o = json.load(open("voice/ep1.wav.sents.json")); n = json.load(open("voice/ep1c.wav.sents.json"))
 ko, kn = [0.0], [0.0]
 for a, b in zip(o, n): ko += [a["start"], a["end"]]; kn += [b["start"], b["end"]]
 def m(x):

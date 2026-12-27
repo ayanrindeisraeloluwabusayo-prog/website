@@ -1,5 +1,6 @@
 // "The Bubble at the Bottom of the Sea" (Harrison Okene), chapter 2 of episode 1, in the 3D graphic-novel look.
 // Times are seconds in the episode voice track (voice/ep1.wav); this composition plays START..END of it.
+import { SurvivalFile } from "../w/files";
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { FPS, Shot, ShotDef } from "../w/stage";
@@ -50,7 +51,7 @@ export const Okene: React.FC = () => {
   useEffect(() => { Promise.all([document.fonts.load("64px Anton"), document.fonts.ready]).then(() => { setReady(true); continueRender(handle); }); }, [handle]);
   const fade = interpolate(T, [635.6, 636.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <AbsoluteFill style={{ background: "#05090a" }}>
-    {ready && SHOTS.map((s, i) => <Sequence key={i} from={fr(s.a)} durationInFrames={fr(s.b) - fr(s.a)} premountFor={12}><Shot def={s.def} /></Sequence>)}
+    {ready && SHOTS.map((s, i) => <Sequence key={i} from={fr(s.a)} durationInFrames={fr(s.b) - fr(s.a)} premountFor={12}><Shot def={s.def!} /></Sequence>)}
     {okeneOverlays(T)}
     {/* ink-blot transitions at the big jumps in place or time */}
     {[545.1, 551.6, 570.4, 589.6, 629.3].map((x) => <InkWipe key={x} T={T} at={x} />)}
@@ -62,6 +63,7 @@ export const Okene: React.FC = () => {
 export const OKENE_WIPES = [545.1, 551.6, 570.4, 589.6, 629.3];
 export function okeneOverlays(T: number) {
   return <>
+  <SurvivalFile T={T} a={630.6} b={635.0} i={5} />
     {/* comic captions, each one timed to its word */}
     <ChapterCard T={T} a={531.3} b={535.9} num="#2" title="THE BUBBLE AT THE BOTTOM OF THE SEA" />
     <Caption T={T} a={545.26} b={547.3} text="MAY 2013" pos="tl" />

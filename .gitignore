@@ -19,3 +19,7 @@ final/survival-sample-*.mp4
 final/survival-rich-looks.mp4
 final/survival-voice/
 final/*.mp4
+
+# voice C working files (regenerated)
+videos/impossible-survivals/voice/ep1c-raw.wav.parts/
+videos/impossible-survivals/public/ep1c.wav
