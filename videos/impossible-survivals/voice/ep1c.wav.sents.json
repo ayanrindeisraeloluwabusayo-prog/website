@@ -430,945 +430,945 @@
 "p": 24,
 "text": "You're lying in the snow, near the top of the highest mountain in the world.",
 "start": 205.31,
-"end": 209.784,
-"voiced": false
+"end": 208.944,
+"voiced": true
 },
 {
 "p": 24,
 "text": "And the people who find you decide you can't be saved.",
-"start": 209.964,
-"end": 213.029,
-"voiced": false
+"start": 209.124,
+"end": 212.566,
+"voiced": true
 },
 {
 "p": 25,
 "text": "May 1996.",
-"start": 213.379,
-"end": 215.506,
-"voiced": false
+"start": 212.916,
+"end": 214.95,
+"voiced": true
 },
 {
 "p": 25,
 "text": "Beck Weathers, a doctor from Texas, is climbing Mount Everest.",
-"start": 215.686,
-"end": 219.818,
-"voiced": false
+"start": 215.13,
+"end": 218.785,
+"voiced": true
 },
 {
 "p": 25,
 "text": "Near the top, his eyesight starts to fail, so he waits on the mountain for his team to come back down.",
-"start": 219.998,
-"end": 226.199,
-"voiced": false
+"start": 218.965,
+"end": 224.69,
+"voiced": true
 },
 {
 "p": 25,
 "text": "Then a huge storm hits.",
-"start": 226.379,
-"end": 228.271,
-"voiced": false
+"start": 224.87,
+"end": 226.413,
+"voiced": true
 },
 {
 "p": 25,
 "text": "That storm will kill eight climbers.",
-"start": 228.451,
-"end": 230.748,
-"voiced": false
+"start": 226.593,
+"end": 228.905,
+"voiced": true
 },
 {
 "p": 26,
 "text": "Beck is caught out in it all night.",
-"start": 231.098,
-"end": 233.246,
-"voiced": false
+"start": 229.255,
+"end": 231.609,
+"voiced": true
 },
 {
 "p": 26,
 "text": "By morning, he's so frozen that rescuers think he's beyond help.",
-"start": 233.426,
-"end": 237.537,
-"voiced": false
+"start": 231.789,
+"end": 235.721,
+"voiced": true
 },
 {
 "p": 26,
 "text": "They leave him where he lies.",
-"start": 237.717,
-"end": 239.716,
-"voiced": false
+"start": 235.901,
+"end": 237.765,
+"voiced": true
 },
 {
 "p": 26,
 "text": "And at home, his wife is told on the phone that her husband is dead.",
-"start": 239.896,
-"end": 243.964,
-"voiced": false
+"start": 237.945,
+"end": 242.24,
+"voiced": true
 },
 {
 "p": 27,
 "text": "But here's the twist: late that afternoon, Beck opens his eyes.",
-"start": 244.314,
-"end": 248.382,
-"voiced": false
+"start": 242.59,
+"end": 246.672,
+"voiced": true
 },
 {
 "p": 27,
 "text": "He can't feel his hands.",
-"start": 248.562,
-"end": 250.304,
-"voiced": false
+"start": 246.852,
+"end": 248.246,
+"voiced": true
 },
 {
 "p": 27,
 "text": "His face is black with frostbite.",
-"start": 250.484,
-"end": 252.803,
-"voiced": false
+"start": 248.426,
+"end": 250.439,
+"voiced": true
 },
 {
 "p": 27,
 "text": "But he stands up, and he walks, all by himself, back into camp.",
-"start": 252.983,
-"end": 256.923,
-"voiced": false
+"start": 250.619,
+"end": 255.063,
+"voiced": true
 },
 {
 "p": 28,
 "text": "His teammates can't believe what they're seeing.",
-"start": 257.273,
-"end": 259.89,
-"voiced": false
+"start": 255.413,
+"end": 257.917,
+"voiced": true
 },
 {
 "p": 28,
 "text": "They wrap him in sleeping bags and warm him through the night.",
-"start": 260.07,
-"end": 263.669,
-"voiced": false
+"start": 258.097,
+"end": 261.432,
+"voiced": true
 },
 {
 "p": 28,
 "text": "Days later, a Nepalese army pilot flies a helicopter up into the thin air to fetch him, one of the highest rescues ever attempted.",
-"start": 263.849,
-"end": 272.141,
-"voiced": false
+"start": 261.612,
+"end": 269.385,
+"voiced": true
 },
 {
 "p": 29,
 "text": "He lost his right hand and parts of his face.",
-"start": 272.491,
-"end": 275.471,
-"voiced": false
+"start": 269.735,
+"end": 272.494,
+"voiced": true
 },
 {
 "p": 29,
 "text": "But he went home to his family.",
-"start": 275.651,
-"end": 277.586,
-"voiced": false
+"start": 272.674,
+"end": 274.281,
+"voiced": true
 },
 {
 "p": 29,
 "text": "And he went back to work as a doctor.",
-"start": 277.766,
-"end": 279.935,
-"voiced": false
+"start": 274.461,
+"end": 276.197,
+"voiced": true
 },
 {
 "p": 30,
 "text": "Number four.",
-"start": 280.285,
-"end": 281.601,
-"voiced": false
+"start": 276.547,
+"end": 277.322,
+"voiced": true
 },
 {
 "p": 30,
 "text": "The Girl Who Fell From the Sky.",
-"start": 281.781,
-"end": 283.865,
-"voiced": false
+"start": 277.502,
+"end": 279.365,
+"voiced": true
 },
 {
 "p": 31,
 "text": "You're seventeen.",
-"start": 284.215,
-"end": 285.616,
-"voiced": false
+"start": 279.715,
+"end": 280.917,
+"voiced": true
 },
 {
 "p": 31,
 "text": "It's Christmas Eve, and you're flying home to see your dad.",
-"start": 285.796,
-"end": 289.331,
-"voiced": false
+"start": 281.097,
+"end": 284.177,
+"voiced": true
 },
 {
 "p": 32,
 "text": "December 24, 1971.",
-"start": 289.681,
-"end": 293.045,
-"voiced": false
+"start": 284.527,
+"end": 287.115,
+"voiced": true
 },
 {
 "p": 32,
 "text": "Juliane Kerp-keh and her mother board a plane in Lima, Peru, with 92 people on board.",
-"start": 293.225,
-"end": 298.893,
-"voiced": false
+"start": 287.295,
+"end": 293.319,
+"voiced": true
 },
 {
 "p": 32,
 "text": "Halfway through the flight, they fly into a huge thunderstorm.",
-"start": 299.073,
-"end": 303.077,
-"voiced": false
+"start": 293.499,
+"end": 297.239,
+"voiced": true
 },
 {
 "p": 32,
 "text": "Lightning hits the plane, and it breaks apart in the air.",
-"start": 303.257,
-"end": 306.792,
-"voiced": false
+"start": 297.419,
+"end": 300.349,
+"voiced": true
 },
 {
 "p": 33,
 "text": "And Juliane, still buckled into her row of seats, falls about three thousand metres, ten thousand feet, down into the Amazon rainforest.",
-"start": 307.142,
-"end": 316.095,
-"voiced": false
+"start": 300.699,
+"end": 309.325,
+"voiced": true
 },
 {
 "p": 34,
 "text": "She wakes up on the forest floor.",
-"start": 316.445,
-"end": 318.636,
-"voiced": false
+"start": 309.675,
+"end": 311.709,
+"voiced": true
 },
 {
 "p": 34,
 "text": "Alone.",
-"start": 318.816,
-"end": 319.832,
-"voiced": false
+"start": 311.889,
+"end": 312.707,
+"voiced": true
 },
 {
 "p": 34,
 "text": "Her collarbone is broken.",
-"start": 320.012,
-"end": 321.947,
-"voiced": false
+"start": 312.887,
+"end": 314.239,
+"voiced": true
 },
 {
 "p": 34,
 "text": "She has lost her glasses, one shoe, and her mother.",
-"start": 322.127,
-"end": 325.171,
-"voiced": false
+"start": 314.419,
+"end": 318.01,
+"voiced": true
 },
 {
 "p": 35,
 "text": "Now, most people would sit and wait.",
-"start": 325.521,
-"end": 327.967,
-"voiced": false
+"start": 318.36,
+"end": 320.671,
+"voiced": true
 },
 {
 "p": 35,
 "text": "But Juliane grew up at a research station in this same jungle, because her parents were scientists.",
-"start": 328.147,
-"end": 333.837,
-"voiced": false
+"start": 320.851,
+"end": 326.853,
+"voiced": true
 },
 {
 "p": 35,
 "text": "And her father once told her: if you're ever lost, find water, and follow it downstream.",
-"start": 334.017,
-"end": 339.322,
-"voiced": false
+"start": 327.033,
+"end": 332.417,
+"voiced": true
 },
 {
 "p": 35,
 "text": "Small streams lead to big rivers, and big rivers lead to people.",
-"start": 339.502,
-"end": 343.677,
-"voiced": false
+"start": 332.597,
+"end": 336.273,
+"voiced": true
 },
 {
 "p": 36,
 "text": "So she finds a little stream, and she follows it.",
-"start": 344.027,
-"end": 346.943,
-"voiced": false
+"start": 336.623,
+"end": 339.34,
+"voiced": true
 },
 {
 "p": 36,
 "text": "For days.",
-"start": 347.123,
-"end": 348.247,
-"voiced": false
+"start": 339.52,
+"end": 340.487,
+"voiced": true
 },
 {
 "p": 36,
 "text": "Wading through the water, with a small bag of sweets for food, and a cut on her arm that keeps getting worse.",
-"start": 348.427,
-"end": 354.756,
-"voiced": false
+"start": 340.667,
+"end": 346.563,
+"voiced": true
 },
 {
 "p": 37,
 "text": "But here's the twist: after nine days of walking, she finds a boat tied up by a small shelter.",
-"start": 355.106,
-"end": 361.03,
-"voiced": false
+"start": 346.913,
+"end": 352.381,
+"voiced": true
 },
 {
 "p": 37,
 "text": "She remembers how her dad once treated an animal's infected wound, so she pours fuel from the boat onto her arm, and she waits.",
-"start": 361.21,
-"end": 369.289,
-"voiced": false
+"start": 352.561,
+"end": 360.163,
+"voiced": true
 },
 {
 "p": 37,
 "text": "The next day, the men who use that shelter come back.",
-"start": 369.469,
-"end": 372.577,
-"voiced": false
+"start": 360.343,
+"end": 363.508,
+"voiced": true
 },
 {
 "p": 37,
 "text": "Lumberjacks.",
-"start": 372.757,
-"end": 374.03,
-"voiced": false
+"start": 363.688,
+"end": 364.613,
+"voiced": true
 },
 {
 "p": 37,
 "text": "They put her in a canoe and take her down the river to help.",
-"start": 374.21,
-"end": 377.617,
-"voiced": false
+"start": 364.793,
+"end": 367.744,
+"voiced": true
 },
 {
 "p": 38,
 "text": "Of the 92 people on that plane, Juliane was the only one who survived.",
-"start": 377.967,
-"end": 382.717,
-"voiced": false
+"start": 368.094,
+"end": 372.688,
+"voiced": true
 },
 {
 "p": 38,
 "text": "And today, she's a biologist who runs the same research station her parents built, protecting the jungle that almost killed her.",
-"start": 382.897,
-"end": 390.763,
-"voiced": false
+"start": 372.868,
+"end": 380.769,
+"voiced": true
 },
 {
 "p": 39,
 "text": "Number three.",
-"start": 391.113,
-"end": 392.407,
-"voiced": false
+"start": 381.119,
+"end": 381.937,
+"voiced": true
 },
 {
 "p": 39,
 "text": "The Heart That Stopped Under the Ice.",
-"start": 392.587,
-"end": 394.799,
-"voiced": false
+"start": 382.117,
+"end": 384.001,
+"voiced": true
 },
 {
 "p": 40,
 "text": "You're skiing down a steep slope with your friends.",
-"start": 395.149,
-"end": 397.959,
-"voiced": false
+"start": 384.351,
+"end": 386.812,
+"voiced": true
 },
 {
 "p": 40,
 "text": "It's a perfect day.",
-"start": 398.139,
-"end": 399.753,
-"voiced": false
+"start": 386.992,
+"end": 388.215,
+"voiced": true
 },
 {
 "p": 40,
 "text": "And then you lose control.",
-"start": 399.933,
-"end": 401.847,
-"voiced": false
+"start": 388.395,
+"end": 390.109,
+"voiced": true
 },
 {
 "p": 41,
 "text": "May 1999.",
-"start": 402.197,
-"end": 404.473,
-"voiced": false
+"start": 390.459,
+"end": 391.896,
+"voiced": true
 },
 {
 "p": 41,
 "text": "Anna Bo-gen-holm, a young doctor from Sweden, is skiing in the mountains of northern Norway.",
-"start": 404.653,
-"end": 410.555,
-"voiced": false
+"start": 392.076,
+"end": 397.31,
+"voiced": true
 },
 {
 "p": 41,
 "text": "She falls head first onto a frozen stream, smashes through the ice, and the water pulls her under.",
-"start": 410.735,
-"end": 416.745,
-"voiced": false
+"start": 397.49,
+"end": 402.937,
+"voiced": true
 },
 {
 "p": 42,
 "text": "Her friends grab her ski boots, but they can't pull her out.",
-"start": 417.095,
-"end": 420.843,
-"voiced": false
+"start": 403.287,
+"end": 406.388,
+"voiced": true
 },
 {
 "p": 42,
 "text": "The ice is too thick and the water is too strong.",
-"start": 421.023,
-"end": 424.344,
-"voiced": false
+"start": 406.568,
+"end": 409.413,
+"voiced": true
 },
 {
 "p": 42,
 "text": "Under the ice, Anna finds a small pocket of air, and she fights.",
-"start": 424.524,
-"end": 428.549,
-"voiced": false
+"start": 409.593,
+"end": 413.461,
+"voiced": true
 },
 {
 "p": 42,
 "text": "For about forty minutes.",
-"start": 428.729,
-"end": 430.365,
-"voiced": false
+"start": 413.641,
+"end": 415.035,
+"voiced": true
 },
 {
 "p": 43,
 "text": "Then she stops moving.",
-"start": 430.715,
-"end": 432.415,
-"voiced": false
+"start": 415.385,
+"end": 416.929,
+"voiced": true
 },
 {
 "p": 43,
 "text": "Her heart stops.",
-"start": 432.595,
-"end": 434.039,
-"voiced": false
+"start": 417.109,
+"end": 418.247,
+"voiced": true
 },
 {
 "p": 44,
 "text": "Rescuers finally cut her out after about eighty minutes.",
-"start": 434.389,
-"end": 438.116,
-"voiced": false
+"start": 418.597,
+"end": 421.676,
+"voiced": true
 },
 {
 "p": 44,
 "text": "She isn't breathing.",
-"start": 438.296,
-"end": 439.868,
-"voiced": false
+"start": 421.856,
+"end": 423.186,
+"voiced": true
 },
 {
 "p": 44,
 "text": "Her blood isn't moving.",
-"start": 440.048,
-"end": 441.897,
-"voiced": false
+"start": 423.366,
+"end": 424.653,
+"voiced": true
 },
 {
 "p": 44,
 "text": "And her body has cooled to thirteen point seven degrees Celsius.",
-"start": 442.077,
-"end": 446.017,
-"voiced": false
+"start": 424.833,
+"end": 428.958,
+"voiced": true
 },
 {
 "p": 44,
 "text": "A healthy body is about 37.",
-"start": 446.197,
-"end": 448.836,
-"voiced": false
+"start": 429.138,
+"end": 431.599,
+"voiced": true
 },
 {
 "p": 45,
 "text": "Doctors have a saying: you're not dead until you're warm and dead.",
-"start": 449.186,
-"end": 453.126,
-"voiced": false
+"start": 431.949,
+"end": 435.881,
+"voiced": true
 },
 {
 "p": 45,
 "text": "So for hours, they don't give up.",
-"start": 453.306,
-"end": 455.581,
-"voiced": false
+"start": 436.061,
+"end": 438.202,
+"voiced": true
 },
 {
 "p": 45,
 "text": "They fly her to the hospital, doing CPR the whole way, and connect her to a machine that warms her blood, little by little.",
-"start": 455.761,
-"end": 463.306,
-"voiced": false
+"start": 438.382,
+"end": 445.984,
+"voiced": true
 },
 {
 "p": 46,
 "text": "But here's the twist: the cold that should have killed her is what saved her.",
-"start": 463.656,
-"end": 467.788,
-"voiced": false
+"start": 446.334,
+"end": 450.437,
+"voiced": true
 },
 {
 "p": 46,
 "text": "Her body cooled down so fast that her brain needed almost no oxygen.",
-"start": 467.968,
-"end": 472.826,
-"voiced": false
+"start": 450.617,
+"end": 455.041,
+"voiced": true
 },
 {
 "p": 46,
 "text": "And hours later, her heart starts beating again.",
-"start": 473.006,
-"end": 475.964,
-"voiced": false
+"start": 455.221,
+"end": 458.257,
+"voiced": true
 },
 {
 "p": 47,
 "text": "Her body temperature was the lowest an adult had ever survived.",
-"start": 476.314,
-"end": 480.617,
-"voiced": false
+"start": 458.607,
+"end": 462.455,
+"voiced": true
 },
 {
 "p": 47,
 "text": "She woke up ten days later, and within months, she was back at work, as a doctor.",
-"start": 480.797,
-"end": 485.697,
-"voiced": false
+"start": 462.635,
+"end": 468.082,
+"voiced": true
 },
 {
 "p": 48,
 "text": "Number two.",
-"start": 486.047,
-"end": 487.32,
-"voiced": false
+"start": 468.432,
+"end": 469.207,
+"voiced": true
 },
 {
 "p": 48,
 "text": "The Bubble at the Bottom of the Sea.",
-"start": 487.5,
-"end": 489.712,
-"voiced": false
+"start": 469.387,
+"end": 471.251,
+"voiced": true
 },
 {
 "p": 49,
 "text": "You're at sea.",
-"start": 490.062,
-"end": 491.357,
-"voiced": false
+"start": 471.601,
+"end": 472.653,
+"voiced": true
 },
 {
 "p": 49,
 "text": "It's before sunrise, and you've just woken up to use the toilet.",
-"start": 491.537,
-"end": 495.562,
-"voiced": false
+"start": 472.833,
+"end": 476.425,
+"voiced": true
 },
 {
 "p": 49,
 "text": "Then the whole room turns upside down.",
-"start": 495.742,
-"end": 498.317,
-"voiced": false
+"start": 476.605,
+"end": 478.831,
+"voiced": true
 },
 {
 "p": 50,
 "text": "May twenty thirteen.",
-"start": 498.667,
-"end": 500.388,
-"voiced": false
+"start": 479.181,
+"end": 480.639,
+"voiced": true
 },
 {
 "p": 50,
 "text": "Harrison Oh-keh-neh is the cook on a tugboat called the Jass-con Four, working off the coast of Nigeria.",
-"start": 500.568,
-"end": 507.196,
-"voiced": false
+"start": 480.819,
+"end": 487.717,
+"voiced": true
 },
 {
 "p": 50,
 "text": "The boat rolls over in rough sea and sinks, upside down, about 30 metres to the bottom of the Atlantic Ocean.",
-"start": 507.376,
-"end": 514.559,
-"voiced": false
+"start": 487.897,
+"end": 494.283,
+"voiced": true
 },
 {
 "p": 51,
 "text": "Now Harrison is in total darkness, and the water is rising fast.",
-"start": 514.909,
-"end": 519.425,
-"voiced": false
+"start": 494.633,
+"end": 499.141,
+"voiced": true
 },
 {
 "p": 51,
 "text": "So he feels his way along the walls, room by room, until he finds a pocket of air trapped against a ceiling, just over a metre high.",
-"start": 519.605,
-"end": 527.982,
-"voiced": false
+"start": 499.321,
+"end": 507.115,
+"voiced": true
 },
 {
 "p": 51,
 "text": "And that bubble is all he has.",
-"start": 528.162,
-"end": 530.289,
-"voiced": false
+"start": 507.295,
+"end": 509.927,
+"voiced": true
 },
 {
 "p": 52,
 "text": "He's freezing.",
-"start": 530.639,
-"end": 531.5,
+"start": 510.277,
+"end": 511.137,
 "voiced": true
 },
 {
 "p": 52,
 "text": "He's hungry.",
-"start": 531.68,
-"end": 532.476,
+"start": 511.317,
+"end": 512.114,
 "voiced": true
 },
 {
 "p": 52,
 "text": "He has a few sips of a fizzy drink.",
-"start": 532.656,
-"end": 534.946,
+"start": 512.294,
+"end": 514.584,
 "voiced": true
 },
 {
 "p": 52,
 "text": "He can't tell if it's day or night, and every hour, the air feels a little thinner.",
-"start": 535.126,
-"end": 539.827,
+"start": 514.764,
+"end": 519.465,
 "voiced": true
 },
 {
 "p": 53,
 "text": "Up on the surface, everyone has given up.",
-"start": 540.177,
-"end": 542.659,
+"start": 519.815,
+"end": 522.297,
 "voiced": true
 },
 {
 "p": 53,
 "text": "Eleven of his crewmates are gone.",
-"start": 542.839,
-"end": 544.724,
+"start": 522.477,
+"end": 524.361,
 "voiced": true
 },
 {
 "p": 53,
 "text": "And the divers who finally arrive are not a rescue team.",
-"start": 544.904,
-"end": 548.004,
+"start": 524.541,
+"end": 527.642,
 "voiced": true
 },
 {
 "p": 53,
 "text": "They've come to bring up bodies.",
-"start": 548.184,
-"end": 549.898,
+"start": 527.822,
+"end": 529.536,
 "voiced": true
 },
 {
 "p": 54,
 "text": "But here's the twist: about 60 hours after the boat went down, a diver swims into the room, and a hand reaches out of the dark and grabs him.",
-"start": 550.248,
-"end": 558.277,
+"start": 529.886,
+"end": 537.915,
 "voiced": true
 },
 {
 "p": 54,
 "text": "It's Harrison.",
-"start": 558.457,
-"end": 559.51,
+"start": 538.095,
+"end": 539.147,
 "voiced": true
 },
 {
 "p": 54,
 "text": "He's alive.",
-"start": 559.69,
-"end": 560.55,
+"start": 539.327,
+"end": 540.188,
 "voiced": true
 },
 {
 "p": 55,
 "text": "He can't just swim up.",
-"start": 560.9,
-"end": 562.124,
+"start": 540.538,
+"end": 541.761,
 "voiced": true
 },
 {
 "p": 55,
 "text": "Coming up too fast from that deep could kill him.",
-"start": 562.304,
-"end": 565.042,
+"start": 541.941,
+"end": 544.679,
 "voiced": true
 },
 {
 "p": 55,
 "text": "So the divers bring him up inside a sealed chamber, and he spends another two and a half days in it while his body slowly gets used to normal air again.",
-"start": 565.222,
-"end": 573.698,
+"start": 544.859,
+"end": 553.336,
 "voiced": true
 },
 {
 "p": 56,
 "text": "Of the twelve men on that boat, Harrison Oh-keh-neh is the only one who came home.",
-"start": 574.048,
-"end": 578.984,
+"start": 553.686,
+"end": 558.621,
 "voiced": true
 },
 {
 "p": 57,
 "text": "Number one.",
-"start": 579.334,
-"end": 580.066,
+"start": 558.971,
+"end": 559.704,
 "voiced": true
 },
 {
 "p": 57,
 "text": "The Man Who Survived Two Atomic Bombs.",
-"start": 580.246,
-"end": 583.432,
+"start": 559.884,
+"end": 563.07,
 "voiced": true
 },
 {
 "p": 58,
 "text": "You're on a business trip.",
-"start": 583.782,
-"end": 585.176,
+"start": 563.42,
+"end": 564.814,
 "voiced": true
 },
 {
 "p": 58,
 "text": "It's your last day, and tomorrow you go home.",
-"start": 585.356,
-"end": 588.222,
+"start": 564.994,
+"end": 567.86,
 "voiced": true
 },
 {
 "p": 59,
 "text": "August 6, 1945.",
-"start": 588.572,
-"end": 590.777,
+"start": 568.21,
+"end": 570.415,
 "voiced": true
 },
 {
 "p": 59,
 "text": "Tsoo-toh-moo Yamaguchi, a 29-year-old engineer, is in Hiroshima for work.",
-"start": 590.957,
-"end": 596.212,
+"start": 570.595,
+"end": 575.85,
 "voiced": true
 },
 {
 "p": 59,
 "text": "He's walking to the shipyard when there's a flash brighter than the sun.",
-"start": 596.392,
-"end": 600.005,
+"start": 576.03,
+"end": 579.643,
 "voiced": true
 },
 {
 "p": 60,
 "text": "The atomic bomb has exploded about three kilometres away.",
-"start": 600.355,
-"end": 604.245,
+"start": 579.993,
+"end": 583.883,
 "voiced": true
 },
 {
 "p": 60,
 "text": "The blast throws him to the ground and badly burns him.",
-"start": 604.425,
-"end": 607.654,
+"start": 584.063,
+"end": 587.291,
 "voiced": true
 },
 {
 "p": 60,
 "text": "He spends the night in a shelter.",
-"start": 607.834,
-"end": 609.548,
+"start": 587.471,
+"end": 589.185,
 "voiced": true
 },
 {
 "p": 60,
 "text": "The next day, bandaged, he takes a train home, to his own city.",
-"start": 609.728,
-"end": 613.788,
+"start": 589.365,
+"end": 593.426,
 "voiced": true
 },
 {
 "p": 60,
 "text": "His home is Nagasaki.",
-"start": 613.968,
-"end": 615.597,
+"start": 593.606,
+"end": 595.235,
 "voiced": true
 },
 {
 "p": 61,
 "text": "On August 9, he goes back to work.",
-"start": 615.947,
-"end": 618.386,
+"start": 595.585,
+"end": 598.024,
 "voiced": true
 },
 {
 "p": 61,
 "text": "His boss asks what happened, and Tsoo-toh-moo starts telling him about the flash in Hiroshima.",
-"start": 618.566,
-"end": 624.099,
+"start": 598.204,
+"end": 603.737,
 "voiced": true
 },
 {
 "p": 62,
 "text": "But here's the twist: right then, the room fills with that same white light.",
-"start": 624.449,
-"end": 629.192,
+"start": 604.087,
+"end": 608.83,
 "voiced": true
 },
 {
 "p": 62,
 "text": "The second atomic bomb has just hit Nagasaki.",
-"start": 629.372,
-"end": 632.473,
+"start": 609.01,
+"end": 612.111,
 "voiced": true
 },
 {
 "p": 62,
 "text": "And once again, he's about three kilometres away.",
-"start": 632.653,
-"end": 635.391,
+"start": 612.291,
+"end": 615.029,
 "voiced": true
 },
 {
 "p": 62,
 "text": "And once again, he survives.",
-"start": 635.571,
-"end": 637.733,
+"start": 615.209,
+"end": 617.371,
 "voiced": true
 },
 {
 "p": 63,
 "text": "He lived to be 93.",
-"start": 638.083,
-"end": 639.605,
+"start": 617.721,
+"end": 619.243,
 "voiced": true
 },
 {
 "p": 63,
 "text": "In two thousand and nine, Japan officially recognised him as a survivor of both bombs, the only person ever recognised that way.",
-"start": 639.785,
-"end": 648.347,
+"start": 619.423,
+"end": 627.985,
 "voiced": true
 },
 {
 "p": 63,
 "text": "He spent his later years speaking out, so that no one would ever have to see what he saw.",
-"start": 648.527,
-"end": 653.313,
+"start": 628.165,
+"end": 632.951,
 "voiced": true
 },
 {
 "p": 64,
 "text": "A runner in the sand.",
-"start": 653.663,
-"end": 654.929,
+"start": 633.301,
+"end": 634.567,
 "voiced": true
 },
 {
 "p": 64,
 "text": "A sailor with a bent nail.",
-"start": 655.109,
-"end": 656.887,
+"start": 634.747,
+"end": 636.525,
 "voiced": true
 },
 {
 "p": 64,
 "text": "A doctor who stood up in the snow.",
-"start": 657.067,
-"end": 659.186,
+"start": 636.705,
+"end": 638.824,
 "voiced": true
 },
 {
 "p": 64,
 "text": "A girl following a stream.",
-"start": 659.366,
-"end": 661.038,
+"start": 639.004,
+"end": 640.675,
 "voiced": true
 },
 {
 "p": 64,
 "text": "A heart that started again.",
-"start": 661.218,
-"end": 662.569,
+"start": 640.855,
+"end": 642.207,
 "voiced": true
 },
 {
 "p": 64,
 "text": "A cook in a bubble.",
-"start": 662.749,
-"end": 663.972,
+"start": 642.387,
+"end": 643.61,
 "voiced": true
 },
 {
 "p": 64,
 "text": "And a man who got back up twice.",
-"start": 664.152,
-"end": 666.165,
+"start": 643.79,
+"end": 645.803,
 "voiced": true
 },
 {
 "p": 65,
 "text": "None of them had superpowers.",
-"start": 666.515,
-"end": 668.677,
+"start": 646.153,
+"end": 648.315,
 "voiced": true
 },
 {
 "p": 65,
 "text": "Each of them just refused to stop doing one small thing: walking, fishing, breathing, getting up.",
-"start": 668.857,
-"end": 675.307,
+"start": 648.495,
+"end": 654.945,
 "voiced": true
 },
 {
 "p": 65,
 "text": "So the next time something feels impossible, remember: a man sat in the dark at the bottom of the sea for 60 hours, and when help came, he was still ready to reach out his hand.",
-"start": 675.487,
-"end": 685.948,
+"start": 655.125,
+"end": 665.585,
 "voiced": true
 },
 {
 "p": 66,
 "text": "Which one do you think had it hardest?",
-"start": 686.298,
-"end": 688.332,
+"start": 665.935,
+"end": 667.969,
 "voiced": true
 },
 {
 "p": 66,
 "text": "Tell us in the comments.",
-"start": 688.512,
-"end": 689.607,
+"start": 668.149,
+"end": 669.245,
 "voiced": true
 },
 {
 "p": 66,
 "text": "And subscribe, because next time, we're doing the luckiest escapes in history.",
-"start": 689.787,
-"end": 694.722,
+"start": 669.425,
+"end": 674.36,
 "voiced": true
 }
 ]

@@ -9,14 +9,17 @@ rng = {c: (r[0], r[-1] + 1 + (1 if r[-1] + 1 < len(O) else 0)) for c, r in rng.i
 done = lambda c: all(os.path.exists(f"voice/ep1c-raw.wav.parts/{i:04d}.wav") for i in range(*rng[c]))
 todo = [c for c, _, _ in CH if c not in sys.argv[2:] and not os.path.exists(f"out/ch/{c}.mp4") and not os.path.exists(f"out/ch/{c}.tmp.mp4") and not (c == "Ch7" and os.path.exists("out/ch/Ch7b.mp4"))]
 print({c: rng[c] for c in todo}, flush=True)
-while todo:
+running = []
+while todo or running:
+    running = [(c, pr) for c, pr in running if pr.poll() is None]
+    voicing = subprocess.run("pgrep -f '[c]bx_read'", shell=True, capture_output=True).stdout.strip()
+    busy = subprocess.run("pgrep -f 'node .*[r]emotion render'", shell=True, capture_output=True).stdout.split()
+    slots = (1 if voicing else 3) - len(busy)
     ready = [c for c in todo if done(c)]
-    busy = subprocess.run("pgrep -f '[r]emotion render'", shell=True, capture_output=True).stdout.strip()
-    if not ready or busy: time.sleep(30); continue
+    if not ready or slots <= 0: time.sleep(30); continue
     c = ready[0]; todo.remove(c)
     subprocess.run(["python3", "scripts/build_c.py"], check=True)
     b = f"{SC}/qb_{c}"; subprocess.run(f"rm -rf {b}; npx remotion bundle src/index.ts --out-dir {b} > /dev/null 2>&1", shell=True)
-    print("render", c, time.strftime("%H:%M"), flush=True); t0 = time.time()
     if c == "Ch7":
         NW = json.load(open("voice/ep1c.wav.sents.json")); ko, kn = [0.0], [0.0]
         for x, y in zip(O, NW): ko += [x["start"], x["end"]]; kn += [y["start"], y["end"]]
@@ -26,6 +29,7 @@ while todo:
         total = round((m(143.0) - m(49.4)) * 24)
         job = f"Ch7:{open(SC + '/ch7a_N').read().strip()}-{total - 1}:Ch7b"
     else: job = c
-    subprocess.run([f"{SC}/rend.sh", b, job])
-    print("finished", c, round((time.time() - t0) / 60, 1), "min", flush=True)
-    subprocess.run(f"rm -rf {b}", shell=True)
+    print("render", c, time.strftime("%H:%M"), flush=True)
+    running.append((c, subprocess.Popen([f"{SC}/rend.sh", b, job], stdout=open(f"{SC}/rend_{c}.log", "w"), stderr=subprocess.STDOUT)))
+    time.sleep(20)
+print("ALL DONE", time.strftime("%H:%M"), flush=True)

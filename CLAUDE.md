@@ -134,6 +134,9 @@ the repository is public, so it downloads straight away with no sign-in. Also tr
 long videos in chapters (1-2 minutes each) and join them at the end. **In a cloud session, background jobs die when Claude's turn ends** (the container is put to sleep between
 turns; seen twice on 27 Dec 2026): stay in the turn and poll with `sleep` until a long render or voice job has finished, and
 never run two voice models plus a render plus extra stills at once (memory). Shorts keep the under-30 MB rule above.
+**Upload file the owner posts (27 Dec 2026):** the owner had a huge file that never finished uploading, so the file to post is a
+YouTube-ready 1080p at about 4 Mb/s (H.264 yuv420p, AAC 192k, faststart, -14 LUFS): about 325 MB for 11 minutes, named
+`<name>-YOUTUBE-1080p.mp4`. Send it plus the 720p copy; keep the 8 Mb/s master only on disk unless asked.
 
 ## Thumbnails
 
