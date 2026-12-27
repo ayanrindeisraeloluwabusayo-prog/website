@@ -4,9 +4,13 @@ import "@fontsource/anton/400.css";
 import React from "react";
 import { Composition } from "remotion";
 import { LookA, LookB, LookC } from "./Looks";
+import { SampleB, SampleBD, Thumb, SAMPLE_FRAMES, FPS } from "./Sample";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="SampleB" component={SampleB} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
+    <Composition id="SampleBD" component={SampleBD} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
+    <Composition id="Thumb" component={Thumb} width={1920} height={1080} fps={FPS} durationInFrames={1} />
     <Composition id="LookA" component={LookA} width={1920} height={1080} fps={24} durationInFrames={1} />
     <Composition id="LookB" component={LookB} width={1920} height={1080} fps={24} durationInFrames={1} />
     <Composition id="LookC" component={LookC} width={1920} height={1080} fps={24} durationInFrames={1} />
