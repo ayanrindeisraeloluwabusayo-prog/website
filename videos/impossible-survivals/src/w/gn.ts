@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { NOINK } from "./ink";
 
-export type Expr = "neutral" | "worried" | "yawn" | "scream" | "grim" | "relief" | "shut";
+export type Expr = "neutral" | "worried" | "yawn" | "scream" | "grim" | "relief" | "shut" | "terror";
 export type Look = { skin: string; hair: string; shirt: string; shorts: string; rim: string; light: -1 | 1; hairStyle?: "short" | "cap" | "helmet" | "long" | "scarf" | "wrap" | "hood" | "bald"; cap?: string; suit?: boolean;
   bib?: string; straps?: string; vest?: string; dress?: boolean; glasses?: boolean; frost?: boolean; stumpR?: boolean; beard?: boolean; bandage?: boolean };
 export type Pose = {
@@ -85,18 +85,20 @@ function head(ctx: CanvasRenderingContext2D, L: Look, p: Pose) {
   const e = p.expr;
   // brows
   ctx.lineWidth = 6; ctx.beginPath();
-  if (e === "worried" || e === "scream") { ctx.moveTo(-46, -30); ctx.lineTo(-14, -42); ctx.moveTo(46, -30); ctx.lineTo(14, -42); }
+  if (e === "terror") { ctx.lineWidth = 7; ctx.moveTo(-50, -38); ctx.quadraticCurveTo(-30, -44, -12, -62); ctx.moveTo(50, -38); ctx.quadraticCurveTo(30, -44, 12, -62); }
+  else if (e === "worried" || e === "scream") { ctx.moveTo(-46, -30); ctx.lineTo(-14, -42); ctx.moveTo(46, -30); ctx.lineTo(14, -42); }
   else if (e === "grim") { ctx.moveTo(-46, -42); ctx.lineTo(-12, -32); ctx.moveTo(46, -42); ctx.lineTo(12, -32); }
   else { ctx.moveTo(-46, -36); ctx.quadraticCurveTo(-30, -44, -12, -38); ctx.moveTo(46, -36); ctx.quadraticCurveTo(30, -44, 12, -38); }
   ctx.stroke();
   // eyes
   const shut = e === "yawn" || e === "shut";
-  const big = e === "scream" ? 1.35 : e === "worried" ? 1.1 : 1;
+  const big = e === "terror" ? 1.25 : e === "scream" ? 1.35 : e === "worried" ? 1.1 : 1; const tall = e === "terror" ? 1.9 : 1;
   for (const s of [-1, 1]) {
     const x = s * 30;
     if (shut) { ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(x - 15, -14); ctx.quadraticCurveTo(x, -6, x + 15, -14); ctx.stroke(); continue; }
-    ctx.beginPath(); ctx.ellipse(x, -14, 16 * big, 9 * big, 0, 0, Math.PI * 2); ctx.fillStyle = "#efeadc"; ctx.fill(); ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(x + lx, -14 + ly, 5.5 * (e === "scream" ? 0.8 : 1), 0, Math.PI * 2); ctx.fillStyle = INKC; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, -14, 16 * big, 9 * big * tall, 0, 0, Math.PI * 2); ctx.fillStyle = "#efeadc"; ctx.fill(); ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + lx, -14 + ly, 5.5 * (e === "scream" ? 0.8 : e === "terror" ? 0.55 : 1), 0, Math.PI * 2); ctx.fillStyle = INKC; ctx.fill();
+    if (e === "terror") continue;
     ctx.beginPath(); ctx.arc(x + lx + 1.8, -16 + ly, 1.8, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
   }
   // nose
@@ -105,10 +107,14 @@ function head(ctx: CanvasRenderingContext2D, L: Look, p: Pose) {
   ctx.lineWidth = 4.5; ctx.beginPath();
   if (e === "yawn") { ctx.ellipse(0, 64, 13, 20, 0, 0, Math.PI * 2); ctx.fillStyle = "#3a1412"; ctx.fill(); ctx.stroke(); }
   else if (e === "scream") { ctx.ellipse(0, 66, 18, 24, 0, 0, Math.PI * 2); ctx.fillStyle = "#3a1412"; ctx.fill(); ctx.stroke(); }
+  else if (e === "terror") { ctx.moveTo(-26, 50); ctx.quadraticCurveTo(0, 40, 26, 50); ctx.quadraticCurveTo(30, 96, 0, 100); ctx.quadraticCurveTo(-30, 96, -26, 50); ctx.fillStyle = "#2a0c0a"; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-20, 51); ctx.quadraticCurveTo(0, 44, 20, 51); ctx.lineTo(18, 57); ctx.quadraticCurveTo(0, 51, -18, 57); ctx.closePath(); ctx.fillStyle = "#efeadc"; ctx.fill(); ctx.lineWidth = 2.5; ctx.stroke(); }
   else if (e === "worried") { ctx.moveTo(-20, 66); ctx.quadraticCurveTo(0, 56, 20, 66); ctx.stroke(); }
   else if (e === "grim") { ctx.moveTo(-22, 62); ctx.lineTo(22, 62); ctx.stroke(); }
   else if (e === "relief") { ctx.moveTo(-22, 58); ctx.quadraticCurveTo(0, 74, 22, 58); ctx.stroke(); }
   else { ctx.moveTo(-18, 62); ctx.quadraticCurveTo(0, 66, 18, 62); ctx.stroke(); }
+  if (e === "terror") { ctx.fillStyle = "#cfe6ff"; ctx.lineWidth = 2.5; for (const d0 of ["M50 -66 q8 14 0 22 q-8 -8 0 -22 z", "M-56 -50 q7 12 0 19 q-7 -7 0 -19 z", "M58 8 q6 10 0 16 q-6 -6 0 -16 z"]) { const d = new Path2D(d0); ctx.fill(d); ctx.stroke(d); }
+    ctx.strokeStyle = "rgba(10,13,13,0.55)"; ctx.lineWidth = 3; ctx.beginPath(); for (const sx of [-1, 1]) { ctx.moveTo(sx * 44, 8); ctx.quadraticCurveTo(sx * 30, 16, sx * 16, 8); } ctx.stroke(); ctx.strokeStyle = INKC; }
   if (e === "worried" || e === "scream" || e === "grim") { ctx.fillStyle = "#e9b26a"; ctx.lineWidth = 2.5; const d = new Path2D("M50 -60 q7 12 0 19 q-7 -7 0 -19 z"); ctx.fill(d); ctx.stroke(d); }
 }
 
