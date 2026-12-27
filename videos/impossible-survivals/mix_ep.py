@@ -52,7 +52,7 @@ put(WHOOSH, 0.0, -2); put(KICK, 0.06, -6, fade=0.02)                      # the 
 span("502671", 0.0, 7.2, -4, fade=0.6); put(WHOOSH, 2.38, -2)             # falling, wind rush
 span("493076", 7.2, 12.8, -6); put("836009", 8.2, -6); put("700705", 10.5, -12)
 span("277672", 12.8, 15.4, -6); put("666549", 12.9, -4, fade=0.02)        # under the ice
-put("787636", 15.55, -4); put("787636", 16.5, -4)                         # the heart starts again
+flat(15.4, 16.04, -20); beep(15.4 + 1.07 / 1.2, -12); put("787636", 16.4, -6)   # flat line, then the heart starts again
 span("726317", 17.6, 22.8, -2, fade=0.3)                                  # Everest storm
 put("675993", 22.8, 0, fade=0.02); put("675993", 25.7, 0, fade=0.02)      # the two bombs
 span("750906", 26.5, 29.4, -12)
@@ -74,6 +74,60 @@ span("502671", 112.0, 117.4, -10, fade=0.8)                               # the 
 span("726317", 117.4, 136.3, -18); put(BLIP, 131.0, -10, fade=0.005)      # nomads, police, the Algeria map
 span("726317", 136.3, 143.0, -16)
 wipes([62.6, 71.9, 88.5, 103.5, 129.9, 136.3]); survival_file(138.6)
+
+# ================= #6 POON LIM, ATLANTIC =================
+put(WHOOSH, 143.05, -2); put(KICK, 143.25, -8, fade=0.02); span("271097", 143.0, 147.0, -12)
+span("271097", 147.0, 155.6, -8); put(BLIP, 156.5, -10, fade=0.005)
+span("271097", 160.2, 166.3, -12); span("82270", 160.2, 166.3, -18)
+put("675993", 166.55, 0, fade=0.02); put(KICK, 166.6, -6, fade=0.02)    # the torpedo
+put("718503", 168.9, -2, fade=0.02); span("493076", 168.7, 171.0, -6)
+span("792231", 171.0, 193.1, -10); put(PLATE, 188.2, -14, fade=0.005); put("666549", 191.0, -10)   # the bent nail, a fish
+span("671409", 193.1, 196.7, -4, fade=0.3); span("792231", 196.7, 217.4, -10)
+put("507471", 202.0, -6, fade=0.5)                                       # a ship passes by
+span("271097", 217.4, 231.2, -14)
+for k in range(14): put(CLICK, 217.9 + k * 0.17, -20, fade=0.005)
+wipes([155.6, 171.0, 186.5, 201.4]); survival_file(221.7)
+
+# ================= #5 BECK WEATHERS, EVEREST =================
+put(WHOOSH, 231.25, -2); put(KICK, 231.45, -8, fade=0.02)
+span("726317", 231.2, 246.7, -8); put(BLIP, 245.0, -10, fade=0.005)
+span("726317", 246.7, 257.7, -12); span("726317", 257.7, 265.3, 0, fade=0.3); span("82270", 257.7, 265.3, -4)   # the storm
+span("726317", 265.3, 272.1, -14); put("445244", 272.5, -4); put("445244", 274.1, -6)   # the phone call home
+put("787636", 277.2, -6); put("787636", 278.3, -6); span("726317", 276.8, 297.4, -16); put("494789", 286.2, -10)
+span("502671", 297.4, 306.4, -8, fade=0.8)                               # the helicopter climbs into thin air
+wipes([244.3, 257.7, 272.1, 290.5, 306.4]); survival_file(310.2)
+
+# ================= #4 JULIANE KOEPCKE, AMAZON =================
+put(WHOOSH, 314.65, -2); put(KICK, 314.85, -8, fade=0.02)
+span("502671", 319.2, 325.1, -14, fade=0.6); put(BLIP, 326.0, -10, fade=0.005)
+span("502671", 334.8, 343.3, -6); span("671409", 334.8, 343.3, -8); put("675993", 336.0, -2); put("675993", 340.2, 0)   # the storm, lightning
+span("502671", 343.3, 353.0, -2, fade=0.2, start=4); span("726317", 343.3, 353.0, -6); put(KICK, 352.8, -4, fade=0.02)   # the fall
+span("671409", 353.0, 377.2, -20); span("493076", 353.0, 377.2, -16)
+put(WHOOSH, 377.2, -8)
+for k, x in enumerate([377.6, 378.5, 379.4]): put(BLIP, x, -8, fade=0.005)   # streams -> river -> people
+span("493076", 382.0, 408.3, -6); span("671409", 382.0, 408.3, -20); put("234782", 401.5, -12)
+span("271097", 408.3, 417.5, -14)
+for k in range(30): put(CLICK, 417.8 + k * 0.053, -24, fade=0.003)
+put(BLIP, 419.7, -6, fade=0.005); put(KICK, 419.72, -14, fade=0.02)       # the one seat that lit up
+wipes([325.1, 343.3, 362.8, 393.7, 417.5]); survival_file(426.4)
+
+# ================= #3 ANNA BAGENHOLM, NORWAY =================
+put(WHOOSH, 431.05, -2); put(KICK, 431.25, -8, fade=0.02)
+span("726317", 435.6, 452.1, -12); put("494789", 440.7, -6); put(KICK, 441.4, -12, fade=0.02); put(BLIP, 444.2, -10, fade=0.005)
+put("666549", 452.4, 0, fade=0.02); put("718503", 452.6, -2, fade=0.02)    # through the ice
+span("493076", 452.6, 466.4, -4); put("621370", 460.0, -8)
+span("277672", 466.4, 475.1, -4); put("836009", 467.5, -6); put("836009", 471.0, -8)
+beep(475.1 + 0.07 / 1.2, -12); beep(475.1 + 1.07 / 1.2, -12)                           # the monitor: a beat, then flat
+flat(475.1 + 1.1, 477.3, -18)
+span("726317", 477.3, 485.4, -14); put("683806", 478.0, -10, length=4)
+for k in range(18): put(CLICK, 486.1 + k * 0.18, -22, fade=0.005)            # 37 down to 13.7
+span("502671", 497.2, 501.8, -8, fade=0.6); put("787636", 502.2, -10); put("787636", 503.3, -10)
+span("683806", 504.8, 512.5, -16, fade=0.6)                               # the warming machine hums
+for x in [513.0, 513.6]: put(BLIP, x, -12, fade=0.005)
+flat(517.6, 517.6 + 1.48, -20)
+for n in range(3): beep(517.6 + 1.48 + (n + 0.07) / 1.2, -12)   # her heart beats again
+put("787636", 521.6, -12)
+wipes([443.3, 466.4, 485.4, 508.0, 521.3]); survival_file(526.6)
 
 # ================= #2 HARRISON OKENE =================
 # ---- title: down through the water
@@ -136,6 +190,21 @@ for k in range(5): put("220180", 623.9 + k * 0.17, -20, fade=0.005)
 put("495788", 632.75, -10, fade=0.02); put("787636", 633.7, -10); put("787636", 635.0, -14)
 
 survival_file(630.6)
+
+# ================= #1 TSUTOMU YAMAGUCHI =================
+put(WHOOSH, 635.25, -2); put(KICK, 635.45, -8, fade=0.02)
+span("726317", 640.1, 657.8, -22); put(BLIP, 646.6, -10, fade=0.005); put("502671", 652.0, -18, length=5, fade=1.5)   # a plane overhead
+put("675993", 657.95, 2, fade=0.01); put(KICK, 658.0, -2, fade=0.02); span("750906", 658.2, 667.2, -8)   # the flash
+put("675993", 659.6, -6); put("718503", 663.6, -6); put(KICK, 663.65, -6, fade=0.02)
+span("750906", 667.2, 669.9, -12)
+span("559469", 669.9, 674.2, -8, fade=0.4); put("234782", 670.2, -10)      # the train home
+put(BLIP, 675.0, -10, fade=0.005); span("726317", 677.1, 688.5, -24)
+put("675993", 688.55, 2, fade=0.01); put(KICK, 688.6, -2, fade=0.02); put("675993", 691.3, -6)   # the second flash
+put(WHOOSH, 694.7, -6); put(BLIP, 694.9, -8, fade=0.005); put(BLIP, 695.6, -8, fade=0.005)
+put("494789", 698.4, -10)
+put(BLIP, 704.4, -8, fade=0.005); put(BLIP, 705.4, -8, fade=0.005); stamp(706.6)
+for k in range(8): put(CLICK, 707.7 + k * 0.16, -22, fade=0.005)
+wipes([645.7, 667.2, 677.1, 694.7, 703.4]); survival_file(713.6)
 
 # ================= THE CLOSE =================
 for x in [0.1, 2.05, 4.35, 6.9, 9.15, 11.4, 13.3]:
