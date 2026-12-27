@@ -9,6 +9,7 @@ import { Ch7, C7 } from "./ep1/ch7";
 import { Ch6, C6 } from "./ep1/ch6";
 import { Ch5, C5 } from "./ep1/ch5";
 import { Ch4, C4 } from "./ep1/ch4";
+import { Ch3, C3 } from "./ep1/ch3";
 import { chapterFrames } from "./ep1/chapter";
 import { RichA, RichB, RichC } from "./Rich";
 import { SampleB, SampleBD, Thumb, SAMPLE_FRAMES, FPS } from "./Sample";
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SampleB" component={SampleB} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="SampleBD" component={SampleBD} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="Thumb" component={Thumb} width={1920} height={1080} fps={FPS} durationInFrames={1} />
+    <Composition id="Ch3" component={Ch3} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C3.start, C3.end)} />
     <Composition id="Ch4" component={Ch4} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C4.start, C4.end)} />
     <Composition id="Ch5" component={Ch5} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C5.start, C5.end)} />
     <Composition id="Ch6" component={Ch6} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C6.start, C6.end)} />
