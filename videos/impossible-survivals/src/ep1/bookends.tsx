@@ -111,7 +111,7 @@ export const Hook: React.FC = () => <Chapter start={HOOK.start} end={HOOK.end} s
 // ---- the close: one line per survivor, the lineup, the reminder, the question, and the end card
 export const CLOSE_SHOTS: S[] = [
   { a: 718.1, b: 720.1, def: pick(C7_SHOTS, 8) }, // a runner in the sand
-  { a: 720.1, b: 722.4, def: pick(C6_SHOTS, 8) }, // a sailor with a bent nail
+  { a: 720.1, b: 722.4, def: pick(C6_SHOTS, 1) }, // a sailor alone on his raft
   { a: 722.4, b: 725.0, def: pick(C5_SHOTS, 11) }, // a doctor who stood up in the snow
   { a: 725.0, b: 727.3, def: pick(C4_SHOTS, 12) }, // a girl following a stream
   { a: 727.3, b: 729.5, def: pick(C3_SHOTS, 18) }, // a heart that started again
