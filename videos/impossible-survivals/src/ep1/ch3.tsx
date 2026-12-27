@@ -12,7 +12,7 @@ import { Caption, ChapterCard, Counter, QuoteCard, TwistCard } from "./overlays"
 import { Chapter, S } from "./chapter";
 
 export const C3 = { start: 431.0, end: 531.0 };
-const ANNA: Look = { skin: "#f2d2b8", hair: "#d8b878", shirt: "#c0392b", shorts: "#1d2430", rim: "#dfe9ff", light: 1, hairStyle: "long", glasses: false };
+export const ANNA: Look = { skin: "#f2d2b8", hair: "#d8b878", shirt: "#c0392b", shorts: "#1d2430", rim: "#dfe9ff", light: 1, hairStyle: "long", glasses: false };
 const FRIENDS: Look[] = [
   { skin: "#eac2a4", hair: "#4a3a2a", shirt: "#2f5fa8", shorts: "#1d2430", rim: "#dfe9ff", light: -1, hairStyle: "cap", cap: "#e8c45a" },
   { skin: "#f0c8a0", hair: "#8a6a3a", shirt: "#4e7d5b", shorts: "#1d2430", rim: "#dfe9ff", light: 1, hairStyle: "long" },

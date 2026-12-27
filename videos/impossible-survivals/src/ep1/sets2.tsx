@@ -10,7 +10,7 @@ import { L3, lerp, sm } from "./sets1";
 import WA from "./westafrica.json";
 
 const H = HARRISON;
-const COOK: Look = { ...H, hairStyle: "cap", cap: "#f1ece0" };
+export const COOK: Look = { ...H, hairStyle: "cap", cap: "#f1ece0" };
 const DIVER: Look = { skin: "#c98d5e", hair: "#111", shirt: "#2e4650", shorts: "#2e4650", rim: "#9fe8dc", light: 1, hairStyle: "helmet" };
 const CREW: Look[] = [
   { skin: "#5c3a28", hair: "#111", shirt: "#e0702a", shorts: "#2a3346", rim: "#c9d6d6", light: -1 },

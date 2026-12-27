@@ -15,7 +15,7 @@ import { Caption, ChapterCard, Counter, TwistCard } from "./overlays";
 import { Chapter, S } from "./chapter";
 
 export const C1 = { start: 635.2, end: 718.1 };
-const TOM: Look = { skin: "#e8c49c", hair: "#1a1612", shirt: "#eeeae0", shorts: "#3a3f4a", rim: "#fff2d8", light: 1, hairStyle: "short" };
+export const TOM: Look = { skin: "#e8c49c", hair: "#1a1612", shirt: "#eeeae0", shorts: "#3a3f4a", rim: "#fff2d8", light: 1, hairStyle: "short" };
 const TOM_B: Look = { ...TOM, bandage: true, shirt: "#e4ded0" };
 const TOM_OLD: Look = { ...TOM, hair: "#d8d4cc", glasses: true, shirt: "#3a4252", shorts: "#2a2e36" };
 const BOSS: Look = { skin: "#e2bc94", hair: "#2a2622", shirt: "#3a3a40", shorts: "#2a2a30", rim: "#fff2d8", light: -1, hairStyle: "short", glasses: true };
@@ -196,7 +196,7 @@ export const C1_SHOTS: S[] = [
   { a: 712.4, b: 718.1, def: speaking },
 ];
 /** a white flash over the whole frame */
-const Flash: React.FC<{ T: number; at: number; hold?: number; decay?: number; peak?: number }> = ({ T, at, hold = 0.15, decay = 1.2, peak = 1 }) => {
+export const Flash: React.FC<{ T: number; at: number; hold?: number; decay?: number; peak?: number }> = ({ T, at, hold = 0.15, decay = 1.2, peak = 1 }) => {
   const o = interpolate(T, [at - 0.05, at, at + hold, at + hold + decay], [0, peak, peak, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return o > 0 ? <AbsoluteFill style={{ background: "#fffaf0", opacity: o }} /> : null;
 };

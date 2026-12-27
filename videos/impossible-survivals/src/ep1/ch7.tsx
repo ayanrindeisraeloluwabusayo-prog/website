@@ -11,7 +11,7 @@ import { Caption, ChapterCard, TwistCard } from "./overlays";
 import { Chapter, S } from "./chapter";
 
 export const C7 = { start: 49.4, end: 143.0 };
-const MAURO: Look = { skin: "#e2b48c", hair: "#3a2a1e", shirt: "#2f6fb0", shorts: "#1d1f22", rim: "#ffd59a", light: 1, hairStyle: "cap", cap: "#f1ece0", bib: "MDS", straps: "#3a3a3a" };
+export const MAURO: Look = { skin: "#e2b48c", hair: "#3a2a1e", shirt: "#2f6fb0", shorts: "#1d1f22", rim: "#ffd59a", light: 1, hairStyle: "cap", cap: "#f1ece0", bib: "MDS", straps: "#3a3a3a" };
 const RUNNERS: Look[] = [
   { skin: "#c98d5e", hair: "#1a1a1a", shirt: "#e8572a", shorts: "#1d1f22", rim: "#ffd59a", light: 1, hairStyle: "cap", cap: "#e8c45a", bib: "MDS", straps: "#3a3a3a" },
   { skin: "#f0c8a0", hair: "#c9a24a", shirt: "#4e7d5b", shorts: "#2a3346", rim: "#ffd59a", light: 1, bib: "MDS", straps: "#2a2a2a" },
