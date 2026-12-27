@@ -7,7 +7,7 @@ import { NOINK } from "./ink";
 
 export type Expr = "neutral" | "worried" | "yawn" | "scream" | "grim" | "relief" | "shut";
 export type Look = { skin: string; hair: string; shirt: string; shorts: string; rim: string; light: -1 | 1; hairStyle?: "short" | "cap" | "helmet" | "long" | "scarf" | "wrap" | "hood" | "bald"; cap?: string; suit?: boolean;
-  bib?: string; straps?: string; vest?: string; dress?: boolean; glasses?: boolean; frost?: boolean; stumpR?: boolean; beard?: boolean };
+  bib?: string; straps?: string; vest?: string; dress?: boolean; glasses?: boolean; frost?: boolean; stumpR?: boolean; beard?: boolean; bandage?: boolean };
 export type Pose = {
   expr: Expr; lookX?: number; lookY?: number; tilt?: number; lean?: number;
   armL: [number, number]; armR: [number, number]; legL?: [number, number]; legR?: [number, number];
@@ -75,6 +75,10 @@ function head(ctx: CanvasRenderingContext2D, L: Look, p: Pose) {
     const fp = new Path2D("M-58 -56 Q0 -70 58 -56 L54 40 Q0 58 -54 40 Z"); ctx.fillStyle = L.skin; ctx.fill(fp); ctx.fillStyle = "rgba(150,210,220,0.25)"; ctx.fill(fp); ctx.lineWidth = 6; ctx.strokeStyle = "#2a2a2a"; ctx.stroke(fp);
     ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-40, -44); ctx.lineTo(-20, -48); ctx.stroke();
     ctx.fillStyle = "#3a3a3a"; ctx.beginPath(); ctx.arc(L.light === -1 ? -92 : 92, 20, 14, 0, 7); ctx.fill(); ctx.strokeStyle = INKC; ctx.lineWidth = 3; ctx.stroke();
+  }
+  if (L.bandage) { // white wraps round the head, a patch on one cheek
+    ctx.save(); ctx.lineCap = "butt"; for (const [y0, y1, w] of [[-70, -54, 22], [-46, -62, 18]]) { ctx.strokeStyle = INKC; ctx.lineWidth = w + 6; ctx.beginPath(); ctx.moveTo(-74, y0); ctx.quadraticCurveTo(0, y1 - 22, 74, y1); ctx.stroke(); ctx.strokeStyle = "#f4f1e8"; ctx.lineWidth = w; ctx.stroke(); }
+    ctx.fillStyle = "#f4f1e8"; ctx.strokeStyle = INKC; ctx.lineWidth = 3; ctx.fillRect(28, 14, 30, 24); ctx.strokeRect(28, 14, 30, 24); ctx.fillStyle = "rgba(170,60,50,0.35)"; ctx.beginPath(); ctx.arc(-40, 30, 14, 0, 7); ctx.fill(); ctx.restore();
   }
   if (L.hairStyle === "cap") { ctx.fillStyle = L.cap ?? "#fff"; ctx.fill(new Path2D("M-66 -40 Q-70 -118 0 -120 Q70 -118 66 -40 Z")); ctx.stroke(new Path2D("M-66 -40 Q-70 -118 0 -120 Q70 -118 66 -40 Z")); }
   ctx.lineCap = "round";
