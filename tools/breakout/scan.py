@@ -97,7 +97,7 @@ for c in chans.values():
     rows = []
     for it in api("videos", part="snippet,statistics,contentDetails", id=",".join(vids)).get("items", []):
         st, sn = it["statistics"], it["snippet"]
-        rows.append(dict(id=it["id"], title=sn["title"], date=sn["publishedAt"][:10], secs=secs(it["contentDetails"]["duration"]),
+        rows.append(dict(id=it["id"], title=sn["title"], date=sn["publishedAt"][:10], secs=secs(it.get("contentDetails", {}).get("duration")),
                          views=int(st.get("viewCount", 0)), likes=int(st.get("likeCount", 0)), comments=int(st.get("commentCount", 0)),
                          thumb=f"https://i.ytimg.com/vi/{it['id']}/hqdefault.jpg"))
     recent = [x for x in rows if x["secs"] >= 240 and age(x["date"] + "T00:00:00Z") <= A.days]
