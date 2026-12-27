@@ -110,3 +110,91 @@ export const ThumbF: React.FC = () => <AbsoluteFill style={{ background: "#07010
   </div>
   <div style={{ position: "absolute", left: 66, bottom: 70, background: "#e0261b", border: `8px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "4px 26px 10px", fontFamily: A, fontSize: 88, color: CREAM }}>#1 WILL SHOCK YOU</div>
 </AbsoluteFill>;
+
+/* ===== "Three of seven" thumbnails: a peek at three survivals (the fall, the sunken tug, the bomb), each with a terrified close-up.
+   Text in white and red, with icy cyan as the third colour (red's opposite: sea, sky, cold). ===== */
+import { TOM } from "./ch1";
+const CYAN = "#3fe0f0";
+type Kind = "fall" | "sea" | "bomb";
+const Scene: React.FC<{ kind: Kind; w: number; h: number; style?: React.CSSProperties; tag?: boolean }> = ({ kind, w, h, style, tag = true }) => {
+  const bw = Math.min(w * 1.25, h * 1.15);
+  const bust = (look: typeof JUL, lookX: number, tilt: number, glow: string) =>
+    <div style={{ position: "absolute", left: w / 2 - bw / 2, top: h - bw * 0.56, filter: `drop-shadow(0 0 30px ${glow}) drop-shadow(10px 10px 0 #000)`, transform: `rotate(${tilt}deg)` }}>
+      <Bust look={look} pose={{ expr: "terror", armL: [8, 6], armR: [8, 6], lookX, lookY: -0.35, tilt: tilt * 0.8 }} w={bw} style={{ position: "relative" }} /></div>;
+  const label = { fall: "10,000 FT FALL", sea: "TRAPPED UNDER THE SEA", bomb: "2 ATOMIC BOMBS" }[kind];
+  return <div style={{ position: "absolute", width: w, height: h, overflow: "hidden", ...style }}>
+    {kind === "fall" && <>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #0d1626 0%, #2c4562 50%, #0a101c 100%)" }} />
+      <svg width={w} height={h} style={{ position: "absolute", inset: 0 }}>
+        <polyline points={`${w * 0.78},0 ${w * 0.66},${h * 0.16} ${w * 0.75},${h * 0.18} ${w * 0.6},${h * 0.38}`} fill="none" stroke="#eaf6ff" strokeWidth={9} style={{ filter: "drop-shadow(0 0 18px #9fdcff)" }} />
+        {[[0.1, 0.12, 0.42], [0.95, 0.42, 0.36], [0.0, 0.62, 0.3], [0.62, 0.05, 0.3], [1.0, 0.85, 0.4]].map(([x, y, r], i) =>
+          <ellipse key={i} cx={x * w} cy={y * h} rx={r * w} ry={r * w * 0.62} fill="#1b2a40" stroke="#0a0d0d" strokeWidth={7} />)}
+      </svg>
+      {Array.from({ length: 26 }, (_, i) => <div key={i} style={{ position: "absolute", left: ((i * 137) % 100) / 100 * w, top: ((i * 71) % 100) / 100 * h - 200, width: 3 + (i % 3) * 2, height: 160 + (i % 5) * 70, background: "linear-gradient(180deg, transparent, rgba(220,240,255,0.55), transparent)" }} />)}
+      <div style={{ position: "absolute", inset: 0, transform: "rotate(-10deg)", transformOrigin: "50% 80%" }}>
+        {[-1, 1].map(sd => <div key={sd} style={{ position: "absolute", left: w / 2 - bw * 0.2 + sd * bw * 0.44, top: h - bw * 0.6, width: bw * 0.4, height: bw * 0.7, background: "#1d3e9a", border: "8px solid #0a0d0d", borderRadius: "34px 34px 10px 10px", boxShadow: "inset -24px 0 0 rgba(0,0,0,0.3)" }} />)}
+        <div style={{ position: "absolute", left: w / 2 - bw * 0.25, top: h - bw * 0.66, width: bw * 0.5, height: bw * 0.8, background: "#2450b8", border: "8px solid #0a0d0d", borderRadius: "40px 40px 10px 10px", boxShadow: "inset -26px 0 0 rgba(0,0,0,0.3)" }} />
+        {bust(JUL, -0.4, 0, "rgba(120,200,255,0.7)")}
+      </div>
+    </>}
+    {kind === "sea" && <>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #02080c 0%, #06222a 45%, #0b3d44 100%)" }} />
+      <div style={{ position: "absolute", left: w * 0.62, top: h * 0.12, width: w * 0.3, height: h * 0.55, background: "#0e4a50", border: "7px solid #0a0d0d", boxShadow: "inset 0 0 0 18px #0a2e33" }} />
+      <div style={{ position: "absolute", left: -20, right: -20, top: h * 0.1, height: 38, background: "#2a3a3c", border: "7px solid #0a0d0d", transform: "rotate(-3deg)" }} />
+      <div style={{ position: "absolute", left: w * 0.2, top: h * 0.1 + 24, width: 70, height: 26, borderRadius: 8, background: "#ffb35c", boxShadow: "0 0 60px 30px rgba(255,170,80,0.45)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 50% 40% at 30% 20%, rgba(120,255,240,0.22), transparent 70%)" }} />
+      {bust(HARRISON, 0.5, -5, "rgba(60,230,230,0.75)")}
+      <div style={{ position: "absolute", left: 0, right: 0, top: h * 0.8, bottom: 0, background: "linear-gradient(180deg, rgba(40,190,200,0.55), rgba(4,30,40,0.95))", borderTop: "6px solid rgba(190,255,250,0.8)" }} />
+      {Array.from({ length: 16 }, (_, i) => <div key={i} style={{ position: "absolute", left: ((i * 53) % 100) / 100 * w, top: h * 0.2 + ((i * 37) % 60) / 100 * h, width: 10 + (i % 4) * 8, height: 10 + (i % 4) * 8, borderRadius: 99, border: "3px solid rgba(200,255,255,0.7)" }} />)}
+    </>}
+    {kind === "bomb" && <>
+      <Img src={staticFile("thumb/Ch1_575.png")} style={{ position: "absolute", width: h * 2.9, left: w / 2 - h * 1.58, top: -h * 0.18, filter: "grayscale(1) contrast(1.6) brightness(1.1)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #ff5a1a 0%, #c0180f 45%, #2a0405 100%)", mixBlendMode: "multiply" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 40% 30% at 50% 22%, rgba(255,190,90,0.7), transparent 70%)", mixBlendMode: "screen" }} />
+      {EMBERS.slice(0, 40).map((e, i) => <div key={i} style={{ position: "absolute", left: `${e.x}%`, top: `${e.y}%`, width: e.r, height: e.r, borderRadius: e.r, background: i % 3 ? "#ff7a2a" : "#ffe0a0", opacity: e.o, boxShadow: `0 0 ${e.r * 3}px #ff4a1a` }} />)}
+      {bust(TOM, 0.3, -4, "rgba(255,90,20,0.85)")}
+    </>}
+    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.6) 100%)" }} />
+    {tag && <div style={{ position: "absolute", left: "50%", top: 26, transform: "translateX(-50%) rotate(-2deg)", whiteSpace: "nowrap", background: kind === "bomb" ? CREAM : CYAN, border: `6px solid ${INK}`, boxShadow: `6px 6px 0 ${INK}`, padding: "2px 16px 6px", fontFamily: A, fontSize: Math.max(40, Math.min(58, w / 11)), color: kind === "bomb" ? "#c0180f" : INK }}>{label}</div>}
+  </div>;
+};
+const Title: React.FC<{ size: number; style?: React.CSSProperties; oneLine?: boolean }> = ({ size, style, oneLine }) =>
+  <div style={{ position: "absolute", ...style }}>
+    {oneLine ? <Ink size={size}><span style={{ color: "#e0261b" }}>7</span> IMPOSSIBLE <span style={{ color: "#e0261b" }}>SURVIVORS</span></Ink>
+      : <><Ink size={size * 1.6} color="#e0261b">7</Ink><Ink size={size}>IMPOSSIBLE</Ink><Ink size={size} color="#e0261b">SURVIVORS</Ink></>}
+  </div>;
+
+/** G: three slanted columns, title across the bottom */
+export const ThumbG: React.FC = () => <AbsoluteFill style={{ background: INK }}>
+  {(["fall", "sea", "bomb"] as Kind[]).map((k, i) => <Scene key={k} kind={k} w={760} h={1080} style={{ left: -60 + i * 640, clipPath: "polygon(90px 0, 100% 0, 670px 100%, 0 100%)" }} />)}
+  {[1, 2].map(i => <div key={i} style={{ position: "absolute", left: -60 + i * 640 - 6, top: 0, width: 12, height: 1080, background: "#e0261b", transform: "skewX(-4.75deg)", transformOrigin: "0 0", marginLeft: 90 }} />)}
+  <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 250, background: "linear-gradient(180deg, transparent, rgba(5,0,0,0.92) 45%)" }} />
+  <Title size={168} oneLine style={{ left: 0, right: 0, bottom: 40, textAlign: "center" }} />
+</AbsoluteFill>;
+
+/** H: title on the left, three tilted photo cards on the right */
+export const ThumbH: React.FC = () => <AbsoluteFill style={{ background: "radial-gradient(ellipse at 70% 50%, #3a0608, #070102 70%)" }}>
+  {(["fall", "sea", "bomb"] as Kind[]).map((k, i) => <div key={k} style={{ position: "absolute", left: 760 + i * 370, top: [150, 90, 170][i], transform: `rotate(${[-6, 2, 7][i]}deg)`, border: `12px solid ${CREAM}`, outline: `6px solid ${INK}`, boxShadow: "18px 18px 0 rgba(0,0,0,0.8)" }}>
+    <Scene kind={k} w={420} h={760} style={{ position: "relative" }} /></div>)}
+  <Title size={176} style={{ left: 60, top: 120 }} />
+  <div style={{ position: "absolute", left: 64, bottom: 70, background: CYAN, border: `8px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "4px 24px 10px", fontFamily: A, fontSize: 74, color: INK }}>#1 WILL SHOCK YOU</div>
+</AbsoluteFill>;
+
+/** I: the bomb huge on the right (#1), the fall and the sea as two cards on the left */
+export const ThumbI: React.FC = () => <AbsoluteFill style={{ background: INK }}>
+  <Scene kind="bomb" w={1240} h={1080} style={{ left: 680 }} tag={false} />
+  <AbsoluteFill style={{ background: "linear-gradient(90deg, #070102 0%, #070102 38%, transparent 56%)" }} />
+  <div style={{ position: "absolute", right: 50, bottom: 60, transform: "rotate(-4deg)", background: CREAM, border: `8px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "0 26px 8px", fontFamily: A, fontSize: 96, color: "#c0180f" }}>2 ATOMIC BOMBS</div>
+  {(["fall", "sea"] as Kind[]).map((k, i) => <div key={k} style={{ position: "absolute", left: 40 + i * 330, top: 560 + i * 20, transform: `rotate(${[-7, 5][i]}deg)`, border: `10px solid ${CREAM}`, outline: `6px solid ${INK}`, boxShadow: "16px 16px 0 rgba(0,0,0,0.85)" }}>
+    <Scene kind={k} w={360} h={470} style={{ position: "relative" }} tag={false} /></div>)}
+  <Title size={128} style={{ left: 56, top: 30 }} />
+</AbsoluteFill>;
+
+/** J: three shards split by red cracks, title over a black band through the middle */
+export const ThumbJ: React.FC = () => <AbsoluteFill style={{ background: "#e0261b" }}>
+  <Scene kind="fall" w={760} h={1080} style={{ left: 0, clipPath: "polygon(0 0, 100% 0, 88% 22%, 96% 46%, 82% 70%, 92% 100%, 0 100%)" }} />
+  <Scene kind="sea" w={760} h={1080} style={{ left: 600, clipPath: "polygon(10% 0, 92% 0, 80% 26%, 90% 50%, 78% 76%, 86% 100%, 4% 100%, 14% 70%, 0 46%, 8% 22%)" }} />
+  <Scene kind="bomb" w={760} h={1080} style={{ left: 1200, clipPath: "polygon(12% 0, 100% 0, 100% 100%, 8% 100%, 18% 76%, 6% 50%, 16% 26%)" }} />
+  <div style={{ position: "absolute", left: 0, right: 0, top: 250, height: 250, background: "rgba(5,0,0,0.9)", transform: "rotate(-3deg)", borderTop: `8px solid ${CYAN}`, borderBottom: `8px solid ${CYAN}` }} />
+  <Title size={190} oneLine style={{ left: 0, right: 0, top: 270, textAlign: "center", transform: "rotate(-3deg)" }} />
+</AbsoluteFill>;
