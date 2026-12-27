@@ -1,0 +1,1590 @@
+{
+ "date": "2026-12-27",
+ "settings": {
+  "days": 14,
+  "max_subs": 10000,
+  "min_views": 50000,
+  "words": "",
+  "out": "/home/user/website/tools/breakout/reports"
+ },
+ "quota_used": 456,
+ "channels": [
+  {
+   "id": "UC7XaqZA1IJSyhO5m41aEO2A",
+   "title": "Haaru",
+   "handle": "@haarumain",
+   "created": "2026-12-14",
+   "country": "US",
+   "subs": 4130,
+   "views": 1732390,
+   "videos": 4,
+   "desc": "hi! i make roblox animations and stories, animated by me from scratch. new videos whenever i finish them (they take a while lol)  subscribe for a cookie \ud83c\udf6a (the cookie is fake but the videos are real)  tiktok: @haarumain",
+   "words": [
+    "the worst"
+   ],
+   "top": {
+    "id": "AeSQgolLGT8",
+    "title": "My HEALING Ability Is Ranked The WORST... But It Has NO LIMIT",
+    "date": "2026-12-15",
+    "secs": 1117,
+    "views": 1627679,
+    "likes": 6113,
+    "comments": 172,
+    "thumb": "https://i.ytimg.com/vi/AeSQgolLGT8/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "AeSQgolLGT8",
+     "title": "My HEALING Ability Is Ranked The WORST... But It Has NO LIMIT",
+     "date": "2026-12-15",
+     "secs": 1117,
+     "views": 1627679,
+     "likes": 6113,
+     "comments": 172,
+     "thumb": "https://i.ytimg.com/vi/AeSQgolLGT8/hqdefault.jpg"
+    },
+    {
+     "id": "5UrqpqSwHAE",
+     "title": "I Was The WEAKEST Student... Until I Found A LEVEL 9999 Stick",
+     "date": "2026-12-22",
+     "secs": 1058,
+     "views": 69937,
+     "likes": 360,
+     "comments": 30,
+     "thumb": "https://i.ytimg.com/vi/5UrqpqSwHAE/hqdefault.jpg"
+    }
+   ],
+   "ratio": 394.1,
+   "age_days": 13,
+   "score": 34528.3
+  },
+  {
+   "id": "UCbaHR9SF4ftbQJKq1NZFvwQ",
+   "title": "Chucky After Dark",
+   "handle": "@chuckyafterdark",
+   "created": "2026-09-12",
+   "country": "",
+   "subs": 6640,
+   "views": 3440746,
+   "videos": 6,
+   "desc": "Comin' sooooon..... some stuff further than horror movies!",
+   "words": [
+    "explained"
+   ],
+   "top": {
+    "id": "XdHCwYLQRVs",
+    "title": "Why Snowpiercer Makes No Sense",
+    "date": "2026-12-17",
+    "secs": 976,
+    "views": 2131622,
+    "likes": 34459,
+    "comments": 1641,
+    "thumb": "https://i.ytimg.com/vi/XdHCwYLQRVs/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "XdHCwYLQRVs",
+     "title": "Why Snowpiercer Makes No Sense",
+     "date": "2026-12-17",
+     "secs": 976,
+     "views": 2131622,
+     "likes": 34459,
+     "comments": 1641,
+     "thumb": "https://i.ytimg.com/vi/XdHCwYLQRVs/hqdefault.jpg"
+    },
+    {
+     "id": "tE1VqLiq8JQ",
+     "title": "Why The Day After Tomorrow Makes No Sense",
+     "date": "2026-12-22",
+     "secs": 862,
+     "views": 667235,
+     "likes": 9372,
+     "comments": 715,
+     "thumb": "https://i.ytimg.com/vi/tE1VqLiq8JQ/hqdefault.jpg"
+    }
+   ],
+   "ratio": 321.0,
+   "age_days": 106,
+   "score": 33913.9
+  },
+  {
+   "id": "UCCeY1nOVGCOqzarrYUHr-oA",
+   "title": "History Haven",
+   "handle": "@shelterofhistory",
+   "created": "2026-11-20",
+   "country": "",
+   "subs": 2430,
+   "views": 2593532,
+   "videos": 15,
+   "desc": "Great empires, bloody wars, extraordinary discoveries, and absurd decisions that changed the world.  I bring the past to life through animated stories packed with curious details, humor, and surprising facts.  Subscribe and explore the past with us! ",
+   "words": [
+    "history"
+   ],
+   "top": {
+    "id": "IRX22j0IDR4",
+    "title": "Why German Soldiers Were Terrified of Americans",
+    "date": "2026-12-14",
+    "secs": 1139,
+    "views": 1832909,
+    "likes": 5641,
+    "comments": 832,
+    "thumb": "https://i.ytimg.com/vi/IRX22j0IDR4/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "IRX22j0IDR4",
+     "title": "Why German Soldiers Were Terrified of Americans",
+     "date": "2026-12-14",
+     "secs": 1139,
+     "views": 1832909,
+     "likes": 5641,
+     "comments": 832,
+     "thumb": "https://i.ytimg.com/vi/IRX22j0IDR4/hqdefault.jpg"
+    },
+    {
+     "id": "pHmwVV5gXCk",
+     "title": "Why Japanese Soldiers Were Terrified of American",
+     "date": "2026-12-17",
+     "secs": 1053,
+     "views": 229128,
+     "likes": 679,
+     "comments": 30,
+     "thumb": "https://i.ytimg.com/vi/pHmwVV5gXCk/hqdefault.jpg"
+    },
+    {
+     "id": "xRHUQLVyjLQ",
+     "title": "7 Things That Shocked Germans About American Rations",
+     "date": "2026-12-15",
+     "secs": 1156,
+     "views": 114625,
+     "likes": 818,
+     "comments": 125,
+     "thumb": "https://i.ytimg.com/vi/xRHUQLVyjLQ/hqdefault.jpg"
+    },
+    {
+     "id": "T6YzeWjhPzw",
+     "title": "World War II \u2013 But You're American",
+     "date": "2026-12-19",
+     "secs": 1075,
+     "views": 42879,
+     "likes": 113,
+     "comments": 18,
+     "thumb": "https://i.ytimg.com/vi/T6YzeWjhPzw/hqdefault.jpg"
+    },
+    {
+     "id": "E7eoFzNW_Xg",
+     "title": "What Other Armies REALLY Thought of American Soldiers",
+     "date": "2026-12-13",
+     "secs": 1577,
+     "views": 41209,
+     "likes": 249,
+     "comments": 21,
+     "thumb": "https://i.ytimg.com/vi/E7eoFzNW_Xg/hqdefault.jpg"
+    }
+   ],
+   "ratio": 754.3,
+   "age_days": 37,
+   "score": 31105.5
+  },
+  {
+   "id": "UCCQ0c15pWcMe0FzPkiBwNpQ",
+   "title": "Rochak Kisse Hindi",
+   "handle": "@rochakkissenitesh",
+   "created": "2026-12-06",
+   "country": "IN",
+   "subs": 1510,
+   "views": 1912853,
+   "videos": 16,
+   "desc": "",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "dUM2E3hXmW0",
+    "title": "\u0939\u093f\u092e\u093e\u0932\u092f \u0915\u093e \u0938\u092c\u0938\u0947 \u092c\u0921\u093c\u093e \u091a\u092e\u0924\u094d\u0915\u093e\u0930 \u2014 \u0905\u091f\u0932 \u091f\u0928\u0932 \u0915\u0948\u0938\u0947 \u092c\u0928\u0940? | \u0939\u0930 \u090f\u0915 \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930\u093f\u0902\u0917 \u0938\u0940\u0915\u094d\u0930\u0947\u091f 3D \u092e\u0947\u0902 \u0938\u092e\u091d\u093f\u090f!",
+    "date": "2026-12-15",
+    "secs": 754,
+    "views": 1820913,
+    "likes": 4993,
+    "comments": 98,
+    "thumb": "https://i.ytimg.com/vi/dUM2E3hXmW0/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "dUM2E3hXmW0",
+     "title": "\u0939\u093f\u092e\u093e\u0932\u092f \u0915\u093e \u0938\u092c\u0938\u0947 \u092c\u0921\u093c\u093e \u091a\u092e\u0924\u094d\u0915\u093e\u0930 \u2014 \u0905\u091f\u0932 \u091f\u0928\u0932 \u0915\u0948\u0938\u0947 \u092c\u0928\u0940? | \u0939\u0930 \u090f\u0915 \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930\u093f\u0902\u0917 \u0938\u0940\u0915\u094d\u0930\u0947\u091f 3D \u092e\u0947\u0902 \u0938\u092e\u091d\u093f\u090f!",
+     "date": "2026-12-15",
+     "secs": 754,
+     "views": 1820913,
+     "likes": 4993,
+     "comments": 98,
+     "thumb": "https://i.ytimg.com/vi/dUM2E3hXmW0/hqdefault.jpg"
+    },
+    {
+     "id": "gqQsNnQAAVE",
+     "title": "26,500 \u091f\u0928 \u0932\u094b\u0939\u093e \u0939\u0935\u093e \u092e\u0947\u0902 \u0932\u091f\u0915\u093e \u0939\u0948! \u0906\u0916\u093c\u093f\u0930 1936 \u092e\u0947\u0902 \u0939\u093e\u0935\u0921\u093c\u093e \u092c\u094d\u0930\u093f\u091c \u092c\u0928\u093e\u092f\u093e \u0915\u0948\u0938\u0947 \u0917\u092f\u093e? (3D)",
+     "date": "2026-12-14",
+     "secs": 861,
+     "views": 135747,
+     "likes": 395,
+     "comments": 6,
+     "thumb": "https://i.ytimg.com/vi/gqQsNnQAAVE/hqdefault.jpg"
+    },
+    {
+     "id": "iOLnc8-60zQ",
+     "title": "INS \u0935\u093f\u0915\u094d\u0930\u093e\u0902\u0924 \u092c\u0928\u0928\u0947 \u092e\u0947\u0902 13 \u0938\u093e\u0932 \u0915\u094d\u092f\u094b\u0902 \u0932\u0917\u0947? 45,000 \u091f\u0928 \u0915\u0947 \u092e\u0939\u093e\u0926\u093e\u0928\u0935 \u0915\u0940 3D \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930\u093f\u0902\u0917!",
+     "date": "2026-12-21",
+     "secs": 786,
+     "views": 3736,
+     "likes": 20,
+     "comments": 5,
+     "thumb": "https://i.ytimg.com/vi/iOLnc8-60zQ/hqdefault.jpg"
+    },
+    {
+     "id": "Hzye4hN6Bcs",
+     "title": "\u0938\u092e\u0941\u0926\u094d\u0930 \u0915\u0947 \u092c\u0940\u091a 50,000 \u091f\u0928 \u0915\u093e Oil Rig \u0921\u0942\u092c\u0924\u093e \u0915\u094d\u092f\u094b\u0902 \u0928\u0939\u0940\u0902? \ud83c\udf0a\ud83d\ude31\ud83d\udee2\ufe0f | 3D Engineering Explained",
+     "date": "2026-12-23",
+     "secs": 778,
+     "views": 2953,
+     "likes": 23,
+     "comments": 4,
+     "thumb": "https://i.ytimg.com/vi/Hzye4hN6Bcs/hqdefault.jpg"
+    },
+    {
+     "id": "WvGs3Sen-T4",
+     "title": "37 \u092e\u0902\u091c\u093c\u093f\u0932\u093e '\u0909\u0921\u093c\u0924\u093e \u092c\u093e\u0925\u091f\u092c' \u0914\u0930 22,500 MW \u092c\u093f\u091c\u0932\u0940! | Three Gorges Dam 3D Explained \u2699\ufe0f\ud83c\udf0d\u26a1",
+     "date": "2026-12-26",
+     "secs": 1127,
+     "views": 2514,
+     "likes": 12,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/WvGs3Sen-T4/hqdefault.jpg"
+    }
+   ],
+   "ratio": 1205.9,
+   "age_days": 21,
+   "score": 30901.9
+  },
+  {
+   "id": "UCtDmp2J8rbzRZRHLs3qGxTw",
+   "title": "Tech Safar Pakistan",
+   "handle": "@techsafarpakistan",
+   "created": "2026-11-23",
+   "country": "PK",
+   "subs": 3810,
+   "views": 4336514,
+   "videos": 10,
+   "desc": "",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "gO-iREbVIys",
+    "title": "How Are Cashews Made? From a Strange Fruit to the Nuts We Eat!",
+    "date": "2026-12-21",
+    "secs": 619,
+    "views": 1266493,
+    "likes": 0,
+    "comments": 49,
+    "thumb": "https://i.ytimg.com/vi/gO-iREbVIys/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "gO-iREbVIys",
+     "title": "How Are Cashews Made? From a Strange Fruit to the Nuts We Eat!",
+     "date": "2026-12-21",
+     "secs": 619,
+     "views": 1266493,
+     "likes": 0,
+     "comments": 49,
+     "thumb": "https://i.ytimg.com/vi/gO-iREbVIys/hqdefault.jpg"
+    },
+    {
+     "id": "aKY7w8X3XDQ",
+     "title": "Why Are Chilgoza Pine Nuts So Expensive? The Story Behind Pakistan's Golden Nut",
+     "date": "2026-12-18",
+     "secs": 710,
+     "views": 871138,
+     "likes": 0,
+     "comments": 118,
+     "thumb": "https://i.ytimg.com/vi/aKY7w8X3XDQ/hqdefault.jpg"
+    },
+    {
+     "id": "ZQaZ-eeppac",
+     "title": "How Pakistan Makes Luxury Silk From Millions of Silkworms | Full Process",
+     "date": "2026-12-15",
+     "secs": 819,
+     "views": 31143,
+     "likes": 0,
+     "comments": 21,
+     "thumb": "https://i.ytimg.com/vi/ZQaZ-eeppac/hqdefault.jpg"
+    }
+   ],
+   "ratio": 332.4,
+   "age_days": 34,
+   "score": 26866.4
+  },
+  {
+   "id": "UCAr2icApjWCtgYhYdhV7paw",
+   "title": "Eye Mean",
+   "handle": "@eyemean-n7e",
+   "created": "2026-12-09",
+   "country": "US",
+   "subs": 724,
+   "views": 881771,
+   "videos": 5,
+   "desc": "This is my page",
+   "words": [
+    "history",
+    "the worst"
+   ],
+   "top": {
+    "id": "HpO1Kn2v63o",
+    "title": "What's the worst time to be alive in all of human history ?",
+    "date": "2026-12-16",
+    "secs": 806,
+    "views": 901953,
+    "likes": 2716,
+    "comments": 160,
+    "thumb": "https://i.ytimg.com/vi/HpO1Kn2v63o/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "HpO1Kn2v63o",
+     "title": "What's the worst time to be alive in all of human history ?",
+     "date": "2026-12-16",
+     "secs": 806,
+     "views": 901953,
+     "likes": 2716,
+     "comments": 160,
+     "thumb": "https://i.ytimg.com/vi/HpO1Kn2v63o/hqdefault.jpg"
+    },
+    {
+     "id": "CP8RltYozFs",
+     "title": "What's The Most Advanced Ancient City Ever ?",
+     "date": "2026-12-24",
+     "secs": 638,
+     "views": 2035,
+     "likes": 9,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/CP8RltYozFs/hqdefault.jpg"
+    },
+    {
+     "id": "QCdZnox-IrA",
+     "title": "What's The Worst Time To Be Alive In The Marvel Universe ?",
+     "date": "2026-12-21",
+     "secs": 601,
+     "views": 1569,
+     "likes": 10,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/QCdZnox-IrA/hqdefault.jpg"
+    },
+    {
+     "id": "dPvElHO8L1c",
+     "title": "What's The Dumbest War in History?",
+     "date": "2026-12-13",
+     "secs": 635,
+     "views": 1265,
+     "likes": 13,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/dPvElHO8L1c/hqdefault.jpg"
+    }
+   ],
+   "ratio": 1245.8,
+   "age_days": 18,
+   "score": 19133.3
+  },
+  {
+   "id": "UC9pexwm8qxVh1b22VP3LsTA",
+   "title": "Chatter",
+   "handle": "@chatternewscentral",
+   "created": "2026-11-02",
+   "country": "US",
+   "subs": 1880,
+   "views": 4247671,
+   "videos": 13,
+   "desc": "The stars you grew up with. The stories you never heard.  Chatter tells the stories behind the biggest names in classic film, TV and music: the comebacks, the reunions, the feuds and the phone calls nobody saw coming. Every video is original: researched, written and edited by Chatter, and built from",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "aIZmXHZQTG4",
+    "title": "Why Nobody Plays Barf in Spaceballs 2",
+    "date": "2026-12-20",
+    "secs": 571,
+    "views": 1003839,
+    "likes": 6632,
+    "comments": 607,
+    "thumb": "https://i.ytimg.com/vi/aIZmXHZQTG4/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "aIZmXHZQTG4",
+     "title": "Why Nobody Plays Barf in Spaceballs 2",
+     "date": "2026-12-20",
+     "secs": 571,
+     "views": 1003839,
+     "likes": 6632,
+     "comments": 607,
+     "thumb": "https://i.ytimg.com/vi/aIZmXHZQTG4/hqdefault.jpg"
+    },
+    {
+     "id": "F2d5fdIg9Ys",
+     "title": "Why Mel Brooks Waited 40 Years for Spaceballs 2",
+     "date": "2026-12-16",
+     "secs": 566,
+     "views": 690085,
+     "likes": 4468,
+     "comments": 326,
+     "thumb": "https://i.ytimg.com/vi/F2d5fdIg9Ys/hqdefault.jpg"
+    },
+    {
+     "id": "7Mm2z23GKu4",
+     "title": "What Clint Eastwood Did When Burt Reynolds Got Hurt",
+     "date": "2026-12-23",
+     "secs": 607,
+     "views": 114699,
+     "likes": 467,
+     "comments": 28,
+     "thumb": "https://i.ytimg.com/vi/7Mm2z23GKu4/hqdefault.jpg"
+    },
+    {
+     "id": "QaAACRjRXs4",
+     "title": "What Lee Majors Said to Farrah Fawcett After 23 Years",
+     "date": "2026-12-15",
+     "secs": 621,
+     "views": 84886,
+     "likes": 432,
+     "comments": 29,
+     "thumb": "https://i.ytimg.com/vi/QaAACRjRXs4/hqdefault.jpg"
+    },
+    {
+     "id": "Zj4Nqafywh0",
+     "title": "Why Led Zeppelin Said Yes to Jack Black",
+     "date": "2026-12-25",
+     "secs": 533,
+     "views": 47333,
+     "likes": 148,
+     "comments": 5,
+     "thumb": "https://i.ytimg.com/vi/Zj4Nqafywh0/hqdefault.jpg"
+    }
+   ],
+   "ratio": 534.0,
+   "age_days": 55,
+   "score": 17035.7
+  },
+  {
+   "id": "UCu0FL1s-daidgrIBo2ivZ4w",
+   "title": "Downcut",
+   "handle": "@downcut-hd",
+   "created": "2026-11-26",
+   "country": "US",
+   "subs": 4010,
+   "views": 1695986,
+   "videos": 10,
+   "desc": "Downcut opens up the most extreme places on Earth, layer by layer.  Supervolcanoes, ice sheets, ocean trenches, killer lakes, giant craters and the faults that are splitting continents apart. Each documentary takes one famous place, cuts it open in a 3D cross-section and shows what is really down th",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "UryuY3Dl5Gc",
+    "title": "What's Left Inside the Edmund Fitzgerald",
+    "date": "2026-12-18",
+    "secs": 1098,
+    "views": 704086,
+    "likes": 3402,
+    "comments": 305,
+    "thumb": "https://i.ytimg.com/vi/UryuY3Dl5Gc/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "UryuY3Dl5Gc",
+     "title": "What's Left Inside the Edmund Fitzgerald",
+     "date": "2026-12-18",
+     "secs": 1098,
+     "views": 704086,
+     "likes": 3402,
+     "comments": 305,
+     "thumb": "https://i.ytimg.com/vi/UryuY3Dl5Gc/hqdefault.jpg"
+    },
+    {
+     "id": "0SKLH2A_jh4",
+     "title": "What's Left Inside the Lusitania",
+     "date": "2026-12-21",
+     "secs": 1164,
+     "views": 162496,
+     "likes": 1140,
+     "comments": 86,
+     "thumb": "https://i.ytimg.com/vi/0SKLH2A_jh4/hqdefault.jpg"
+    },
+    {
+     "id": "96BRgbAcRR8",
+     "title": "What's Left Inside Titanic's Sister Ship",
+     "date": "2026-12-14",
+     "secs": 1137,
+     "views": 37515,
+     "likes": 697,
+     "comments": 33,
+     "thumb": "https://i.ytimg.com/vi/96BRgbAcRR8/hqdefault.jpg"
+    },
+    {
+     "id": "_w_p4uoGJOs",
+     "title": "What's Left Inside Mponeng, the Deepest Mine on Earth",
+     "date": "2026-12-23",
+     "secs": 1106,
+     "views": 18836,
+     "likes": 137,
+     "comments": 9,
+     "thumb": "https://i.ytimg.com/vi/_w_p4uoGJOs/hqdefault.jpg"
+    }
+   ],
+   "ratio": 175.6,
+   "age_days": 31,
+   "score": 14935.9
+  },
+  {
+   "id": "UCUj1p9nld642VvT1_kbgMDA",
+   "title": "Sheriff Zhey",
+   "handle": "@sheriffzhey",
+   "created": "2026-11-27",
+   "country": "US",
+   "subs": 1430,
+   "views": 1194549,
+   "videos": 11,
+   "desc": "\ud83d\udd0e How do you find someone the whole world is looking for?  Sheriff Zhey makes original documentaries about the most wanted and most secretive people in modern history: how they hid, who was hunting them, and the one small detail that changed everything.  \ud83c\udfac Every film is made from scratch for this ch",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "Zz6-jFiitHM",
+    "title": "The Third Floor: How the CIA Finally Found Osama bin Laden After 10 Years",
+    "date": "2026-12-13",
+    "secs": 1467,
+    "views": 678317,
+    "likes": 1738,
+    "comments": 68,
+    "thumb": "https://i.ytimg.com/vi/Zz6-jFiitHM/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "Zz6-jFiitHM",
+     "title": "The Third Floor: How the CIA Finally Found Osama bin Laden After 10 Years",
+     "date": "2026-12-13",
+     "secs": 1467,
+     "views": 678317,
+     "likes": 1738,
+     "comments": 68,
+     "thumb": "https://i.ytimg.com/vi/Zz6-jFiitHM/hqdefault.jpg"
+    },
+    {
+     "id": "ZXoUeMzE_jc",
+     "title": "He Hid for 18 Years. It Took 10 Days to Reach Him",
+     "date": "2026-12-20",
+     "secs": 1183,
+     "views": 542227,
+     "likes": 1599,
+     "comments": 172,
+     "thumb": "https://i.ytimg.com/vi/ZXoUeMzE_jc/hqdefault.jpg"
+    },
+    {
+     "id": "6kZSujFWMT0",
+     "title": "How the CIA Finally Caught the Man Behind 9/11",
+     "date": "2026-12-22",
+     "secs": 1174,
+     "views": 23502,
+     "likes": 72,
+     "comments": 3,
+     "thumb": "https://i.ytimg.com/vi/6kZSujFWMT0/hqdefault.jpg"
+    },
+    {
+     "id": "n67BHfpRqSo",
+     "title": "The Day America Almost Caught Bin Laden",
+     "date": "2026-12-18",
+     "secs": 1344,
+     "views": 9185,
+     "likes": 32,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/n67BHfpRqSo/hqdefault.jpg"
+    },
+    {
+     "id": "0KYmszSMXwE",
+     "title": "He Hid From the CIA for 21 Years. Then He Stepped Onto His Balcony",
+     "date": "2026-12-15",
+     "secs": 895,
+     "views": 8484,
+     "likes": 34,
+     "comments": 2,
+     "thumb": "https://i.ytimg.com/vi/0KYmszSMXwE/hqdefault.jpg"
+    }
+   ],
+   "ratio": 474.3,
+   "age_days": 30,
+   "score": 11511.4
+  },
+  {
+   "id": "UCVt1U6PZKrCGdbdZ84WzQzA",
+   "title": "SpellSketch",
+   "handle": "@spellsketch",
+   "created": "2026-10-11",
+   "country": "",
+   "subs": 9860,
+   "views": 1059290,
+   "videos": 2,
+   "desc": "every type of everything, explained.  She asks the questions. Neil knows the answers. The answer is usually \"No.\" (subscribe so Neil can afford hay) ",
+   "words": [
+    "explained"
+   ],
+   "top": {
+    "id": "9Kkl0_DQauQ",
+    "title": "Every Type of Water Explained",
+    "date": "2026-12-16",
+    "secs": 504,
+    "views": 706178,
+    "likes": 11219,
+    "comments": 296,
+    "thumb": "https://i.ytimg.com/vi/9Kkl0_DQauQ/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "9Kkl0_DQauQ",
+     "title": "Every Type of Water Explained",
+     "date": "2026-12-16",
+     "secs": 504,
+     "views": 706178,
+     "likes": 11219,
+     "comments": 296,
+     "thumb": "https://i.ytimg.com/vi/9Kkl0_DQauQ/hqdefault.jpg"
+    },
+    {
+     "id": "TeKjR5PEZD4",
+     "title": "Every Place You're Not Allowed to Swim",
+     "date": "2026-12-24",
+     "secs": 488,
+     "views": 391501,
+     "likes": 7195,
+     "comments": 79,
+     "thumb": "https://i.ytimg.com/vi/TeKjR5PEZD4/hqdefault.jpg"
+    }
+   ],
+   "ratio": 71.6,
+   "age_days": 77,
+   "score": 11235.2
+  },
+  {
+   "id": "UCu5FsE7__YOo2BUf2VU1f0g",
+   "title": "innotutorial",
+   "handle": "@innotutorial",
+   "created": "2019-12-16",
+   "country": "CY",
+   "subs": 9410,
+   "views": 2330214,
+   "videos": 204,
+   "desc": " Welcome to innotutorial! Using high-detail 3D engineering animations and physics simulations, this channel breaks down the hidden mechanics of structural engineering\u2014from how skyscrapers and bridges survive extreme forces to why massive dams and foundations fail from the inside out.  Hi, I\u2019m Agbede",
+   "words": [
+    "explained"
+   ],
+   "top": {
+    "id": "fbCqWXyDrro",
+    "title": "Why Don't Balconies Fall? Cantilever Beam Explained",
+    "date": "2026-12-16",
+    "secs": 386,
+    "views": 1356978,
+    "likes": 4299,
+    "comments": 194,
+    "thumb": "https://i.ytimg.com/vi/fbCqWXyDrro/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "fbCqWXyDrro",
+     "title": "Why Don't Balconies Fall? Cantilever Beam Explained",
+     "date": "2026-12-16",
+     "secs": 386,
+     "views": 1356978,
+     "likes": 4299,
+     "comments": 194,
+     "thumb": "https://i.ytimg.com/vi/fbCqWXyDrro/hqdefault.jpg"
+    },
+    {
+     "id": "AIWzdIrXRMI",
+     "title": "Why Don't Skyscrapers Collapse? Shear Wall Explained. ",
+     "date": "2026-12-22",
+     "secs": 397,
+     "views": 555,
+     "likes": 17,
+     "comments": 1,
+     "thumb": "https://i.ytimg.com/vi/AIWzdIrXRMI/hqdefault.jpg"
+    },
+    {
+     "id": "mn-1byOXnFc",
+     "title": "What If You Built a Tunnel Through the Centre of the Earth?",
+     "date": "2026-12-13",
+     "secs": 701,
+     "views": 388,
+     "likes": 9,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/mn-1byOXnFc/hqdefault.jpg"
+    }
+   ],
+   "ratio": 144.2,
+   "age_days": 2568,
+   "score": 9595.3
+  },
+  {
+   "id": "UCt2aTQt9q_5-D76Hl9Uyw-A",
+   "title": "Prat K",
+   "handle": "@pratk07",
+   "created": "2025-05-24",
+   "country": "CA",
+   "subs": 4830,
+   "views": 3635128,
+   "videos": 114,
+   "desc": "I love watching movies and talking about them. Here on my channel, I do Movie Reviews and Movie Explanations. From Bollywood blockbusters to South Indian cinema and even gripping Hollywood thrillers, I break down stories, explain endings, and share honest reviews. Whether it\u2019s the latest Hindi film,",
+   "words": [
+    "explained"
+   ],
+   "top": {
+    "id": "V7bHUjNiScQ",
+    "title": "Ramayana EXTENDED VERSION EXPLAINED - This CHANGED EVERYTHING!",
+    "date": "2026-12-17",
+    "secs": 917,
+    "views": 1284824,
+    "likes": 6184,
+    "comments": 394,
+    "thumb": "https://i.ytimg.com/vi/V7bHUjNiScQ/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "V7bHUjNiScQ",
+     "title": "Ramayana EXTENDED VERSION EXPLAINED - This CHANGED EVERYTHING!",
+     "date": "2026-12-17",
+     "secs": 917,
+     "views": 1284824,
+     "likes": 6184,
+     "comments": 394,
+     "thumb": "https://i.ytimg.com/vi/V7bHUjNiScQ/hqdefault.jpg"
+    },
+    {
+     "id": "ZwsbckGKpKk",
+     "title": "KING Trailer DETAILED Breakdown | Everything You MISSED!",
+     "date": "2026-12-16",
+     "secs": 1024,
+     "views": 89180,
+     "likes": 969,
+     "comments": 100,
+     "thumb": "https://i.ytimg.com/vi/ZwsbckGKpKk/hqdefault.jpg"
+    },
+    {
+     "id": "ZxHxRlwYGrY",
+     "title": "I Want REFUND! - WORST Movies Of 2026",
+     "date": "2026-12-14",
+     "secs": 1339,
+     "views": 25658,
+     "likes": 251,
+     "comments": 41,
+     "thumb": "https://i.ytimg.com/vi/ZxHxRlwYGrY/hqdefault.jpg"
+    },
+    {
+     "id": "5FS8r0_ziW4",
+     "title": "King Movie Review - I CAN'T LIE!",
+     "date": "2026-12-24",
+     "secs": 578,
+     "views": 6654,
+     "likes": 73,
+     "comments": 38,
+     "thumb": "https://i.ytimg.com/vi/5FS8r0_ziW4/hqdefault.jpg"
+    },
+    {
+     "id": "Z4tDUemNYXo",
+     "title": "Watch This Before Harry Potter Web Series! | Recap In Hindi",
+     "date": "2026-12-21",
+     "secs": 819,
+     "views": 5621,
+     "likes": 50,
+     "comments": 5,
+     "thumb": "https://i.ytimg.com/vi/Z4tDUemNYXo/hqdefault.jpg"
+    }
+   ],
+   "ratio": 266.0,
+   "age_days": 582,
+   "score": 9085.1
+  },
+  {
+   "id": "UC11cXSvboLxq6_20X8QghCA",
+   "title": "Hemant",
+   "handle": "@hemant05",
+   "created": "2010-10-05",
+   "country": "IN",
+   "subs": 4170,
+   "views": 1123375,
+   "videos": 137,
+   "desc": "Leave no stone unturned",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "MYQGssn2azk",
+    "title": "I Asked Claude What the Future Would Be Like, and It Created This Film | 2026: The Last Normal Year",
+    "date": "2026-12-23",
+    "secs": 1059,
+    "views": 1080675,
+    "likes": 10628,
+    "comments": 944,
+    "thumb": "https://i.ytimg.com/vi/MYQGssn2azk/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "MYQGssn2azk",
+     "title": "I Asked Claude What the Future Would Be Like, and It Created This Film | 2026: The Last Normal Year",
+     "date": "2026-12-23",
+     "secs": 1059,
+     "views": 1080675,
+     "likes": 10628,
+     "comments": 944,
+     "thumb": "https://i.ytimg.com/vi/MYQGssn2azk/hqdefault.jpg"
+    },
+    {
+     "id": "45GWGYExJ78",
+     "title": "I Asked Claude Fable 5.2 to Tell Me Ten Rules for Life in the AI Age and It Created This Video",
+     "date": "2026-12-18",
+     "secs": 751,
+     "views": 149443,
+     "likes": 1792,
+     "comments": 86,
+     "thumb": "https://i.ytimg.com/vi/45GWGYExJ78/hqdefault.jpg"
+    },
+    {
+     "id": "kJ-tnuXKvoY",
+     "title": "I Asked Claude Fable 5.2: If You Got a Human Body, What Religion Would You Follow? It Made This Film",
+     "date": "2026-12-14",
+     "secs": 1332,
+     "views": 19517,
+     "likes": 359,
+     "comments": 51,
+     "thumb": "https://i.ytimg.com/vi/kJ-tnuXKvoY/hqdefault.jpg"
+    },
+    {
+     "id": "7r91PvfWRlE",
+     "title": "I Asked Claude Fable 5.2: If You Got a Human Body, What Would You Eat? It Made This Film",
+     "date": "2026-12-17",
+     "secs": 682,
+     "views": 4721,
+     "likes": 137,
+     "comments": 8,
+     "thumb": "https://i.ytimg.com/vi/7r91PvfWRlE/hqdefault.jpg"
+    }
+   ],
+   "ratio": 259.2,
+   "age_days": 5927,
+   "score": 7641.5
+  },
+  {
+   "id": "UCT41SDYpRisj1fz5SstMcpg",
+   "title": "Bovi Xplore",
+   "handle": "@bovixplore",
+   "created": "2025-01-10",
+   "country": "IN",
+   "subs": 2760,
+   "views": 1342955,
+   "videos": 162,
+   "desc": "Two hearts. One camera. Lots of laughs \u2764\ufe0f\ud83d\ude02.                         Welcome to our little corner of the internet \u2764\ufe0f We\u2019re a couple sharing real moments, laughs, love, and growth \u2014 one vlog at a time.  From daily couple vlogs, funny comedy reels, and cooking together at home, to drone shots of beauti",
+   "words": [
+    "history"
+   ],
+   "top": {
+    "id": "4AsXFgKliHw",
+    "title": "\u0ba4\u0bbf\u0bae\u0bcd\u0baa\u0bae\u0bcd \u0bae\u0bb2\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bb1\u0bc8\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0bb5\u0bb0\u0bb2\u0bbe\u0bb1\u0bc1! | Dhimbam Hills History",
+    "date": "2026-12-16",
+    "secs": 833,
+    "views": 1059208,
+    "likes": 2749,
+    "comments": 183,
+    "thumb": "https://i.ytimg.com/vi/4AsXFgKliHw/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "4AsXFgKliHw",
+     "title": "\u0ba4\u0bbf\u0bae\u0bcd\u0baa\u0bae\u0bcd \u0bae\u0bb2\u0bc8\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bb1\u0bc8\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0bb5\u0bb0\u0bb2\u0bbe\u0bb1\u0bc1! | Dhimbam Hills History",
+     "date": "2026-12-16",
+     "secs": 833,
+     "views": 1059208,
+     "likes": 2749,
+     "comments": 183,
+     "thumb": "https://i.ytimg.com/vi/4AsXFgKliHw/hqdefault.jpg"
+    },
+    {
+     "id": "HGAh5FusY6w",
+     "title": "\u0b95\u0bcb\u0baa\u0bbf\u0b9a\u0bcd\u0b9a\u0bc6\u0b9f\u0bcd\u0b9f\u0bbf\u0baa\u0bbe\u0bb3\u0bc8\u0baf\u0bae\u0bcd \u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0ba9\u0ba4\u0bc1 \u0b8e\u0baa\u0bcd\u0baa\u0b9f\u0bbf? \ud83d\ude32 | \u0bae\u0bb1\u0bc8\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f \u0bb5\u0bb0\u0bb2\u0bbe\u0bb1\u0bc1 | Gobichettipalayam History in Tamil",
+     "date": "2026-12-23",
+     "secs": 688,
+     "views": 40217,
+     "likes": 167,
+     "comments": 76,
+     "thumb": "https://i.ytimg.com/vi/HGAh5FusY6w/hqdefault.jpg"
+    }
+   ],
+   "ratio": 383.8,
+   "age_days": 716,
+   "score": 7489.7
+  },
+  {
+   "id": "UChBC1S3TnUm8_VutYZUGOyg",
+   "title": "Man Ra Marma",
+   "handle": "@manramarma",
+   "created": "2026-06-05",
+   "country": "NP",
+   "subs": 1360,
+   "views": 654816,
+   "videos": 2,
+   "desc": "\u092e\u0928 \u0930 \u092e\u0930\u094d\u092e (Man Ra Marma) \u092e\u093e \u0924\u092a\u093e\u0908\u0902\u0932\u093e\u0908 \u0939\u093e\u0930\u094d\u0926\u093f\u0915 \u0938\u094d\u0935\u093e\u0917\u0924 \u091b\u0964  \u092f\u0938 \u091a\u094d\u092f\u093e\u0928\u0932\u092e\u093e\u0930\u094d\u092b\u0924 \u0939\u093e\u092e\u0940 \u0928\u0947\u092a\u093e\u0932\u0915\u094b \u0917\u094c\u0930\u0935\u0936\u093e\u0932\u0940 \u0907\u0924\u093f\u0939\u093e\u0938, \u092a\u0941\u0930\u094d\u0916\u093e\u0915\u094b \u091c\u0940\u0935\u0928\u0936\u0948\u0932\u0940 \u0930 \u0938\u0902\u0918\u0930\u094d\u0937\u0915\u093e \u0910\u0924\u093f\u0939\u093e\u0938\u093f\u0915 \u0921\u0915\u0941\u092e\u0947\u0928\u094d\u091f\u094d\u0930\u0940\u0939\u0930\u0942\u0915\u093e \u0938\u093e\u0925\u0948 \u092e\u0928 \u091b\u0941\u0928\u0947 \u092e\u093e\u0930\u094d\u092e\u093f\u0915 \u0928\u0947\u092a\u093e\u0932\u0940 \u0915\u0925\u093e \u0930 \u092e\u093e\u0928\u0935 \u092e\u0928\u094b\u0935\u093f\u091c\u094d\u091e\u093e\u0928\u0915\u093e \u0935\u093f\u0937\u092f\u0939\u0930\u0942 \u0938\u0930\u0932 \u0930\u0942\u092a\u092e\u093e \u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924 \u0917\u0930\u094d\u0928\u0947 \u0938\u093e\u0928\u094b \u092a\u094d\u0930\u092f\u093e\u0938 \u0917\u0930\u093f\u0930\u0939\u0947\u0915\u093e \u091b\u094c\u0901\u0964  \u0907\u0924\u093f\u0939\u093e\u0938\u0915\u094b \u092e\u0930\u094d\u092e\u0932\u093e\u0908 \u0938\u092e\u094d\u092e\u093e\u0928\u092a\u0942\u0930\u094d\u0935\u0915 \u0938",
+   "words": [
+    "history"
+   ],
+   "top": {
+    "id": "sXXDbG6iumI",
+    "title": "\u0928\u0947\u092a\u093e\u0932\u0915\u094b \u0907\u0924\u093f\u0939\u093e\u0938: \u0967\u096b\u0966 \u0935\u0930\u094d\u0937\u0905\u0918\u093f\u0915\u094b \u092a\u0941\u0938-\u092e\u093e\u0918\u092e\u093e \u0939\u093e\u092e\u094d\u0930\u093e \u092a\u0941\u0930\u094d\u0916\u093e \u0915\u0938\u0930\u0940 \u092c\u093e\u0901\u091a\u0947? Nepal History Documentary",
+    "date": "2026-12-20",
+    "secs": 958,
+    "views": 647569,
+    "likes": 3672,
+    "comments": 128,
+    "thumb": "https://i.ytimg.com/vi/sXXDbG6iumI/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "sXXDbG6iumI",
+     "title": "\u0928\u0947\u092a\u093e\u0932\u0915\u094b \u0907\u0924\u093f\u0939\u093e\u0938: \u0967\u096b\u0966 \u0935\u0930\u094d\u0937\u0905\u0918\u093f\u0915\u094b \u092a\u0941\u0938-\u092e\u093e\u0918\u092e\u093e \u0939\u093e\u092e\u094d\u0930\u093e \u092a\u0941\u0930\u094d\u0916\u093e \u0915\u0938\u0930\u0940 \u092c\u093e\u0901\u091a\u0947? Nepal History Documentary",
+     "date": "2026-12-20",
+     "secs": 958,
+     "views": 647569,
+     "likes": 3672,
+     "comments": 128,
+     "thumb": "https://i.ytimg.com/vi/sXXDbG6iumI/hqdefault.jpg"
+    },
+    {
+     "id": "wLSOcC0SR4I",
+     "title": "\u0928\u0947\u092a\u093e\u0932\u0915\u094b \u0907\u0924\u093f\u0939\u093e\u0938: \u0967\u0966\u0966 \u0935\u0930\u094d\u0937\u0905\u0918\u093f \u0928\u0941\u0928 \u0932\u093f\u0928 \u092a\u0941\u0930\u094d\u0916\u093e \u0915\u093f\u0928 \u092e\u0943\u0924\u094d\u092f\u0941\u0915\u094b \u092c\u093e\u091f\u094b \u0939\u093f\u0901\u0921\u094d\u0925\u0947? Nepal History Documentary",
+     "date": "2026-12-26",
+     "secs": 1089,
+     "views": 22675,
+     "likes": 308,
+     "comments": 24,
+     "thumb": "https://i.ytimg.com/vi/wLSOcC0SR4I/hqdefault.jpg"
+    }
+   ],
+   "ratio": 476.2,
+   "age_days": 205,
+   "score": 6868.5
+  },
+  {
+   "id": "UCJsI73sNRqFGwCkNOBYmoPA",
+   "title": "Century Cabins",
+   "handle": "@centurycabins",
+   "created": "2015-12-20",
+   "country": "",
+   "subs": 624,
+   "views": 861431,
+   "videos": 5,
+   "desc": "Century Cabins is about the forgotten engineering and survival techniques that shaped everyday life in the past.  Through fictional stories grounded in historical facts and real technology, we look at how ordinary people built their homes, survived brutal winters, and solved problems with the limite",
+   "words": [
+    "history"
+   ],
+   "top": {
+    "id": "tjbl1Jjh-TI",
+    "title": "He Built a Second Wall of Straw Around His Cabin \u2014 Then the Blizzard Hit",
+    "date": "2026-12-23",
+    "secs": 724,
+    "views": 614090,
+    "likes": 2088,
+    "comments": 67,
+    "thumb": "https://i.ytimg.com/vi/tjbl1Jjh-TI/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "tjbl1Jjh-TI",
+     "title": "He Built a Second Wall of Straw Around His Cabin \u2014 Then the Blizzard Hit",
+     "date": "2026-12-23",
+     "secs": 724,
+     "views": 614090,
+     "likes": 2088,
+     "comments": 67,
+     "thumb": "https://i.ytimg.com/vi/tjbl1Jjh-TI/hqdefault.jpg"
+    },
+    {
+     "id": "P107CnOAeCE",
+     "title": "She Built a Hidden Bedroom Beneath Her Cabin \u2014 Then the Blizzard Hit",
+     "date": "2026-12-24",
+     "secs": 725,
+     "views": 164834,
+     "likes": 441,
+     "comments": 17,
+     "thumb": "https://i.ytimg.com/vi/P107CnOAeCE/hqdefault.jpg"
+    },
+    {
+     "id": "s-pZD9lcqgc",
+     "title": "He Put His Stove in the 'Wrong' Place \u2014 Then the Blizzard Hit",
+     "date": "2026-12-26",
+     "secs": 695,
+     "views": 135608,
+     "likes": 485,
+     "comments": 10,
+     "thumb": "https://i.ytimg.com/vi/s-pZD9lcqgc/hqdefault.jpg"
+    },
+    {
+     "id": "oiSVlNiH1ak",
+     "title": "He Built His House and Barn Around One Fire \u2014 Then the Blizzard Hit",
+     "date": "2026-12-22",
+     "secs": 673,
+     "views": 69533,
+     "likes": 275,
+     "comments": 10,
+     "thumb": "https://i.ytimg.com/vi/oiSVlNiH1ak/hqdefault.jpg"
+    },
+    {
+     "id": "7j3tZvs8TbU",
+     "title": "He Built His House From Straw \u2014 Then the Blizzard Hit",
+     "date": "2026-12-25",
+     "secs": 818,
+     "views": 23301,
+     "likes": 98,
+     "comments": 3,
+     "thumb": "https://i.ytimg.com/vi/7j3tZvs8TbU/hqdefault.jpg"
+    }
+   ],
+   "ratio": 984.1,
+   "age_days": 4025,
+   "score": 6513.4
+  },
+  {
+   "id": "UCiHQhRGMQ9XTcGkJKjrfKYw",
+   "title": "HistoryHub",
+   "handle": "@historyhub-z4m",
+   "created": "2026-11-25",
+   "country": "IN",
+   "subs": 631,
+   "views": 543721,
+   "videos": 43,
+   "desc": "\ud83c\udf0d\u2728 WELCOME TO HISTORYHUB \u2728\ud83c\udf0d  \ud83d\udd25 Discover the Untold Stories of History!  Step into the past and explore the mysteries, secrets, battles, and events that shaped our world. \ud83c\udf0e  \ud83c\udfac WHAT YOU'LL DISCOVER HERE:  \u2694\ufe0f Epic Historical Wars & Battles \ud83d\udc51 Legendary Kings & Warriors \ud83c\udfdb\ufe0f Ancient Civilizations & Empires",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "eoSU0LCxgIc",
+    "title": "\u0a85\u0a82\u0aac\u0abe \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 \u0aae\u0ac2\u0ab5\u0ac0\u0aa8\u0ac0 \u0ab8\u0a82\u0aaa\u0ac2\u0ab0\u0acd\u0aa3 \u0a95\u0ab9\u0abe\u0aa8\u0ac0 | AMBA Movie Explained in Gujarati | \u0ab0\u0ac0\u0ab5\u0abe \u0ab0\u0a9a\u0acd\u0a9b \ud83e\udd81",
+    "date": "2026-12-17",
+    "secs": 355,
+    "views": 350702,
+    "likes": 0,
+    "comments": 37,
+    "thumb": "https://i.ytimg.com/vi/eoSU0LCxgIc/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "eoSU0LCxgIc",
+     "title": "\u0a85\u0a82\u0aac\u0abe \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 \u0aae\u0ac2\u0ab5\u0ac0\u0aa8\u0ac0 \u0ab8\u0a82\u0aaa\u0ac2\u0ab0\u0acd\u0aa3 \u0a95\u0ab9\u0abe\u0aa8\u0ac0 | AMBA Movie Explained in Gujarati | \u0ab0\u0ac0\u0ab5\u0abe \u0ab0\u0a9a\u0acd\u0a9b \ud83e\udd81",
+     "date": "2026-12-17",
+     "secs": 355,
+     "views": 350702,
+     "likes": 0,
+     "comments": 37,
+     "thumb": "https://i.ytimg.com/vi/eoSU0LCxgIc/hqdefault.jpg"
+    },
+    {
+     "id": "GzQUWp-8bJA",
+     "title": "\ud83e\udd81 \u0a85\u0a82\u0aac\u0abe (AMBA) \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 \u0aab\u0abf\u0ab2\u0acd\u0aae | \u0aaa\u0acd\u0ab0\u0ac7\u0aae, \u0ab9\u0abf\u0a82\u0aae\u0aa4 \u0a85\u0aa8\u0ac7 \u0ab5\u0aa8\u0ab0\u0abe\u0a9c\u0aa8\u0ac0 \u0a85\u0aa8\u0acb\u0a96\u0ac0 \u0a95\u0ab9\u0abe\u0aa8\u0ac0 \u2764\ufe0f\ud83d\udd25 | Gujarati Movie Story",
+     "date": "2026-12-20",
+     "secs": 277,
+     "views": 35807,
+     "likes": 0,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/GzQUWp-8bJA/hqdefault.jpg"
+    },
+    {
+     "id": "WaeRY8XIzNQ",
+     "title": "\ud83e\udd81 \u0a85\u0a82\u0aac\u0abe (AMBA) \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 \u0aab\u0abf\u0ab2\u0acd\u0aae | \u0a85\u0a82\u0aac\u0abe \u0a85\u0aa8\u0ac7 \u0ab5\u0aa8\u0ab0\u0abe\u0a9c\u0aa8\u0ac0 \u0a85\u0aa8\u0acb\u0a96\u0ac0 \u0a95\u0ab9\u0abe\u0aa8\u0ac0 \u2764\ufe0f\ud83d\udd25 | Gujarati Movie Story",
+     "date": "2026-12-19",
+     "secs": 413,
+     "views": 11512,
+     "likes": 0,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/WaeRY8XIzNQ/hqdefault.jpg"
+    },
+    {
+     "id": "rNj1s8zeFik",
+     "title": "\u0a85\u0a82\u0aac\u0abe \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 \u0aae\u0ac2\u0ab5\u0ac0\u0aa8\u0ac0 \u0ab8\u0a82\u0aaa\u0ac2\u0ab0\u0acd\u0aa3 \u0a95\u0ab9\u0abe\u0aa8\u0ac0 | AMBA Movie Explained in Gujarati | \u0ab0\u0ac7\u0ab5\u0abe \u0ab0\u0a9a\u0acd\u0a9b \ud83e\udd81",
+     "date": "2026-12-25",
+     "secs": 339,
+     "views": 3783,
+     "likes": 0,
+     "comments": 2,
+     "thumb": "https://i.ytimg.com/vi/rNj1s8zeFik/hqdefault.jpg"
+    },
+    {
+     "id": "yzsv1Qe3RjE",
+     "title": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 \u0aad\u0abe\u0ab7\u0abe\u0aa8\u0ac0 \u0ab6\u0ab0\u0ac2\u0a86\u0aa4 \u0a95\u0acd\u0aaf\u0abe\u0a82\u0aa5\u0ac0 \u0aa5\u0a88? \ud83d\ude31 | 1000 \u0ab5\u0ab0\u0acd\u0ab7 \u0a9c\u0ac2\u0aa8\u0acb \u0a87\u0aa4\u0abf\u0ab9\u0abe\u0ab8 | Gujarati Language History\ud83d\udd25",
+     "date": "2026-12-18",
+     "secs": 248,
+     "views": 1032,
+     "likes": 0,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/yzsv1Qe3RjE/hqdefault.jpg"
+    }
+   ],
+   "ratio": 555.8,
+   "age_days": 32,
+   "score": 4959.7
+  },
+  {
+   "id": "UCw8ZY5BID0eeXBbf6nsSKSw",
+   "title": "DHARAM BAINS",
+   "handle": "@dharambains",
+   "created": "2025-09-09",
+   "country": "IN",
+   "subs": 3550,
+   "views": 1176502,
+   "videos": 16,
+   "desc": "Discover the untold stories of Punjab, historical documentaries, social issues, and real-life facts. Bringing truth, history, and reality to every video. Subscribe and be part of the journey. \ud83d\ude80\ud83d\udcfa   contactdharambains@gmail.com",
+   "words": [
+    "history"
+   ],
+   "top": {
+    "id": "B_UElLI1IKE",
+    "title": "Dimpy Chandbhan | The Face of Punjab's Underworld",
+    "date": "2026-12-14",
+    "secs": 1019,
+    "views": 540179,
+    "likes": 2687,
+    "comments": 125,
+    "thumb": "https://i.ytimg.com/vi/B_UElLI1IKE/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "B_UElLI1IKE",
+     "title": "Dimpy Chandbhan | The Face of Punjab's Underworld",
+     "date": "2026-12-14",
+     "secs": 1019,
+     "views": 540179,
+     "likes": 2687,
+     "comments": 125,
+     "thumb": "https://i.ytimg.com/vi/B_UElLI1IKE/hqdefault.jpg"
+    },
+    {
+     "id": "Jb8_HDH5z9U",
+     "title": "Balwant Singh Rajoana | Beant Singh Case, Hawara & Jail Letters",
+     "date": "2026-12-22",
+     "secs": 757,
+     "views": 8345,
+     "likes": 108,
+     "comments": 7,
+     "thumb": "https://i.ytimg.com/vi/Jb8_HDH5z9U/hqdefault.jpg"
+    }
+   ],
+   "ratio": 152.2,
+   "age_days": 474,
+   "score": 4583.6
+  },
+  {
+   "id": "UCwv95mu6JCIw6KH7YtEG-Sg",
+   "title": "The Chess Explainers",
+   "handle": "@thechessexplainers",
+   "created": "2025-11-21",
+   "country": "",
+   "subs": 3510,
+   "views": 3338908,
+   "videos": 47,
+   "desc": "Chess openings, traps and big ideas, explained simply.  Every video is just a board, the moves, and why they work: no long intros, no filler. Each move lands right as it's said, so you can follow along even if you're new to the game.  Watch to learn: - What every major opening is trying to do, and w",
+   "words": [
+    "explained"
+   ],
+   "top": {
+    "id": "B9oG5eJLgOU",
+    "title": "I Tested YOUR Made-Up Chess Move Ratings!",
+    "date": "2026-12-20",
+    "secs": 612,
+    "views": 613601,
+    "likes": 3651,
+    "comments": 751,
+    "thumb": "https://i.ytimg.com/vi/B9oG5eJLgOU/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "B9oG5eJLgOU",
+     "title": "I Tested YOUR Made-Up Chess Move Ratings!",
+     "date": "2026-12-20",
+     "secs": 612,
+     "views": 613601,
+     "likes": 3651,
+     "comments": 751,
+     "thumb": "https://i.ytimg.com/vi/B9oG5eJLgOU/hqdefault.jpg"
+    },
+    {
+     "id": "4DuIzEG2K6s",
+     "title": "Every Weird Chess Move Rating Explained! (Blorne, Tricky, Mysterious)",
+     "date": "2026-12-18",
+     "secs": 566,
+     "views": 553159,
+     "likes": 3545,
+     "comments": 284,
+     "thumb": "https://i.ytimg.com/vi/4DuIzEG2K6s/hqdefault.jpg"
+    },
+    {
+     "id": "jAHtV28ZEPs",
+     "title": "The New TRICKY (!?) Move Rating On Chess.com Explained!",
+     "date": "2026-12-16",
+     "secs": 543,
+     "views": 444542,
+     "likes": 6751,
+     "comments": 412,
+     "thumb": "https://i.ytimg.com/vi/jAHtV28ZEPs/hqdefault.jpg"
+    },
+    {
+     "id": "AV2bXSaYxOs",
+     "title": "Chess.com Bots Ranked, From Weakest to EVIL GOTHAM!",
+     "date": "2026-12-23",
+     "secs": 492,
+     "views": 439469,
+     "likes": 841,
+     "comments": 121,
+     "thumb": "https://i.ytimg.com/vi/AV2bXSaYxOs/hqdefault.jpg"
+    },
+    {
+     "id": "bHShzKmVYas",
+     "title": "I Tested MORE of Your Made-Up Chess Move Ratings!",
+     "date": "2026-12-22",
+     "secs": 572,
+     "views": 122054,
+     "likes": 681,
+     "comments": 343,
+     "thumb": "https://i.ytimg.com/vi/bHShzKmVYas/hqdefault.jpg"
+    }
+   ],
+   "ratio": 174.8,
+   "age_days": 401,
+   "score": 4338.8
+  },
+  {
+   "id": "UCR31dADaprkAPiW8ZSQkCpw",
+   "title": "Travel Vista",
+   "handle": "@travelvista-7",
+   "created": "2026-02-22",
+   "country": "IN",
+   "subs": 4410,
+   "views": 1054951,
+   "videos": 47,
+   "desc": "\ud83c\udf0d Travel Vista \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948! \u2708\ufe0f  \u0939\u092e\u093e\u0930\u0947 \u0938\u093e\u0925 \u0915\u0930\u0947\u0902 \u0926\u0941\u0928\u093f\u092f\u093e \u0915\u0947 \u0905\u0928\u0926\u0947\u0916\u0947 \u0926\u0947\u0936\u094b\u0902, \u0930\u0939\u0938\u094d\u092f\u092e\u092f\u0940 \u091c\u0917\u0939\u094b\u0902 \u0914\u0930 \u0916\u0942\u092c\u0938\u0942\u0930\u0924 \u0917\u093e\u0901\u0935\u094b\u0902 \u0915\u0940 \u0930\u094b\u092e\u093e\u0902\u091a\u0915 \u0938\u0948\u0930\u0964 \u091c\u093e\u0928\u093f\u090f \u0905\u0932\u0917-\u0905\u0932\u0917 \u0926\u0947\u0936\u094b\u0902 \u0915\u093e \u0907\u0924\u093f\u0939\u093e\u0938, \u0905\u0928\u094b\u0916\u0940 \u0938\u0902\u0938\u094d\u0915\u0943\u0924\u093f\u092f\u093e\u0901, \u0938\u094d\u0925\u093e\u0928\u0940\u092f \u092a\u0930\u0902\u092a\u0930\u093e\u090f\u0901, \u0932\u094b\u0917\u094b\u0902 \u0915\u093e \u0930\u0939\u0928-\u0938\u0939\u0928, \u0917\u093e\u0901\u0935\u094b\u0902 \u0915\u0940 \u0905\u0938\u0932\u0940 \u091c\u093c\u093f\u0902\u0926\u0917\u0940 \u0914\u0930 \u0926\u0941\u0928\u093f\u092f\u093e \u0915\u0947 \u0939\u0948\u0930\u093e\u0928 \u0915\u0930 \u0926\u0947\u0928\u0947 \u0935\u093e\u0932\u0947 \u0924\u0925\u094d\u092f\u0964  \u0939\u0930 \u0926\u0947\u0936 \u0915\u0940 \u090f\u0915 \u0905\u0928\u0938\u0941\u0928\u0940 \u0915\u0939\u093e\u0928\u0940",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "rBhVKuI8bLg",
+    "title": "Tibet Village Life | \u0924\u093f\u092c\u094d\u092c\u0924 \u0915\u0947 \u092a\u0939\u093e\u0921\u093c\u0940 \u0917\u093e\u0901\u0935\u094b\u0902 \u0915\u0940 \u0905\u0928\u094b\u0916\u0940 \u091c\u093f\u0902\u0926\u0917\u0940 | Documentary in Hindi | Travel Vista",
+    "date": "2026-12-13",
+    "secs": 822,
+    "views": 523395,
+    "likes": 4457,
+    "comments": 78,
+    "thumb": "https://i.ytimg.com/vi/rBhVKuI8bLg/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "rBhVKuI8bLg",
+     "title": "Tibet Village Life | \u0924\u093f\u092c\u094d\u092c\u0924 \u0915\u0947 \u092a\u0939\u093e\u0921\u093c\u0940 \u0917\u093e\u0901\u0935\u094b\u0902 \u0915\u0940 \u0905\u0928\u094b\u0916\u0940 \u091c\u093f\u0902\u0926\u0917\u0940 | Documentary in Hindi | Travel Vista",
+     "date": "2026-12-13",
+     "secs": 822,
+     "views": 523395,
+     "likes": 4457,
+     "comments": 78,
+     "thumb": "https://i.ytimg.com/vi/rBhVKuI8bLg/hqdefault.jpg"
+    },
+    {
+     "id": "rcWP2d21O1U",
+     "title": "Zambia Village Life \ud83c\uddff\ud83c\uddf2 | \u0905\u092b\u094d\u0930\u0940\u0915\u093e \u0915\u0947 \u0907\u0928 \u0917\u093e\u0901\u0935\u094b\u0902 \u0915\u0940 \u091c\u093f\u0902\u0926\u0917\u0940 \u0926\u0947\u0916\u0915\u0930 \u0939\u0948\u0930\u093e\u0928 \u0930\u0939 \u091c\u093e\u090f\u0902\u0917\u0947 | Travel Vista",
+     "date": "2026-12-25",
+     "secs": 598,
+     "views": 11662,
+     "likes": 51,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/rcWP2d21O1U/hqdefault.jpg"
+    },
+    {
+     "id": "TQKs5AF6tTE",
+     "title": "\ud83c\uddf2\ud83c\uddf3 MONGOLIA Village Life | \u092e\u0902\u0917\u094b\u0932\u093f\u092f\u093e \u0915\u0947 \u0917\u093e\u0902\u0935\u094b\u0902 \u0915\u0940 \u0905\u0928\u094b\u0916\u0940 \u091c\u093f\u0902\u0926\u0917\u0940 \ud83d\ude31 | Hindi Documentary | Travel Vista",
+     "date": "2026-12-20",
+     "secs": 554,
+     "views": 2284,
+     "likes": 15,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/TQKs5AF6tTE/hqdefault.jpg"
+    },
+    {
+     "id": "He8xjRtShUE",
+     "title": "Nepal Village Life \ud83c\uddf3\ud83c\uddf5 | \u0928\u0947\u092a\u093e\u0932 \u0915\u0947 \u0917\u093e\u0901\u0935\u094b\u0902 \u0915\u0940 \u0905\u0928\u094b\u0916\u0940 \u091c\u093f\u0902\u0926\u0917\u0940 \u0926\u0947\u0916\u0915\u0930 \u0939\u0948\u0930\u093e\u0928 \u0930\u0939 \u091c\u093e\u090f\u0902\u0917\u0947 | Travel Vista",
+     "date": "2026-12-16",
+     "secs": 834,
+     "views": 1265,
+     "likes": 18,
+     "comments": 0,
+     "thumb": "https://i.ytimg.com/vi/He8xjRtShUE/hqdefault.jpg"
+    }
+   ],
+   "ratio": 118.7,
+   "age_days": 308,
+   "score": 3701.0
+  },
+  {
+   "id": "UCdVAG2C7NcRGJ8BALvXXvLA",
+   "title": "\u063a\u064a\u062b | Ghaith",
+   "handle": "@g7aith.1",
+   "created": "2026-10-19",
+   "country": "EG",
+   "subs": 2470,
+   "views": 598629,
+   "videos": 17,
+   "desc": "\u0623\u0647\u0644\u064b\u0627 \u0628\u064a\u0643\u0645 \u0641\u064a \u0642\u0646\u0627\u0629 \u063a\u064a\u062b - Ghaith \u2764\ufe0f  \u0647\u0646\u0627 \u0647\u062a\u0644\u0627\u0642\u0648\u0627 \u0645\u062d\u062a\u0648\u0649 \u0645\u0645\u064a\u0632\u060c \u0648\u0623\u0641\u0643\u0627\u0631 \u062c\u062f\u064a\u062f\u0629\u060c \u0648\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0645\u062a\u0639\u0629 \u0647\u062a\u062e\u0644\u064a\u0643\u0645 \u062f\u0627\u064a\u0645\u064b\u0627 \u0645\u0633\u062a\u0646\u064a\u064a\u0646 \u0627\u0644\u062c\u062f\u064a\u062f! \ud83d\udd25  \u0627\u0634\u062a\u0631\u0643 \u0641\u064a \u0627\u0644\u0642\u0646\u0627\u0629 \u0648\u0641\u0639\u0644 \u0632\u0631 \u0627\u0644\u062c\u0631\u0633 \ud83d\udd14 \u0639\u0634\u0627\u0646 \u064a\u0648\u0635\u0644\u0643 \u0643\u0644 \u062c\u062f\u064a\u062f\u060c \u0648\u062e\u0644\u064a\u0643 \u062c\u0632\u0621 \u0645\u0646 \u0639\u064a\u0644\u0629 \u063a\u064a\u062b.  \u063a\u064a\u062b - Ghaith  \u0645\u062d\u062a\u0648\u0649 \u064a\u0633\u062a\u062d\u0642 \u0627\u0644\u0645\u0634\u0627\u0647\u062f\u0629 \u2764\ufe0f ",
+   "words": [
+    "the worst"
+   ],
+   "top": {
+    "id": "kdk-fDkbRwo",
+    "title": "\u0623\u0628\u0634\u0639 \u062d\u0648\u0627\u062f\u062b \u0627\u0644\u0645\u0644\u0627\u0647\u064a \u0641\u064a \u0627\u0644\u062a\u0627\u0631\u064a\u062e | \u0641\u064a \u0644\u062d\u0638\u0629 \u0627\u0646\u0642\u0644\u0628\u062a \u0627\u0644\u0636\u062d\u0643 \u0644\u0628\u0643\u0627\u0621!!",
+    "date": "2026-12-21",
+    "secs": 1184,
+    "views": 280618,
+    "likes": 1958,
+    "comments": 50,
+    "thumb": "https://i.ytimg.com/vi/kdk-fDkbRwo/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "kdk-fDkbRwo",
+     "title": "\u0623\u0628\u0634\u0639 \u062d\u0648\u0627\u062f\u062b \u0627\u0644\u0645\u0644\u0627\u0647\u064a \u0641\u064a \u0627\u0644\u062a\u0627\u0631\u064a\u062e | \u0641\u064a \u0644\u062d\u0638\u0629 \u0627\u0646\u0642\u0644\u0628\u062a \u0627\u0644\u0636\u062d\u0643 \u0644\u0628\u0643\u0627\u0621!!",
+     "date": "2026-12-21",
+     "secs": 1184,
+     "views": 280618,
+     "likes": 1958,
+     "comments": 50,
+     "thumb": "https://i.ytimg.com/vi/kdk-fDkbRwo/hqdefault.jpg"
+    },
+    {
+     "id": "vCzX9FTc2tI",
+     "title": "\u0645\u0627\u062a\u0648\u0627 \u0628\u0623\u063a\u0628\u0649 \u0637\u0631\u0642 \u0645\u0645\u0643\u0646\u0629\u2026 \u0644\u062f\u0631\u062c\u0629 \u0625\u0646\u0647\u0645 \u0623\u062e\u0630\u0648\u0627 \u0639\u0644\u064a\u0647\u0627 \u062c\u0627\u0626\u0632\u0629 | \u062c\u0648\u0627\u0626\u0632 \u062f\u0627\u0631\u0648\u064a\u0646!",
+     "date": "2026-12-14",
+     "secs": 694,
+     "views": 129618,
+     "likes": 1130,
+     "comments": 27,
+     "thumb": "https://i.ytimg.com/vi/vCzX9FTc2tI/hqdefault.jpg"
+    },
+    {
+     "id": "_dq30OLYGsU",
+     "title": "\u0646\u0627\u0633 \u0627\u0646\u062a\u0642\u0645\u062a \u0628\u0647\u062f\u0648\u0621 \u0648\u0645\u0646 \u063a\u064a\u0631 \u0645\u0648\u0627\u062c\u0647\u0629... \u0628\u0633 \u0628\u0637\u0631\u064a\u0642\u0629 \u062a\u0648\u062c\u0639!!!",
+     "date": "2026-12-24",
+     "secs": 1233,
+     "views": 62056,
+     "likes": 702,
+     "comments": 27,
+     "thumb": "https://i.ytimg.com/vi/_dq30OLYGsU/hqdefault.jpg"
+    }
+   ],
+   "ratio": 113.6,
+   "age_days": 69,
+   "score": 3571.7
+  },
+  {
+   "id": "UC1W6Xp5tF7dbI6lu3i0X7_w",
+   "title": "Behind The Boards",
+   "handle": "@behindtheboards",
+   "created": "2022-08-01",
+   "country": "US",
+   "subs": 8670,
+   "views": 5696188,
+   "videos": 20,
+   "desc": "Does anyone read this? ",
+   "words": [
+    "history"
+   ],
+   "top": {
+    "id": "8CvEGsH78Og",
+    "title": "How The Fastest Player In NHL History Destroyed His Career",
+    "date": "2026-12-16",
+    "secs": 542,
+    "views": 408597,
+    "likes": 1317,
+    "comments": 262,
+    "thumb": "https://i.ytimg.com/vi/8CvEGsH78Og/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "8CvEGsH78Og",
+     "title": "How The Fastest Player In NHL History Destroyed His Career",
+     "date": "2026-12-16",
+     "secs": 542,
+     "views": 408597,
+     "likes": 1317,
+     "comments": 262,
+     "thumb": "https://i.ytimg.com/vi/8CvEGsH78Og/hqdefault.jpg"
+    },
+    {
+     "id": "GddZid4D4t4",
+     "title": "How The Slowest NHL Star With No Skill Still Outscored Everyone",
+     "date": "2026-12-22",
+     "secs": 607,
+     "views": 217904,
+     "likes": 608,
+     "comments": 88,
+     "thumb": "https://i.ytimg.com/vi/GddZid4D4t4/hqdefault.jpg"
+    },
+    {
+     "id": "EU3nbkFsrog",
+     "title": "The NHL Legend Who Physically Couldn't Lose The Puck",
+     "date": "2026-12-19",
+     "secs": 550,
+     "views": 135926,
+     "likes": 502,
+     "comments": 66,
+     "thumb": "https://i.ytimg.com/vi/EU3nbkFsrog/hqdefault.jpg"
+    },
+    {
+     "id": "L7tQ3Igwt-g",
+     "title": "The Biggest Psychopath In NHL History",
+     "date": "2026-12-13",
+     "secs": 607,
+     "views": 64784,
+     "likes": 294,
+     "comments": 55,
+     "thumb": "https://i.ytimg.com/vi/L7tQ3Igwt-g/hqdefault.jpg"
+    },
+    {
+     "id": "c-sRlfffEiI",
+     "title": "When A Child Prodigy Actually EXCEEDS The Hype",
+     "date": "2026-12-26",
+     "secs": 644,
+     "views": 21688,
+     "likes": 107,
+     "comments": 4,
+     "thumb": "https://i.ytimg.com/vi/c-sRlfffEiI/hqdefault.jpg"
+    }
+   ],
+   "ratio": 47.1,
+   "age_days": 1609,
+   "score": 3366.0
+  },
+  {
+   "id": "UCuUIRMXtJdJ93JzyRKPUmrg",
+   "title": "searcher",
+   "handle": "@searcherengine",
+   "created": "2025-10-17",
+   "country": "US",
+   "subs": 1910,
+   "views": 294637,
+   "videos": 1,
+   "desc": "mapping the internet, money & tech in a non-slop format",
+   "words": [
+    "the worst"
+   ],
+   "top": {
+    "id": "4NDXXuFk7PE",
+    "title": "What is The Worst Spawn on Earth?",
+    "date": "2026-12-13",
+    "secs": 951,
+    "views": 298242,
+    "likes": 4486,
+    "comments": 569,
+    "thumb": "https://i.ytimg.com/vi/4NDXXuFk7PE/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "4NDXXuFk7PE",
+     "title": "What is The Worst Spawn on Earth?",
+     "date": "2026-12-13",
+     "secs": 951,
+     "views": 298242,
+     "likes": 4486,
+     "comments": 569,
+     "thumb": "https://i.ytimg.com/vi/4NDXXuFk7PE/hqdefault.jpg"
+    }
+   ],
+   "ratio": 156.1,
+   "age_days": 436,
+   "score": 3163.3
+  },
+  {
+   "id": "UC3nfLiVXnXDzhtQhnUQvoUg",
+   "title": "Lost Signal Files",
+   "handle": "@lost-signal-files",
+   "created": "2021-01-28",
+   "country": "",
+   "subs": 2100,
+   "views": 443585,
+   "videos": 33,
+   "desc": "The internet is filled with mysteries, forgotten stories, strange discoveries, and questions that remain unanswered.  Lost Signal Files explores the unusual side of the digital world, from mysterious YouTube channels and lost media to forgotten websites and unexplained online events.  There's always",
+   "words": [
+    "documentary"
+   ],
+   "top": {
+    "id": "Md77K_fcK10",
+    "title": "The AI Film That Divided the Internet",
+    "date": "2026-12-14",
+    "secs": 348,
+    "views": 403000,
+    "likes": 8456,
+    "comments": 1482,
+    "thumb": "https://i.ytimg.com/vi/Md77K_fcK10/hqdefault.jpg"
+   },
+   "recent": [
+    {
+     "id": "Md77K_fcK10",
+     "title": "The AI Film That Divided the Internet",
+     "date": "2026-12-14",
+     "secs": 348,
+     "views": 403000,
+     "likes": 8456,
+     "comments": 1482,
+     "thumb": "https://i.ytimg.com/vi/Md77K_fcK10/hqdefault.jpg"
+    },
+    {
+     "id": "-a5Cim0NBBE",
+     "title": "The Lost History of Your Favorite Christmas Specials",
+     "date": "2026-12-18",
+     "secs": 1216,
+     "views": 2271,
+     "likes": 28,
+     "comments": 10,
+     "thumb": "https://i.ytimg.com/vi/-a5Cim0NBBE/hqdefault.jpg"
+    },
+    {
+     "id": "dM5PGCuItso",
+     "title": "The Internet's Digital Ghost Towns",
+     "date": "2026-12-23",
+     "secs": 1277,
+     "views": 559,
+     "likes": 6,
+     "comments": 3,
+     "thumb": "https://i.ytimg.com/vi/dM5PGCuItso/hqdefault.jpg"
+    },
+    {
+     "id": "rr8tT0LRFW4",
+     "title": "The AI Sitcom That Went Horribly Wrong",
+     "date": "2026-12-20",
+     "secs": 420,
+     "views": 484,
+     "likes": 11,
+     "comments": 6,
+     "thumb": "https://i.ytimg.com/vi/rr8tT0LRFW4/hqdefault.jpg"
+    },
+    {
+     "id": "R1L5sPTtWZY",
+     "title": "The AI Movie That Started on YouTube",
+     "date": "2026-12-26",
+     "secs": 885,
+     "views": 267,
+     "likes": 6,
+     "comments": 3,
+     "thumb": "https://i.ytimg.com/vi/R1L5sPTtWZY/hqdefault.jpg"
+    }
+   ],
+   "ratio": 191.9,
+   "age_days": 2159,
+   "score": 2849.6
+  }
+ ]
+}
