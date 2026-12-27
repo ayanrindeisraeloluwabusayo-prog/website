@@ -11,7 +11,7 @@ import WA from "./westafrica.json";
 
 const H = HARRISON;
 const COOK: Look = { ...H, hairStyle: "cap", cap: "#f1ece0" };
-const DIVER: Look = { skin: "#c98d5e", hair: "#111", shirt: "#1d1f22", shorts: "#1d1f22", rim: "#9fe8dc", light: 1, hairStyle: "helmet" };
+const DIVER: Look = { skin: "#c98d5e", hair: "#111", shirt: "#2e4650", shorts: "#2e4650", rim: "#9fe8dc", light: 1, hairStyle: "helmet" };
 const CREW: Look[] = [
   { skin: "#5c3a28", hair: "#111", shirt: "#e0702a", shorts: "#2a3346", rim: "#c9d6d6", light: -1 },
   { skin: "#8a5a3c", hair: "#111", shirt: "#2f5e8a", shorts: "#22262e", rim: "#c9d6d6", light: -1, hairStyle: "cap", cap: "#e8c45a" },
@@ -250,7 +250,7 @@ export const cutaway: ShotDef<{ g: CanvasRenderingContext2D; tex: THREE.CanvasTe
   pose: (t, d) => {
     drawCutaway(d.g, sm((t - 0.3) / 2.8), 0.5 + 0.5 * Math.sin(t * 4)); d.tex.needsUpdate = true; d.sp.update(t, 0.04, 0.3, 16);
     const k = sm(t / 5);
-    return { pos: L3([-2.4, 0.6, 12.5], [1.2, 0.9, 9.6], k), look: L3([0, 0, 0], [-1.2, 0.6, 0], sm((t - 2.6) / 2.4)), fov: 40, hatch: 0.3 };
+    return { pos: L3([-2.4, 0.6, 12.5], [0.4, 0.8, 10.4], k), look: L3([0, 0, 0], [-0.6, 0.4, 0], sm((t - 2.6) / 2.4)), fov: 40, hatch: 0.3 };
   },
 };
 
@@ -284,7 +284,7 @@ export const airPocket = (beat: PocketBeat): ShotDef<{ card: Card; w: THREE.Mesh
     if (beat === "freeze") { pose = { ...base, expr: "grim", lookY: 0 }; d.card.mesh.position.x = 0.1 + 0.012 * Math.sin(t * 70); cam = [0.35, 1.45, 1.45]; look = [0.1, 1.42, -0.2]; fov = 40;
       (d.breath.pts.material as THREE.PointsMaterial).opacity = Math.max(0, Math.sin(t * 2.4)) * 0.5; d.breath.update(t, 0.3, 0.05, 0.4); tint = "#b8d0d8"; }
     if (beat === "hungry") { pose = { ...base, expr: "shut", tilt: -8 }; cam = [-0.4, 1.4, 1.6]; look = [0.1, 1.38, -0.2]; fov = 40; }
-    if (beat === "drink") { pose = { ...base, expr: "neutral", armL: [150, 120], lookY: -0.2, lookX: -0.4 }; d.bt.position.set(-0.09, 1.33, 0.06); d.bt.rotation.z = -1.15; cam = [0.5, 1.45, 1.6]; fov = 40; }
+    if (beat === "drink") { pose = { ...base, expr: "neutral", armL: [150, 120], lookY: -0.2, lookX: -0.4 }; d.bt.position.set(-0.07, 1.30, 0.06); d.bt.rotation.z = -1.2; cam = [0.5, 1.45, 1.6]; fov = 40; }
     if (beat === "hours") { pose = { ...base, expr: "shut" }; d.lamp.intensity = 4.2 * (0.45 + 0.55 * Math.cos(t * 3)); cam = L3([0.8, 1.48, 2.5], [0.6, 1.46, 2.1], t / 3); fov = 46; }
     if (beat === "thin") { pose = { ...base, expr: "worried", lookY: -1 }; cam = L3([0.5, 1.42, 1.9], [0.25, 1.42, 1.3], sm(t / 4)); hatch = lerp(0.6, 0.95, t / 4); exp = lerp(0.95, 0.65, t / 4); fov = 40; }
     if (beat !== "freeze") d.card.mesh.position.x = 0.1;
@@ -325,7 +325,7 @@ export const surface: ShotDef<{ sea: Sea; ship: THREE.Object3D; debris: THREE.Gr
 export const crew: ShotDef<{ cards: Card[] }> = {
   build: () => {
     const root = new THREE.Group();
-    root.add(new THREE.HemisphereLight("#b7c6cc", "#1a2224", 1.0));
+    root.add(new THREE.HemisphereLight("#b7c6cc", "#6a7472", 1.3)); const cd = new THREE.DirectionalLight("#e8ecea", 1.4); cd.position.set(-5, 10, 8); root.add(cd);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), toon("#8a948f", { map: steelTex("#8a948f", [20, 10]) })); floor.rotation.x = -Math.PI / 2; root.add(floor);
     const fogWall = new THREE.Mesh(new THREE.PlaneGeometry(80, 30), new THREE.MeshBasicMaterial({ color: "#9aa6a8" })); fogWall.position.set(0, 10, -12); root.add(noInk(fogWall));
     const cards: Card[] = [];
@@ -370,33 +370,55 @@ export const divers: ShotDef<{ sea: Sea; d1: Card; d2: Card; splash: Specks }> =
   },
 };
 
-// ---------------------------------------------------------------- 60 hours later: the torch in the black water, the hand
-export const search: ShotDef<{ diver: THREE.Group; arm: THREE.Mesh; spot: THREE.SpotLight; cone: THREE.Mesh; sp: Specks }> = {
+// ---------------------------------------------------------------- 60 hours later: a diver's lamp moving through the black wreck
+const wreckCorridor = (root: THREE.Group, len = 14) => {
+  const wall = toon("#26393b", { map: steelTex("#26393b", [6, 2]) });
+  root.add(box(0.1, 2.6, len, wall, -1.4, 1.1, -len / 2 + 2)); root.add(box(0.1, 2.6, len, wall, 1.4, 1.1, -len / 2 + 2));
+  root.add(box(2.9, 0.1, len, toon("#1b2524"), 0, 2.4, -len / 2 + 2)); root.add(box(2.9, 0.1, len, toon("#141c1b"), 0, -0.2, -len / 2 + 2));
+  for (let i = 0; i < 6; i++) { const z = 1 - i * 2.4; root.add(box(0.14, 2.6, 0.18, toon("#1f2e30"), -1.32, 1.1, z)); root.add(box(0.14, 2.6, 0.18, toon("#1f2e30"), 1.32, 1.1, z)); }
+  const dr = door(0.8, 1.7); dr.rotation.set(0, Math.PI / 2, Math.PI); dr.position.set(-1.33, 2.4, -3.5); root.add(dr);
+  const p = cyl(0.06, len, toon("#6f7d7e"), 1.2, 2.1, -len / 2 + 2, 10); p.rotation.x = Math.PI / 2; root.add(p);
+};
+export const search: ShotDef<{ diver: Card; lamp: THREE.Mesh; spot: THREE.SpotLight; sp: Specks }> = {
   build: () => {
-    const root = new THREE.Group();
-    const wall = toon("#33484c", { map: steelTex("#33484c", [8, 2]) });
-    root.add(box(20, 0.1, 6, toon("#24302f"), 0, 2.4, 0)); root.add(box(20, 0.1, 6, toon("#1a2221"), 0, -0.6, 0)); root.add(box(20, 3.2, 0.1, wall, 0, 0.9, -2.2));
-    const dr = door(1.0, 2.0); dr.rotation.z = Math.PI; dr.position.set(3, 2.4, -2.1); root.add(dr);
-    const tb = table(); tb.rotation.z = Math.PI; tb.position.set(-3, 2.4, -1.2); root.add(tb);
-    root.add(new THREE.HemisphereLight("#163034", "#000000", 0.25));
-    const diver = new THREE.Group(); const body = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.0), new THREE.MeshBasicMaterial({ map: personTexture(DIVER, { expr: "neutral", armL: [170, 0], armR: [30, 20], legL: [10, 20], legR: [-6, 30] }), transparent: true, alphaTest: 0.05, side: THREE.DoubleSide }));
-    body.rotation.z = -Math.PI / 2; body.layers.set(NOINK); diver.add(body);
-    const spot = new THREE.SpotLight("#fff2c8", 40, 14, 0.35, 0.5, 1.4); spot.position.set(0.9, 0.1, 0); diver.add(spot); spot.target.position.set(6, 0, 0); diver.add(spot.target);
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.6, 7, 32, 1, true), new THREE.MeshBasicMaterial({ map: gradTex([[0, "rgba(255,255,255,0)"], [1, "rgba(255,255,255,0.7)"]]), color: new THREE.Color("#fff2c8").multiplyScalar(0.25), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    cone.rotation.z = Math.PI / 2; cone.position.set(4.4, 0.1, 0); diver.add(noInk(cone));
-    diver.position.set(-6, 0.6, 0); root.add(diver);
-    const arm = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.32), new THREE.MeshBasicMaterial({ map: armTexture(), transparent: true, alphaTest: 0.05, side: THREE.DoubleSide })); arm.layers.set(NOINK); root.add(arm);
-    const sp = new Specks(700, [20, 4, 6], [0, 0.9, 0], "#d8f2ec", 2.2, 0.5); root.add(sp.pts);
-    return { root, bg: "#000000", fog: new THREE.FogExp2("#020c0d", 0.18), data: { diver, arm, spot, cone, sp } };
+    const root = new THREE.Group(); wreckCorridor(root);
+    root.add(new THREE.HemisphereLight("#163034", "#000000", 0.35));
+    const diver = new Card(DIVER, 1.8); root.add(diver.mesh);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), glow("#fff4d0", 6)); root.add(noInk(lamp));
+    const spot = new THREE.SpotLight("#fff2c8", 26, 12, 0.5, 0.6, 1.3); root.add(spot, spot.target);
+    const back = new THREE.PointLight("#8fe0d6", 1.2, 4, 1.6); back.position.set(0, 1.6, -9); root.add(back);
+    const sp = new Specks(900, [2.6, 2.4, 14], [0, 1.1, -4], "#e8f6f0", 2.4, 0.6); root.add(sp.pts);
+    return { root, bg: "#000000", fog: new THREE.FogExp2("#020b0c", 0.16), data: { diver, lamp, spot, sp } };
   },
   pose: (t, d) => {
-    d.sp.update(t, 0.01, 0.1, 4);
-    const x = lerp(-6, 1.2, sm(t / 6.4)); const jolt = t > 8.35 ? 0.15 * Math.sin((t - 8.35) * 30) * Math.max(0, 1 - (t - 8.35) * 2) : 0;
-    d.diver.position.set(x + jolt, 0.6 + 0.08 * Math.sin(t * 1.4), 0.2); d.diver.rotation.z = 0.05 * Math.sin(t * 0.8);
-    const reach = sm((t - 6.75) / 0.35); const grab = sm((t - 8.3) / 0.25);
-    d.arm.position.set(x + 3.6 - 1.2 * grab, 0.75 - 0.15 * grab, 0.25); d.arm.scale.set(reach, reach, 1); d.arm.visible = t > 6.7;
-    const near = sm((t - 6.6) / 0.5); const ax = x + 3.6;
-    return { pos: L3([x - 0.2, 0.9, 3.4], [ax - 0.6, 0.85, 1.9], near), look: L3([x + 2.2, 0.7, 0], [ax - 0.4, 0.72, 0.2], near), fov: 46, exposure: 1.15, hatch: 0.6, roll: 3 * near };
+    const z = lerp(-7.5, -2.2, sm(t / 6.7)); const x = 0.15 * Math.sin(t * 0.7); const y = 0.35 + 0.06 * Math.sin(t * 1.3);
+    d.diver.set({ expr: "grim", armL: [30, 40], armR: [70, 20], lookX: Math.sin(t * 0.9) * 0.8, lean: 6 }); d.diver.mesh.position.set(x, y, z);
+    d.lamp.position.set(x + 0.166, y + 1.458, z + 0.03); d.spot.position.copy(d.lamp.position);
+    d.spot.target.position.set(x + 1.2 * Math.sin(t * 0.8), 1.0, z + 6); d.sp.update(t, 0.02, 0.15, 2.4);
+    return { pos: [0.55, 1.35, 1.6], look: [x * 0.5, 1.4, z], fov: 42, exposure: 1.1, hatch: 0.6, cInf: 6, focus: 1.6 - z };
+  },
+};
+// ---------------------------------------------------------------- the hand: out of the dark, it grabs the diver
+export const theHand: ShotDef<{ diver: Card; arm: THREE.Mesh; sp: Specks }> = {
+  build: () => {
+    const root = new THREE.Group(); wreckCorridor(root);
+    root.add(new THREE.HemisphereLight("#163034", "#000000", 0.35));
+    const diver = new Card(DIVER, 1.8); diver.mesh.position.set(0, 0, 0); root.add(diver.mesh);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), glow("#fff4d0", 6)); lamp.position.set(0.166, 1.458, 0.03); root.add(noInk(lamp));
+    const spot = new THREE.SpotLight("#fff2c8", 20, 8, 0.6, 0.6, 1.3); spot.position.copy(lamp.position); spot.target.position.set(1.4, 1.2, 1.2); root.add(spot, spot.target);
+    const fill = new THREE.PointLight("#ffe7c0", 1.5, 3, 1.5); fill.position.set(0.4, 1.4, 0.8); root.add(fill);
+    const armG = new THREE.PlaneGeometry(1.15, 0.27); armG.translate(-0.575, 0, 0);
+    const arm = new THREE.Mesh(armG, new THREE.MeshBasicMaterial({ map: armTexture(), transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, color: "#e6d6bc" })); arm.layers.set(NOINK); arm.renderOrder = 3; root.add(arm);
+    const sp = new Specks(500, [2.6, 2.4, 4], [0, 1.2, 0], "#e8f6f0", 2.4, 0.6); root.add(sp.pts);
+    return { root, bg: "#000000", fog: new THREE.FogExp2("#020b0c", 0.16), data: { diver, arm, sp } };
+  },
+  pose: (t, d) => {
+    const reach = sm((t - 0.1) / 0.9), grab = sm((t - 1.6) / 0.14);
+    const jolt = t > 1.6 ? 0.03 * Math.sin((t - 1.6) * 40) * Math.max(0, 1 - (t - 1.6) * 2.5) : 0;
+    d.diver.set({ expr: grab > 0.5 ? "scream" : "grim", armL: [30, 40], armR: [grab > 0.5 ? 60 : 20, 30], lookX: grab > 0.5 ? 1 : -0.3, lookY: 0, bust: true }); d.diver.mesh.position.set(jolt, 0.0, 0);
+    d.arm.position.set(1.35, 1.12 + 0.02 * Math.sin(t * 3), 0.22); d.arm.scale.set(lerp(0.001, 0.62, reach) + 0.3 * grab, 1, 1); d.arm.rotation.z = -0.06 + 0.1 * grab;
+    d.sp.update(t, 0.02, 0.15, 2.4);
+    return { pos: [0.28 + jolt * 2, 1.42 + jolt, 1.45], look: [0.18, 1.32, 0], fov: 40, exposure: 1.1, hatch: 0.6, cInf: 10, focus: 1.45 };
   },
 };
 function armTexture() {

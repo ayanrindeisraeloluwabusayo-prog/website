@@ -1,10 +1,10 @@
 // "The Bubble at the Bottom of the Sea" (Harrison Okene), chapter 2 of episode 1, in the 3D graphic-novel look.
 // Times are seconds in the episode voice track (voice/ep1.wav); this composition plays START..END of it.
-import React from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import React, { useEffect, useState } from "react";
+import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { FPS, Shot, ShotDef } from "../w/stage";
 import { titleWater, toiletRoom, tugNight } from "./sets1";
-import { airPocket, alive, bell, capsize, chamber, corridor, crew, cutaway, darkRise, deadly, divers, galley, mapDive, search, sinkDown, surface, tugMorning, twelve } from "./sets2";
+import { airPocket, alive, bell, capsize, chamber, corridor, crew, cutaway, darkRise, deadly, divers, galley, mapDive, search, theHand, sinkDown, surface, tugMorning, twelve } from "./sets2";
 import { Caption, ChapterCard, Counter, InkWipe, TwistCard } from "./overlays";
 
 export const START = 531.0, END = 637.0;
@@ -32,7 +32,8 @@ export const SHOTS: S[] = [
   { a: 589.6, b: 592.9, def: surface },
   { a: 592.9, b: 595.4, def: crew },
   { a: 595.4, b: 601.9, def: divers },
-  { a: 601.9, b: 610.8, def: search },
+  { a: 601.9, b: 608.6, def: search },
+  { a: 608.6, b: 610.8, def: theHand },
   { a: 610.8, b: 614.8, def: alive },
   { a: 614.8, b: 619.9, def: deadly },
   { a: 619.9, b: 623.0, def: bell },
@@ -43,9 +44,12 @@ const fr = (t: number) => Math.round((t - START) * FPS);
 
 export const Okene: React.FC = () => {
   const f = useCurrentFrame(); const T = START + f / FPS;
+  // the 3D sets draw text (map, cutaway) onto canvases when they are built, so wait for the comic font first
+  const [handle] = useState(() => delayRender("comic font")); const [ready, setReady] = useState(false);
+  useEffect(() => { Promise.all([document.fonts.load("64px Anton"), document.fonts.ready]).then(() => { setReady(true); continueRender(handle); }); }, [handle]);
   const fade = interpolate(T, [635.6, 636.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <AbsoluteFill style={{ background: "#05090a" }}>
-    {SHOTS.map((s, i) => <Sequence key={i} from={fr(s.a)} durationInFrames={fr(s.b) - fr(s.a)} premountFor={12}><Shot def={s.def} /></Sequence>)}
+    {ready && SHOTS.map((s, i) => <Sequence key={i} from={fr(s.a)} durationInFrames={fr(s.b) - fr(s.a)} premountFor={12}><Shot def={s.def} /></Sequence>)}
     {/* comic captions, each one timed to its word */}
     <ChapterCard T={T} a={531.3} b={535.9} num="#2" title="THE BUBBLE AT THE BOTTOM OF THE SEA" />
     <Caption T={T} a={545.26} b={547.3} text="MAY 2013" pos="tl" />
