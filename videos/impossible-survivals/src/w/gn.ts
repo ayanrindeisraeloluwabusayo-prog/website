@@ -7,7 +7,7 @@ import { NOINK } from "./ink";
 
 export type Expr = "neutral" | "worried" | "yawn" | "scream" | "grim" | "relief" | "shut";
 export type Look = { skin: string; hair: string; shirt: string; shorts: string; rim: string; light: -1 | 1; hairStyle?: "short" | "cap" | "helmet" | "long" | "scarf" | "wrap" | "hood" | "bald"; cap?: string; suit?: boolean;
-  bib?: string; straps?: string; vest?: string; dress?: boolean; glasses?: boolean; frost?: boolean; beard?: boolean };
+  bib?: string; straps?: string; vest?: string; dress?: boolean; glasses?: boolean; frost?: boolean; stumpR?: boolean; beard?: boolean };
 export type Pose = {
   expr: Expr; lookX?: number; lookY?: number; tilt?: number; lean?: number;
   armL: [number, number]; armR: [number, number]; legL?: [number, number]; legR?: [number, number];
@@ -61,7 +61,11 @@ function head(ctx: CanvasRenderingContext2D, L: Look, p: Pose) {
   ctx.fillStyle = L.hair; ctx.strokeStyle = INKC; ctx.lineWidth = 4;
   if (L.hairStyle === "scarf" || L.hairStyle === "wrap") { const band = new Path2D("M-68 -28 Q-72 -124 0 -126 Q72 -124 68 -28 Q40 -72 0 -74 Q-40 -72 -68 -28 Z"); part(ctx, band, L.cap ?? "#3a4a7a", L, 0, 0.2); }
   if (L.hairStyle === "hood") { ctx.save(); ctx.strokeStyle = INKC; ctx.lineWidth = 34; ctx.stroke(face); ctx.strokeStyle = "#d9d2c2"; ctx.lineWidth = 26; ctx.stroke(face); ctx.restore(); }
-  if (L.frost) { ctx.fillStyle = "rgba(20,12,10,0.85)"; ctx.beginPath(); ctx.ellipse(-4, 22, 20, 16, 0, 0, 7); ctx.ellipse(-40, 30, 16, 12, 0.3, 0, 7); ctx.ellipse(40, 28, 15, 12, -0.3, 0, 7); ctx.fill(); }
+  if (L.frost) { // raw red skin around blotchy black frostbite on the nose and cheeks
+    const blobs = (pts: number[][], c: string) => { ctx.fillStyle = c; ctx.beginPath(); pts.forEach(([x, y, r]) => { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }); ctx.fill(); };
+    blobs([[-2, 4, 16], [-2, 26, 18], [-42, 30, 20], [-30, 42, 14], [42, 28, 19], [30, 42, 14], [-50, 14, 12], [50, 12, 12]], "rgba(170,50,50,0.45)");
+    blobs([[-1, -4, 7], [-2, 8, 9], [-2, 22, 12], [3, 30, 8], [-44, 30, 9], [-36, 38, 7], [-48, 22, 6], [-30, 28, 5], [44, 28, 9], [36, 37, 7], [49, 20, 6], [31, 25, 5]], "rgba(34,16,24,0.86)");
+  }
   if (L.beard) { const b = new Path2D("M-56 34 Q-48 100 0 108 Q48 100 56 34 Q40 76 0 80 Q-40 76 -56 34 Z"); ctx.fillStyle = L.hair; ctx.fill(b); ctx.lineWidth = 3; ctx.stroke(b); }
   if (L.hairStyle !== "helmet" && L.hairStyle !== "scarf" && L.hairStyle !== "wrap" && L.hairStyle !== "hood" && L.hairStyle !== "bald") { const hair = new Path2D(L.hairStyle === "cap" ? "M-66 -40 Q-70 -118 0 -120 Q70 -118 66 -40 Q40 -58 0 -60 Q-40 -58 -66 -40 Z" : "M-64 -34 Q-70 -116 0 -118 Q70 -116 64 -34 Q56 -70 26 -80 Q-4 -68 -34 -82 Q-60 -66 -64 -34 Z");
   ctx.fill(hair); ctx.stroke(hair); }
@@ -118,6 +122,10 @@ export function drawPerson(L: Look, p: Pose, cw = 600, ch = 1000): HTMLCanvasEle
     const side = i === 0 ? -1 : 1; const o = sh[i];
     const el = limb(o, 165, a[0], side); const hand = limb(el, 150, a[0] + a[1], side);
     part(ctx, capsule(o, el, 52, 44), L.shirt, L, el[0], -0.2);
+    if (L.stumpR && i === 1) { // a bandaged stump where the right hand was
+      const end: P = [el[0] + (hand[0] - el[0]) * 0.62, el[1] + (hand[1] - el[1]) * 0.62], mid: P = [el[0] + (hand[0] - el[0]) * 0.3, el[1] + (hand[1] - el[1]) * 0.3];
+      part(ctx, capsule(el, mid, 36, 34), L.skin, L, el[0], -0.2); part(ctx, capsule(mid, end, 40, 40), "#f2efe6", L, end[0], 0.1); return;
+    }
     part(ctx, capsule(el, hand, 36, 30), L.skin, L, hand[0], -0.2);
     const hp = new Path2D(); hp.arc(hand[0], hand[1], 22, 0, Math.PI * 2); part(ctx, hp, L.skin, L, hand[0], 0.1);
   };

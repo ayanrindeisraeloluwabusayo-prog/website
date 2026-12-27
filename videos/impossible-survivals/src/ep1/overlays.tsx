@@ -22,7 +22,7 @@ export const Caption: React.FC<{ T: number; a: number; b: number; text: string; 
 export const Counter: React.FC<{ T: number; a: number; b: number; until: number; from: number; to: number; unit: string; prefix?: string; decimals?: number; pos: Pos; sub?: string }> =
   ({ T, a, b, until, from, to, unit, prefix = "", decimals = 0, pos, sub }) => {
     const v = from + (to - from) * ease(interpolate(T, [a, b], [0, 1], cl));
-    const txt = decimals ? (v >= to - 0.001 && to === 2.5 ? "2½" : v.toFixed(decimals)) : Math.round(v).toString();
+    const txt = decimals ? (v >= to - 0.001 && to === 2.5 ? "2½" : v.toFixed(decimals)) : Math.round(v).toLocaleString("en-US");
     return <Box T={T} a={a - 0.1} b={until} pos={pos}><div style={{ fontSize: 72, lineHeight: 1.05, fontVariantNumeric: "tabular-nums" }}>{prefix}{txt}{unit}</div>{sub ? <div style={{ fontSize: 34, marginTop: 6, color: "#5a2a1a" }}>{sub}</div> : null}</Box>;
   };
 export const ChapterCard: React.FC<{ T: number; a: number; b: number; num: string; title: string }> = ({ T, a, b, num, title }) => {
