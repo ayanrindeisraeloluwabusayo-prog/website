@@ -1,0 +1,1374 @@
+[
+{
+"p": 0,
+"text": "A girl falls out of the sky.",
+"mood": "T",
+"start": 0.0,
+"end": 2.205
+},
+{
+"p": 0,
+"text": "Ten thousand feet.",
+"mood": "T",
+"start": 2.705,
+"end": 4.461
+},
+{
+"p": 0,
+"text": "Still buckled into her seat.",
+"mood": "T",
+"start": 4.961,
+"end": 7.102
+},
+{
+"p": 1,
+"text": "A cook is trapped at the bottom of the ocean, in the dark, inside a ship that sank.",
+"mood": "T",
+"start": 7.852,
+"end": 12.979
+},
+{
+"p": 2,
+"text": "A doctor's heart stops under the ice, for hours, and she wakes up.",
+"mood": "T",
+"start": 13.729,
+"end": 18.003
+},
+{
+"p": 3,
+"text": "A climber is left for dead on Mount Everest, and walks back into camp.",
+"mood": "N",
+"start": 18.753,
+"end": 23.155
+},
+{
+"p": 4,
+"text": "And one man survives an atomic bomb.",
+"mood": "N",
+"start": 23.745,
+"end": 26.291
+},
+{
+"p": 4,
+"text": "Then, three days later, he survives another one.",
+"mood": "T",
+"start": 26.631,
+"end": 29.839
+},
+{
+"p": 5,
+"text": "Every one of them should be dead.",
+"mood": "H",
+"start": 30.689,
+"end": 32.957
+},
+{
+"p": 5,
+"text": "Every one of them made it out.",
+"mood": "W",
+"start": 33.807,
+"end": 36.055
+},
+{
+"p": 6,
+"text": "Today we're counting down the seven most impossible survivals in history, and exactly how each person did it.",
+"mood": "N",
+"start": 36.785,
+"end": 43.533
+},
+{
+"p": 6,
+"text": "And number one is so unlikely that the government that recognised it took more than sixty years to make it official.",
+"mood": "N",
+"start": 43.873,
+"end": 50.963
+},
+{
+"p": 7,
+"text": "Number seven.",
+"mood": "C",
+"start": 51.553,
+"end": 52.862
+},
+{
+"p": 7,
+"text": "Lost in the Sahara.",
+"mood": "C",
+"start": 53.482,
+"end": 55.303
+},
+{
+"p": 8,
+"text": "You're running the hardest footrace on Earth.",
+"mood": "N",
+"start": 56.173,
+"end": 58.719
+},
+{
+"p": 8,
+"text": "About two hundred and fifty kilometres across the Sahara desert, in six days.",
+"mood": "N",
+"start": 59.059,
+"end": 64.207
+},
+{
+"p": 9,
+"text": "April 1994.",
+"mood": "N",
+"start": 64.797,
+"end": 67.301
+},
+{
+"p": 9,
+"text": "Mauro Prosperi, an Italian police officer, is running the Marathon day Sahbl in Morocco.",
+"mood": "N",
+"start": 67.641,
+"end": 73.728
+},
+{
+"p": 9,
+"text": "On day four, the longest stage, a sandstorm hits.",
+"mood": "A",
+"start": 74.068,
+"end": 77.339
+},
+{
+"p": 9,
+"text": "Sand everywhere.",
+"mood": "A",
+"start": 77.539,
+"end": 78.912
+},
+{
+"p": 9,
+"text": "You can't see your own hand.",
+"mood": "A",
+"start": 79.112,
+"end": 80.805
+},
+{
+"p": 10,
+"text": "Mauro keeps running, because he thinks he can still see the track.",
+"mood": "A",
+"start": 81.255,
+"end": 84.739
+},
+{
+"p": 10,
+"text": "When the storm finally stops, hours later, nothing looks the same.",
+"mood": "T",
+"start": 84.939,
+"end": 89.427
+},
+{
+"p": 10,
+"text": "The track is gone.",
+"mood": "H",
+"start": 90.027,
+"end": 91.719
+},
+{
+"p": 10,
+"text": "The other runners are gone.",
+"mood": "H",
+"start": 92.669,
+"end": 94.853
+},
+{
+"p": 10,
+"text": "He is completely alone.",
+"mood": "H",
+"start": 95.803,
+"end": 97.666
+},
+{
+"p": 11,
+"text": "So he does everything he can to stay alive.",
+"mood": "N",
+"start": 98.766,
+"end": 101.717
+},
+{
+"p": 11,
+"text": "He walks in the cool of the morning and evening, and hides from the sun in the day.",
+"mood": "N",
+"start": 102.057,
+"end": 106.694
+},
+{
+"p": 11,
+"text": "He finds an empty shrine in the sand, with bats sleeping in the roof, and he eats them raw.",
+"mood": "T",
+"start": 107.034,
+"end": 112.844
+},
+{
+"p": 11,
+"text": "He even drinks his own urine.",
+"mood": "T",
+"start": 113.344,
+"end": 115.463
+},
+{
+"p": 12,
+"text": "A search helicopter flies right past him.",
+"mood": "T",
+"start": 116.213,
+"end": 119.143
+},
+{
+"p": 12,
+"text": "It never sees him.",
+"mood": "H",
+"start": 119.743,
+"end": 121.436
+},
+{
+"p": 13,
+"text": "But here's the twist: on day nine, he spots a little girl herding goats.",
+"mood": "R",
+"start": 123.286,
+"end": 127.88
+},
+{
+"p": 13,
+"text": "Her family are Twah-reg nomads, and they take him in and get him to the police.",
+"mood": "W",
+"start": 128.43,
+"end": 133.301
+},
+{
+"p": 13,
+"text": "And the police tell him where he is.",
+"mood": "N",
+"start": 133.781,
+"end": 135.922
+},
+{
+"p": 13,
+"text": "He's not in Morocco anymore.",
+"mood": "T",
+"start": 136.262,
+"end": 138.616
+},
+{
+"p": 13,
+"text": "He has walked so far off course that he's in Algeria.",
+"mood": "W",
+"start": 139.116,
+"end": 142.302
+},
+{
+"p": 14,
+"text": "It took him two years to recover.",
+"mood": "N",
+"start": 143.032,
+"end": 145.194
+},
+{
+"p": 14,
+"text": "And then he went back to the Sahara and ran that race again.",
+"mood": "W",
+"start": 145.534,
+"end": 149.211
+},
+{
+"p": 15,
+"text": "Number six. 133 Days on a Raft.",
+"mood": "C",
+"start": 149.941,
+"end": 153.297
+},
+{
+"p": 16,
+"text": "You're on a wooden raft about two and a half metres long.",
+"mood": "T",
+"start": 154.167,
+"end": 157.716
+},
+{
+"p": 16,
+"text": "In the middle of the Atlantic Ocean.",
+"mood": "T",
+"start": 158.216,
+"end": 160.677
+},
+{
+"p": 16,
+"text": "And nobody is coming.",
+"mood": "H",
+"start": 161.277,
+"end": 163.183
+},
+{
+"p": 17,
+"text": "November 1942, in the middle of World War Two.",
+"mood": "N",
+"start": 164.283,
+"end": 168.386
+},
+{
+"p": 17,
+"text": "Poon Lim, a young steward from China, is working on a British cargo ship called the Benlomond.",
+"mood": "N",
+"start": 168.726,
+"end": 174.429
+},
+{
+"p": 17,
+"text": "A German submarine fires torpedoes, and the ship goes down.",
+"mood": "A",
+"start": 174.769,
+"end": 178.723
+},
+{
+"p": 18,
+"text": "Poon Lim jumps, and after a while in the water he finds an empty life raft, with tins of biscuits and some water.",
+"mood": "N",
+"start": 179.173,
+"end": 186.349
+},
+{
+"p": 18,
+"text": "He makes it last as long as he can.",
+"mood": "N",
+"start": 186.689,
+"end": 188.936
+},
+{
+"p": 18,
+"text": "But after about two months, the food runs out.",
+"mood": "T",
+"start": 189.276,
+"end": 192.377
+},
+{
+"p": 18,
+"text": "Then the water.",
+"mood": "H",
+"start": 192.977,
+"end": 194.392
+},
+{
+"p": 19,
+"text": "So he learns to live off the sea.",
+"mood": "N",
+"start": 195.492,
+"end": 197.59
+},
+{
+"p": 19,
+"text": "He pulls a nail out of the raft and bends it into a fishhook.",
+"mood": "N",
+"start": 197.93,
+"end": 201.564
+},
+{
+"p": 19,
+"text": "He catches rain in the canvas of his life jacket.",
+"mood": "N",
+"start": 201.904,
+"end": 205.111
+},
+{
+"p": 19,
+"text": "He catches fish, and seabirds, and one day, even a small shark.",
+"mood": "N",
+"start": 205.451,
+"end": 209.448
+},
+{
+"p": 20,
+"text": "And more than once, he watches ships and planes pass by in the distance, without ever seeing him.",
+"mood": "T",
+"start": 210.038,
+"end": 216.232
+},
+{
+"p": 21,
+"text": "But here's the twist: on April 5, 1943, three Brazilian fishermen find a thin man on a little raft near the mouth of a river.",
+"mood": "R",
+"start": 217.732,
+"end": 227.211
+},
+{
+"p": 21,
+"text": "He has been alone at sea for 133 days.",
+"mood": "W",
+"start": 227.761,
+"end": 231.31
+},
+{
+"p": 22,
+"text": "It's still the world record for surviving alone on a raft.",
+"mood": "W",
+"start": 232.04,
+"end": 235.631
+},
+{
+"p": 22,
+"text": "And when Poon Lim heard that, he said: \"I hope no one will ever have to break that record.\"",
+"mood": "W",
+"start": 236.111,
+"end": 241.281
+},
+{
+"p": 23,
+"text": "Number five.",
+"mood": "C",
+"start": 242.011,
+"end": 243.32
+},
+{
+"p": 23,
+"text": "Left for Dead on Everest.",
+"mood": "C",
+"start": 243.94,
+"end": 245.889
+},
+{
+"p": 24,
+"text": "You're lying in the snow, near the top of the highest mountain in the world.",
+"mood": "T",
+"start": 246.759,
+"end": 251.417
+},
+{
+"p": 24,
+"text": "And the people who find you decide you can't be saved.",
+"mood": "H",
+"start": 252.017,
+"end": 255.309
+},
+{
+"p": 25,
+"text": "May 1996.",
+"mood": "N",
+"start": 256.409,
+"end": 258.486
+},
+{
+"p": 25,
+"text": "Beck Weathers, a doctor from Texas, is climbing Mount Everest.",
+"mood": "N",
+"start": 258.826,
+"end": 262.908
+},
+{
+"p": 25,
+"text": "Near the top, his eyesight starts to fail, so he waits on the mountain for his team to come back down.",
+"mood": "N",
+"start": 263.248,
+"end": 269.399
+},
+{
+"p": 25,
+"text": "Then a huge storm hits.",
+"mood": "A",
+"start": 269.739,
+"end": 271.496
+},
+{
+"p": 25,
+"text": "That storm will kill eight climbers.",
+"mood": "T",
+"start": 271.696,
+"end": 274.05
+},
+{
+"p": 26,
+"text": "Beck is caught out in it all night.",
+"mood": "T",
+"start": 274.8,
+"end": 277.047
+},
+{
+"p": 26,
+"text": "By morning, he's so frozen that rescuers think he's beyond help.",
+"mood": "T",
+"start": 277.547,
+"end": 281.928
+},
+{
+"p": 26,
+"text": "They leave him where he lies.",
+"mood": "H",
+"start": 282.528,
+"end": 284.605
+},
+{
+"p": 26,
+"text": "And at home, his wife is told on the phone that her husband is dead.",
+"mood": "H",
+"start": 285.555,
+"end": 289.85
+},
+{
+"p": 27,
+"text": "But here's the twist: late that afternoon, Beck opens his eyes.",
+"mood": "R",
+"start": 291.7,
+"end": 295.867
+},
+{
+"p": 27,
+"text": "He can't feel his hands.",
+"mood": "T",
+"start": 296.417,
+"end": 298.195
+},
+{
+"p": 27,
+"text": "His face is black with frostbite.",
+"mood": "T",
+"start": 298.695,
+"end": 301.135
+},
+{
+"p": 27,
+"text": "But he stands up, and he walks, all by himself, back into camp.",
+"mood": "W",
+"start": 301.635,
+"end": 305.631
+},
+{
+"p": 28,
+"text": "His teammates can't believe what they're seeing.",
+"mood": "W",
+"start": 306.361,
+"end": 309.014
+},
+{
+"p": 28,
+"text": "They wrap him in sleeping bags and warm him through the night.",
+"mood": "N",
+"start": 309.494,
+"end": 313.043
+},
+{
+"p": 28,
+"text": "Days later, a Nepalese army pilot flies a helicopter up into the thin air to fetch him, one of the highest rescues ever attempted.",
+"mood": "N",
+"start": 313.383,
+"end": 321.625
+},
+{
+"p": 29,
+"text": "He lost his right hand and parts of his face.",
+"mood": "N",
+"start": 322.215,
+"end": 325.145
+},
+{
+"p": 29,
+"text": "But he went home to his family.",
+"mood": "W",
+"start": 325.485,
+"end": 327.455
+},
+{
+"p": 29,
+"text": "And he went back to work as a doctor.",
+"mood": "W",
+"start": 327.935,
+"end": 330.097
+},
+{
+"p": 30,
+"text": "Number four.",
+"mood": "C",
+"start": 330.827,
+"end": 332.114
+},
+{
+"p": 30,
+"text": "The Girl Who Fell From the Sky.",
+"mood": "C",
+"start": 332.734,
+"end": 334.875
+},
+{
+"p": 31,
+"text": "You're seventeen.",
+"mood": "N",
+"start": 335.745,
+"end": 337.096
+},
+{
+"p": 31,
+"text": "It's Christmas Eve, and you're flying home to see your dad.",
+"mood": "N",
+"start": 337.436,
+"end": 340.921
+},
+{
+"p": 32,
+"text": "December 24, 1971.",
+"mood": "N",
+"start": 341.511,
+"end": 344.825
+},
+{
+"p": 32,
+"text": "Juliane Kerp-keh and her mother board a plane in Lima, Peru, with 92 people on board.",
+"mood": "N",
+"start": 345.165,
+"end": 350.783
+},
+{
+"p": 32,
+"text": "Halfway through the flight, they fly into a huge thunderstorm.",
+"mood": "A",
+"start": 351.123,
+"end": 354.927
+},
+{
+"p": 32,
+"text": "Lightning hits the plane, and it breaks apart in the air.",
+"mood": "A",
+"start": 355.127,
+"end": 358.377
+},
+{
+"p": 33,
+"text": "And Juliane, still buckled into her row of seats, falls about three thousand metres, ten thousand feet, down into the Amazon rainforest.",
+"mood": "A",
+"start": 358.827,
+"end": 367.368
+},
+{
+"p": 34,
+"text": "She wakes up on the forest floor.",
+"mood": "H",
+"start": 367.918,
+"end": 370.208
+},
+{
+"p": 34,
+"text": "Alone.",
+"mood": "H",
+"start": 371.158,
+"end": 372.232
+},
+{
+"p": 34,
+"text": "Her collarbone is broken.",
+"mood": "T",
+"start": 373.082,
+"end": 375.095
+},
+{
+"p": 34,
+"text": "She has lost her glasses, one shoe, and her mother.",
+"mood": "H",
+"start": 375.695,
+"end": 378.881
+},
+{
+"p": 35,
+"text": "Now, most people would sit and wait.",
+"mood": "N",
+"start": 379.981,
+"end": 382.377
+},
+{
+"p": 35,
+"text": "But Juliane grew up at a research station in this same jungle, because her parents were scientists.",
+"mood": "N",
+"start": 382.717,
+"end": 388.357
+},
+{
+"p": 35,
+"text": "And her father once told her: if you're ever lost, find water, and follow it downstream.",
+"mood": "W",
+"start": 388.697,
+"end": 394.08
+},
+{
+"p": 35,
+"text": "Small streams lead to big rivers, and big rivers lead to people.",
+"mood": "W",
+"start": 394.56,
+"end": 398.791
+},
+{
+"p": 36,
+"text": "So she finds a little stream, and she follows it.",
+"mood": "N",
+"start": 399.521,
+"end": 402.387
+},
+{
+"p": 36,
+"text": "For days.",
+"mood": "H",
+"start": 402.827,
+"end": 403.987
+},
+{
+"p": 36,
+"text": "Wading through the water, with a small bag of sweets for food, and a cut on her arm that keeps getting worse.",
+"mood": "T",
+"start": 404.837,
+"end": 411.457
+},
+{
+"p": 37,
+"text": "But here's the twist: after nine days of walking, she finds a boat tied up by a small shelter.",
+"mood": "R",
+"start": 412.957,
+"end": 419.045
+},
+{
+"p": 37,
+"text": "She remembers how her dad once treated an animal's infected wound, so she pours fuel from the boat onto her arm, and she waits.",
+"mood": "N",
+"start": 419.595,
+"end": 427.623
+},
+{
+"p": 37,
+"text": "The next day, the men who use that shelter come back.",
+"mood": "N",
+"start": 427.963,
+"end": 431.021
+},
+{
+"p": 37,
+"text": "Lumberjacks.",
+"mood": "N",
+"start": 431.361,
+"end": 432.585
+},
+{
+"p": 37,
+"text": "They put her in a canoe and take her down the river to help.",
+"mood": "W",
+"start": 432.925,
+"end": 436.345
+},
+{
+"p": 38,
+"text": "Of the 92 people on that plane, Juliane was the only one who survived.",
+"mood": "H",
+"start": 437.175,
+"end": 442.153
+},
+{
+"p": 38,
+"text": "And today, she's a biologist who runs the same research station her parents built, protecting the jungle that almost killed her.",
+"mood": "W",
+"start": 443.003,
+"end": 450.968
+},
+{
+"p": 39,
+"text": "Number three.",
+"mood": "C",
+"start": 451.698,
+"end": 452.985
+},
+{
+"p": 39,
+"text": "The Heart That Stopped Under the Ice.",
+"mood": "C",
+"start": 453.605,
+"end": 455.767
+},
+{
+"p": 40,
+"text": "You're skiing down a steep slope with your friends.",
+"mood": "N",
+"start": 456.637,
+"end": 459.397
+},
+{
+"p": 40,
+"text": "It's a perfect day.",
+"mood": "N",
+"start": 459.737,
+"end": 461.301
+},
+{
+"p": 40,
+"text": "And then you lose control.",
+"mood": "A",
+"start": 461.641,
+"end": 463.419
+},
+{
+"p": 41,
+"text": "May 1999.",
+"mood": "N",
+"start": 463.869,
+"end": 466.095
+},
+{
+"p": 41,
+"text": "Anna Bo-gen-holm, a young doctor from Sweden, is skiing in the mountains of northern Norway.",
+"mood": "N",
+"start": 466.435,
+"end": 472.288
+},
+{
+"p": 41,
+"text": "She falls head first onto a frozen stream, smashes through the ice, and the water pulls her under.",
+"mood": "A",
+"start": 472.628,
+"end": 478.267
+},
+{
+"p": 42,
+"text": "Her friends grab her ski boots, but they can't pull her out.",
+"mood": "A",
+"start": 478.717,
+"end": 482.159
+},
+{
+"p": 42,
+"text": "The ice is too thick and the water is too strong.",
+"mood": "A",
+"start": 482.359,
+"end": 485.46
+},
+{
+"p": 42,
+"text": "Under the ice, Anna finds a small pocket of air, and she fights.",
+"mood": "T",
+"start": 485.66,
+"end": 489.891
+},
+{
+"p": 42,
+"text": "For about forty minutes.",
+"mood": "H",
+"start": 490.491,
+"end": 492.227
+},
+{
+"p": 43,
+"text": "Then she stops moving.",
+"mood": "H",
+"start": 493.427,
+"end": 495.269
+},
+{
+"p": 43,
+"text": "Her heart stops.",
+"mood": "H",
+"start": 496.219,
+"end": 497.719
+},
+{
+"p": 44,
+"text": "Rescuers finally cut her out after about eighty minutes.",
+"mood": "N",
+"start": 498.819,
+"end": 502.496
+},
+{
+"p": 44,
+"text": "She isn't breathing.",
+"mood": "H",
+"start": 502.936,
+"end": 504.522
+},
+{
+"p": 44,
+"text": "Her blood isn't moving.",
+"mood": "H",
+"start": 505.472,
+"end": 507.442
+},
+{
+"p": 44,
+"text": "And her body has cooled to thirteen point seven degrees Celsius.",
+"mood": "T",
+"start": 508.292,
+"end": 512.395
+},
+{
+"p": 44,
+"text": "A healthy body is about 37.",
+"mood": "N",
+"start": 512.895,
+"end": 515.484
+},
+{
+"p": 45,
+"text": "Doctors have a saying: you're not dead until you're warm and dead.",
+"mood": "W",
+"start": 516.074,
+"end": 520.028
+},
+{
+"p": 45,
+"text": "So for hours, they don't give up.",
+"mood": "N",
+"start": 520.508,
+"end": 522.734
+},
+{
+"p": 45,
+"text": "They fly her to the hospital, doing CPR the whole way, and connect her to a machine that warms her blood, little by little.",
+"mood": "N",
+"start": 523.074,
+"end": 530.569
+},
+{
+"p": 46,
+"text": "But here's the twist: the cold that should have killed her is what saved her.",
+"mood": "R",
+"start": 531.909,
+"end": 536.141
+},
+{
+"p": 46,
+"text": "Her body cooled down so fast that her brain needed almost no oxygen.",
+"mood": "N",
+"start": 536.691,
+"end": 541.498
+},
+{
+"p": 46,
+"text": "And hours later, her heart starts beating again.",
+"mood": "W",
+"start": 541.838,
+"end": 544.875
+},
+{
+"p": 47,
+"text": "Her body temperature was the lowest an adult had ever survived.",
+"mood": "W",
+"start": 545.605,
+"end": 549.943
+},
+{
+"p": 47,
+"text": "She woke up ten days later, and within months, she was back at work, as a doctor.",
+"mood": "W",
+"start": 550.423,
+"end": 555.401
+},
+{
+"p": 48,
+"text": "Number two.",
+"mood": "C",
+"start": 556.131,
+"end": 557.418
+},
+{
+"p": 48,
+"text": "The Bubble at the Bottom of the Sea.",
+"mood": "C",
+"start": 558.038,
+"end": 560.307
+},
+{
+"p": 49,
+"text": "You're at sea.",
+"mood": "N",
+"start": 561.177,
+"end": 562.421
+},
+{
+"p": 49,
+"text": "It's before sunrise, and you've just woken up to use the toilet.",
+"mood": "N",
+"start": 562.761,
+"end": 566.737
+},
+{
+"p": 49,
+"text": "Then the whole room turns upside down.",
+"mood": "A",
+"start": 567.077,
+"end": 569.431
+},
+{
+"p": 50,
+"text": "May twenty thirteen.",
+"mood": "N",
+"start": 569.881,
+"end": 571.552
+},
+{
+"p": 50,
+"text": "Harrison Oh-keh-neh is the cook on a tugboat called the Jass-con Four, working off the coast of Nigeria.",
+"mood": "N",
+"start": 571.892,
+"end": 578.47
+},
+{
+"p": 50,
+"text": "The boat rolls over in rough sea and sinks, upside down, about 30 metres to the bottom of the Atlantic Ocean.",
+"mood": "A",
+"start": 578.81,
+"end": 585.687
+},
+{
+"p": 51,
+"text": "Now Harrison is in total darkness, and the water is rising fast.",
+"mood": "T",
+"start": 586.137,
+"end": 590.987
+},
+{
+"p": 51,
+"text": "So he feels his way along the walls, room by room, until he finds a pocket of air trapped against a ceiling, just over a metre high.",
+"mood": "T",
+"start": 591.487,
+"end": 600.283
+},
+{
+"p": 51,
+"text": "And that bubble is all he has.",
+"mood": "H",
+"start": 600.883,
+"end": 603.131
+},
+{
+"p": 52,
+"text": "He's freezing.",
+"mood": "H",
+"start": 604.331,
+"end": 605.682
+},
+{
+"p": 52,
+"text": "He's hungry.",
+"mood": "H",
+"start": 606.632,
+"end": 607.941
+},
+{
+"p": 52,
+"text": "He has a few sips of a fizzy drink.",
+"mood": "T",
+"start": 608.791,
+"end": 611.465
+},
+{
+"p": 52,
+"text": "He can't tell if it's day or night, and every hour, the air feels a little thinner.",
+"mood": "T",
+"start": 611.965,
+"end": 616.751
+},
+{
+"p": 53,
+"text": "Up on the surface, everyone has given up.",
+"mood": "T",
+"start": 617.501,
+"end": 620.367
+},
+{
+"p": 53,
+"text": "Eleven of his crewmates are gone.",
+"mood": "H",
+"start": 620.967,
+"end": 623.406
+},
+{
+"p": 53,
+"text": "And the divers who finally arrive are not a rescue team.",
+"mood": "T",
+"start": 624.256,
+"end": 628.103
+},
+{
+"p": 53,
+"text": "They've come to bring up bodies.",
+"mood": "H",
+"start": 628.703,
+"end": 630.673
+},
+{
+"p": 54,
+"text": "But here's the twist: about 60 hours after the boat went down, a diver swims into the room, and a hand reaches out of the dark and grabs him.",
+"mood": "R",
+"start": 632.523,
+"end": 641.704
+},
+{
+"p": 54,
+"text": "It's Harrison.",
+"mood": "H",
+"start": 642.354,
+"end": 643.769
+},
+{
+"p": 54,
+"text": "He's alive.",
+"mood": "W",
+"start": 644.619,
+"end": 645.843
+},
+{
+"p": 55,
+"text": "He can't just swim up.",
+"mood": "N",
+"start": 646.573,
+"end": 648.18
+},
+{
+"p": 55,
+"text": "Coming up too fast from that deep could kill him.",
+"mood": "T",
+"start": 648.52,
+"end": 651.471
+},
+{
+"p": 55,
+"text": "So the divers bring him up inside a sealed chamber, and he spends another two and a half days in it while his body slowly gets used to normal air again.",
+"mood": "N",
+"start": 651.971,
+"end": 660.619
+},
+{
+"p": 56,
+"text": "Of the twelve men on that boat, Harrison Oh-keh-neh is the only one who came home.",
+"mood": "H",
+"start": 661.309,
+"end": 666.799
+},
+{
+"p": 57,
+"text": "Number one.",
+"mood": "C",
+"start": 667.899,
+"end": 669.079
+},
+{
+"p": 57,
+"text": "The Man Who Survived Two Atomic Bombs.",
+"mood": "C",
+"start": 669.699,
+"end": 672.416
+},
+{
+"p": 58,
+"text": "You're on a business trip.",
+"mood": "N",
+"start": 673.286,
+"end": 674.915
+},
+{
+"p": 58,
+"text": "It's your last day, and tomorrow you go home.",
+"mood": "N",
+"start": 675.255,
+"end": 678.099
+},
+{
+"p": 59,
+"text": "August 6, 1945.",
+"mood": "N",
+"start": 678.689,
+"end": 681.342
+},
+{
+"p": 59,
+"text": "Tsoo-toh-moo Yamaguchi, a 29-year-old engineer, is in Hiroshima for work.",
+"mood": "N",
+"start": 681.682,
+"end": 687.343
+},
+{
+"p": 59,
+"text": "He's walking to the shipyard when there's a flash brighter than the sun.",
+"mood": "A",
+"start": 687.683,
+"end": 691.466
+},
+{
+"p": 60,
+"text": "The atomic bomb has exploded about three kilometres away.",
+"mood": "T",
+"start": 691.916,
+"end": 695.806
+},
+{
+"p": 60,
+"text": "The blast throws him to the ground and badly burns him.",
+"mood": "A",
+"start": 696.306,
+"end": 699.556
+},
+{
+"p": 60,
+"text": "He spends the night in a shelter.",
+"mood": "T",
+"start": 699.756,
+"end": 702.174
+},
+{
+"p": 60,
+"text": "The next day, bandaged, he takes a train home, to his own city.",
+"mood": "N",
+"start": 702.674,
+"end": 706.628
+},
+{
+"p": 60,
+"text": "His home is Nagasaki.",
+"mood": "H",
+"start": 707.068,
+"end": 709.401
+},
+{
+"p": 61,
+"text": "On August 9, he goes back to work.",
+"mood": "N",
+"start": 710.501,
+"end": 713.004
+},
+{
+"p": 61,
+"text": "His boss asks what happened, and Tsoo-toh-moo starts telling him about the flash in Hiroshima.",
+"mood": "N",
+"start": 713.344,
+"end": 718.813
+},
+{
+"p": 62,
+"text": "But here's the twist: right then, the room fills with that same white light.",
+"mood": "R",
+"start": 720.153,
+"end": 724.853
+},
+{
+"p": 62,
+"text": "The second atomic bomb has just hit Nagasaki.",
+"mood": "T",
+"start": 725.403,
+"end": 728.952
+},
+{
+"p": 62,
+"text": "And once again, he's about three kilometres away.",
+"mood": "T",
+"start": 729.452,
+"end": 732.681
+},
+{
+"p": 62,
+"text": "And once again, he survives.",
+"mood": "H",
+"start": 733.281,
+"end": 735.571
+},
+{
+"p": 63,
+"text": "He lived to be 93.",
+"mood": "W",
+"start": 736.671,
+"end": 738.79
+},
+{
+"p": 63,
+"text": "In two thousand and nine, Japan officially recognised him as a survivor of both bombs, the only person ever recognised that way.",
+"mood": "N",
+"start": 739.27,
+"end": 747.981
+},
+{
+"p": 63,
+"text": "He spent his later years speaking out, so that no one would ever have to see what he saw.",
+"mood": "W",
+"start": 748.321,
+"end": 753.449
+},
+{
+"p": 64,
+"text": "A runner in the sand.",
+"mood": "Q",
+"start": 754.179,
+"end": 755.85
+},
+{
+"p": 64,
+"text": "A sailor with a bent nail.",
+"mood": "Q",
+"start": 756.27,
+"end": 758.219
+},
+{
+"p": 64,
+"text": "A doctor who stood up in the snow.",
+"mood": "Q",
+"start": 758.639,
+"end": 760.843
+},
+{
+"p": 64,
+"text": "A girl following a stream.",
+"mood": "Q",
+"start": 761.263,
+"end": 763.191
+},
+{
+"p": 64,
+"text": "A heart that started again.",
+"mood": "Q",
+"start": 763.611,
+"end": 765.495
+},
+{
+"p": 64,
+"text": "A cook in a bubble.",
+"mood": "Q",
+"start": 765.915,
+"end": 767.48
+},
+{
+"p": 64,
+"text": "And a man who got back up twice.",
+"mood": "Q",
+"start": 767.9,
+"end": 770.083
+},
+{
+"p": 65,
+"text": "None of them had superpowers.",
+"mood": "W",
+"start": 770.753,
+"end": 772.915
+},
+{
+"p": 65,
+"text": "Each of them just refused to stop doing one small thing: walking, fishing, breathing, getting up.",
+"mood": "W",
+"start": 773.395,
+"end": 779.525
+},
+{
+"p": 65,
+"text": "So the next time something feels impossible, remember: a man sat in the dark at the bottom of the sea for 60 hours, and when help came, he was still ready to reach out his hand.",
+"mood": "W",
+"start": 780.005,
+"end": 791.021
+},
+{
+"p": 66,
+"text": "Which one do you think had it hardest?",
+"mood": "N",
+"start": 791.751,
+"end": 793.806
+},
+{
+"p": 66,
+"text": "Tell us in the comments.",
+"mood": "N",
+"start": 794.146,
+"end": 795.711
+},
+{
+"p": 66,
+"text": "And subscribe, because next time, we're doing the luckiest escapes in history.",
+"mood": "N",
+"start": 796.051,
+"end": 800.666
+}
+]
