@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { YoungestShort, YoungestSfx, YoungestVoice, YoungestMusic, YoungestSheet, YS_FRAMES, YS_SHEET } from "./Ys";
 import { BffSeat, BffSeat30, BffSeatSfx, BffSeatVoice, BffSeatMusic, BffSeatSheet, BS_FRAMES, BS30_FRAMES, BS_SHEET } from "./Bs";
 import { FamGroupShort, FamGroupSfx, FamGroupVoice, FamGroupMusic, FamGroupSheet, FG_FRAMES, FG_SHEET } from "./FamGroup";
 import { BulbShort, BulbSfx, BulbVoice, BulbMusic, BulbSheet, XB_FRAMES, XB_SHEET } from "./Bulb";
@@ -38,6 +39,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Youngest" component={YoungestShort} width={1080} height={1920} fps={24} durationInFrames={YS_FRAMES} />
+    <Composition id="YoungestSheet" component={YoungestSheet} width={1080} height={1920} fps={24} durationInFrames={YS_SHEET} />
+    <Composition id="YoungestSfx" component={YoungestSfx} width={320} height={180} fps={24} durationInFrames={YS_FRAMES} />
+    <Composition id="YoungestVoice" component={YoungestVoice} width={320} height={180} fps={24} durationInFrames={YS_FRAMES} />
+    <Composition id="YoungestMusic" component={YoungestMusic} width={320} height={180} fps={24} durationInFrames={YS_FRAMES} />
     <Composition id="BffSeat" component={BffSeat} width={1080} height={1920} fps={24} durationInFrames={BS_FRAMES} />
     <Composition id="BffSeat30" component={BffSeat30} width={1080} height={1920} fps={24} durationInFrames={BS30_FRAMES} />
     <Composition id="BffSeatSheet" component={BffSeatSheet} width={1080} height={1920} fps={24} durationInFrames={BS_SHEET} />
