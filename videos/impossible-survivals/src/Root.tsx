@@ -6,6 +6,7 @@ import { Composition } from "remotion";
 import { LookA, LookB, LookC } from "./Looks";
 import { Okene, OKENE_FRAMES, OkeneEp, START as OK_S, END as OK_E } from "./ep1/Okene";
 import { Ch7, C7 } from "./ep1/ch7";
+import { Ch6, C6 } from "./ep1/ch6";
 import { chapterFrames } from "./ep1/chapter";
 import { RichA, RichB, RichC } from "./Rich";
 import { SampleB, SampleBD, Thumb, SAMPLE_FRAMES, FPS } from "./Sample";
@@ -15,6 +16,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SampleB" component={SampleB} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="SampleBD" component={SampleBD} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="Thumb" component={Thumb} width={1920} height={1080} fps={FPS} durationInFrames={1} />
+    <Composition id="Ch6" component={Ch6} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C6.start, C6.end)} />
     <Composition id="Ch7" component={Ch7} width={1280} height={720} fps={24} durationInFrames={chapterFrames(C7.start, C7.end)} />
     <Composition id="Ch2" component={OkeneEp} width={1280} height={720} fps={24} durationInFrames={chapterFrames(OK_S, OK_E)} />
     <Composition id="Okene" component={Okene} width={1920} height={1080} fps={24} durationInFrames={OKENE_FRAMES} />

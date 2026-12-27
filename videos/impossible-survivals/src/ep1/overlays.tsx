@@ -53,3 +53,16 @@ export const InkWipe: React.FC<{ T: number; at: number }> = ({ T, at }) => {
       <g filter="url(#iw)">{[[700, 460, 1], [1250, 620, 0.85], [960, 540, 1.1]].map(([x, y, s], i) => <circle key={i} cx={x} cy={y} r={r * s} fill={INKC} />)}</g></svg>
   </AbsoluteFill>;
 };
+/** a real quote, set big on a cream comic panel, words appearing in time with the narrator */
+export const QuoteCard: React.FC<{ T: number; a: number; b: number; text: string; who: string }> = ({ T, a, b, text, who }) => {
+  if (T < a || T > b) return null;
+  const k = ease(interpolate(T, [a, a + 0.3], [0, 1], cl)); const out = interpolate(T, [b - 0.3, b], [1, 0], cl);
+  const words = text.split(" "); const shown = interpolate(T, [a + 0.2, b - 1.2], [0, words.length], cl);
+  return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: out }}>
+    <div style={{ width: 1300, background: CREAM, border: `7px solid ${INKC}`, boxShadow: `16px 16px 0 ${INKC}`, padding: "50px 70px 44px", transform: `scale(${0.9 + 0.1 * k}) rotate(-1deg)`, opacity: k, fontFamily: "Anton, sans-serif", color: INKC }}>
+      <div style={{ fontSize: 180, lineHeight: 0.6, color: GOLD, WebkitTextStroke: `6px ${INKC}`, paintOrder: "stroke fill" }}>“</div>
+      <div style={{ fontSize: 84, lineHeight: 1.12 }}>{words.map((w, i) => <span key={i} style={{ opacity: i < shown ? 1 : 0.12 }}>{w} </span>)}</div>
+      <div style={{ fontSize: 44, marginTop: 20, color: "#5a2a1a" }}>— {who}</div>
+    </div>
+  </AbsoluteFill>;
+};

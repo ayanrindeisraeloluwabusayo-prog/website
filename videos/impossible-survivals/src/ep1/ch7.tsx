@@ -155,7 +155,7 @@ const dayCycle: ShotDef<{ m: Card; s: ReturnType<typeof desertSet>; rock: THREE.
     const noon = Math.sin(a); const warm = new THREE.Color("#ffb36a").lerp(new THREE.Color("#fff6e8"), noon);
     d.s.key.color.copy(warm); d.s.key.intensity = lerp(1.8, 3.0, noon); (d.s.fog as THREE.Fog).color.set(new THREE.Color("#efc0a0").lerp(new THREE.Color("#f2e2c4"), noon));
     const hiding = t > 3.0 && t < 5.6;
-    if (hiding) { d.m.set({ expr: "shut", armL: [40, 120], armR: [40, 120], tilt: -6, bust: true }); onSand(d.m, 1.25, 0.9, -0.65); }
+    if (hiding) { d.m.set({ expr: "shut", armL: [40, 120], armR: [40, 120], tilt: -6, bust: true }); onSand(d.m, 1.25, 0.9, -0.38); }
     else { d.m.set(walk(t)); onSand(d.m, t < 3 ? lerp(4, 0.6, t / 3) : lerp(0.2, -3.5, (t - 5.6) / 2.7), t < 3 ? 0.6 : 0.4, 0.02); }
     return { pos: camOn(1.2, 6.5, 1.9), look: [0, duneH(0, 0) + 1.0, -0.5], fov: 42 };
   },
@@ -172,7 +172,7 @@ const shrineInt = (beat: "bats" | "bottle"): ShotDef<{ m: Card; bats: THREE.Grou
     root.add(box(4, 0.3, 4, toon("#d6a35c"), 0, 0.15, 0));
     const door = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.6), glow("#ffd9a0", 2.2)); door.position.set(-1.2, 1.1, 1.98); door.rotation.y = Math.PI; root.add(noInk(door));
     const beam = new THREE.SpotLight("#ffd9a0", 30, 9, 0.35, 0.5, 1.2); beam.position.set(-1.2, 1.6, 2.2); beam.target.position.set(0.4, 0, -0.6); root.add(beam, beam.target);
-    root.add(new THREE.HemisphereLight("#8a7a5a", "#2a2018", 0.6));
+    root.add(new THREE.HemisphereLight("#d8c098", "#4a3826", 1.5)); const fill = new THREE.PointLight("#ffcf90", 6, 7, 1.3); fill.position.set(-0.8, 2.2, 1.2); root.add(fill);
     const bats = new THREE.Group(); for (let i = 0; i < 14; i++) { const b = bat(); b.position.set(-1.5 + (i % 5) * 0.7, 2.85, -1.4 + Math.floor(i / 5) * 0.8); b.rotation.z = Math.PI; bats.add(b); } root.add(bats);
     const m = new Card(MAURO, 1.78); m.mesh.position.set(0.2, 0.3, 0); root.add(m.mesh);
     const bt = bottle("#7a9aa0"); root.add(bt);
