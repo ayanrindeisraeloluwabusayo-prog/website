@@ -4,7 +4,8 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useCurrentFrame } from "remotion";
-import { B, Cyl } from "./lawSets";
+import { B, Cyl, TablePhone } from "./lawSets";
+import { Party } from "./xmSets";
 import { Dome } from "./bfSets";
 import { FONT } from "./cards";
 
@@ -50,7 +51,7 @@ const Vase: React.FC<{ p: V3; s: number; fall?: number }> = ({ p, s, fall }) => 
   return <group position={[p[0] + 0.6, 0.03, p[2] + 0.3]}>{Array.from({ length: 9 }, (_, i) => { const a = i * 2.1, r = 0.25 + (i % 3) * 0.22 * Math.min(1, (t - 1) * 3 + 0.4);
     return <B key={i} p={[Math.cos(a) * r, 0.02, Math.sin(a) * r]} s={[0.16, 0.05, 0.12]} r={[0, a, 0]} c="#3d6fb6" />; })}</group>; };
 
-export const FamilyHome: React.FC<{ s?: number; night?: boolean; clock?: number; door?: number; board?: WBoard; vaseFall?: number; mess?: boolean; boxes?: boolean; pram?: boolean; babyBox?: V3; children?: React.ReactNode }> = ({ s = 0, night, clock = 4.0, door = 0, board = {}, vaseFall, mess, boxes, pram, babyBox, children }) => {
+export const FamilyHome: React.FC<{ s?: number; night?: boolean; clock?: number; door?: number; board?: WBoard; vaseFall?: number; mess?: boolean; boxes?: boolean; pram?: boolean; babyBox?: V3; tphone?: 0 | 1 | 2; party?: boolean; children?: React.ReactNode }> = ({ s = 0, night, clock = 4.0, door = 0, board = {}, vaseFall, mess, boxes, pram, babyBox, tphone = 0, party, children }) => {
   const wall = "#e9dcc6", accent = "#7fa8b8";
   const hh = (clock % 12) / 12 * Math.PI * 2, mm = (clock % 1) * Math.PI * 2;
   return <group>
@@ -117,6 +118,12 @@ export const FamilyHome: React.FC<{ s?: number; night?: boolean; clock?: number;
       {[[-0.5, -0.4], [0.5, -0.4], [-0.5, 0.4], [0.5, 0.4]].map(([x, z], i) => <Cyl key={i} p={[x, 0.4, z]} r1={0.35} h={0.1} c="#2a2a2e" rot={[Math.PI / 2, 0, 0]} />)}<Cyl p={[0.9, 2.2, 0]} r1={0.04} h={1.4} c="#c0c4cc" rot={[0, 0, 0.6]} /></group>}
     {babyBox && <group position={babyBox}><B p={[0, 0.5, 0.55]} s={[1.6, 1.0, 0.06]} c="#b88a50" /><B p={[0, 0.5, -0.55]} s={[1.6, 1.0, 0.06]} c="#b88a50" /><B p={[0.8, 0.5, 0]} s={[0.06, 1.0, 1.1]} c="#b88a50" /><B p={[-0.8, 0.5, 0]} s={[0.06, 1.0, 1.1]} c="#b88a50" />
       <B p={[0, 1.05, 0.75]} s={[1.6, 0.06, 0.5]} r={[-0.9, 0, 0]} c="#c9a066" /></group>}
+    {/* fridge in the back-right corner */}
+    <group position={[7.0, 0, -4.9]}><B p={[0, 2.1, 0]} s={[1.6, 4.2, 1.6]} c="#e8ecef" rough={0.3} /><B p={[0, 2.85, 0.81]} s={[1.56, 0.03, 0.02]} c="#b9c0c6" />
+      <B p={[-0.62, 3.6, 0.84]} s={[0.08, 0.9, 0.08]} c="#9aa3ad" /><B p={[-0.62, 1.8, 0.84]} s={[0.08, 1.1, 0.08]} c="#9aa3ad" />
+      {[["#e2574c", 0.2, 3.4], ["#ffd23f", 0.45, 2.2], ["#3d6fb6", 0.1, 1.6]].map(([col, x, y], i) => <B key={i} p={[x as number, y as number, 0.82]} s={[0.22, 0.18, 0.03]} c={col as string} />)}</group>
+    {tphone > 0 && <><TablePhone p={[-2.1, 0.93, -2.1]} buzz={tphone === 2} s={s} /><B p={[-2.1, 0.92, -1.6]} s={[0.04, 0.02, 0.5]} c="#f4f4f4" cast={false} /><B p={[-2.1, 0.45, -1.62]} s={[0.04, 0.9, 0.04]} c="#f4f4f4" cast={false} /></>}
+    {party && <Party banner={[-2.6, 5.85, -5.84]} balloons={[[-5.2, 4.6, -5.4], [-4.6, 5.0, -5.5], [0.2, 4.8, -5.4], [0.9, 4.4, -5.5], [6.2, 4.6, 4.0]]} />}
     {children}
   </group>; };
 
