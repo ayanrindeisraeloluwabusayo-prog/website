@@ -132,6 +132,10 @@ export class Actor {
     if (!this.seatedOk) { const tot = this.last.reduce((a, l) => a + (l.w ?? 1), 0) || 1; const w = this.last.filter((l) => SEATED.has(l.clip)).reduce((a, l) => a + (l.w ?? 1), 0) / tot;
       if (w > 0.25) console.warn(`GLITCH seated move standing: ${this.char} ${this.last.map((l) => l.clip).join("+")}`); }
     const d = floorY - this.footY(); this.root.position.y += d; this.root.updateMatrixWorld(true); return d; }
+  /** lying, kneeling or crawling: rest the lowest body point (any bone, plus the flesh around it) on the floor, never under it */
+  rest(floorY = 0) { let m = Infinity; const pad = 0.07 * this.height / 1.75; for (const [n, b] of Object.entries(this.B)) { if (/Toe_End|HeadTop|Index|Middle|Ring|Pinky|Thumb/.test(n)) continue; b.getWorldPosition(this.tmp); m = Math.min(m, this.tmp.y - (n.includes("Foot") || n.includes("Toe") ? this.sole : pad)); }
+    this.root.position.y += floorY - m; this.root.updateMatrixWorld(true); }
+  private tmp = new THREE.Vector3();
   /** where a seat must be for a sitting move (in the actor's own space, facing +z, feet on the floor at y=0):
    *  top = height of the seat under the thighs, back = z of the backrest line, front = z of the seat's front edge (behind the knees) */
   sitFit(clip: string, t = 0.5) {
@@ -151,7 +155,7 @@ export class Actor {
     this.root.rotation.y = seat.rotY; this.root.position.set(0, 0, 0); this.root.updateMatrixWorld(true); this.pose(t, layers); this.seatedOk = true;
     const off = new THREE.Vector3(fit.x, 0, (fit.back + fit.front) / 2 + (seat.back ?? 0)).applyAxisAngle(new THREE.Vector3(0, 1, 0), seat.rotY);
     this.root.position.set(seat.x - off.x, seat.top - fit.top, seat.z - off.z); this.root.updateMatrixWorld(true);
-    const fy = this.footY(); if (fy < (seat.floorY ?? 0) - 0.015) console.warn(`GLITCH sit: feet ${(fy - (seat.floorY ?? 0)).toFixed(3)} m under the floor`);
+    const fy = this.footY(); if (fy < (seat.floorY ?? 0) - 0.015) console.warn(`GLITCH sit: ${this.char} feet ${(fy - (seat.floorY ?? 0)).toFixed(3)} m under the floor`);
     return fit;
   }
   /** how fast the body must travel for an in-place walk or run so the planted foot does not slide (m/s) */

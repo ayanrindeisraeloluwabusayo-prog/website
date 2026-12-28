@@ -155,7 +155,7 @@ export function bomber(kind: "lancaster" | "b17") {
   else { const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.lineTo(-5.5, 4.6); fs.lineTo(-7.4, 4.6); fs.lineTo(-7.6, 0); const f = new THREE.Mesh(new THREE.ExtrudeGeometry(fs, { depth: 0.2, bevelEnabled: false }), skin); f.position.set(-6, 0.9, -0.1); g.add(f); }
   // the tail gunner's turret (lancaster: at the very back) / the ball turret (b17: under the belly)
   const tur = new THREE.Group(); tur.name = "turret";
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(L ? 0.95 : 0.85, 18, 14), glass); tur.add(ball);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(L ? 0.95 : 0.9, 18, 14), glass); tur.add(ball);
   for (const s of [-0.18, 0.18]) { const gun = cyl(0.05, 1.8, dark, 1.1, 0, s, 6); gun.rotation.z = Math.PI / 2; tur.add(gun); }
   if (L) tur.position.set(-14.2, 0.1, 0); else { tur.position.set(-1, -1.35, 0); }
   g.add(tur); g.userData.belly = under; return g;
