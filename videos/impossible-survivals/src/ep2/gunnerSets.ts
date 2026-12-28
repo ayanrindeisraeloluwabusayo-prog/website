@@ -114,7 +114,7 @@ export const nightFall = (dur: number): ShotDef<FN> => ({
     d.burn.position.set(-80 + t * 20, y + 120, -160); d.burn.rotation.set(0.3, 0, -0.5 - t * 0.05); (d.burn.userData.f as Flames).update(t);
     const hd = d.a.world("Head"); return { pos: [hd.x + 0.9, hd.y - 1.4, hd.z + 1.8], look: [hd.x, hd.y + 0.4, hd.z], fov: 55, far: 9000 }; },
 });
-const snowPine = (h: number, seed: number) => { const g = new THREE.Group(); g.add(cyl(0.15 + 0.08 * R(seed), h * 0.3, toon("#3a2c20"), 0, h * 0.15, 0, 7));
+export const snowPine = (h: number, seed: number) => { const g = new THREE.Group(); g.add(cyl(0.15 + 0.08 * R(seed), h * 0.3, toon("#3a2c20"), 0, h * 0.15, 0, 7));
   for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(h * (0.3 - i * 0.055), h * 0.38, 9), toon(["#22382c", "#28402f", "#1e3328"][(seed + i) % 3])); c.position.y = h * (0.32 + i * 0.16); c.castShadow = true; g.add(c);
     const s = new THREE.Mesh(new THREE.ConeGeometry(h * (0.3 - i * 0.055) * 0.8, h * 0.13, 9), toon("#e6ecf4")); s.position.y = h * (0.32 + i * 0.16) + h * 0.13; g.add(s); } g.name = "pine"; return g; };
 type SnD = { root: THREE.Group; a: Actor; puffs: Fall; hit: THREE.Group; who?: Actor[] };

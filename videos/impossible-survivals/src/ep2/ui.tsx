@@ -228,3 +228,44 @@ export const mdWake = (dur: number) => (t: number) => {
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent ${40 + 30 * k}%, rgba(0,0,0,${0.5 * (1 - k)}) 100%)` }} />
   </AbsoluteFill>;
 };
+
+/** the close: seven cards, the cursor drifts across them, "tell us in the comments" lands (no invented poll numbers) */
+export const mdSurvive = (dur: number) => (t: number) => {
+  const cards: [string, string][] = [["ANN", "A ROCK FROM SPACE"], ["ROY", "LIGHTNING ×7"], ["EWA", "INSIDE A STORM CLOUD"], ["WILLIAM", "40 MIN IN THE THUNDER"], ["NICHOLAS", "PINE TREES + SNOW"], ["ALAN", "A GLASS ROOF"], ["VESNA", "10,160 M"]];
+  const hov = Math.min(6, Math.max(0, Math.floor((t - 1.0) / 0.32))); const ask = back((t - 3.4) / 0.4);
+  return <MdStage t={t} dur={dur} glow={GOLD} w={1700} h={820} tilt={0.5}>
+    <Face bg="#101522" style={{ borderColor: INK }}>
+      <L s={92} c={CREAM} style={{ position: "absolute", top: 60, width: "100%", textAlign: "center", WebkitTextStroke: `4px ${INK}`, opacity: ease(t / 0.4) }}>WHICH ONE COULD YOU SURVIVE?</L>
+      <div style={{ position: "absolute", top: 230, left: 50, right: 50, display: "flex", gap: 20 }}>
+        {cards.map(([n, w], i) => { const k = back((t - 0.2 - i * 0.08) / 0.35); const on = t > 1.0 && hov === i && t < 3.4;
+          return <div key={n} style={{ flex: 1, height: 360, background: on ? GOLD : CREAM, border: `6px solid ${INK}`, borderRadius: 20, boxShadow: `10px 10px 0 ${INK}`, transform: `translateY(${(1 - k) * 80 - (on ? 18 : 0)}px) rotate(${(i % 2 ? 1.5 : -1.5)}deg)`, opacity: cl01(k * 2), display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "26px 14px" }}>
+            <L s={58} style={{ textAlign: "center" }}>#{7 - i}</L><L s={44} style={{ textAlign: "center" }}>{n}</L><L s={28} c="#5a2a1a" style={{ textAlign: "center" }}>{w}</L></div>; })}
+      </div>
+      <div style={{ position: "absolute", bottom: 60, width: "100%", display: "flex", justifyContent: "center" }}>
+        <div style={{ background: GOLD, border: `6px solid ${INK}`, borderRadius: 16, boxShadow: `10px 10px 0 ${INK}`, padding: "10px 44px 16px", transform: `scale(${ask})`, opacity: cl01(ask * 2) }}><L s={64}>TELL US IN THE COMMENTS</L></div>
+      </div>
+    </Face>
+    <Cursor t={t} keys={[[0.9, 1500, 900], [1.2, 270, 460], [3.2, 1450, 460], [3.8, 1060, 900]]} clicks={[3.9]} />
+  </MdStage>;
+};
+/** the performed end card: the logo lands, the name wipes in, the cursor clicks Subscribe */
+export const EndCard2: React.FC<{ T: number; a: number }> = ({ T, a }) => {
+  if (T < a) return null; const t = T - a; const cl2 = (x: number) => cl01(x);
+  const bg = cl2(t / 0.5) * 0.82; const logo = ease((t - 0.2) / 0.5); const wipe = cl2((t - 0.7) / 0.7) * 100; const btn = ease((t - 1.4) / 0.4);
+  const m = ease((t - 2.0) / 0.9); const cx = 1500 + (1010 - 1500) * m, cy = 980 + (742 - 980) * m; const press = t > 3.0 && t < 3.2 ? 0.92 : 1; const done = t > 3.1; const ring = cl2((t - 3.05) / 0.55); const tease = ease((t - 3.8) / 0.5);
+  return <AbsoluteFill>
+    <AbsoluteFill style={{ background: `rgba(8,10,14,${bg})` }} />
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 34, marginTop: -60 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+        <div style={{ width: 170, height: 170, borderRadius: 30, background: GOLD, border: `8px solid ${INK}`, boxShadow: `12px 12px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F, fontSize: 120, color: INK, transform: `scale(${logo}) rotate(${(1 - logo) * -25}deg)` }}>?</div>
+        <div style={{ fontFamily: F, fontSize: 120, color: CREAM, WebkitTextStroke: `4px ${INK}`, clipPath: `inset(0 ${100 - wipe}% 0 0)`, letterSpacing: 2 }}>SCARY CURIOSITY</div>
+      </div>
+      <div style={{ position: "relative", transform: `scale(${btn * press})`, opacity: btn }}>
+        <div style={{ background: done ? "#2a2e36" : "#d9342b", color: "#fff", fontFamily: F, fontSize: 64, padding: "16px 56px 20px", borderRadius: 16, border: `6px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}` }}>{done ? "SUBSCRIBED ✓" : "SUBSCRIBE"}</div>
+        {ring > 0 && ring < 1 ? <div style={{ position: "absolute", left: "50%", top: "50%", width: 400 * ring, height: 400 * ring, marginLeft: -200 * ring, marginTop: -200 * ring, borderRadius: "50%", border: `6px solid ${GOLD}`, opacity: 1 - ring }} /> : null}
+      </div>
+      <div style={{ fontFamily: F, fontSize: 54, color: GOLD, opacity: tease, transform: `translateY(${(1 - tease) * 30}px)` }}>MORE TRUE STORIES THAT SHOULD BE IMPOSSIBLE</div>
+    </AbsoluteFill>
+    {t > 1.9 ? <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}><g transform={`translate(${cx},${cy}) scale(${press === 1 ? 2.2 : 1.9})`}><path d="M0 0 L0 34 L9 26 L15 40 L21 37 L15 24 L27 24 Z" fill="#fff" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" /></g></svg> : null}
+  </AbsoluteFill>;
+};
