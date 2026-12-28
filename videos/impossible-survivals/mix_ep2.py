@@ -132,7 +132,8 @@ bed(GALE, S(148), S(149), -10); put(CREAK, S(148, 0.5), -6); put(CREAK, S(148, 2
 bed(WARE, S(149), S(149, 5.2), -8)
 tl = S(149, 5.2 + 0.5); put(RUBBLE, tl, 0, fade=0.005); put(BIGX, tl, -10, rate=0.7, fade=0.005); put(SNOWHIT, tl + 0.05, -2, fade=0.005)
 bed(WIND, S(149, 5.2), S(151), -16); put(SNOWSTEP, S(150, 0.1), -10, length=2.3, fade=0.2); put(RUSTLE, S(150, 2.6), -12)
-bed(HUM, S(151), S(158), -18); bed(MONITOR, S(151), S(156), -16); bed(HEART, S(156), S(157), -14)
+bed(HUM, S(151), S(156), -18); bed(MONITOR, S(151), S(156), -16)
+bed(CABIN, S(156), S(156, 2.5), -14); bed(HUM, S(156, 2.5), S(158), -18); bed(HEART, S(156, 2.5), S(157), -14)  # her last memory (the plane), then waking up
 put(KICK, S(153, 0.0), -8); put(WHOOSH, S(153, -0.05), -8)
 bed(HUM, S(158), S(159), -16)
 put(BLIP, S(159, 0.4), -12); stamp(S(159, 2.05)); bed(WIND, S(161), S(163), -16); stamp(S(162, 0.1))

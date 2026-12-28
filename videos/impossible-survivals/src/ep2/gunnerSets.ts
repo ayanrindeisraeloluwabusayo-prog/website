@@ -269,7 +269,7 @@ export const hospital = (dur: number, o: { patient: "magee" | "vesna"; two?: boo
     const bed = new THREE.Group(); const fr = toon("#e8e8e4"), sheet = toon("#f6f6f2"); bed.add(box(2.1, 0.18, 0.95, sheet, 0, 0.53, 0)); bed.add(box(0.5, 0.1, 0.6, toon("#ffffff"), -0.75, 0.67, 0)); // mattress, pillow
     for (const x of [-1.05, 1.05]) { bed.add(box(0.05, x < 0 ? 1.1 : 0.8, 0.95, fr, x, x < 0 ? 0.55 : 0.4, 0)); } for (const [x, z] of [[-1.0, -0.45], [1.0, -0.45], [-1.0, 0.45], [1.0, 0.45]]) bed.add(box(0.05, 0.44, 0.05, fr, x, 0.22, z));
     bed.position.set(BED.x, 0, BED.z); root.add(bed);
-    const blanket = box(1.2, 0.2, 0.97, toon(o.patient === "magee" ? "#c8c2b0" : "#d8d0c0"), 0.45, 0.72, 0); blanket.scale.y = 0.8; blanket.name = "blanket"; root.add(blanket);
+    const blanket = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.44, 6, 16), toon(o.patient === "magee" ? "#c8c2b0" : "#d8d0c0")); blanket.rotation.z = Math.PI / 2; blanket.scale.set(0.3, 1, 1.12); blanket.position.set(0.3, 0.7, 0); blanket.castShadow = true; blanket.name = "blanket"; root.add(blanket); // a soft, rounded blanket over the legs
     const stand = new THREE.Group(); stand.add(cyl(0.02, 1.8, toon("#9a9a9a"), 0, 0.9, 0, 6)); stand.add(box(0.12, 0.2, 0.05, toon("#e8f0f4", { transparent: true, opacity: 0.8 }), 0.08, 1.65, 0)); stand.position.set(-1.0, 0, -0.85); root.add(stand); // a drip stand
     root.add(box(0.5, 0.6, 0.4, toon("#c8c8c0"), -1.6, 0.3, -0.9)); root.add(cyl(0.04, 0.14, toon("#e8e0d0"), -1.6, 0.67, -0.9, 8)); // a bedside cabinet with a glass
     root.add(new THREE.HemisphereLight("#f2f6f8", "#8a8478", 1.4)); const sun = new THREE.DirectionalLight("#fff6e8", 1.2); sun.position.set(2, 4, 3); sun.castShadow = true; root.add(sun);
@@ -281,7 +281,8 @@ export const hospital = (dur: number, o: { patient: "magee" | "vesna"; two?: boo
     d.doc.root.position.set(0.2, 0, 1.05); d.doc.root.rotation.y = Math.PI; d.doc.root.updateMatrixWorld(true); d.doc.pose(t, [{ clip: "Thinking", t0: 0 }]); d.doc.plant(0);
     if (d.doc2) { d.doc2.root.position.set(-0.9, 0, 1.0); d.doc2.root.rotation.y = Math.PI - 0.4; d.doc2.root.updateMatrixWorld(true); d.doc2.pose(t, [{ clip: "Standing_Idle", t0: 0 }]); d.doc2.plant(0); }
     const hd = d.p.world("Head");
-    if (o.close) return { pos: L3([hd.x + 0.9, hd.y + 0.7, hd.z + 1.0], [hd.x + 0.7, hd.y + 0.55, hd.z + 0.75], k), look: [hd.x, hd.y, hd.z], fov: 40 };
+    if (o.close) { d.doc.root.visible = false; if (d.doc2) d.doc2.root.visible = false; // a close-up of her face and shoulders: nobody stands between her and the camera
+      return { pos: L3([hd.x + 0.5, hd.y + 0.85, hd.z + 0.7], [hd.x + 0.4, hd.y + 0.75, hd.z + 0.58], k), look: [hd.x - 0.02, hd.y - 0.1, hd.z - 0.02], fov: 42 }; }
     return { pos: L3([3.2, 1.9, 1.2], [2.8, 1.8, 0.9], k), look: [-0.5, 0.8, 0.1], fov: 46 };
   },
 });

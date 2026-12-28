@@ -226,6 +226,10 @@ export const mdWake = (dur: number) => (t: number) => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 640, height: 10, background: "#b8bcb8" }} />
     </AbsoluteFill>
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent ${40 + 30 * k}%, rgba(0,0,0,${0.5 * (1 - k)}) 100%)` }} />
+    {(() => { // eyelids: a first flutter open, they sink shut again, then open properly
+      const o = t < 0.45 ? 0.35 * ease(t / 0.45) : t < 0.8 ? 0.35 - 0.3 * ease((t - 0.45) / 0.35) : 0.05 + 0.95 * ease((t - 0.8) / 0.8); const g = 560 * (1 - o) + 30;
+      return <><div style={{ position: "absolute", left: -200, right: -200, top: -400, height: 400 + g, background: "#0a0606", borderRadius: "0 0 50% 50%" }} />
+        <div style={{ position: "absolute", left: -200, right: -200, bottom: -400, height: 400 + g, background: "#0a0606", borderRadius: "50% 50% 0 0" }} /></>; })()}
   </AbsoluteFill>;
 };
 

@@ -27,7 +27,8 @@ const cuts = (): Cut[] => {
     { at: S(151), def: hospital(d(S(151), S(152)), { patient: "vesna" }) },
     { at: S(152), def: hospital(d(S(152), S(154)), { patient: "vesna", close: true }) },
     { at: S(154), def: hospital(d(S(154), S(156)), { patient: "vesna", close: true }) },
-    { at: S(156), md: mdWake(d(S(156), S(157))) },
+    { at: S(156), def: cabin(2.6, "aisle") }, // "the last thing she remembered was boarding the plane..."
+    { at: S(156, 2.5), md: mdWake(d(S(156, 2.5), S(157))) }, // "...and the next thing was waking up in hospital": her eyes open on the ceiling
     { at: S(157), def: hospital(d(S(157), S(158)), { patient: "vesna", two: true }) },
     { at: S(158), def: corridor(d(S(158), S(159))) },
     { at: S(159), md: mdRecord({ dur: d(S(159), S(161)), head: "WORLD RECORD", line: "HIGHEST FALL SURVIVED WITHOUT A PARACHUTE", value: "10,160 M", foot: "VESNA VULOVIC · 26 JANUARY 1972", click: true }) },
@@ -49,6 +50,8 @@ const overlays = (T: number) => <>
   <Caption T={T} a={S(152, 0.2)} b={S(153, -0.1)} text="SHE CAN'T MOVE HER LEGS" pos="tr" />
   <TwistCard T={T} a={S(153, -0.05)} b={S(154, -0.05)} />
   <Caption T={T} a={S(154, 0.2)} b={S(156, -0.1)} text="SHE REMEMBERS NONE OF IT" sub="NOT THE BOMB · NOT THE FALL" pos="bl" big />
+  <Caption T={T} a={S(156, 0.2)} b={S(156, 2.4)} text="HER LAST MEMORY" sub="BOARDING THE PLANE" pos="bl" />
+  <Caption T={T} a={S(156, 2.9)} b={S(157, -0.1)} text="NEXT MEMORY" sub="WAKING UP IN HOSPITAL" pos="bl" />
   <Caption T={T} a={S(157, 0.3)} b={S(158, -0.1)} text="SHOCK · LOW BLOOD PRESSURE" sub="MAY HAVE HELPED KEEP HER ALIVE" pos="tl" />
   <Caption T={T} a={S(158, 0.3)} b={S(159, -0.1)} text="SHE WALKED AGAIN" sub="AND WENT BACK TO WORK FOR THE AIRLINE" pos="bl" />
   <Caption T={T} a={S(161, 0.3)} b={S(162, -0.1)} text="2009 · TWO JOURNALISTS" sub="CLAIMED THE PLANE WAS MUCH LOWER" pos="tl" />
