@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { ShotDef, ShotView } from "../w/stage";
 import { box, cyl, glow, noInk, toon, woodTex } from "../w/kit3d";
-import { Actor, Layer } from "../w/actor";
+import { Actor, Layer, Paint } from "../w/actor";
 
 const sm = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * k * (k * (k * 6 - 15) + 10); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -248,7 +248,8 @@ const house = () => {
   g.add(box(7, 3, 6, wall, 0, 1.5, 0));
   const roofShape = new THREE.Shape(); roofShape.moveTo(-3.9, 0); roofShape.lineTo(0, 2.1); roofShape.lineTo(3.9, 0); roofShape.lineTo(-3.9, 0);
   const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(roofShape, { depth: 6.8, bevelEnabled: false }), toon("#5a3a34")); roof.position.set(0, 3, -3.4); g.add(roof);
-  g.add(box(1.0, 1.9, 0.08, toon("#7a3a2a"), 0.6, 0.95, 3.02));
+  { const dp = new THREE.Group(); dp.name = "door"; dp.position.set(0.1, 0, 3.06); const leaf = box(1.0, 1.9, 0.06, toon("#7a3a2a"), 0.5, 0.95, 0); dp.add(leaf); g.add(dp);
+    g.add(box(0.96, 1.86, 0.02, toon("#1a120c"), 0.6, 0.95, 3.0)); }
   for (const x of [-2.3, 2.3]) { g.add(box(1.4, 1.1, 0.06, glow("#ffd590", 1.3), x, 1.7, 3.02)); g.add(box(1.6, 0.1, 0.1, trim, x, 1.1, 3.05)); for (const s of [-1, 1]) g.add(box(0.35, 1.3, 0.06, trim, x + s * 0.92, 1.7, 3.04)); }
   g.add(box(3.2, 0.2, 1.6, toon("#9a8a7a"), 0.6, 0.1, 3.8)); for (const x of [-0.9, 2.1]) g.add(cyl(0.07, 2.6, toon("#f0ead8"), x, 1.4, 4.5, 10));
   g.add(box(3.4, 0.12, 1.8, toon("#5a3a34"), 0.6, 2.75, 3.8)); g.add(box(0.6, 1.2, 0.6, toon("#8a5040"), 2.2, 4.4, -0.8)); // porch roof, chimney
@@ -264,7 +265,9 @@ const outside = (people: boolean): Out => {
   const h2 = house(); h2.position.set(-16, 0, -2); h2.rotation.y = 0.15; root.add(h2); const h3 = house(); h3.position.set(16, 0, -1); h3.rotation.y = -0.12; root.add(h3);
   for (const [x, z, s] of [[-6, -1, 6], [6.5, 1, 5], [-10, 5, 4.5], [10, -6, 7], [-3, -9, 6.5], [3, -10, 7]] as number[][]) { const t = tree(s); t.position.set(x, 0, z); root.add(t); }
   // fence
-  for (let x = -6; x <= 7; x += 0.5) root.add(box(0.08, 0.8, 0.06, toon("#f0ead8"), x, 0.4, 8.5)); root.add(box(13.2, 0.07, 0.05, toon("#f0ead8"), 0.5, 0.6, 8.5));
+  for (let x = -6; x <= 7; x += 0.5) if (x < -0.1 || x > 1.3) root.add(box(0.08, 0.8, 0.06, toon("#f0ead8"), x, 0.4, 8.5));
+  root.add(box(5.9, 0.07, 0.05, toon("#f0ead8"), -3.05, 0.6, 8.5)); root.add(box(5.5, 0.07, 0.05, toon("#f0ead8"), 4.25, 0.6, 8.5));
+  { const gate = new THREE.Group(); gate.position.set(-0.1, 0, 8.5); gate.rotation.y = -1.9; for (let i = 0; i < 3; i++) gate.add(box(0.08, 0.8, 0.06, toon("#f0ead8"), 0.2 + i * 0.4, 0.4, 0)); gate.add(box(1.2, 0.07, 0.05, toon("#f0ead8"), 0.6, 0.6, 0)); root.add(gate); }
   // sky dome
   const sky = new THREE.Mesh(new THREE.SphereGeometry(150, 24, 12), new THREE.MeshBasicMaterial({ map: skyTex("#8fa6be", "#d8dde0"), side: THREE.BackSide, fog: false })); root.add(noInk(sky));
   root.add(new THREE.HemisphereLight("#cfdcf0", "#4a4a3a", 1.0));
@@ -336,4 +339,54 @@ export const museumCase = (dur: number): ShotDef<CaseD> => ({
   },
   pose: (t, d) => { d.rock.rotation.y = 0.4; const k = sm(t / dur); const a = lerp(0.9, 0.2, k);
     return { pos: [Math.sin(a) * lerp(1.9, 0.95, k), lerp(1.45, 1.25, k), Math.cos(a) * lerp(1.9, 0.95, k)], look: [0, lerp(1.1, 1.0, k), 0], fov: 34 }; },
+});
+
+// ---------------------------------------------------------------- within hours: police, scientists and neighbours at her house
+type CrowdD = Out & { walkers: { a: Actor; path: THREE.Vector3[]; t0: number; clip: string; stop: string; face?: number }[]; cop: Actor };
+export const CROWD_CAST: [string, Paint[]][] = [["Joe", [{ match: /Suit|Pants/, color: "#26324a", keepMap: true }]], ["Leonard", [{ match: /Sweater/, color: "#e8e4da" }]], ["Martha", []], ["Kate", []], ["Brian", [{ match: /Shirt/, color: "#9a7a5a", keepMap: true }]], ["Megan", [{ match: /Shirt/, color: "#c8a060" }]], ["Josh", []]];
+export const crowdArrive = (dur: number): ShotDef<CrowdD> => ({
+  build: () => {
+    const d = outside(false); const V = (x: number, z: number) => new THREE.Vector3(x, 0, z);
+    const door = d.root.getObjectByName("door"); if (door) door.rotation.y = -1.6; // already wide open
+    d.hole.visible = true;
+    const mk = (i: number) => { const [c, paint] = CROWD_CAST[i]; const a = new Actor(c, { height: c === "Martha" || c === "Kate" || c === "Megan" ? 1.66 : 1.78, paint }); d.root.add(a.root); return a; };
+    const cop = mk(0); cop.root.position.set(0.55, 0.2, 4.0); cop.root.rotation.y = 0.15;
+    // everyone comes along the road, through the gate, and stops on the lawn in a loose group (no one walks through the fence)
+    const walkers: CrowdD["walkers"] = [
+      { a: mk(1), path: [V(-9, 12.2), V(-0.2, 12.0), V(0.6, 9.4), V(0.6, 8.5), V(0.3, 6.6)], t0: -6, clip: "Walking", stop: "Standing_Arguing" },
+      { a: mk(2), path: [V(-12, 11.6), V(-0.5, 11.4), V(0.6, 9.2), V(0.6, 8.5), V(-1.2, 6.9)], t0: -4, clip: "Female_Walk_Female", stop: "Pointing", face: Math.PI + 0.2 },
+      { a: mk(3), path: [V(9, 12.4), V(1.4, 12.0), V(0.6, 9.3), V(0.6, 8.5), V(1.9, 6.5)], t0: 0.5, clip: "Female_Walk_Female", stop: "Standing_Arguing" },
+      { a: mk(4), path: [V(12, 11.8), V(1.6, 11.6), V(0.6, 9.2), V(0.6, 8.5), V(2.6, 7.4)], t0: 3.0, clip: "Walking", stop: "Looking_Around" },
+      { a: mk(5), path: [V(-6, 13.4), V(-3.2, 12.6), V(-3.2, 10.0)], t0: -3, clip: "Walking", stop: "Pointing" },
+      { a: mk(6), path: [V(14, 13.2), V(5.5, 12.8), V(4.6, 10.4)], t0: 0.6, clip: "Walking", stop: "Standing_Arguing" },
+    ];
+    return { root: d.root, bg: "#8fa6be", fog: new THREE.Fog("#b8c4cc", 30, 140), data: { ...d, walkers, cop } };
+  },
+  pose: (t, d) => {
+    d.cop.pose(t, [{ clip: "Happy_Hand_Gesture", t0: 0 }]); d.cop.plant(0.2);
+    for (const w of d.walkers) w.a.travel(t, { clip: w.clip, path: w.path, t0: w.t0, stop: w.stop });
+    const k = sm(t / dur);
+    return { pos: L3([3.6, 1.8, 13.8], [2.6, 2.0, 12.4], k), look: L3([0.4, 1.4, 6.5], [0.5, 1.7, 5.5], k), fov: 44 };
+  },
+});
+// ---------------------------------------------------------------- the landlord wants the rock: an argument across the table
+type ArgD = Room & { lord: Actor; table: THREE.Group };
+export const landlordArgue = (dur: number): ShotDef<ArgD> => ({
+  build: () => {
+    const d = livingRoom(); d.quilt.visible = false;
+    const lord = new Actor("Leonard", { height: 1.8, paint: [{ match: /Sweater/, color: "#5a4a3a" }] }); d.root.add(lord.root);
+    const table = new THREE.Group(); const WDm = toon("#6a4428", { map: woodTex([1, 1]) }); table.add(box(0.7, 0.05, 0.5, WDm, 0, 0.62, 0));
+    for (const [x, z] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]]) table.add(box(0.05, 0.6, 0.05, WDm, x, 0.3, z));
+    table.position.set(0.2, 0, 0.3); table.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); d.root.add(table);
+    return { root: d.root, bg: ROOM_BG, data: { ...d, lord, table } };
+  },
+  pose: (t, d) => {
+    d.hole.visible = d.shaft.visible = true; d.debris.set(-1, d.P.H);
+    d.ann.root.rotation.set(0, Math.PI / 2 - 0.15, 0); d.ann.root.position.set(-0.75, 0, 0.35); d.ann.root.updateMatrixWorld(true); d.ann.pose(t, [{ clip: "Standing_Arguing", t0: 0.3 }]); d.ann.plant(0);
+    d.lord.root.rotation.set(0, -Math.PI / 2 + 0.15, 0); d.lord.root.position.set(1.15, 0, 0.3); d.lord.root.updateMatrixWorld(true); d.lord.pose(t, [{ clip: "Pointing", t0: 0, once: true }]); d.lord.plant(0);
+    d.rock.visible = true; d.rock.position.set(0.2, 0.68, 0.3); d.rock.rotation.set(0.3, t * 0.2, 0);
+    d.lamp.intensity = 3.2; d.path.visible = false; d.marks.forEach((m) => (m.visible = false));
+    const k = sm(t / dur);
+    return { pos: L3([0.25, 1.5, 3.1], [0.2, 1.45, 2.5], k), look: [0.2, 1.05, 0.2], fov: 46 };
+  },
 });

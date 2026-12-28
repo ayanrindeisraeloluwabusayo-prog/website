@@ -78,12 +78,22 @@ export class Actor {
     const aj = chars.get("Aj"); let ajHip = 0; aj?.traverse((x) => { if ((x as THREE.Bone).isBone && bare(x.name) === "Hips" && !ajHip) ajHip = (x as THREE.Bone).position.y; });
     this.hipK = ajHip ? this.hip0.y / ajHip : 1;
   }
+  private drift = new Map<string, number>();
   private clip(n: string) {
-    let c = this.clips.get(n); if (c) return c; const r = raw.get(n); if (!r) return null;
+    const n0 = n; let c = this.clips.get(n); if (c) return c; const r = raw.get(n); if (!r) return null;
     const prefix = Object.values(this.B)[0]?.name.match(/^mixamorig\d*:?/)?.[0] ?? "mixamorig:";
     const tracks = r.tracks.filter((t) => t.name.endsWith(".quaternion") || /Hips\.position$/.test(t.name)).map((t) => {
       const k = t.clone(); k.name = prefix + bare(k.name);
-      if (k.name.endsWith(".position")) for (let i = 0; i < k.values.length; i++) k.values[i] *= this.hipK;
+      if (k.name.endsWith(".position")) {
+        for (let i = 0; i < k.values.length; i++) k.values[i] *= this.hipK;
+        // a walk that travels inside the move would loop back and snap: take the travel out (the body is moved along its path
+        // by travel() instead) and remember its speed, so the feet still match the ground
+        const v = k.values, tt = k.times, n = tt.length; if (n > 2) {
+          const dur = tt[n - 1] - tt[0]; const dx = (v[(n - 1) * 3] - v[0]) / dur, dz = (v[(n - 1) * 3 + 2] - v[2]) / dur;
+          const sp = Math.hypot(dx, dz) * this.rig.scale.x;
+          if (sp > 0.25) { for (let i = 0; i < n; i++) { v[i * 3] -= dx * (tt[i] - tt[0]); v[i * 3 + 2] -= dz * (tt[i] - tt[0]); } this.drift.set(n0, sp); }
+        }
+      }
       return k; });
     c = new THREE.AnimationClip(n, r.duration, tracks); this.clips.set(n, c); return c;
   }
@@ -116,9 +126,20 @@ export class Actor {
     const out = { top, back: Math.min(hip.z, sp.z) - 0.13 * k, front: Math.min(kl.z, kr.z) - 0.1 * k, x: hip.x, hipY: hip.y };
     this.root.position.copy(p); this.root.rotation.y = r; this.root.updateMatrixWorld(true); return out;
   }
+  /** sit on a seat without sinking into it: the thighs rest on the seat top (world y), the hips over the seat's middle,
+   *  facing rotY. The seat height comes from the set; if the pose's feet would go through the floor it logs a GLITCH. */
+  sitOn(t: number, layers: Layer[], seat: { top: number; x: number; z: number; rotY: number; back?: number; floorY?: number }, fitClip = layers[0].clip) {
+    const fit = this.sitFit(fitClip, 0.5);
+    this.root.rotation.y = seat.rotY; this.root.position.set(0, 0, 0); this.root.updateMatrixWorld(true); this.pose(t, layers);
+    const off = new THREE.Vector3(fit.x, 0, (fit.back + fit.front) / 2 + (seat.back ?? 0)).applyAxisAngle(new THREE.Vector3(0, 1, 0), seat.rotY);
+    this.root.position.set(seat.x - off.x, seat.top - fit.top, seat.z - off.z); this.root.updateMatrixWorld(true);
+    const fy = this.footY(); if (fy < (seat.floorY ?? 0) - 0.015) console.warn(`GLITCH sit: feet ${(fy - (seat.floorY ?? 0)).toFixed(3)} m under the floor`);
+    return fit;
+  }
   /** how fast the body must travel for an in-place walk or run so the planted foot does not slide (m/s) */
   stride(clip: string) {
     const c = this.clip(clip); if (!c) return 0; const got = this.strides.get(clip); if (got !== undefined) return got;
+    const dr = this.drift.get(clip); if (dr) { this.strides.set(clip, dr); return dr; }
     const p = this.root.position.clone(), r = this.root.rotation.y; this.root.position.set(0, 0, 0); this.root.rotation.y = 0;
     const N = 90, dt = c.duration / N; let sum = 0, n = 0; let prev: { y: number; z: number }[] | null = null;
     for (let i = 0; i <= N; i++) {
