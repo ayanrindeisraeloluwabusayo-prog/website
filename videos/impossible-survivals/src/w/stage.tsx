@@ -47,7 +47,7 @@ const makeBloom = (H0: number) => {
   return b;
 };
 
-export type ShotView = { pos: [number, number, number]; look: [number, number, number]; fov?: number; roll?: number; focus?: number; cInf?: number; hatch?: number; exposure?: number };
+export type ShotView = { pos: [number, number, number]; look: [number, number, number]; fov?: number; roll?: number; focus?: number; cInf?: number; hatch?: number; exposure?: number; far?: number };
 export type ShotDef<T> = {
   build: () => { root: THREE.Object3D; bg?: THREE.ColorRepresentation; fog?: THREE.Fog | THREE.FogExp2; data: T };
   pose: (t: number, data: T, root: THREE.Object3D) => ShotView; // t = seconds since the start of this shot
@@ -73,7 +73,7 @@ function Inner<T>({ def, from }: { def: ShotDef<T>; from: number }) {
   const v = def.pose((f - from) / FPS, built.data, built.root);
   cam.position.set(...v.pos); cam.up.set(0, 1, 0); cam.lookAt(...v.look);
   if (v.roll) cam.rotateZ((v.roll * Math.PI) / 180);
-  cam.fov = v.fov ?? 40; cam.near = 0.05; cam.far = 600; cam.updateProjectionMatrix();
+  cam.fov = v.fov ?? 40; cam.far = v.far ?? 600; cam.near = cam.far > 1000 ? 0.15 : 0.05; cam.updateProjectionMatrix();
   gl.toneMappingExposure = v.exposure ?? 1;
   cam.getWorldDirection(fwd);
   fx.lens.focus = v.focus ?? Math.max(0.3, tmp.set(...v.look).sub(cam.position).dot(fwd));

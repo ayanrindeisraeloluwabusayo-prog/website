@@ -25,11 +25,11 @@ export const rangerHat = () => { const g = new THREE.Group(); const m = toon("#8
 const pine = (h: number, seed: number) => { const g = new THREE.Group(); g.add(cyl(0.15 + 0.1 * R(seed), h * 0.3, toon("#3e2e20"), 0, h * 0.15, 0, 7));
   const cols = ["#2e4a32", "#35553a", "#2a4230"]; for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(h * (0.3 - i * 0.055), h * 0.38, 8), toon(cols[(i + seed) % 3])); c.position.y = h * (0.32 + i * 0.16); c.castShadow = true; g.add(c); } return g; };
 /** the dark mountain forest under a storm sky; returns root, a flash light, the sky lights */
-const forest = (o: { clearing?: number; n?: number } = {}) => {
+const forest = (o: { clearing?: number; n?: number; clear?: [number, number, number][] } = {}) => {
   const root = new THREE.Group(); const cl = o.clearing ?? 9;
   const g = new THREE.Mesh(new THREE.PlaneGeometry(300, 300, 60, 60), toon("#5b6c40")); g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
   const p = g.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const r = Math.hypot(x, y); p.setZ(i, r > 60 ? Math.min(6, (r - 60) * 0.05) * (0.6 + 0.4 * Math.sin(x * 0.05) * Math.cos(y * 0.04)) : 0); } g.geometry.computeVertexNormals(); root.add(g);
-  for (let i = 0; i < (o.n ?? 140); i++) { const a = R(i) * Math.PI * 2, r = cl + R(i + 9) * 70; const t = pine(7 + R(i + 3) * 9, i); t.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); root.add(t); }
+  for (let i = 0; i < (o.n ?? 140); i++) { const a = R(i) * Math.PI * 2, r = cl + R(i + 9) * 70; const x = Math.cos(a) * r, z = Math.sin(a) * r; if ((o.clear ?? []).some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr)) continue; const t = pine(7 + R(i + 3) * 9, i); t.position.set(x, 0, z); root.add(t); } // no tree right beside a camera
   root.add(skyDome([[0, "#9aa3b0"], [0.3, "#6d7686"], [1, "#3c4556"]]));
   const clouds = cloudField(22, 420, 95, 130, 30, 7, ["#5a6272", "#4e5666", "#687082"]); root.add(clouds);
   root.add(new THREE.HemisphereLight("#b8c4dc", "#3a4030", 1.35));
@@ -44,7 +44,7 @@ const flashUp = (t: number, list: Strike[], flash: THREE.PointLight, k = 900) =>
 type FD = { root: THREE.Group; flash: THREE.PointLight; roy: Actor; strikes: Strike[]; sparks: THREE.Points };
 export const forestLook = (dur: number, close = false): ShotDef<FD> => ({
   build: () => {
-    const f = forest(); const roy = makeRoy(); roy.root.position.set(0, 0, 0); roy.root.rotation.y = 0.5; f.root.add(roy.root);
+    const f = forest({ clear: [[2.2, 3.7, 4], [0.6, 1, 2.5]] }); const roy = makeRoy(); roy.root.position.set(0, 0, 0); roy.root.rotation.y = 0.5; f.root.add(roy.root);
     const strikes = [{ b: bolt(new THREE.Vector3(-40, 70, -80), new THREE.Vector3(-30, 0, -70), 3, 0.25, 0.1), at: close ? 99 : dur * 0.55 }]; strikes.forEach((s) => f.root.add(s.b));
     // static in the air around his head: tiny bright specks that rise (hair standing up)
     const n = 60, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) pos.set([(R(i) - 0.5) * 0.5, R(i + 7) * 0.4, (R(i + 3) - 0.5) * 0.5], i * 3);
@@ -75,7 +75,7 @@ const tower = () => {
 type TD = FD & { tw: THREE.Group };
 export const towerStrike = (dur: number, strikeAt: number, walk = false): ShotDef<TD> => ({
   build: () => {
-    const f = forest({ clearing: 14 }); const tw = tower(); tw.position.set(0, 0, -6); f.root.add(tw);
+    const f = forest({ clearing: 14, clear: [[8, 14.5, 7]] }); const tw = tower(); tw.position.set(0, 0, -6); f.root.add(tw);
     const roy = makeRoy(); f.root.add(roy.root); roy.root.visible = walk;
     const strikes = [{ b: bolt(new THREE.Vector3(3, 60, -12), new THREE.Vector3(0, 13.4, -6), 5, 0.14, 0.1), at: strikeAt }]; strikes.forEach((s) => f.root.add(s.b));
     return { root: f.root, bg: "#3c4556", fog: new THREE.Fog("#6a7282", 30, 190), data: { ...f, roy, strikes, tw, sparks: new THREE.Points() } };
@@ -110,7 +110,7 @@ type SD = FD & { prop: THREE.Group; can?: THREE.Group; fire?: Flames; scene: "tr
 const waterCan = () => { const g = new THREE.Group(); const m = toon("#8a8f96"); g.add(cyl(0.12, 0.3, m, 0, 0.15, 0, 14)); g.add(cyl(0.025, 0.2, m, 0.12, 0.24, 0, 6).rotateZ(-0.9) as THREE.Mesh); const h = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.012, 6, 16, Math.PI), m); h.position.y = 0.3; g.add(h); return g; };
 export const struckAgain = (scene: SD["scene"], dur: number, at: number, onFire = false): ShotDef<SD> => ({
   build: () => {
-    const f = forest({ clearing: 16, n: 90 }); const roy = makeRoy(!onFire); f.root.add(roy.root);
+    const f = forest({ clearing: 16, n: 90, clear: [[5, 6, 5], [2.7, 3, 4], [2.1, 4.2, 4]] }); const roy = makeRoy(!onFire); f.root.add(roy.root);
     let prop = new THREE.Group(); let can: THREE.Group | undefined;
     if (scene === "truck" || scene === "drive") { prop = truck(); f.root.add(prop); const road = box(200, 0.02, 5, toon("#4a4a46"), 0, 0.01, 0); f.root.add(road);
       if (scene === "drive") { can = waterCan(); can.position.set(TRUCK_SEAT.x - 0.05, TRUCK_SEAT.top, 0.35); prop.add(can); } }
