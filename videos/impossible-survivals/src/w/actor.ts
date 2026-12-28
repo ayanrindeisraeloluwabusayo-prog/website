@@ -126,7 +126,7 @@ export class Actor {
    *  top = height of the seat under the thighs, back = z of the backrest line, front = z of the seat's front edge (behind the knees) */
   sitFit(clip: string, t = 0.5) {
     const p = this.root.position.clone(), r = this.root.rotation.y; this.root.position.set(0, 0, 0); this.root.rotation.y = 0; this.root.updateMatrixWorld(true);
-    this.pose(t, [{ clip, t0: 0 }]); this.plant(0);
+    this.pose(t, [{ clip, t0: 0 }]); this.seatedOk = true; this.plant(0);
     const L = (n: string) => this.root.worldToLocal(this.world(n));
     const hip = L("Hips"), kl = L("LeftLeg"), kr = L("RightLeg"), ul = L("LeftUpLeg"), ur = L("RightUpLeg"), sp = L("Spine2");
     const k = this.height / 1.75, thigh = 0.085 * k;

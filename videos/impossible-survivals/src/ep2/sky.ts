@@ -38,12 +38,17 @@ export function stormCell(h = 120, r = 40, seed = 5) {
 }
 /** a jagged lightning bolt from a to b (glowing, no ink); show/hide it with .visible */
 export function bolt(a: THREE.Vector3, b: THREE.Vector3, seed = 1, width = 0.35, jag = 0.12) {
-  const pts: THREE.Vector3[] = []; const len = a.distanceTo(b);
-  for (let i = 0; i <= 14; i++) { const p = a.clone().lerp(b, i / 14); if (i && i < 14) p.add(new THREE.Vector3((R(seed + i) - 0.5) * len * jag, 0, (R(seed + i * 3) - 0.5) * len * jag)); pts.push(p); }
-  const g = new THREE.Group();
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0), 80, width, 6), glow("#f2f6ff", 5)));
-  const br = pts[6].clone(); const end = br.clone().add(new THREE.Vector3(len * 0.18, -len * 0.25, len * 0.05));
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([br, br.clone().lerp(end, 0.5).add(new THREE.Vector3(len * 0.03, 0, 0)), end]), 30, width * 0.6, 5), glow("#f2f6ff", 4)));
+  // a thin, sharp, many-kinked crack (not a beam): a bright white core plus a faint blue halo, and three forks
+  const N = 26; const pts: THREE.Vector3[] = []; const len = a.distanceTo(b); let off = new THREE.Vector3();
+  for (let i = 0; i <= N; i++) { const p = a.clone().lerp(b, i / N); if (i && i < N) { off.add(new THREE.Vector3((R(seed + i) - 0.5) * len * jag * 0.7, 0, (R(seed + i * 3) - 0.5) * len * jag * 0.7)); off.multiplyScalar(0.8); p.add(off); } pts.push(p); }
+  const g = new THREE.Group(); const w = width * 0.35;
+  const tube = (ps: THREE.Vector3[], r: number, segs: number) => { const c = new THREE.CatmullRomCurve3(ps, false, "catmullrom", 0); g.add(new THREE.Mesh(new THREE.TubeGeometry(c, segs, r, 5), glow("#ffffff", 2.6))); g.add(new THREE.Mesh(new THREE.TubeGeometry(c, segs, r * 3.2, 5), Object.assign(glow("#9fb8ff", 0.6), { transparent: true, opacity: 0.14, depthWrite: false }))); };
+  tube(pts, w, 160);
+  for (const [k, sx, sl] of [[7, 1, 0.22], [12, -1, 0.17], [18, 1, 0.12]] as number[][]) {
+    const br = pts[k].clone(); const f: THREE.Vector3[] = [br]; let q = br.clone();
+    for (let j = 1; j <= 6; j++) { q = q.clone().add(new THREE.Vector3(sx * len * sl * 0.12 + (R(seed + k + j) - 0.5) * len * 0.04, -len * sl * 0.16, (R(seed + k * j) - 0.5) * len * 0.04)); f.push(q); }
+    tube(f, w * 0.55, 40);
+  }
   return noInk(g);
 }
 /** flicker of a lightning strike at time `at` (returns 0..1 brightness: two quick flashes) */
