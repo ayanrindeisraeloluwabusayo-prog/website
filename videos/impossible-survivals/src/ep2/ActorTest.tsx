@@ -1,4 +1,5 @@
 // Contact sheet of moves on a character (to choose moves for the upgraded sample)
+import { makeRankin } from "./rankinSets";
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, getInputProps, useCurrentFrame } from "remotion";
@@ -40,7 +41,7 @@ const castDef = (char: string, clip = "Standing_Idle", ct = 1): ShotDef<{ a: Act
     Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); root.add(sun);
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), toon("#8a6a4a")); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; root.add(fl);
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 8), toon("#c8b48a")); wall.position.set(0, 4, -2.5); wall.receiveShadow = true; root.add(wall);
-    const a = new Actor(char, { height: 1.75 }); a.root.rotation.y = 0.4; root.add(a.root);
+    const a = char === "Racer" ? makeRankin() : new Actor(char, { height: 1.75 }); a.root.rotation.y = 0.4; root.add(a.root);
     a.meshes.forEach((m) => console.log("MESH", char, m.name, (Array.isArray(m.material) ? m.material : [m.material]).map((x) => x.name).join(",")));
     return { root, bg: "#1a1410", data: { a } };
   },

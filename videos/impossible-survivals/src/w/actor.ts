@@ -37,7 +37,17 @@ const gradMap = () => {
   grad = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true; return grad;
 };
 
-export type Paint = { match: RegExp; color?: string; keepMap?: boolean; hide?: boolean; map?: string };
+export type Paint = { match: RegExp; color?: string; keepMap?: boolean; hide?: boolean; map?: string; recolor?: { to: string; minSat?: number; hue?: [number, number] } };
+/** repaint only the strongly coloured parts of a texture (e.g. a red race suit -> an olive flight suit), keeping skin, seams and shading */
+const recolored = new Map<string, THREE.Texture>();
+const recolorMap = (src: THREE.Texture, key: string, rc: NonNullable<Paint["recolor"]>) => {
+  const got = recolored.get(key); if (got) return got; const img = src.image as CanvasImageSource & { width: number; height: number }; if (!img?.width) return src;
+  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d")!; g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); const px = d.data;
+  const to = new THREE.Color(rc.to); const hsl = { h: 0, s: 0, l: 0 }; to.getHSL(hsl); const [h0, h1] = rc.hue ?? [-0.06, 0.04]; const tmp = new THREE.Color(); const o = { h: 0, s: 0, l: 0 };
+  for (let i = 0; i < px.length; i += 4) { tmp.setRGB(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255); tmp.getHSL(o); let h = o.h; if (h > 0.5) h -= 1;
+    if (o.s >= (rc.minSat ?? 0.45) && h >= h0 && h <= h1) { tmp.setHSL(hsl.h, hsl.s, Math.min(0.85, hsl.l * 0.35 + o.l * 0.7)); px[i] = tmp.r * 255; px[i + 1] = tmp.g * 255; px[i + 2] = tmp.b * 255; } }
+  g.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.flipY = src.flipY; t.colorSpace = THREE.SRGBColorSpace; recolored.set(key, t); return t;
+};
 export type Layer = { clip: string; t0: number; once?: boolean; w?: number; speed?: number };
 
 /** moves Mixamo recorded on a chair: only ever used through sitOn() on a real seat */
@@ -58,8 +68,8 @@ export class Actor {
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         const made = mats.map((old) => {
           const om = old as THREE.MeshPhongMaterial; const p = (o.paint ?? []).find((q) => q.match.test(old.name) || q.match.test(m.name));
-          const tm = new THREE.MeshToonMaterial({ name: old.name, gradientMap: gradMap(), map: p?.map ? texs.get(p.map) ?? null : p && !p.keepMap && p.color ? null : om.map ?? null,
-            color: p?.color ?? (om.map || p?.map ? "#ffffff" : om.color ?? "#cccccc"), transparent: !!om.transparent || (om.opacity ?? 1) < 1, alphaTest: om.alphaMap || om.transparent ? 0.3 : 0,
+          const tm = new THREE.MeshToonMaterial({ name: old.name, gradientMap: gradMap(), map: p?.map ? texs.get(p.map) ?? null : p?.recolor && om.map ? recolorMap(om.map, char + "/" + old.name, p.recolor) : p && !p.keepMap && p.color ? null : om.map ?? null,
+            color: p?.recolor ? "#ffffff" : p?.color ?? (om.map || p?.map ? "#ffffff" : om.color ?? "#cccccc"), transparent: !!om.transparent || (om.opacity ?? 1) < 1, alphaTest: om.alphaMap || om.transparent ? 0.3 : 0,
             side: om.side ?? THREE.FrontSide });
           if (tm.map) tm.map.colorSpace = THREE.SRGBColorSpace;
           if (o.tint) tm.color.multiply(new THREE.Color(o.tint));

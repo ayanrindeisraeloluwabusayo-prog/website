@@ -22,15 +22,15 @@ export const attach = (a: Actor, bone: string, obj: THREE.Object3D, pos: [number
 export const rangerHat = () => { const g = new THREE.Group(); const m = toon("#8a6a3e"); g.add(cyl(0.2, 0.015, m, 0, 0, 0, 24)); const c = cyl(0.1, 0.13, m, 0, 0.07, 0, 16); g.add(c); g.add(cyl(0.104, 0.025, toon("#3a2a1a"), 0, 0.02, 0, 16));
   const dent = new THREE.Mesh(new THREE.ConeGeometry(0.105, 0.06, 4), m); dent.position.y = 0.16; dent.rotation.y = Math.PI / 4; g.add(dent); g.traverse((o) => { o.castShadow = true; }); return g; };
 
-const pine = (h: number, seed: number) => { const g = new THREE.Group(); g.add(cyl(0.15 + 0.1 * R(seed), h * 0.3, toon("#3e2e20"), 0, h * 0.15, 0, 7));
+export const pine = (h: number, seed: number) => { const g = new THREE.Group(); g.add(cyl(0.15 + 0.1 * R(seed), h * 0.3, toon("#3e2e20"), 0, h * 0.15, 0, 7));
   const cols = ["#2e4a32", "#35553a", "#2a4230"]; for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(h * (0.3 - i * 0.055), h * 0.38, 8), toon(cols[(i + seed) % 3])); c.position.y = h * (0.32 + i * 0.16); c.castShadow = true; g.add(c); } return g; };
 /** the dark mountain forest under a storm sky; returns root, a flash light, the sky lights */
-const forest = (o: { clearing?: number; n?: number; clear?: [number, number, number][] } = {}) => {
+export const forest = (o: { clearing?: number; n?: number; clear?: [number, number, number][]; sky?: [number, string][] } = {}) => {
   const root = new THREE.Group(); const cl = o.clearing ?? 9;
   const g = new THREE.Mesh(new THREE.PlaneGeometry(300, 300, 60, 60), toon("#5b6c40")); g.rotation.x = -Math.PI / 2; g.receiveShadow = true;
   const p = g.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const r = Math.hypot(x, y); p.setZ(i, r > 60 ? Math.min(6, (r - 60) * 0.05) * (0.6 + 0.4 * Math.sin(x * 0.05) * Math.cos(y * 0.04)) : 0); } g.geometry.computeVertexNormals(); root.add(g);
   for (let i = 0; i < (o.n ?? 140); i++) { const a = R(i) * Math.PI * 2, r = cl + R(i + 9) * 70; const x = Math.cos(a) * r, z = Math.sin(a) * r; if ((o.clear ?? []).some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr)) continue; const t = pine(7 + R(i + 3) * 9, i); t.position.set(x, 0, z); root.add(t); } // no tree right beside a camera
-  root.add(skyDome([[0, "#9aa3b0"], [0.3, "#6d7686"], [1, "#3c4556"]]));
+  root.add(skyDome(o.sky ?? [[0, "#9aa3b0"], [0.3, "#6d7686"], [1, "#3c4556"]]));
   const clouds = cloudField(22, 420, 95, 130, 30, 7, ["#5a6272", "#4e5666", "#687082"]); root.add(clouds);
   root.add(new THREE.HemisphereLight("#b8c4dc", "#3a4030", 1.35));
   const sun = new THREE.DirectionalLight("#dde4f0", 1.25); sun.position.set(-20, 40, 15); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 120 }); root.add(sun);

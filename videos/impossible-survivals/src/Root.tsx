@@ -18,6 +18,7 @@ import { RichA, RichB, RichC } from "./Rich";
 import { Ch7 as E2Ch7 } from "./ep2/ch7";
 import { Ch6 as E2Ch6 } from "./ep2/ch6";
 import { Ch5 as E2Ch5 } from "./ep2/ch5";
+import { Ch4 as E2Ch4 } from "./ep2/ch4";
 import { partFrames } from "./ep2/ep";
 import { ActorTest, TEST_CLIPS, CastSheet } from "./ep2/ActorTest";
 import { AnnSample, ANN_FRAMES, AnnCheck, CHECK_T } from "./ep2/AnnSample";
@@ -30,6 +31,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="E2ch7" component={E2Ch7} width={1280} height={720} fps={24} durationInFrames={partFrames("ch7")} />
     <Composition id="E2ch6" component={E2Ch6} width={1280} height={720} fps={24} durationInFrames={partFrames("ch6")} />
     <Composition id="E2ch5" component={E2Ch5} width={1280} height={720} fps={24} durationInFrames={partFrames("ch5")} />
+    <Composition id="E2ch4" component={E2Ch4} width={1280} height={720} fps={24} durationInFrames={partFrames("ch4")} />
     <Composition id="CastSheet" component={CastSheet} width={540} height={720} fps={24} durationInFrames={400} />
     <Composition id="ActorTest" component={ActorTest} width={960} height={540} fps={24} durationInFrames={TEST_CLIPS.length * 3} />
     <Composition id="SampleB" component={SampleB} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
