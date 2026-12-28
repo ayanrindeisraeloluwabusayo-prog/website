@@ -15,10 +15,15 @@ import { Hook, HOOK, Close, CLOSE } from "./ep1/bookends";
 import { chapterFrames } from "./ep1/chapter";
 import { ThumbA, ThumbB, ThumbC, ThumbD, ThumbD2, ThumbE, ThumbF, ThumbG, ThumbH, ThumbI, ThumbJ, Pfp1, Pfp2, Pfp3, Banner } from "./ep1/thumbs";
 import { RichA, RichB, RichC } from "./Rich";
+import { ActorTest, TEST_CLIPS } from "./ep2/ActorTest";
+import { AnnSample, ANN_FRAMES, AnnCheck, CHECK_T } from "./ep2/AnnSample";
 import { SampleB, SampleBD, Thumb, SAMPLE_FRAMES, FPS } from "./Sample";
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="AnnSample" component={AnnSample} width={1280} height={720} fps={24} durationInFrames={ANN_FRAMES} />
+    <Composition id="AnnCheck" component={AnnCheck} width={960} height={540} fps={24} durationInFrames={CHECK_T.length} />
+    <Composition id="ActorTest" component={ActorTest} width={960} height={540} fps={24} durationInFrames={TEST_CLIPS.length * 3} />
     <Composition id="SampleB" component={SampleB} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="SampleBD" component={SampleBD} width={1920} height={1080} fps={FPS} durationInFrames={SAMPLE_FRAMES} />
     <Composition id="Thumb" component={Thumb} width={1920} height={1080} fps={FPS} durationInFrames={1} />

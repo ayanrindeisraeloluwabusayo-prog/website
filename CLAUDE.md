@@ -255,6 +255,12 @@ frames in long runs, so build once with `run.py ... --save out/scene.blend`, the
 finished frames and restarts after a crash. Two processes at once are only about a quarter faster on this 4-core machine
 (~12 s a frame together), and nothing else heavy should run beside them.
 
+## Scary Curiosity upgraded animation (28 Dec 2026)
+
+From episode 2 the channel's people are rigged 3D characters moved by real motion capture, in the same graphic-novel ink look
+(not the flat cut-outs of episode 1). Read `videos/scary-curiosity/UPGRADED-ANIMATION.md` first. Script rule: "Here's the twist"
+is said once per video; every other turn gets its own lead-in.
+
 ## Current project handoff
 
 The backwards-time stickman video is in progress: read `videos/what-if-backwards/HANDOFF.md` before working on it.

@@ -2,7 +2,7 @@
 
 **Channel:** Scary Curiosity. **Format:** the same as episode 1: seven real stories, counting down from 7 to 1.
 **Style:** Full Blend, adapted for a long video. Each chapter opens on the viewer ("You're…"), then one flowing story, then
-**"But here's the twist:"**, then a hopeful close. No gore, and every story ends in a survival.
+a turn, then a hopeful close. **"Here's the twist"** is said only once, in #1; every other turn has its own lead-in. No gore, and every story ends in a survival.
 
 - **Length:** about 2,000 words, about 12-13 minutes
 - **Title:** The Sky Tried to Kill Them. It Failed.
@@ -53,7 +53,7 @@ She wakes up in pain, with a huge bruise spreading down her side. Outside, peopl
 Within hours, her house is full of police, scientists and crowds of neighbours who want to see the rock.
 `[a bright streak across the daytime sky]` `[a crowd squeezing through her front door]`
 
-But here's the twist: that rock was a meteorite, a piece of rock as old as the solar system, and Ann Hodges became the first
+And it turns out that rock was a meteorite, a piece of rock as old as the solar system, and Ann Hodges became the first
 person in recorded history confirmed to be hit by one. Her landlord even tried to claim the rock for himself. She fought him, and she kept it.
 `[label: FIRST PERSON EVER HIT BY A METEORITE]` `[a tug-of-war over the rock]`
 
@@ -76,7 +76,7 @@ In his truck. In his front yard. Out fishing. One strike set his hair on fire.
 So he started carrying a can of water everywhere, just in case his hair caught fire again.
 `[Roy driving with a water can on the seat next to him, glancing nervously at the sky]`
 
-But here's the twist: between 1942 and 1977, Roy Sullivan was struck by lightning seven times, and he survived every single one.
+Now, get this: between 1942 and 1977, Roy Sullivan was struck by lightning seven times, and he survived every single one.
 The US weather service puts the odds of being struck even once in a lifetime at about one in fifteen thousand.
 `[label: STRUCK 7 TIMES]` `[the counter lands on 7 and the number glows]`
 
@@ -103,7 +103,7 @@ Lightning flashes all around. And she passes out.
 For a long time she hangs there unconscious, covered in ice, while the storm throws her around inside it.
 `[a tiny frozen figure drifting inside a black cloud lit by lightning]`
 
-But here's the twist: when she woke up, she was still flying. The wing had stayed open the whole time, and she steered it down
+And then something incredible happened. When she woke up, she was still flying. The wing had stayed open the whole time, and she steered it down
 and landed in a field, with frostbite on her face and cuts from the hail. We know exactly how high she went, because the GPS
 she was carrying recorded every metre of the climb.
 `[a GPS screen drawing a line straight up, then down]` `[she lands in a field, shaking]`
@@ -131,7 +131,7 @@ The wind inside the cloud throws him up, then drops him, then throws him up agai
 Rain falls so hard he's afraid he'll drown in mid-air. Hail hits him from every side.
 `[a little figure yo-yoing up and down in the dark]` (sfx: thunder, heavy rain)
 
-But here's the twist: a fall like that should take about ten minutes. Rankin was inside that storm for about forty minutes.
+And this is the part that's hard to believe: a fall like that should take about ten minutes. Rankin was inside that storm for about forty minutes.
 When he finally came down through the trees, his watch said twenty to seven. He had jumped at six.
 `[a watch face: 6:00... then spinning... 6:40]` `[he crashes through tree branches and stops, hanging]`
 
@@ -160,7 +160,7 @@ He falls and falls. Then he crashes through the branches of a pine forest, and l
 When he wakes up, he looks at the stars and realises he can move his arms and his legs.
 `[him lying in a body-shaped hole in the snow, staring up]`
 
-But here's the twist: the Germans who captured him didn't believe him. Nobody survives a fall like that. So they went to the
+The strangest part came later. The Germans who captured him didn't believe him. Nobody survives a fall like that. So they went to the
 wreck of his plane, and found the burnt remains of his parachute, exactly where he'd said. And just a few metres from where he
 landed, there was no snow at all. Only bare, frozen ground.
 `[German officers in the wreck holding up a charred harness, looking at each other]`
@@ -187,7 +187,7 @@ He's found lying on the station floor, alive. His arm is badly hurt, he has brok
 German soldiers take him prisoner, and German doctors save his life.
 `[soldiers running to him across the platform]`
 
-But here's the twist: the glass roof that should have cut him apart probably saved him. It broke his fall just enough,
+And what nearly killed him is probably what saved him. That glass roof broke his fall just enough,
 slowing him down before he hit the ground.
 `[a slow-motion shot of the glass bending, then breaking]`
 
@@ -219,7 +219,7 @@ A man from a nearby village hears her screaming in the wreck, and pulls her out.
 She has a fractured skull, two broken legs and broken bones in her back. For a while, she can't move her legs at all.
 `[a hospital bed, doctors around her]`
 
-But here's the twist: Vesna remembered none of it. Not the bomb, not the fall. The last thing she remembered was boarding the plane,
+And here's the twist: Vesna remembered none of it. Not the bomb, not the fall. The last thing she remembered was boarding the plane,
 and the next thing was waking up in hospital. Doctors think the shock and her low blood pressure may have helped keep her alive.
 `[a blank white screen, then a hospital ceiling slowly coming into focus]`
 
