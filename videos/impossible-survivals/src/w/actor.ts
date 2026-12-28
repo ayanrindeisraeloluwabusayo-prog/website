@@ -40,13 +40,16 @@ const gradMap = () => {
 export type Paint = { match: RegExp; color?: string; keepMap?: boolean; hide?: boolean; map?: string };
 export type Layer = { clip: string; t0: number; once?: boolean; w?: number; speed?: number };
 
+/** moves Mixamo recorded on a chair: only ever used through sitOn() on a real seat */
+export const SEATED = new Set(["Talking", "Driving", "Piloting", "Sitting_Idle", "Seated_Idle", "Male_Sitting_Pose", "Female_Sitting_Pose", "Sitting", "Sitting_Rubbing_Arm", "Sitting_Laughing", "Sitting_Talking", "Sitting_Clap", "Sitting_Disapproval", "Sitting_Thumbs_Up", "Sit_To_Stand", "Stand_To_Sit", "Sitting_Disbelief", "Typing"]);
 export class Actor {
   root = new THREE.Group(); rig: THREE.Object3D; B: Record<string, THREE.Bone> = {}; mixer: THREE.AnimationMixer;
   private clips = new Map<string, THREE.AnimationClip>(); private hipK = 1; private bindQ: Record<string, THREE.Quaternion> = {}; private hip0 = new THREE.Vector3();
   meshes: THREE.SkinnedMesh[] = []; sole = 0.03; height = 1.75; private strides = new Map<string, number>();
+  readonly char: string;
   constructor(char: string, o: { height?: number; paint?: Paint[]; tint?: string } = {}) {
     const src = chars.get(char); if (!src) throw new Error(`actor ${char} not loaded`);
-    this.rig = skClone(src); this.rig.scale.setScalar(0.01); this.root.add(this.rig);
+    this.char = char; this.rig = skClone(src); this.rig.scale.setScalar(0.01); this.root.add(this.rig);
     this.rig.traverse((x) => {
       if ((x as THREE.Bone).isBone) { const n = bare(x.name); if (!this.B[n]) this.B[n] = x as THREE.Bone; }
       const m = x as THREE.SkinnedMesh;
@@ -97,10 +100,11 @@ export class Actor {
       return k; });
     c = new THREE.AnimationClip(n, r.duration, tracks); this.clips.set(n, c); return c;
   }
+  private last: Layer[] = []; private seatedOk = false;
   duration(n: string) { return this.clip(n)?.duration ?? 0; }
   /** pose the actor at time t (seconds) as a blend of clips; weights are normalised */
   pose(t: number, layers: Layer[]) {
-    this.mixer.stopAllAction();
+    this.mixer.stopAllAction(); this.last = layers; this.seatedOk = false;
     const tot = layers.reduce((a, l) => a + (l.w ?? 1), 0) || 1;
     for (const l of layers) {
       const c = this.clip(l.clip); if (!c) continue; const ac = this.mixer.clipAction(c); ac.reset(); ac.setEffectiveWeight((l.w ?? 1) / tot); ac.play();
@@ -113,7 +117,11 @@ export class Actor {
   /** lowest foot point in world space (ankles and toes, minus the sole under them) */
   footY() { let m = Infinity; for (const n of ["LeftToeBase", "RightToeBase", "LeftFoot", "RightFoot"]) if (this.B[n]) m = Math.min(m, this.world(n).y - (n.includes("Toe") ? this.sole : this.sole + 0.06 * this.height / 1.75)); return m; }
   /** keep the feet on the floor: moves the whole body up or down so the lowest foot touches floorY (never through it) */
-  plant(floorY = 0) { const d = floorY - this.footY(); this.root.position.y += d; this.root.updateMatrixWorld(true); return d; }
+  plant(floorY = 0) {
+    // a move recorded sitting on a chair (e.g. Mixamo's "Talking") looks like a squat when the body stands on the floor
+    if (!this.seatedOk) { const tot = this.last.reduce((a, l) => a + (l.w ?? 1), 0) || 1; const w = this.last.filter((l) => SEATED.has(l.clip)).reduce((a, l) => a + (l.w ?? 1), 0) / tot;
+      if (w > 0.25) console.warn(`GLITCH seated move standing: ${this.char} ${this.last.map((l) => l.clip).join("+")}`); }
+    const d = floorY - this.footY(); this.root.position.y += d; this.root.updateMatrixWorld(true); return d; }
   /** where a seat must be for a sitting move (in the actor's own space, facing +z, feet on the floor at y=0):
    *  top = height of the seat under the thighs, back = z of the backrest line, front = z of the seat's front edge (behind the knees) */
   sitFit(clip: string, t = 0.5) {
@@ -130,7 +138,7 @@ export class Actor {
    *  facing rotY. The seat height comes from the set; if the pose's feet would go through the floor it logs a GLITCH. */
   sitOn(t: number, layers: Layer[], seat: { top: number; x: number; z: number; rotY: number; back?: number; floorY?: number }, fitClip = layers[0].clip) {
     const fit = this.sitFit(fitClip, 0.5);
-    this.root.rotation.y = seat.rotY; this.root.position.set(0, 0, 0); this.root.updateMatrixWorld(true); this.pose(t, layers);
+    this.root.rotation.y = seat.rotY; this.root.position.set(0, 0, 0); this.root.updateMatrixWorld(true); this.pose(t, layers); this.seatedOk = true;
     const off = new THREE.Vector3(fit.x, 0, (fit.back + fit.front) / 2 + (seat.back ?? 0)).applyAxisAngle(new THREE.Vector3(0, 1, 0), seat.rotY);
     this.root.position.set(seat.x - off.x, seat.top - fit.top, seat.z - off.z); this.root.updateMatrixWorld(true);
     const fy = this.footY(); if (fy < (seat.floorY ?? 0) - 0.015) console.warn(`GLITCH sit: feet ${(fy - (seat.floorY ?? 0)).toFixed(3)} m under the floor`);
@@ -153,7 +161,7 @@ export class Actor {
   }
   /** walk or run along a path at the move's own speed (feet don't slide), turning smoothly to face where it goes.
    *  Returns how far along (0..1). Before t0 it stands at the start; at the end it switches to `stop` (an idle). */
-  travel(t: number, o: { clip: string; path: THREE.Vector3[]; t0: number; stop?: string; speed?: number; floorY?: number; turnIn?: number }) {
+  travel(t: number, o: { clip: string; path: THREE.Vector3[]; t0: number; stop?: string; speed?: number; floorY?: number; turnIn?: number; face?: number }) {
     const v = this.stride(o.clip) * (o.speed ?? 1); const seg: number[] = [0];
     for (let i = 1; i < o.path.length; i++) seg.push(seg[i - 1] + o.path[i].distanceTo(o.path[i - 1]));
     const len = seg[seg.length - 1]; const d = Math.min(len, Math.max(0, (t - o.t0) * v)); const tEnd = o.t0 + len / Math.max(v, 1e-6);
@@ -164,7 +172,9 @@ export class Actor {
     const ahead = Math.min(len, d + 0.5); let j = 1; while (j < seg.length - 1 && seg[j] < ahead) j++;
     const pa = o.path[j - 1].clone().lerp(o.path[j], (ahead - seg[j - 1]) / Math.max(1e-6, seg[j] - seg[j - 1]));
     const look = pa.sub(pos); if (look.lengthSq() > 1e-4) dir.copy(look);
-    this.root.position.set(pos.x, o.floorY ?? 0, pos.z); this.root.rotation.y = Math.atan2(dir.x, dir.z); this.root.updateMatrixWorld(true);
+    let ry = Math.atan2(dir.x, dir.z);
+    if (o.face !== undefined && t > tEnd) { let df = o.face - ry; df = Math.atan2(Math.sin(df), Math.cos(df)); const k = Math.min(1, (t - tEnd) / 0.8); ry += df * k * k * (3 - 2 * k); } // turn on the spot after stopping
+    this.root.position.set(pos.x, o.floorY ?? 0, pos.z); this.root.rotation.y = ry; this.root.updateMatrixWorld(true);
     const moving: Layer = { clip: o.clip, t0: o.t0, speed: o.speed }; const idle: Layer = { clip: o.stop ?? "Standing_Idle", t0: tEnd };
     this.pose(t, t < tEnd ? [moving] : blend(t, moving, idle, tEnd, 0.35)); this.plant(o.floorY ?? 0);
     return len ? d / len : 1;

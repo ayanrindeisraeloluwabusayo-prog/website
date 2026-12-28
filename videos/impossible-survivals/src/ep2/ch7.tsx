@@ -48,4 +48,4 @@ const overlays = (T: number) => <>
   <Caption T={T} a={S(26, 0.5)} b={S(27, -0.4)} text="ALABAMA MUSEUM OF NATURAL HISTORY" pos="bl" />
 </>;
 export const Ch7: React.FC = () => <Part name="ch7" cuts={React.useMemo(cuts, [])} overlays={overlays} wipes={[S(11, -0.05)]}
-  chars={[...CHARS, ...CROWD_CAST.map((c) => c[0])]} clips={[...CLIPS, "Walking", "Female_Walk_Female", "Standing_Arguing", "Standing_Idle", "Happy_Hand_Gesture", "Head_Nod_Yes"]} texs={TEXS} />;
+  chars={[...CHARS, ...CROWD_CAST.map((c) => c[0])]} clips={[...CLIPS, "Walking", "Female_Walk_Female", "Standing_Arguing", "Standing_Idle", "Happy_Hand_Gesture", "Head_Nod_Yes", "Shaking_Head_No", "Thinking"]} texs={TEXS} />;

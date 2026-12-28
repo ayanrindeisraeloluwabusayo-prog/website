@@ -256,12 +256,42 @@ const house = () => {
   g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); return g;
 };
 const tree = (h = 5) => { const g = new THREE.Group(); g.add(cyl(0.18, h * 0.45, toon("#4a3424"), 0, h * 0.22, 0, 8)); for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(h * (0.32 - i * 0.07), h * 0.45, 9), toon("#3f5a3a")); c.position.y = h * (0.45 + i * 0.18); g.add(c); } g.traverse((o) => { o.castShadow = true; }); return g; };
+
+// ---- street details (owner, 28 Dec 2026: "the background details is also important to me")
+const car50s = (body: string, police = false) => {
+  const g = new THREE.Group(); const b = toon(body), dk = toon("#141414"), ch = toon("#d8d8d0"), gl = toon("#9ab0c0", { transparent: true, opacity: 0.85 });
+  g.add(box(4.9, 0.55, 1.9, b, 0, 0.62, 0)); g.add(box(2.4, 0.5, 1.7, b, -0.25, 1.15, 0));
+  for (const s of [-1, 1]) { g.add(box(2.1, 0.36, 0.02, gl, -0.25, 1.16, s * 0.86)); g.add(box(4.6, 0.05, 0.02, ch, 0, 0.72, s * 0.96)); }
+  g.add(box(0.02, 0.36, 1.5, gl, 0.96, 1.16, 0)); g.add(box(0.02, 0.36, 1.5, gl, -1.46, 1.16, 0));
+  g.add(box(0.14, 0.2, 2.0, ch, 2.48, 0.5, 0)); g.add(box(0.14, 0.2, 2.0, ch, -2.48, 0.5, 0));
+  for (const z of [-0.65, 0.65]) { g.add(cyl(0.11, 0.06, glow("#fff4cc", 1.2), 2.46, 0.78, z, 12).rotateZ(Math.PI / 2) as THREE.Mesh); g.add(box(0.04, 0.12, 0.2, glow("#c02020", 0.9), -2.47, 0.78, z)); }
+  for (const [x, z] of [[1.55, 0.92], [1.55, -0.92], [-1.55, 0.92], [-1.55, -0.92]]) { const w = cyl(0.36, 0.24, dk, x, 0.36, z, 16); w.rotation.x = Math.PI / 2; g.add(w); const hc = cyl(0.17, 0.25, ch, x, 0.36, z, 12); hc.rotation.x = Math.PI / 2; g.add(hc); }
+  if (police) { for (const s of [-1, 1]) g.add(box(1.5, 0.5, 0.02, toon("#f2f0ea"), -0.1, 0.65, s * 0.96)); g.add(cyl(0.12, 0.16, glow("#ff2a1a", 1.6), -0.25, 1.48, 0, 12)); }
+  g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); return g;
+};
+const mailbox = () => { const g = new THREE.Group(); g.add(cyl(0.05, 1.1, toon("#4a3424"), 0, 0.55, 0, 6)); g.add(box(0.26, 0.24, 0.5, toon("#2a3a4a"), 0, 1.2, 0)); g.add(box(0.03, 0.16, 0.06, toon("#c03020"), 0.15, 1.3, 0.1)); return g; };
+const pole = () => { const g = new THREE.Group(); g.add(cyl(0.11, 8, toon("#5a4434"), 0, 4, 0, 7)); g.add(box(1.8, 0.1, 0.1, toon("#5a4434"), 0, 7.4, 0)); return g; };
+const bush = (r: number, seed: number) => { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (0.6 + 0.4 * rnd(seed + i)), 1), toon(["#4a6a3a", "#3f5c32", "#557a42"][(seed + i) % 3])); m.position.set((rnd(seed * 3 + i) - 0.5) * r, r * 0.55, (rnd(seed * 7 + i) - 0.5) * r * 0.7); m.castShadow = true; g.add(m); } return g; };
+const streetDetails = (root: THREE.Group) => {
+  root.add(box(200, 0.12, 0.25, toon("#c8c0b0"), 0, 0.06, 8.95)); root.add(box(200, 0.03, 1.4, toon("#b8b0a0"), 0, 0.02, 9.8)); // curb + sidewalk
+  for (let x = -40; x <= 40; x += 2.4) root.add(box(1.2, 0.025, 0.12, toon("#d8d0a0"), x, 0.025, 12)); // centre line
+  const mb = mailbox(); mb.position.set(1.7, 0, 9.0); root.add(mb);
+  const p1 = pole(); p1.position.set(-8, 0, 9.4); root.add(p1); const p2 = pole(); p2.position.set(12, 0, 9.4); root.add(p2); const p3 = pole(); p3.position.set(-28, 0, 9.4); root.add(p3);
+  for (const [a, b] of [[-28, -8], [-8, 12], [12, 32]]) for (const dz of [-0.8, 0.8]) { const len = b - a; const w = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, len, 4), toon("#1a1a1a")); w.rotation.z = Math.PI / 2; w.position.set((a + b) / 2, 7.35, 9.4 + dz * 0.6); root.add(w); }
+  for (const [x, z, r, s] of [[-2.6, 3.6, 0.55, 1], [-1.4, 3.5, 0.5, 2], [3.0, 3.6, 0.55, 3], [-3.4, 3.4, 0.45, 4], [4.6, 7.8, 0.6, 5], [-5.2, 7.9, 0.6, 6], [-17, 2.5, 0.6, 7], [15, 3, 0.6, 8]] as number[][]) { const b = bush(r, s); b.position.set(x, 0, z); root.add(b); }
+  const police = car50s("#161a22", true); police.position.set(-3.0, 0, 11.6); root.add(police);
+  const car2 = car50s("#7a9aa8"); car2.position.set(9.5, 0, 11.6); car2.rotation.y = Math.PI; root.add(car2);
+  const car3 = car50s("#b04a3a"); car3.position.set(-15, 0, 14.2); root.add(car3);
+  { const l = new THREE.PointLight("#ffd590", 6, 5, 1.6); l.position.set(0.6, 2.4, 3.9); root.add(l); root.add(box(0.14, 0.2, 0.1, glow("#ffe0a0", 1.6), 1.25, 2.2, 3.1)); } // porch light
+  for (let i = 0; i < 26; i++) { const a = -Math.PI * 0.95 + i * 0.075 * Math.PI, r = 38 + rnd(i) * 22; const t = tree(7 + rnd(i + 3) * 6); t.position.set(Math.cos(a) * r, 0, Math.sin(a) * r * 0.7 - 8); root.add(t); } // tree line behind
+  for (let i = 0; i < 3; i++) { const hl = new THREE.Mesh(new THREE.SphereGeometry(40 + i * 12, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon(["#5f7050", "#6a7a5a", "#76866a"][i])); hl.scale.y = 0.22; hl.position.set(-60 + i * 55, -2, -95 - i * 10); root.add(hl); }
+};
 const outside = (people: boolean): Out => {
   const root = new THREE.Group();
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), toon("#7f8a5a")); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
   const road = box(200, 0.02, 6, toon("#5a5a58"), 0, 0.01, 12); road.receiveShadow = true; root.add(road);
   root.add(box(1.4, 0.03, 6, toon("#b8b0a0"), 0.6, 0.02, 6.5));
-  const h = house(); root.add(h);
+  const h = house(); root.add(h); streetDetails(root);
   const h2 = house(); h2.position.set(-16, 0, -2); h2.rotation.y = 0.15; root.add(h2); const h3 = house(); h3.position.set(16, 0, -1); h3.rotation.y = -0.12; root.add(h3);
   for (const [x, z, s] of [[-6, -1, 6], [6.5, 1, 5], [-10, 5, 4.5], [10, -6, 7], [-3, -9, 6.5], [3, -10, 7]] as number[][]) { const t = tree(s); t.position.set(x, 0, z); root.add(t); }
   // fence
@@ -353,40 +383,45 @@ export const crowdArrive = (dur: number): ShotDef<CrowdD> => ({
     const cop = mk(0); cop.root.position.set(0.55, 0.2, 4.0); cop.root.rotation.y = 0.15;
     // everyone comes along the road, through the gate, and stops on the lawn in a loose group (no one walks through the fence)
     const walkers: CrowdD["walkers"] = [
-      { a: mk(1), path: [V(-9, 12.2), V(-0.2, 12.0), V(0.6, 9.4), V(0.6, 8.5), V(0.3, 6.6)], t0: -6, clip: "Walking", stop: "Standing_Arguing" },
-      { a: mk(2), path: [V(-12, 11.6), V(-0.5, 11.4), V(0.6, 9.2), V(0.6, 8.5), V(-1.2, 6.9)], t0: -4, clip: "Female_Walk_Female", stop: "Pointing", face: Math.PI + 0.2 },
-      { a: mk(3), path: [V(9, 12.4), V(1.4, 12.0), V(0.6, 9.3), V(0.6, 8.5), V(1.9, 6.5)], t0: 0.5, clip: "Female_Walk_Female", stop: "Standing_Arguing" },
-      { a: mk(4), path: [V(12, 11.8), V(1.6, 11.6), V(0.6, 9.2), V(0.6, 8.5), V(2.6, 7.4)], t0: 3.0, clip: "Walking", stop: "Looking_Around" },
-      { a: mk(5), path: [V(-6, 13.4), V(-3.2, 12.6), V(-3.2, 10.0)], t0: -3, clip: "Walking", stop: "Pointing" },
-      { a: mk(6), path: [V(14, 13.2), V(5.5, 12.8), V(4.6, 10.4)], t0: 0.6, clip: "Walking", stop: "Standing_Arguing" },
+      { a: mk(1), path: [V(-12, 9.5), V(-0.2, 9.5), V(0.6, 9.2), V(0.6, 8.5), V(0.3, 6.6)], t0: -22, clip: "Walking", stop: "Standing_Arguing" },
+      { a: mk(2), path: [V(-15, 9.6), V(-0.5, 9.6), V(0.6, 9.2), V(0.6, 8.5), V(-1.2, 6.9)], t0: -18, clip: "Female_Walk_Female", stop: "Shaking_Head_No", face: Math.PI + 0.2 },
+      { a: mk(3), path: [V(11, 9.5), V(1.4, 9.5), V(0.6, 9.2), V(0.6, 8.5), V(1.9, 6.5)], t0: -4.5, clip: "Female_Walk_Female", stop: "Standing_Arguing" },
+      { a: mk(4), path: [V(14, 9.6), V(1.6, 9.6), V(0.6, 9.2), V(0.6, 8.5), V(2.6, 7.4)], t0: 1.5, clip: "Walking", stop: "Looking_Around" },
+      { a: mk(5), path: [V(-9, 10.25), V(-3.4, 10.25)], t0: -12, clip: "Walking", stop: "Thinking", face: Math.PI },
+      { a: mk(6), path: [V(14, 10.25), V(4.6, 10.25)], t0: -1, clip: "Walking", stop: "Standing_Arguing", face: Math.PI - 0.3 },
     ];
     return { root: d.root, bg: "#8fa6be", fog: new THREE.Fog("#b8c4cc", 30, 140), data: { ...d, walkers, cop } };
   },
   pose: (t, d) => {
     d.cop.pose(t, [{ clip: "Happy_Hand_Gesture", t0: 0 }]); d.cop.plant(0.2);
-    for (const w of d.walkers) w.a.travel(t, { clip: w.clip, path: w.path, t0: w.t0, stop: w.stop });
+    for (const w of d.walkers) w.a.travel(t, { clip: w.clip, path: w.path, t0: w.t0, stop: w.stop, face: w.face ?? Math.PI });
+    personalSpace([...d.walkers.map((w) => w.a), d.cop], "crowd");
     const k = sm(t / dur);
     return { pos: L3([3.6, 1.8, 13.8], [2.6, 2.0, 12.4], k), look: L3([0.4, 1.4, 6.5], [0.5, 1.7, 5.5], k), fov: 44 };
   },
 });
 // ---------------------------------------------------------------- the landlord wants the rock: an argument across the table
 type ArgD = Room & { lord: Actor; table: THREE.Group };
+/** two people never share the same spot: logged as GLITCH so stills checks catch walkers passing through each other */
+export const personalSpace = (ps: Actor[], tag: string, min = 0.5) => { for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const a = ps[i].world("Hips"), b = ps[j].world("Hips"); if (Math.hypot(a.x - b.x, a.z - b.z) < min) console.warn(`GLITCH ${tag}: ${ps[i].char} and ${ps[j].char} overlap`); } };
 export const landlordArgue = (dur: number): ShotDef<ArgD> => ({
   build: () => {
     const d = livingRoom(); d.quilt.visible = false;
     const lord = new Actor("Leonard", { height: 1.8, paint: [{ match: /Sweater/, color: "#5a4a3a" }] }); d.root.add(lord.root);
     const table = new THREE.Group(); const WDm = toon("#6a4428", { map: woodTex([1, 1]) }); table.add(box(0.7, 0.05, 0.5, WDm, 0, 0.62, 0));
     for (const [x, z] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]]) table.add(box(0.05, 0.6, 0.05, WDm, x, 0.3, z));
+    table.add(noInk(new THREE.Mesh(new THREE.CircleGeometry(0.17, 24), toon("#f2ece0"))).rotateX(-Math.PI / 2).translateZ(0.652)); // a lace doily under the rock
+    { const sp = new THREE.SpotLight("#fff0d0", 14, 3, 0.35, 0.6); sp.position.set(0.2, 2.4, 0.6); sp.target.position.set(0.2, 0.65, 0.3); d.root.add(sp, sp.target); }
     table.position.set(0.2, 0, 0.3); table.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); d.root.add(table);
     return { root: d.root, bg: ROOM_BG, data: { ...d, lord, table } };
   },
   pose: (t, d) => {
     d.hole.visible = d.shaft.visible = true; d.debris.set(-1, d.P.H);
-    d.ann.root.rotation.set(0, Math.PI / 2 - 0.15, 0); d.ann.root.position.set(-0.75, 0, 0.35); d.ann.root.updateMatrixWorld(true); d.ann.pose(t, [{ clip: "Standing_Arguing", t0: 0.3 }]); d.ann.plant(0);
-    d.lord.root.rotation.set(0, -Math.PI / 2 + 0.15, 0); d.lord.root.position.set(1.15, 0, 0.3); d.lord.root.updateMatrixWorld(true); d.lord.pose(t, [{ clip: "Pointing", t0: 0, once: true }]); d.lord.plant(0);
+    d.ann.root.rotation.set(0, Math.PI / 2 - 0.15, 0); d.ann.root.position.set(-0.75, 0, 0.35); d.ann.root.updateMatrixWorld(true); d.ann.pose(t, [{ clip: "Shaking_Head_No", t0: 0.3 }]); d.ann.plant(0);
+    d.lord.root.rotation.set(0, -Math.PI / 2 + 0.15, 0); d.lord.root.position.set(1.15, 0, 0.3); d.lord.root.updateMatrixWorld(true); d.lord.pose(t, [{ clip: "Standing_Arguing", t0: -0.8 }]); d.lord.plant(0);
     d.rock.visible = true; d.rock.position.set(0.2, 0.68, 0.3); d.rock.rotation.set(0.3, t * 0.2, 0);
     d.lamp.intensity = 3.2; d.path.visible = false; d.marks.forEach((m) => (m.visible = false));
     const k = sm(t / dur);
-    return { pos: L3([0.25, 1.5, 3.1], [0.2, 1.45, 2.5], k), look: [0.2, 1.05, 0.2], fov: 46 };
+    return { pos: L3([0.25, 1.8, 3.1], [0.2, 1.7, 2.5], k), look: [0.2, 1.0, 0.2], fov: 46 };
   },
 });
