@@ -6,8 +6,8 @@ import { drawPerson, HARRISON } from "../w/gn";
 import { JUL } from "./ch4";
 
 import { GOLD, INK, RED, CREAM } from "../w/md";
-const A = "Anton, sans-serif";
-const Ink: React.FC<{ children: React.ReactNode; size: number; color?: string; stroke?: number; style?: React.CSSProperties }> = ({ children, size, color = CREAM, stroke = 10, style }) =>
+export const A = "Anton, sans-serif";
+export const Ink: React.FC<{ children: React.ReactNode; size: number; color?: string; stroke?: number; style?: React.CSSProperties }> = ({ children, size, color = CREAM, stroke = 10, style }) =>
   <div style={{ fontFamily: A, fontSize: size, lineHeight: 0.92, color, WebkitTextStroke: `${stroke}px ${INK}`, paintOrder: "stroke fill", textShadow: `10px 10px 0 ${INK}`, ...style }}>{children}</div>;
 const Chip: React.FC<{ text: string }> = ({ text }) => <div style={{ position: "absolute", left: 50, top: 46, background: GOLD, border: `7px solid ${INK}`, padding: "6px 22px 10px", fontFamily: A, fontSize: 56, color: INK, boxShadow: `8px 8px 0 ${INK}` }}>{text}</div>;
 const Vig = () => <AbsoluteFill style={{ background: "radial-gradient(ellipse at 60% 50%, transparent 45%, rgba(0,0,0,0.55) 100%)" }} />;
@@ -56,7 +56,7 @@ const Face: React.FC<{ look: Parameters<typeof drawPerson>[0]; pose: Parameters<
   const src = React.useMemo(() => drawPerson(look, pose, 900, 1000).toDataURL(), [look, pose]);
   return <img src={src} style={{ position: "absolute", width: w, ...style }} />;
 };
-const EMBERS = Array.from({ length: 70 }, (_, i) => ({ x: (i * 397) % 1000 / 10, y: (i * 613) % 1000 / 10, r: 2 + (i * 7) % 6, o: 0.35 + ((i * 13) % 10) / 16 }));
+export const EMBERS = Array.from({ length: 70 }, (_, i) => ({ x: (i * 397) % 1000 / 10, y: (i * 613) % 1000 / 10, r: 2 + (i * 7) % 6, o: 0.35 + ((i * 13) % 10) / 16 }));
 export const ThumbE: React.FC = () => <AbsoluteFill style={{ background: "#070102", overflow: "hidden" }}>
   <Img src={staticFile("thumb/h21.8.jpg")} style={{ position: "absolute", left: 540, top: -470, width: 2000, filter: "grayscale(1) contrast(1.9) brightness(0.75)" }} />
   <AbsoluteFill style={{ background: "linear-gradient(180deg, #b3140d 0%, #6a0606 38%, #140203 70%)", mixBlendMode: "multiply" }} />
@@ -80,7 +80,7 @@ export const ThumbE: React.FC = () => <AbsoluteFill style={{ background: "#07010
 </AbsoluteFill>;
 
 /** ThumbE made scarier: tight head-and-shoulder close-ups (no raised arms), red under-light, the bomb cloud between them */
-const Bust: React.FC<{ look: Parameters<typeof drawPerson>[0]; pose: Parameters<typeof drawPerson>[1]; w: number; style: React.CSSProperties }> = ({ look, pose, w, style }) => {
+export const Bust: React.FC<{ look: Parameters<typeof drawPerson>[0]; pose: Parameters<typeof drawPerson>[1]; w: number; style: React.CSSProperties }> = ({ look, pose, w, style }) => {
   const src = React.useMemo(() => { const c = drawPerson(look, pose, 900, 1000); const o = document.createElement("canvas"); o.width = 900; o.height = 520;
     o.getContext("2d")!.drawImage(c, 0, -20); return o.toDataURL(); }, [look, pose]);
   return <div style={{ position: "absolute", width: w, height: w * 520 / 900, WebkitMaskImage: "linear-gradient(180deg, #000 62%, transparent 98%)", ...style }}>
@@ -114,7 +114,7 @@ export const ThumbF: React.FC = () => <AbsoluteFill style={{ background: "#07010
 /* ===== "Three of seven" thumbnails: a peek at three survivals (the fall, the sunken tug, the bomb), each with a terrified close-up.
    Text in white and red, with icy cyan as the third colour (red's opposite: sea, sky, cold). ===== */
 import { TOM } from "./ch1";
-const CYAN = "#3fe0f0";
+export const CYAN = "#3fe0f0";
 type Kind = "fall" | "sea" | "bomb";
 const Scene: React.FC<{ kind: Kind; w: number; h: number; style?: React.CSSProperties; tag?: boolean }> = ({ kind, w, h, style, tag = true }) => {
   const bw = Math.min(w * 1.25, h * 1.15);
