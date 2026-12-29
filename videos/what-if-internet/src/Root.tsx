@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { TallCurseShort, TallCurseSfx, TallCurseVoice, TallCurseMusic, TallCurseSheet, TC_FRAMES, TC_SHEET } from "./Tc";
 import { BodyTrollShort, BodyTrollSfx, BodyTrollVoice, BodyTrollMusic, BodyTrollSheet, BT_FRAMES, BT_SHEET } from "./Bt";
 import { YoungestShort, YoungestSfx, YoungestVoice, YoungestMusic, YoungestSheet, YS_FRAMES, YS_SHEET } from "./Ys";
 import { BffSeat, BffSeat30, BffSeatSfx, BffSeatVoice, BffSeatMusic, BffSeatSheet, BS_FRAMES, BS30_FRAMES, BS_SHEET } from "./Bs";
@@ -40,6 +41,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="TallCurse" component={TallCurseShort} width={1080} height={1920} fps={24} durationInFrames={TC_FRAMES} />
+    <Composition id="TallCurseSheet" component={TallCurseSheet} width={1080} height={1920} fps={24} durationInFrames={TC_SHEET} />
+    <Composition id="TallCurseSfx" component={TallCurseSfx} width={320} height={180} fps={24} durationInFrames={TC_FRAMES} />
+    <Composition id="TallCurseVoice" component={TallCurseVoice} width={320} height={180} fps={24} durationInFrames={TC_FRAMES} />
+    <Composition id="TallCurseMusic" component={TallCurseMusic} width={320} height={180} fps={24} durationInFrames={TC_FRAMES} />
     <Composition id="BodyTroll" component={BodyTrollShort} width={1080} height={1920} fps={24} durationInFrames={BT_FRAMES} />
     <Composition id="BodyTrollSheet" component={BodyTrollSheet} width={1080} height={1920} fps={24} durationInFrames={BT_SHEET} />
     <Composition id="BodyTrollSfx" component={BodyTrollSfx} width={320} height={180} fps={24} durationInFrames={BT_FRAMES} />

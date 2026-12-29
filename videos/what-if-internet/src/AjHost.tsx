@@ -82,6 +82,7 @@ export type Act = {
   bottle?: number;           // water left in the bottle 0..1
   hat?: "helmet" | "lamp" | "ranger" | "police" | "army" | "space" | "monk"; // on the head: miner's helmet, rescuer's helmet with a lamp, ranger hat
   blanket?: boolean;         // foil blanket round his shoulders
+  tall?: number;             // whole-body size (1 = normal; 1.3 = the tall one)
   thin?: number;             // 1 = normal; 0.88 = weeks without food
   screen?: string;           // phone screen colour override (e.g. "#000000" when it dies)
   medal?: boolean;           // gold medal on a green ribbon round his neck
@@ -136,7 +137,7 @@ export const Aj: React.FC<{ act: (g: number) => Act; start: number; model?: THRE
     return { g, r, rt, B, phone, scr, mixer, R, L, pack, drape, foil, hats, medal, towel, robe, sk, eyes: eyes as THREE.Texture | null, mouth: mouth as THREE.Texture | null };
   }, []);
   const a = act(f);
-  o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); o.g.scale.set(a.thin ?? 1, 1, a.thin ?? 1); o.g.updateMatrixWorld(true);
+  o.g.position.set(...a.pos); o.g.rotation.set(0, a.rot, 0); { const tk = a.tall ?? 1; o.g.scale.set((a.thin ?? 1) * tk, tk, (a.thin ?? 1) * tk); } o.g.updateMatrixWorld(true);
   const w = a.prev ? Math.max(0, 1 - (f - a.t0) / 10) : 0;
   if (a.clip.startsWith("mx:")) { // a real Mixamo movement
     const c = mxClips.get(a.clip.slice(3))!; o.mixer.stopAllAction(); const ac = o.mixer.clipAction(c); ac.reset(); ac.play();
