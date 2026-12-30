@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,d,mode,w=0,W=1]=process.argv;(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(v=>{window.VO=v},JSON.parse(fs.readFileSync('../voice/'+d+'.json')));await p.goto('file://'+__dirname+'/film.html?d='+d,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
+const m=await p.evaluate(()=>prep());fs.writeFileSync(d+'.meta.json',JSON.stringify(m));fs.mkdirSync('fr'+d,{recursive:true});fs.mkdirSync('chk',{recursive:true});
+if(mode=='chk'){console.log(d,m.DUR.toFixed(1),m.KEY.map(k=>(k.s||'drag')+':'+[k.t,k.x,k.y].map(x=>Math.round(x*10)/10)).join(' | '));let n=0;const ts=[0];m.B.forEach((x,i)=>{const e=m.B[i+1]||m.DUR;ts.push(x+(e-x)*.45,x+(e-x)*.85)});for(const t of ts){await p.evaluate(t=>draw(t),t);await p.screenshot({path:`chk/${d}${String(n++).padStart(2,'0')}.jpg`,type:'jpeg',quality:80})}}
+else{const F=Math.round(m.DUR*30);for(let f=+w;f<F;f+=+W){await p.evaluate(t=>draw(t),f/30);await p.screenshot({path:`fr${d}/${String(f).padStart(5,'0')}.jpg`,type:'jpeg',quality:93})}}
+await b.close()})()
