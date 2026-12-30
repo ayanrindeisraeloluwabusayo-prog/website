@@ -7,7 +7,7 @@ S={k:a/np.abs(a).max() for k,a in S.items()}
 def put(k,t,g):
     p=int(max(0,t)*sr);a=S[k][:max(0,n-p)];x[p:p+len(a)]+=a*g
 for k in m['KEY']: put('sw' if k.get('drag') else 'tap',k['t'],.5)
-put('drop',B[3]+.6,.5);put('sw',B[5]+.8,.5);put('pop',snd+2.1,.5);put('drop',snd+2.8,.4);put('big',B[L]+.2,.45);put('tap',B[L]+2.65,.6)
+put('drop',B[3]+.6,.5);put('sw',B[5]+.8,.5);put('pop',snd+2.1,.5);put('drop',snd+2.8,.4);put('sw',B[L-2],.6);put('pop',B[L-2]+.35,.4);put('big',B[L]+.2,.45);put('tap',B[L]+2.65,.6)
 env=librosa.feature.rms(y=v,frame_length=4096,hop_length=1024)[0];on=np.interp(np.arange(n),np.arange(len(env))*1024,(env>.01).astype(float));k=int(.12*sr);on=np.convolve(on,np.ones(k)/k,'same')
 x*=10**(-14*np.clip(on,0,1)/20)
 import re

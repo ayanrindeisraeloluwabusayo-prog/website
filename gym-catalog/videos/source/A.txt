@@ -1,13 +1,15 @@
 This is design A, the Showroom.
-She opens the link once, in her normal browser.
-She taps the menu, and adds it to her home screen.
-Now it sits on her phone, like any other app.
-Watch this. I am turning the internet off.
-She taps the icon, and it still opens.
-One machine fills the screen, with the normal price and the discounted price.
-She swipes to see the next one.
-To jump to one type of goods, she opens the menu and picks it.
-Full details shows a bigger picture, and every specification as she scrolls.
-The customer can compare two machines, side by side.
-When the internet is back, she sends them to the customer.
-That is the Showroom. Clean, simple, one machine at a time.
+You open the link once, in your normal browser.
+Tap the menu, and add it to your home screen.
+Now it sits on your phone, like any other app.
+Now watch this. The internet is going off.
+You tap the icon, and it still opens.
+One machine fills your screen, with the normal price and the discounted price.
+Swipe to see the next one.
+To jump to one type of goods, open the menu and pick it.
+Tap full details for a bigger picture, and scroll to see every specification.
+You can compare two machines, side by side.
+When your internet is back, send them to your customer.
+Your customer taps the link, on their own phone.
+They see the same pictures, prices, and full details as you. And they can open the whole catalog too.
+That's the Showroom. Clean, simple, one machine at a time.
