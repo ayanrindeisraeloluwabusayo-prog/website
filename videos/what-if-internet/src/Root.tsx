@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { MoviePunchShort, MoviePunchSfx, MoviePunchVoice, MoviePunchMusic, MoviePunchSheet, MP_FRAMES, MP_SHEET } from "./Mp";
 import { TallCurseShort, TallCurseSfx, TallCurseVoice, TallCurseMusic, TallCurseSheet, TC_FRAMES, TC_SHEET } from "./Tc";
 import { BodyTrollShort, BodyTrollSfx, BodyTrollVoice, BodyTrollMusic, BodyTrollSheet, BT_FRAMES, BT_SHEET } from "./Bt";
 import { YoungestShort, YoungestSfx, YoungestVoice, YoungestMusic, YoungestSheet, YS_FRAMES, YS_SHEET } from "./Ys";
@@ -41,6 +42,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="MoviePunch" component={MoviePunchShort} width={1080} height={1920} fps={24} durationInFrames={MP_FRAMES} />
+    <Composition id="MoviePunchSheet" component={MoviePunchSheet} width={1080} height={1920} fps={24} durationInFrames={MP_SHEET} />
+    <Composition id="MoviePunchSfx" component={MoviePunchSfx} width={320} height={180} fps={24} durationInFrames={MP_FRAMES} />
+    <Composition id="MoviePunchVoice" component={MoviePunchVoice} width={320} height={180} fps={24} durationInFrames={MP_FRAMES} />
+    <Composition id="MoviePunchMusic" component={MoviePunchMusic} width={320} height={180} fps={24} durationInFrames={MP_FRAMES} />
     <Composition id="TallCurse" component={TallCurseShort} width={1080} height={1920} fps={24} durationInFrames={TC_FRAMES} />
     <Composition id="TallCurseSheet" component={TallCurseSheet} width={1080} height={1920} fps={24} durationInFrames={TC_SHEET} />
     <Composition id="TallCurseSfx" component={TallCurseSfx} width={320} height={180} fps={24} durationInFrames={TC_FRAMES} />

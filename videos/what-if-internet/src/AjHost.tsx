@@ -35,7 +35,7 @@ const MX = ["Idle", "Happy_Idle", "Sad_Idle", "Neutral_Idle", "Talking", "Talkin
   "Look_Over_Shoulder", "Running", "Plant_A_Plant", "Crawl_Backwards", "Push", "Standing_Thumbs_Up", "Jogging_Stumble", "Counting", "Hit_Reaction",
   "Pointing", "Shrugging", "Head_Nod_Yes", "Driving", "Reaction", "Turning", "Looking_Right", "Cheering", "Clapping", "Jogging",
   // one-percent short
-  "Victory", "Salute", "Quick_Informal_Bow", "Acknowledging", "Sitting", "Sitting_Cross", "Falling_Back_Death"];
+  "Victory", "Salute", "Quick_Informal_Bow", "Acknowledging", "Sitting", "Sitting_Cross", "Falling_Back_Death", "Hip_Hop_Dancing_Female"];
 const OPTIONAL = new Set(MX.slice(MX.indexOf("Crawling")));
 /** frames per second of the video Aj is drawn in (movements play at real speed either way) */
 export let AJ_FPS = 30; export const setAjFps = (n: number) => { AJ_FPS = n; };
