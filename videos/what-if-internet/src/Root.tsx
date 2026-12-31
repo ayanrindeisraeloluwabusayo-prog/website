@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { OnionShort, OnionSfx, OnionVoice, OnionMusic, OnionSheet, OC_FRAMES, OC_SHEET } from "./Oc";
 import { PlaneWindowShort, PlaneWindowSfx, PlaneWindowVoice, PlaneWindowMusic, PlaneWindowSheet, PW_FRAMES, PW_SHEET } from "./Pw";
 import { MoviePunchShort, MoviePunchSfx, MoviePunchVoice, MoviePunchMusic, MoviePunchSheet, MP_FRAMES, MP_SHEET } from "./Mp";
 import { TallCurseShort, TallCurseSfx, TallCurseVoice, TallCurseMusic, TallCurseSheet, TC_FRAMES, TC_SHEET } from "./Tc";
@@ -43,6 +44,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Onion" component={OnionShort} width={1080} height={1920} fps={24} durationInFrames={OC_FRAMES} />
+    <Composition id="OnionSheet" component={OnionSheet} width={1080} height={1920} fps={24} durationInFrames={OC_SHEET} />
+    <Composition id="OnionSfx" component={OnionSfx} width={320} height={180} fps={24} durationInFrames={OC_FRAMES} />
+    <Composition id="OnionVoice" component={OnionVoice} width={320} height={180} fps={24} durationInFrames={OC_FRAMES} />
+    <Composition id="OnionMusic" component={OnionMusic} width={320} height={180} fps={24} durationInFrames={OC_FRAMES} />
     <Composition id="PlaneWindow" component={PlaneWindowShort} width={1080} height={1920} fps={24} durationInFrames={PW_FRAMES} />
     <Composition id="PlaneWindowSheet" component={PlaneWindowSheet} width={1080} height={1920} fps={24} durationInFrames={PW_SHEET} />
     <Composition id="PlaneWindowSfx" component={PlaneWindowSfx} width={320} height={180} fps={24} durationInFrames={PW_FRAMES} />
