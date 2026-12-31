@@ -32,16 +32,16 @@ export const Bedroom: React.FC<{ cover?: number; night?: boolean }> = ({ cover =
 
 /** aeroplane cabin seen from the side aisle: rows of seats facing -x; recline 0..1 tips the backrest of the seat in front */
 export const SEAT_ROWS = [-3.2, -0.4, 2.4]; // x of each row (front of the plane is -x)
-export const Plane: React.FC<{ recline?: number }> = ({ recline = 0 }) => <group>
+export const Plane: React.FC<{ recline?: number; front?: boolean }> = ({ recline = 0, front = true }) => <group>
   <color attach="background" args={["#d8e2ea"]} />
   <hemisphereLight args={["#ffffff", "#8a8f98", 1.1]} />
   <pointLight position={[0, 5.4, 0]} intensity={14} distance={16} decay={1.2} color="#fff6e8" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />
   <B p={[0, -0.05, 0]} s={[14, 0.1, 6]} c="#4b5563" /><B p={[0, 0.0, 1.8]} s={[14, 0.02, 1.2]} c="#2f3a4e" cast={false} />
   <mesh position={[0, 3.2, -1.2]} rotation={[0, 0, 0]}><cylinderGeometry args={[4.2, 4.2, 14, 24, 1, true, Math.PI * 0.55, Math.PI * 0.9]} /><meshStandardMaterial color="#eef1f4" side={THREE.DoubleSide} /></mesh>
   <B p={[0, 3.2, -2.9]} s={[14, 6.4, 0.1]} c="#eef1f4" />
-  {[-4.6, -1.8, 1.0, 3.8].map((x) => <group key={x}><mesh position={[x, 3.4, -2.82]}><planeGeometry args={[0.7, 1.0]} /><meshBasicMaterial color="#9fd0ff" /></mesh><B p={[x, 3.4, -2.84]} s={[0.86, 1.16, 0.02]} c="#c9ced4" /></group>)}
+  {[-3.6, -0.8, 2.0, 4.8].map((x) => <group key={x}><mesh position={[x, 3.4, -2.82]}><planeGeometry args={[0.7, 1.0]} /><meshBasicMaterial color="#9fd0ff" /></mesh><B p={[x, 3.4, -2.84]} s={[0.86, 1.16, 0.02]} c="#c9ced4" /></group>)}
   <B p={[0, 5.3, -1.6]} s={[14, 0.9, 1.6]} c="#f4f6f8" /><B p={[0, 4.86, -0.82]} s={[14, 0.04, 0.04]} c="#9aa3ad" />
-  {SEAT_ROWS.map((x, i) => <group key={x} position={[x, 0, -1.2]}>
+  {SEAT_ROWS.map((x, i) => (!front && i === 0) ? null : <group key={x} position={[x, 0, -1.2]}>
     <B p={[0, 0.9, 0]} s={[1.3, 0.25, 2.6]} c="#1d3557" /><B p={[0, 0.45, 0]} s={[0.2, 0.9, 2.2]} c="#3a4252" />
     <group position={[0.62, 1.0, 0]} rotation={[0, 0, i === 0 ? -recline * 0.45 : 0]}><B p={[0.05, 1.2, 0]} s={[0.25, 2.4, 2.6]} c="#264a75" /><B p={[0.08, 2.3, 0]} s={[0.3, 0.6, 2.6]} c="#e8ecef" /></group>
     <B p={[0, 1.4, 1.35]} s={[1.3, 0.1, 0.2]} c="#3a4252" /></group>)}

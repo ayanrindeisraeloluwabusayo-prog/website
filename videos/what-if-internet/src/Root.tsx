@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { PlaneWindowShort, PlaneWindowSfx, PlaneWindowVoice, PlaneWindowMusic, PlaneWindowSheet, PW_FRAMES, PW_SHEET } from "./Pw";
 import { MoviePunchShort, MoviePunchSfx, MoviePunchVoice, MoviePunchMusic, MoviePunchSheet, MP_FRAMES, MP_SHEET } from "./Mp";
 import { TallCurseShort, TallCurseSfx, TallCurseVoice, TallCurseMusic, TallCurseSheet, TC_FRAMES, TC_SHEET } from "./Tc";
 import { BodyTrollShort, BodyTrollSfx, BodyTrollVoice, BodyTrollMusic, BodyTrollSheet, BT_FRAMES, BT_SHEET } from "./Bt";
@@ -42,6 +43,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="PlaneWindow" component={PlaneWindowShort} width={1080} height={1920} fps={24} durationInFrames={PW_FRAMES} />
+    <Composition id="PlaneWindowSheet" component={PlaneWindowSheet} width={1080} height={1920} fps={24} durationInFrames={PW_SHEET} />
+    <Composition id="PlaneWindowSfx" component={PlaneWindowSfx} width={320} height={180} fps={24} durationInFrames={PW_FRAMES} />
+    <Composition id="PlaneWindowVoice" component={PlaneWindowVoice} width={320} height={180} fps={24} durationInFrames={PW_FRAMES} />
+    <Composition id="PlaneWindowMusic" component={PlaneWindowMusic} width={320} height={180} fps={24} durationInFrames={PW_FRAMES} />
     <Composition id="MoviePunch" component={MoviePunchShort} width={1080} height={1920} fps={24} durationInFrames={MP_FRAMES} />
     <Composition id="MoviePunchSheet" component={MoviePunchSheet} width={1080} height={1920} fps={24} durationInFrames={MP_SHEET} />
     <Composition id="MoviePunchSfx" component={MoviePunchSfx} width={320} height={180} fps={24} durationInFrames={MP_FRAMES} />
