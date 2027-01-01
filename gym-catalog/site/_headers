@@ -1,0 +1,8 @@
+/offline.js
+  Cache-Control: no-cache
+/goods.csv
+  Cache-Control: no-cache
+/settings.js
+  Cache-Control: no-cache
+/pictures/*
+  Cache-Control: public, max-age=31536000, immutable

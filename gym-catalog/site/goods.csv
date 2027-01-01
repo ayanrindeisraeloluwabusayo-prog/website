@@ -1,0 +1,161 @@
+﻿code,name,type,normal_price,discount,specifications,picture,in_stock
+101,Home Treadmill T1,Treadmills,330000,,Motor: 2 HP | Top speed: 12 km/h | Holds up to: 110 kg | Incline: 0 to 10% | Running area: 120 x 42 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+102,Folding Treadmill T2,Treadmills,375000,,Motor: 2.5 HP | Top speed: 13 km/h | Holds up to: 120 kg | Incline: 0 to 11% | Running area: 125 x 45 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+103,Incline Treadmill T3,Treadmills,420000,,Motor: 3 HP | Top speed: 14 km/h | Holds up to: 130 kg | Incline: 0 to 12% | Running area: 130 x 48 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+104,Gym Treadmill T4,Treadmills,465000,,Motor: 3.5 HP | Top speed: 15 km/h | Holds up to: 140 kg | Incline: 0 to 13% | Running area: 135 x 51 cm | Folds away: No | Warranty: 1 year,treadmill-a16acf.webp,yes
+105,Home Treadmill T5,Treadmills,510000,,Motor: 4 HP | Top speed: 16 km/h | Holds up to: 150 kg | Incline: 0 to 14% | Running area: 140 x 42 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+106,Folding Treadmill T6,Treadmills,555000,,Motor: 4.5 HP | Top speed: 17 km/h | Holds up to: 160 kg | Incline: 0 to 15% | Running area: 120 x 45 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+107,Incline Treadmill T7,Treadmills,600000,,Motor: 2 HP | Top speed: 18 km/h | Holds up to: 170 kg | Incline: 0 to 10% | Running area: 125 x 48 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+108,Gym Treadmill T8,Treadmills,645000,,Motor: 2.5 HP | Top speed: 19 km/h | Holds up to: 180 kg | Incline: 0 to 11% | Running area: 130 x 51 cm | Folds away: No | Warranty: 1 year,treadmill-a16acf.webp,yes
+109,Home Treadmill T9,Treadmills,690000,,Motor: 3 HP | Top speed: 20 km/h | Holds up to: 110 kg | Incline: 0 to 12% | Running area: 135 x 42 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+110,Folding Treadmill T10,Treadmills,735000,,Motor: 3.5 HP | Top speed: 12 km/h | Holds up to: 120 kg | Incline: 0 to 13% | Running area: 140 x 45 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+111,Incline Treadmill T11,Treadmills,780000,,Motor: 4 HP | Top speed: 13 km/h | Holds up to: 130 kg | Incline: 0 to 14% | Running area: 120 x 48 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+112,Gym Treadmill T12,Treadmills,825000,,Motor: 4.5 HP | Top speed: 14 km/h | Holds up to: 140 kg | Incline: 0 to 15% | Running area: 125 x 51 cm | Folds away: No | Warranty: 1 year,treadmill-a16acf.webp,yes
+113,Home Treadmill T13,Treadmills,870000,,Motor: 2 HP | Top speed: 15 km/h | Holds up to: 150 kg | Incline: 0 to 10% | Running area: 130 x 42 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+114,Folding Treadmill T14,Treadmills,915000,,Motor: 2.5 HP | Top speed: 16 km/h | Holds up to: 160 kg | Incline: 0 to 11% | Running area: 135 x 45 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+115,Incline Treadmill T15,Treadmills,960000,,Motor: 3 HP | Top speed: 17 km/h | Holds up to: 170 kg | Incline: 0 to 12% | Running area: 140 x 48 cm | Folds away: Yes | Warranty: 1 year,treadmill-a16acf.webp,yes
+116,Gym Treadmill T16,Treadmills,1005000,,Motor: 3.5 HP | Top speed: 18 km/h | Holds up to: 180 kg | Incline: 0 to 13% | Running area: 120 x 51 cm | Folds away: No | Warranty: 1 year,treadmill-a16acf.webp,yes
+117,Home Treadmill T17,Treadmills,1050000,,Motor: 4 HP | Top speed: 19 km/h | Holds up to: 110 kg | Incline: 0 to 14% | Running area: 125 x 42 cm | Folds away: Yes | Warranty: 2 years,treadmill-a16acf.webp,yes
+118,Folding Treadmill T18,Treadmills,1095000,,Motor: 4.5 HP | Top speed: 20 km/h | Holds up to: 120 kg | Incline: 0 to 15% | Running area: 130 x 45 cm | Folds away: Yes | Warranty: 2 years,treadmill-a16acf.webp,yes
+119,Incline Treadmill T19,Treadmills,1140000,,Motor: 2 HP | Top speed: 12 km/h | Holds up to: 130 kg | Incline: 0 to 10% | Running area: 135 x 48 cm | Folds away: Yes | Warranty: 2 years,treadmill-a16acf.webp,yes
+120,Gym Treadmill T20,Treadmills,1185000,,Motor: 2.5 HP | Top speed: 13 km/h | Holds up to: 140 kg | Incline: 0 to 11% | Running area: 140 x 51 cm | Folds away: No | Warranty: 2 years,treadmill-a16acf.webp,yes
+121,Home Treadmill T21,Treadmills,1230000,,Motor: 3 HP | Top speed: 14 km/h | Holds up to: 150 kg | Incline: 0 to 12% | Running area: 120 x 42 cm | Folds away: Yes | Warranty: 2 years,treadmill-a16acf.webp,yes
+122,Folding Treadmill T22,Treadmills,1275000,,Motor: 3.5 HP | Top speed: 15 km/h | Holds up to: 160 kg | Incline: 0 to 13% | Running area: 125 x 45 cm | Folds away: Yes | Warranty: 2 years,treadmill-a16acf.webp,yes
+123,Incline Treadmill T23,Treadmills,1320000,,Motor: 4 HP | Top speed: 16 km/h | Holds up to: 170 kg | Incline: 0 to 14% | Running area: 130 x 48 cm | Folds away: Yes | Warranty: 2 years,treadmill-a16acf.webp,yes
+124,Gym Treadmill T24,Treadmills,1365000,,Motor: 4.5 HP | Top speed: 17 km/h | Holds up to: 180 kg | Incline: 0 to 15% | Running area: 135 x 51 cm | Folds away: No | Warranty: 2 years,treadmill-a16acf.webp,yes
+125,Spin Bike B1,Bikes,180000,,Flywheel: 8 kg | Holds up to: 110 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+126,Upright Bike B2,Bikes,206000,,Flywheel: 10 kg | Holds up to: 120 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+127,Studio Bike B3,Bikes,232000,,Flywheel: 12 kg | Holds up to: 130 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+128,Magnetic Bike B4,Bikes,258000,,Flywheel: 14 kg | Holds up to: 140 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+129,Spin Bike B5,Bikes,284000,,Flywheel: 16 kg | Holds up to: 150 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+130,Upright Bike B6,Bikes,310000,,Flywheel: 18 kg | Holds up to: 110 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+131,Studio Bike B7,Bikes,336000,,Flywheel: 20 kg | Holds up to: 120 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+132,Magnetic Bike B8,Bikes,362000,,Flywheel: 22 kg | Holds up to: 130 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,no
+133,Spin Bike B9,Bikes,388000,,Flywheel: 8 kg | Holds up to: 140 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+134,Upright Bike B10,Bikes,414000,,Flywheel: 10 kg | Holds up to: 150 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+135,Studio Bike B11,Bikes,440000,,Flywheel: 12 kg | Holds up to: 110 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+136,Magnetic Bike B12,Bikes,466000,,Flywheel: 14 kg | Holds up to: 120 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+137,Spin Bike B13,Bikes,492000,,Flywheel: 16 kg | Holds up to: 130 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+138,Upright Bike B14,Bikes,518000,,Flywheel: 18 kg | Holds up to: 140 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+139,Studio Bike B15,Bikes,544000,,Flywheel: 20 kg | Holds up to: 150 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+140,Magnetic Bike B16,Bikes,570000,,Flywheel: 22 kg | Holds up to: 110 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+141,Spin Bike B17,Bikes,596000,,Flywheel: 8 kg | Holds up to: 120 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+142,Upright Bike B18,Bikes,622000,,Flywheel: 10 kg | Holds up to: 130 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+143,Studio Bike B19,Bikes,648000,,Flywheel: 12 kg | Holds up to: 140 kg | Drive: Chain | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+144,Magnetic Bike B20,Bikes,674000,,Flywheel: 14 kg | Holds up to: 150 kg | Drive: Quiet belt | Seat: Adjustable | Floor space: 110 x 56 cm | Warranty: 1 year,bike-a67cd1.webp,yes
+145,Multi Gym Single M1,Multi gyms,650000,,Weight stack: 50 kg | Exercises: 12 | Height: 205 cm | Floor space: 135 x 80 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+146,Multi Gym Double M2,Multi gyms,735000,,Weight stack: 60 kg | Exercises: 13 | Height: 210 cm | Floor space: 150 x 90 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+147,Multi Gym Corner M3,Multi gyms,820000,,Weight stack: 70 kg | Exercises: 14 | Height: 215 cm | Floor space: 165 x 100 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+148,Multi Gym Pro M4,Multi gyms,905000,,Weight stack: 80 kg | Exercises: 15 | Height: 220 cm | Floor space: 180 x 80 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+149,Multi Gym Single M5,Multi gyms,990000,,Weight stack: 90 kg | Exercises: 16 | Height: 205 cm | Floor space: 135 x 90 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+150,Multi Gym Double M6,Multi gyms,1075000,,Weight stack: 100 kg | Exercises: 17 | Height: 210 cm | Floor space: 150 x 100 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+151,Multi Gym Corner M7,Multi gyms,1160000,,Weight stack: 50 kg | Exercises: 18 | Height: 215 cm | Floor space: 165 x 80 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+152,Multi Gym Pro M8,Multi gyms,1245000,,Weight stack: 60 kg | Exercises: 19 | Height: 220 cm | Floor space: 180 x 90 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+153,Multi Gym Single M9,Multi gyms,1330000,,Weight stack: 70 kg | Exercises: 20 | Height: 205 cm | Floor space: 135 x 100 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+154,Multi Gym Double M10,Multi gyms,1415000,,Weight stack: 80 kg | Exercises: 21 | Height: 210 cm | Floor space: 150 x 80 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+155,Multi Gym Corner M11,Multi gyms,1500000,,Weight stack: 90 kg | Exercises: 22 | Height: 215 cm | Floor space: 165 x 90 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+156,Multi Gym Pro M12,Multi gyms,1585000,,Weight stack: 100 kg | Exercises: 23 | Height: 220 cm | Floor space: 180 x 100 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+157,Multi Gym Single M13,Multi gyms,1670000,,Weight stack: 50 kg | Exercises: 24 | Height: 205 cm | Floor space: 135 x 80 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+158,Multi Gym Double M14,Multi gyms,1755000,,Weight stack: 60 kg | Exercises: 25 | Height: 210 cm | Floor space: 150 x 90 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+159,Multi Gym Corner M15,Multi gyms,1840000,,Weight stack: 70 kg | Exercises: 26 | Height: 215 cm | Floor space: 165 x 100 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+160,Multi Gym Pro M16,Multi gyms,1925000,,Weight stack: 80 kg | Exercises: 27 | Height: 220 cm | Floor space: 180 x 80 cm | Warranty: 1 year,multigym-ef5684.webp,yes
+161,Power Rack R1,Racks,240000,,Holds up to: 200 kg | Height: 205 cm | Frame: 50 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+162,Half Rack R2,Racks,272000,,Holds up to: 250 kg | Height: 210 cm | Frame: 62 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+163,Squat Rack R3,Racks,304000,,Holds up to: 300 kg | Height: 215 cm | Frame: 75 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+164,Folding Rack R4,Racks,336000,,Holds up to: 350 kg | Height: 220 cm | Frame: 50 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+165,Power Rack R5,Racks,368000,,Holds up to: 400 kg | Height: 225 cm | Frame: 62 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+166,Half Rack R6,Racks,400000,,Holds up to: 450 kg | Height: 205 cm | Frame: 75 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+167,Squat Rack R7,Racks,432000,,Holds up to: 500 kg | Height: 210 cm | Frame: 50 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+168,Folding Rack R8,Racks,464000,,Holds up to: 200 kg | Height: 215 cm | Frame: 62 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+169,Power Rack R9,Racks,496000,,Holds up to: 250 kg | Height: 220 cm | Frame: 75 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+170,Half Rack R10,Racks,528000,,Holds up to: 300 kg | Height: 225 cm | Frame: 50 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+171,Squat Rack R11,Racks,560000,,Holds up to: 350 kg | Height: 205 cm | Frame: 62 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+172,Folding Rack R12,Racks,592000,,Holds up to: 400 kg | Height: 210 cm | Frame: 75 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+173,Power Rack R13,Racks,624000,,Holds up to: 450 kg | Height: 215 cm | Frame: 50 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+174,Half Rack R14,Racks,656000,,Holds up to: 500 kg | Height: 220 cm | Frame: 62 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+175,Squat Rack R15,Racks,688000,,Holds up to: 200 kg | Height: 225 cm | Frame: 75 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+176,Folding Rack R16,Racks,720000,,Holds up to: 250 kg | Height: 205 cm | Frame: 50 mm steel | Pull-up bar: Included | Warranty: 2 years,rack-f407b0.webp,yes
+177,Flat Bench N1,Benches,75000,,Back positions: 1 | Holds up to: 180 kg | Padding: 4 cm | Weight: 11 kg | Warranty: 1 year,bench-78b95e.webp,yes
+178,Adjustable Bench N2,Benches,86000,,Back positions: 5 | Holds up to: 210 kg | Padding: 5 cm | Weight: 12 kg | Warranty: 1 year,bench-78b95e.webp,yes
+179,Sit-up Bench N3,Benches,97000,,Back positions: 6 | Holds up to: 240 kg | Padding: 6 cm | Weight: 13 kg | Warranty: 1 year,bench-78b95e.webp,yes
+180,Folding Bench N4,Benches,108000,,Back positions: 7 | Holds up to: 270 kg | Padding: 4 cm | Weight: 14 kg | Warranty: 1 year,bench-78b95e.webp,yes
+181,Flat Bench N5,Benches,119000,,Back positions: 1 | Holds up to: 300 kg | Padding: 5 cm | Weight: 15 kg | Warranty: 1 year,bench-78b95e.webp,yes
+182,Adjustable Bench N6,Benches,130000,,Back positions: 4 | Holds up to: 330 kg | Padding: 6 cm | Weight: 16 kg | Warranty: 1 year,bench-78b95e.webp,yes
+183,Sit-up Bench N7,Benches,141000,,Back positions: 5 | Holds up to: 180 kg | Padding: 4 cm | Weight: 17 kg | Warranty: 1 year,bench-78b95e.webp,yes
+184,Folding Bench N8,Benches,152000,,Back positions: 6 | Holds up to: 210 kg | Padding: 5 cm | Weight: 18 kg | Warranty: 1 year,bench-78b95e.webp,yes
+185,Flat Bench N9,Benches,163000,,Back positions: 1 | Holds up to: 240 kg | Padding: 6 cm | Weight: 19 kg | Warranty: 1 year,bench-78b95e.webp,yes
+186,Adjustable Bench N10,Benches,174000,,Back positions: 8 | Holds up to: 270 kg | Padding: 4 cm | Weight: 11 kg | Warranty: 1 year,bench-78b95e.webp,yes
+187,Sit-up Bench N11,Benches,185000,,Back positions: 4 | Holds up to: 300 kg | Padding: 5 cm | Weight: 12 kg | Warranty: 1 year,bench-78b95e.webp,yes
+188,Folding Bench N12,Benches,196000,,Back positions: 5 | Holds up to: 330 kg | Padding: 6 cm | Weight: 13 kg | Warranty: 1 year,bench-78b95e.webp,yes
+189,Flat Bench N13,Benches,207000,,Back positions: 1 | Holds up to: 180 kg | Padding: 4 cm | Weight: 14 kg | Warranty: 1 year,bench-78b95e.webp,yes
+190,Adjustable Bench N14,Benches,218000,,Back positions: 7 | Holds up to: 210 kg | Padding: 5 cm | Weight: 15 kg | Warranty: 1 year,bench-78b95e.webp,yes
+191,Sit-up Bench N15,Benches,229000,,Back positions: 8 | Holds up to: 240 kg | Padding: 6 cm | Weight: 16 kg | Warranty: 1 year,bench-78b95e.webp,yes
+192,Folding Bench N16,Benches,240000,,Back positions: 4 | Holds up to: 270 kg | Padding: 4 cm | Weight: 17 kg | Warranty: 1 year,bench-78b95e.webp,yes
+193,Flat Bench N17,Benches,251000,,Back positions: 1 | Holds up to: 300 kg | Padding: 5 cm | Weight: 18 kg | Warranty: 1 year,bench-78b95e.webp,yes
+194,Adjustable Bench N18,Benches,262000,,Back positions: 6 | Holds up to: 330 kg | Padding: 6 cm | Weight: 19 kg | Warranty: 1 year,bench-78b95e.webp,yes
+195,Sit-up Bench N19,Benches,273000,,Back positions: 7 | Holds up to: 180 kg | Padding: 4 cm | Weight: 11 kg | Warranty: 1 year,bench-78b95e.webp,yes
+196,Folding Bench N20,Benches,284000,,Back positions: 8 | Holds up to: 210 kg | Padding: 5 cm | Weight: 12 kg | Warranty: 1 year,bench-78b95e.webp,yes
+197,Hex Dumbbells 2.5 kg pair,Dumbbells,17500,10,Weight: 2.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+198,Hex Dumbbells 5 kg pair,Dumbbells,26000,10,Weight: 5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+199,Hex Dumbbells 7.5 kg pair,Dumbbells,34500,10,Weight: 7.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+200,Hex Dumbbells 10 kg pair,Dumbbells,43000,10,Weight: 10 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+201,Hex Dumbbells 12.5 kg pair,Dumbbells,51500,,Weight: 12.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+202,Hex Dumbbells 15 kg pair,Dumbbells,60000,,Weight: 15 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+203,Hex Dumbbells 17.5 kg pair,Dumbbells,68500,,Weight: 17.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+204,Hex Dumbbells 20 kg pair,Dumbbells,77000,,Weight: 20 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+205,Hex Dumbbells 22.5 kg pair,Dumbbells,85500,,Weight: 22.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+206,Hex Dumbbells 25 kg pair,Dumbbells,94000,,Weight: 25 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+207,Hex Dumbbells 27.5 kg pair,Dumbbells,102500,,Weight: 27.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+208,Hex Dumbbells 30 kg pair,Dumbbells,111000,,Weight: 30 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+209,Hex Dumbbells 32.5 kg pair,Dumbbells,119500,,Weight: 32.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+210,Hex Dumbbells 35 kg pair,Dumbbells,128000,,Weight: 35 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+211,Hex Dumbbells 37.5 kg pair,Dumbbells,136500,,Weight: 37.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+212,Hex Dumbbells 40 kg pair,Dumbbells,145000,,Weight: 40 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+213,Hex Dumbbells 42.5 kg pair,Dumbbells,153500,,Weight: 42.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+214,Hex Dumbbells 45 kg pair,Dumbbells,162000,,Weight: 45 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+215,Hex Dumbbells 47.5 kg pair,Dumbbells,170500,,Weight: 47.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+216,Hex Dumbbells 50 kg pair,Dumbbells,179000,,Weight: 50 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+217,Hex Dumbbells 52.5 kg pair,Dumbbells,187500,,Weight: 52.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+218,Hex Dumbbells 55 kg pair,Dumbbells,196000,,Weight: 55 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+219,Hex Dumbbells 57.5 kg pair,Dumbbells,204500,,Weight: 57.5 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+220,Hex Dumbbells 60 kg pair,Dumbbells,213000,,Weight: 60 kg each | Coating: Rubber | Handle: Chrome steel | Sold as: Pair,dumbbells-1de353.webp,yes
+221,Kettlebell 4 kg,Kettlebells,16400,,Weight: 4 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+222,Kettlebell 6 kg,Kettlebells,20600,,Weight: 6 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+223,Kettlebell 8 kg,Kettlebells,24800,,Weight: 8 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+224,Kettlebell 10 kg,Kettlebells,29000,,Weight: 10 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+225,Kettlebell 12 kg,Kettlebells,33200,,Weight: 12 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+226,Kettlebell 14 kg,Kettlebells,37400,,Weight: 14 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+227,Kettlebell 16 kg,Kettlebells,41600,,Weight: 16 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+228,Kettlebell 18 kg,Kettlebells,45800,,Weight: 18 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+229,Kettlebell 20 kg,Kettlebells,50000,,Weight: 20 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+230,Kettlebell 22 kg,Kettlebells,54200,,Weight: 22 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+231,Kettlebell 24 kg,Kettlebells,58400,,Weight: 24 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+232,Kettlebell 26 kg,Kettlebells,62600,,Weight: 26 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+233,Kettlebell 28 kg,Kettlebells,66800,,Weight: 28 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+234,Kettlebell 30 kg,Kettlebells,71000,,Weight: 30 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+235,Kettlebell 32 kg,Kettlebells,75200,,Weight: 32 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+236,Kettlebell 34 kg,Kettlebells,79400,,Weight: 34 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+237,Kettlebell 36 kg,Kettlebells,83600,,Weight: 36 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+238,Kettlebell 38 kg,Kettlebells,87800,,Weight: 38 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+239,Kettlebell 40 kg,Kettlebells,92000,,Weight: 40 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+240,Kettlebell 42 kg,Kettlebells,96200,,Weight: 42 kg | Material: Cast iron | Base: Flat | Warranty: 1 year,kettlebell-55d014.webp,yes
+241,Standard Plate 1.25 kg,Plates,6625,0,Weight: 1.25 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+242,Standard Plate 2.5 kg,Plates,9250,,Weight: 2.5 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+243,Standard Plate 5 kg,Plates,14500,,Weight: 5 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+244,Standard Plate 10 kg,Plates,25000,,Weight: 10 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+245,Standard Plate 15 kg,Plates,35500,,Weight: 15 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+246,Standard Plate 20 kg,Plates,46000,,Weight: 20 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+247,Standard Plate 25 kg,Plates,56500,,Weight: 25 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+248,Standard Plate Set 60 kg,Plates,130000,,Weight: 60 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+249,Standard Plate Set 80 kg,Plates,172000,,Weight: 80 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+250,Standard Plate Set 100 kg,Plates,214000,,Weight: 100 kg | Hole size: 28 mm | Coating: Rubber,plates-5ccab6.webp,yes
+251,Olympic Plate 1.25 kg,Plates,7375,,Weight: 1.25 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+252,Olympic Plate 2.5 kg,Plates,10750,,Weight: 2.5 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+253,Olympic Plate 5 kg,Plates,17500,,Weight: 5 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+254,Olympic Plate 10 kg,Plates,31000,,Weight: 10 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+255,Olympic Plate 15 kg,Plates,44500,,Weight: 15 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+256,Olympic Plate 20 kg,Plates,58000,,Weight: 20 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+257,Olympic Plate 25 kg,Plates,71500,,Weight: 25 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+258,Olympic Plate Set 60 kg,Plates,166000,,Weight: 60 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+259,Olympic Plate Set 80 kg,Plates,220000,,Weight: 80 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes
+260,Olympic Plate Set 100 kg,Plates,274000,,Weight: 100 kg | Hole size: 50 mm | Coating: Rubber,plates-5ccab6.webp,yes

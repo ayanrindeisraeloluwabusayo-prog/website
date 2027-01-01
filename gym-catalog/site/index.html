@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gym equipment catalog</title>
+<meta name="description" content="Gym equipment with prices, discounts and full specifications.">
+<meta property="og:title" content="Gym equipment catalog">
+<meta property="og:description" content="Pictures, prices and full specifications.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Catalog">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="phone-icon.png"><link rel="apple-touch-icon" href="phone-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 1. THE LIST: what you see first -->
+<main id="list">
+  <header id="top">
+    <div class="bar"><h1 id="store"></h1><button id="more" class="icon" aria-label="More options"></button></div>
+    <label class="search"><span id="lens"></span><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search goods"></label>
+    <div id="types" role="group" aria-label="Type of goods"></div>
+  </header>
+  <div class="bar under"><p id="count" aria-live="polite"></p><select id="sort" aria-label="Sort goods"><option value="">By type</option><option value="low">Lowest price first</option><option value="high">Highest price first</option></select></div>
+  <div id="rows"></div>
+</main>
+<div id="picked" hidden></div>
+<!-- 2. ONE MACHINE, 3. COMPARE and 4. WHAT A CUSTOMER SEES all appear in here -->
+<section id="screen" tabindex="-1" hidden></section>
+<dialog id="sheet"></dialog>
+<p id="toast" role="status"></p>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

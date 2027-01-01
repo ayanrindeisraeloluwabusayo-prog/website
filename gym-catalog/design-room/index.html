@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym catalog design room</title>
+<meta name="claude:search" content="A design room for a gym equipment catalog. A working phone catalog sits beside controls for its font, colours, outlines, corners and words, with the reason for each part and a map of the files behind it. White page with blue controls.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@600&family=Plus+Jakarta+Sans:wght@600&family=Archivo:wght@600&family=Nunito:wght@600&family=Sora:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#171a20,#f1f3f6);--soft:light-dark(#565b62,#adb4be);--line:light-dark(#dcdfe4,#343a44);--blue:light-dark(#2f55c4,#9db4ff);--btn:light-dark(#3159cf,#9db4ff);--on:light-dark(#fff,#10141c);--stage:light-dark(#e3e6ea,#232830)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.1;font-weight:700}h2{font-size:25px;font-weight:700;margin:44px 0 4px}h3{font-size:18px;font-weight:600}
+p{color:var(--soft)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.b{min-height:46px;padding:0 17px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}.b.m{background:var(--btn);border-color:var(--btn);color:var(--on)}.b[aria-pressed=true]{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
+#stage{background:var(--stage);padding:12px 12px 14px;position:sticky;top:0;z-index:3}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}#tabs .b{flex:none;min-height:44px;padding:0 14px}
+#ph{height:46dvh;margin:auto;position:relative;overflow:hidden}#fr{position:absolute;left:50%;top:0;width:390px;border:8px solid #0d0e10;border-radius:34px;background:#fff;transform-origin:0 0;overflow:hidden}#fr iframe{display:block;border:0;width:100%;height:100%}
+#big{position:absolute;right:12px;bottom:14px;z-index:2}
+main{padding:24px 18px 80px;max-width:760px}
+.ctl{padding:20px 0;border-bottom:1px solid var(--line)}.ctl>p{margin:3px 0 12px}
+.set{display:flex;flex-wrap:wrap;gap:9px}
+.c{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}.c input{width:52px;height:52px;padding:0;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer}.c p{font-size:15px;line-height:1.35}
+.pal{display:flex;align-items:center;gap:9px}.pal i{width:20px;height:20px;border-radius:50%;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--btn)}
+label.t{display:block;margin-top:12px;font-weight:600}label.t input,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px;margin-top:4px;font-weight:400}
+#warn{color:light-dark(#a3231c,#ffb0a8);font-weight:600;margin-top:8px}
+.part{display:grid;gap:2px;padding:13px 0;border-bottom:1px solid var(--line)}.part b{font-weight:600}.part span{color:var(--soft)}.part em{font-style:normal;color:var(--blue);font-size:15px;font-weight:500}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.file{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.file b{overflow-wrap:anywhere}
+#save{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+body.full #stage{position:fixed;inset:0;z-index:9;padding:0}body.full #tabs{display:none}body.full #ph{height:100%}body.full #fr{border:0;border-radius:0}body.full #big{top:auto;right:12px;bottom:110px;box-shadow:0 4px 18px #0005}
+@media(min-width:900px){body:not(.full){display:grid;grid-template-columns:minmax(380px,46%) minmax(0,1fr)}#stage{height:100dvh;display:flex;flex-direction:column}#ph{flex:1;height:auto;width:100%}main{padding:36px 40px 90px}#big{display:none}}
+</style></head><body>
+<section id="stage" aria-label="Live catalog"><div id="tabs"></div><div id="ph"><div id="fr"><iframe id="cat" src="catalog.html" title="The working catalog"></iframe></div></div><button class="b" id="big">Full screen</button></section>
+<main>
+<h1>Gym catalog design room</h1>
+<p style="margin-top:8px">The catalog here works: search, tap, swipe and scroll it. Change something below and it changes there. The goods and prices are samples.</p>
+<h2 style="margin-top:28px">Change the look</h2>
+<div id="ctl"></div>
+<div class="ctl"><h3>Keep your choices</h3><p>They stay in this browser. To put them in the real catalog, copy them and paste them in the chat with Claude.</p><div id="save"><button class="b m" id="copy">Copy my choices</button><button class="b" id="reset">Go back to the original</button></div><textarea id="out" rows="5" readonly hidden aria-label="Your choices" style="margin-top:12px"></textarea></div>
+<h2>Why each part is there</h2><p>The list comes first and the big picture comes after a tap. The blue line under each part says where to change it.</p><div id="parts"></div>
+<h2>The folder behind it</h2><p>These are the real files. The first three are the ones you edit.</p><div id="files"></div>
+</main>
+<script>
+{
+const DEF=/*DEFAULTS*/,$=s=>document.querySelector(s),KEY='gym-design-room',cp=x=>JSON.parse(JSON.stringify(x));
+let st=cp(DEF);try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={...cp(DEF),...s,words:{...DEF.words,...s.words}}}catch{}
+const C=[['mainColour','Main colour','Buttons, ticks and savings. It is the only strong colour, so the eye goes straight to what to tap.'],['textColour','Writing','Near black, so prices can be read in bright sun.'],['backdrop','Behind the machines','Light grey, because most gym machines are black and need something pale behind them.'],['oldPriceLine','Line through the old price','Red, because people already read a red line as "no longer this price".'],['outlineColour','Outlines','Grey lines show where you can tap without shouting over the prices.']];
+const F=[['Figtree','Calm and clear'],['Inter','Plain and neat'],['Plus Jakarta Sans','Modern'],['Archivo','Strong'],['Nunito','Soft and friendly'],['Sora','Wide and bold']];
+const PL=[['Blue','#3159cf','#e3e6ea'],['Red','#c4202b','#ececed'],['Green','#17734a','#e4e9e5'],['Orange','#c2480a','#eee8e3'],['Purple','#6b3fc0','#e8e5ee'],['Black','#171a20','#e6e6e6']];
+const WD=[['search','Search box hint'],['details','Button that shows specifications'],['compare','Compare button'],['send','Send button'],['seeAll','Customer\'s button to see everything'],['message','First line of the WhatsApp message']];
+$('#ctl').innerHTML=`<div class="ctl"><h3>Font</h3><p>Figtree was chosen because its numbers are wide and easy to read, and most of this catalog is numbers.</p><div class="set">${F.map(f=>`<button class="b" data-font="${f[0]}" style="font-family:'${f[0]}'" title="${f[1]}">${f[0]}</button>`).join('')}</div></div>
+<div class="ctl"><h3>Colours</h3><p>Start from a ready-made set, or tap a square to choose your own.</p><div class="set">${PL.map((p,i)=>`<button class="b pal" data-pal="${i}"><i style="background:${p[1]}"></i>${p[0]}</button>`).join('')}</div>${C.map(c=>`<label class="c"><input type="color" id="${c[0]}"><span><b>${c[1]}</b><p>${c[2]}</p></span></label>`).join('')}<p id="warn" role="status"></p></div>
+<div class="ctl"><h3><label for="corners">Edges and corners</label></h3><p>Slightly soft corners look tidy without looking like a toy. Left is sharp, right is round.</p><input type="range" id="corners" min="0" max="24" step="1"></div>
+<div class="ctl"><h3><label for="outline">Outline thickness</label></h3><p>A thin line is enough to show a box. Thicker lines look bolder and busier.</p><input type="range" id="outline" min="0.5" max="4" step="0.5"></div>
+<div class="ctl"><h3>Words</h3><p>Buttons use one or two everyday words, so nobody has to guess what happens.</p><label class="t">Store name<input id="storeName" maxlength="40"></label>${WD.map(w=>`<label class="t">${w[1]}<input id="w-${w[0]}" maxlength="70"></label>`).join('')}</div>`;
+const V=[['','The list'],['i-101','One item'],['picks','Picking goods'],['c-101-125','Compare'],['s-101-125','What a customer sees']];
+$('#tabs').innerHTML=V.map((v,i)=>`<button class="b" data-v="${v[0]}" aria-pressed="${!i}">${v[1]}</button>`).join('');
+const PT=[['The list','',[['Store name','People know whose goods these are.','Words, above'],['Search box','With up to 200 goods, typing "tread" is faster than scrolling.','Outline and corners, above'],['Type buttons','One tap shows only bikes, or only benches. They are made from the type column.','goods.csv'],['Small picture, name and two facts','Enough to recognise the item without opening it.','goods.csv'],['Old price above the new price','The saving is clear at a glance, and prices line up on the right for easy comparing.','goods.csv, and Colours above'],['Tick box','Picks goods to compare or send together.','Main colour, above']]],
+['One item','i-101',[['Name and price at the top','The two things a customer asks first.','goods.csv'],['"20% off, save" line','The saving is worked out, so nobody has to calculate.','discount in settings.js'],['One big picture','Nothing else competes with the machine when you show a customer.','pictures folder'],['Three key facts','The first three specifications, for quick questions.','goods.csv, specifications column'],['Swipe left or right','Goes to the next item without returning to the list.','Ask Claude to change'],['Full details','Every specification, one per line, easy to read aloud.','goods.csv'],['Compare and Send at the bottom','Always under the thumb, never lost in the scroll.','Words, above']]],
+['Compare','c-101-125',[['Two items side by side','The same facts sit on the same line, so the difference is easy to see.','goods.csv: use the same fact names'],['"Not listed"','Shown when one item is missing a fact, instead of guessing.','goods.csv']]],
+['What a customer sees','s-101-125',[['Only the goods sent, in full','Same pictures, prices and specifications that you see.','Happens by itself'],['See the whole catalog','Lets them look around. It also shows them every price.','customersSeeEverything in settings.js'],['Chat with the store','Brings them back to your WhatsApp. It appears once the store\'s number is added.','whatsapp in settings.js']]]];
+$('#parts').innerHTML=PT.map(g=>`<div class="hd"><h3>${g[0]}</h3><button class="b" data-v="${g[1]}">Show me</button></div>${g[2].map(p=>`<div class="part"><b>${p[0]}</b><span>${p[1]}</span><em>Change it: ${p[2]}</em></div>`).join('')}`).join('');
+const FL=[['settings.js','You edit this. Store name, WhatsApp number, discount, font, colours, corners, outlines and words.'],['goods.csv','You edit this. Every item and price. It opens in Excel or Google Sheets.'],['pictures','You add to this. One photo per item, with small copies for the list.'],['index.html','The order of things on the screen.'],['style.css','Sizes and spacing. It takes its colours from settings.js.'],['app.js','Search, swipe, compare and sending. Leave it to Claude.'],['offline.js','Saves the catalog on the phone so it opens without internet. Leave it to Claude.'],['phone-icon.png','The picture on the home screen. Your logo can replace it.'],['fonts','The lettering files, kept here so they work without internet.']];
+$('#files').innerHTML=FL.map(f=>`<div class="file"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const say=m=>$('#cat').contentWindow.postMessage(m,'*');
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},con=(a,b)=>{a=lum(a);b=lum(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+function paint(fields){if(fields){for(const c of C)$('#'+c[0]).value=st[c[0]];$('#corners').value=st.corners;$('#outline').value=st.outline;$('#storeName').value=st.storeName;for(const w of WD)$('#w-'+w[0]).value=st.words[w[0]]}
+  document.querySelectorAll('[data-font]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.font==st.font));document.querySelectorAll('[data-pal]').forEach(b=>b.setAttribute('aria-pressed',PL[b.dataset.pal][1]==st.mainColour&&PL[b.dataset.pal][2]==st.backdrop));
+  $('#warn').textContent=con(st.textColour,st.backdrop)<4.5?'The writing is hard to read on that background. Make one darker or the other lighter.':con(st.mainColour,'#ffffff')<4.5?'The main colour is too pale for the savings line. Choose a darker one.':'';
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}
+  $('#out').hidden=true;say({settings:st})}
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='out')return;if(t.type=='range')st[t.id]=+t.value;else if(t.id.startsWith('w-'))st.words[t.id.slice(2)]=t.value;else if(t.id in st)st[t.id]=t.value;paint()});
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.font){st.font=t.dataset.font;paint()}
+  if(t.dataset.pal){st.mainColour=PL[t.dataset.pal][1];st.backdrop=PL[t.dataset.pal][2];paint(1)}
+  if('v'in t.dataset){say({show:t.dataset.v});document.querySelectorAll('#tabs .b').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==t.dataset.v))}
+  if(t.id=='big'){const f=document.body.classList.toggle('full');t.textContent=f?'Back to changes':'Full screen';fit()}
+  if(t.id=='reset'){st=cp(DEF);paint(1)}
+  if(t.id=='copy'){const o={};for(const k in st)if(k!='words'&&st[k]!==DEF[k])o[k]=st[k];const w={};for(const k in st.words)if(st.words[k]!==DEF.words[k])w[k]=st.words[k];if(Object.keys(w).length)o.words=w;
+    const s=Object.keys(o).length?'Use these choices for the gym catalog:\n'+JSON.stringify(o,null,1):'Keep the gym catalog\'s original look.';$('#out').value=s;$('#out').hidden=false;try{await navigator.clipboard.writeText(s);t.textContent='Copied. Paste it in the chat'}catch{$('#out').select();t.textContent='Copy the text below'}setTimeout(()=>t.textContent='Copy my choices',3500)}});
+function fit(){const p=$('#ph'),f=$('#fr'),w=p.clientWidth,h=p.clientHeight;if(document.body.classList.contains('full')&&w<600){f.style.cssText=`width:${w}px;height:${h}px;left:0`;return}const H=innerWidth<900&&!document.body.classList.contains('full')?700:820,k=Math.min(h/H,w/390,1);f.style.cssText=`left:${innerWidth<900&&!document.body.classList.contains('full')?36:50}%;height:${H}px;transform:scale(${k}) translateX(-50%)`}
+const ro=new ResizeObserver(fit);ro.observe($('#ph'));fit();
+$('#cat').addEventListener('load',()=>paint());addEventListener('message',e=>{if(e.data=='catalog-ready')paint()});paint(1);
+}
+</script></body></html>

@@ -1,0 +1,29 @@
+THE CATALOG'S FOLDER
+
+Change these yourself (open with Notepad or any text editor):
+  settings.js    store name, WhatsApp number, colours, lettering, corners, outlines, button words
+  goods.csv      every item and price (opens in Excel or Google Sheets; save it as CSV again)
+  pictures/      one photo per item. pictures/small holds the little copies used in the list
+
+Leave these alone unless you know what you are doing:
+  index.html     the order of things on the screen
+  style.css      sizes and spacing
+  app.js         search, swipe, compare and sending
+  offline.js     saves the catalog on the phone
+  manifest.webmanifest, phone-icon.png   the name and picture on the home screen
+  fonts/         the lettering files
+  _headers       tells the free hosting to always check for new prices
+
+GOODS.CSV COLUMNS
+  code            a number used once only. Never change it after sending links to customers
+  name, type      type makes the buttons at the top, such as Treadmills
+  normal_price    numbers only
+  discount        leave empty to use the store discount in settings.js. 0 means no discount
+  specifications  Motor: 3 HP | Top speed: 14 km/h    (the first three show under the big picture)
+  picture         the exact file name inside the pictures folder
+  in_stock        yes or no
+
+When you replace a photo, give it a new file name, so phones know it changed.
+
+GOING LIVE
+  Cloudflare > Workers & Pages > Create > Pages > Upload assets, then drop this whole folder in.
