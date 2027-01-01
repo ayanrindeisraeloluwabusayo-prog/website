@@ -90,7 +90,7 @@ export type Act = {
   robe?: boolean;            // saffron monk robe (chest, skirt, sleeves, maroon sash)
   robeK?: number;            // robe and monk-hood size for models built in other units (1 = Aj)
 };
-export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof" | "bowl" | "case" | "stick" | "mug" | "clock" | "book" | "box" | "pouch" | "charger" | "bible" | "gift";
+export type Prop = "torch" | "bottle" | "bar" | "rock" | "hoodie" | "phone" | "bag" | "note" | "bank" | "cash" | "jollof" | "bowl" | "case" | "stick" | "mug" | "clock" | "book" | "box" | "pouch" | "charger" | "bible" | "gift" | "cone" | "coneUp";
 // face sheet cells (column, row) on Aj's 10 x 10 facial map
 const EYES: Record<string, [number, number]> = { open: [0, 0], blink: [2, 3], shock: [4, 8], happy: [2, 2], side: [2, 1] };
 const MOUTH: Record<string, [number, number]> = { closed: [0, 0], small: [1, 5], mid: [0, 2], wide: [0, 3], o: [1, 2], sad: [0, 9], smile: [0, 4] };
@@ -265,6 +265,14 @@ const makeProps = (): Props => {
   const mg = new THREE.Group(); const mb = new THREE.Mesh(new THREE.CylinderGeometry(5, 4.6, 11, 16), std("#f4f1ea", 0.4)); mg.add(mb);
   const mh = new THREE.Mesh(new THREE.TorusGeometry(3, 1, 6, 12), std("#f4f1ea", 0.4)); mh.position.set(5.5, 0, 0); mg.add(mh);
   const tea = new THREE.Mesh(new THREE.CircleGeometry(4.6, 16), std("#7a4a22", 0.3)); tea.rotation.x = -Math.PI / 2; tea.position.y = 5.4; mg.add(tea); mg.position.set(0, 9, 6); add("mug", mg);
+  // ice cream cone (waffle cone pointing down, two scoops on top); "cone" points along the fingers (for a raised hand),
+  // "coneUp" is flipped so it stands upright in a relaxed, hanging hand
+  const mkCone = () => { const g = new THREE.Group(); const wf = new THREE.Mesh(new THREE.ConeGeometry(4.2, 15, 14), std("#d9a35a", 0.8)); wf.rotation.x = Math.PI; wf.position.y = -2; g.add(wf);
+    const sc1 = new THREE.Mesh(new THREE.SphereGeometry(4.8, 16, 12), std("#ffb6d0", 0.5)); sc1.position.y = 7.5; g.add(sc1);
+    const sc2 = new THREE.Mesh(new THREE.SphereGeometry(4.2, 16, 12), std("#fff4e6", 0.5)); sc2.position.y = 13; g.add(sc2);
+    const chy = new THREE.Mesh(new THREE.SphereGeometry(1.2, 10, 8), std("#d4202a", 0.3)); chy.position.y = 17.6; g.add(chy); return g; };
+  const ic = mkCone(); ic.position.set(0, 14, 6); add("cone", ic);
+  const icuIn = mkCone(); icuIn.rotation.x = Math.PI; const icu = new THREE.Group(); icu.add(icuIn); icu.position.set(0, 10, -3); add("coneUp", icu);
   // twin-bell alarm clock held in the hand
   const ck = new THREE.Group(); const ckb = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 5, 24), std("#d4202a", 0.35)); ckb.rotation.x = Math.PI / 2; ck.add(ckb);
   const cf = new THREE.Mesh(new THREE.CircleGeometry(7.6, 24), std("#f8f4ea", 0.5)); cf.position.z = 2.6; ck.add(cf);

@@ -22,6 +22,7 @@ import { ToonPreview, TOON_FRAMES } from "./Toon";
 import { ThumbA, ThumbB, ThumbC, ThumbD } from "./Thumbs";
 import { P1, P2, P3, P4, Looks, DKnee, DThigh, DSit } from "./Preview";
 import { AjProfile } from "./AjProfile";
+import { BrainFreezeShort, BrainFreezeSfx, BrainFreezeVoice, BrainFreezeMusic, BrainFreezeSheet, BZ_FRAMES, BZ_SHEET } from "./Bz";
 import { OnionShort, OnionSfx, OnionVoice, OnionMusic, OnionSheet, OC_FRAMES, OC_SHEET } from "./Oc";
 import { PlaneWindowShort, PlaneWindowSfx, PlaneWindowVoice, PlaneWindowMusic, PlaneWindowSheet, PW_FRAMES, PW_SHEET } from "./Pw";
 import { MoviePunchShort, MoviePunchSfx, MoviePunchVoice, MoviePunchMusic, MoviePunchSheet, MP_FRAMES, MP_SHEET } from "./Mp";
@@ -44,6 +45,11 @@ import { OnePercent, OnePercentSfx, OnePercentVoice, OnePercentSheet, OnePercent
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="BrainFreeze" component={BrainFreezeShort} width={1080} height={1920} fps={24} durationInFrames={BZ_FRAMES} />
+    <Composition id="BrainFreezeSheet" component={BrainFreezeSheet} width={1080} height={1920} fps={24} durationInFrames={BZ_SHEET} />
+    <Composition id="BrainFreezeSfx" component={BrainFreezeSfx} width={320} height={180} fps={24} durationInFrames={BZ_FRAMES} />
+    <Composition id="BrainFreezeVoice" component={BrainFreezeVoice} width={320} height={180} fps={24} durationInFrames={BZ_FRAMES} />
+    <Composition id="BrainFreezeMusic" component={BrainFreezeMusic} width={320} height={180} fps={24} durationInFrames={BZ_FRAMES} />
     <Composition id="Onion" component={OnionShort} width={1080} height={1920} fps={24} durationInFrames={OC_FRAMES} />
     <Composition id="OnionSheet" component={OnionSheet} width={1080} height={1920} fps={24} durationInFrames={OC_SHEET} />
     <Composition id="OnionSfx" component={OnionSfx} width={320} height={180} fps={24} durationInFrames={OC_FRAMES} />
