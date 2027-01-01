@@ -7,7 +7,10 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { FONT } from "./cards";
 import { BZ_WORDS } from "./bzWords";
 import { YEL } from "./onePctSets";
-import { Park, HeadDiagram, ConeGuy, Stain, BiteCone, TABLE } from "./bzSets";
+import { Park, ConeGuy, Stain, TABLE } from "./bzSets";
+import { BrainFreezeMG, MGStage } from "./bzMG";
+import { Kitchen, COOK } from "./ocSets";
+import { FamilyHome, SOFA_X, SOFA_Z } from "./ysSets";
 import { Shot, ShotView, useReady, seq, walk, pop, ActFn, CastM } from "./OnePercent";
 
 type V3 = [number, number, number];
@@ -25,6 +28,8 @@ export const BZ_FRAMES = BZ_VOICE_END + FACE + BLACK;
 const S: Shot[] = []; const add = (sh: Shot) => S.push(sh);
 const c = (m: string, act: ActFn): CastM => ({ m, act });
 const Live: React.FC<{ s: number; r: (g: number) => React.ReactNode }> = ({ s, r }) => <>{r(useCurrentFrame() + s)}</>;
+const home = (o: Partial<React.ComponentProps<typeof FamilyHome>> = {}) => (s: number) => <FamilyHome s={s} {...o} />;
+const sofa = (i: number, clip = "Sitting_Idle", o: Record<string, unknown> = {}, rot = 0): ActFn => seq([SOFA_X[i], 0, SOFA_Z + 0.1], rot, [[clip, -i * 9, { face: "flat", ...o }]]);
 const TagAt: React.FC<{ s: number; at: number; text: string; top?: number; bg?: string; fg?: string }> = ({ s, at, text, top = 260, bg = YEL, fg = "#111" }) => { const f = useCurrentFrame() + s - at; if (f < 0) return null;
   return <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", ...pop(f, 0, 7) }}><span style={{ display: "inline-block", background: bg, color: fg, fontFamily: FONT, fontWeight: 900, fontSize: 40, padding: "8px 22px", borderRadius: 12, transform: "rotate(-3deg)" }}>{text}</span></div>; };
 const RED = "#e5484d";
@@ -39,80 +44,79 @@ const Flash: React.FC<{ s: number; at: number }> = ({ s, at }) => { const g = us
 // ======================================================================================
 const P: V3 = [0.6, 0, 0.6], PR = 0.15;                 // Aj's spot on the path, facing the camera
 const chest = (p: V3, r: number): V3 => [p[0] + Math.sin(r) * 0.36, 2.05, p[2] + Math.cos(r) * 0.36];
-const WIDE = { p: [1.4, 4.4, 10.0] as V3, l: [0.4, 2.2, -1.6] as V3, p2: [1.3, 4.3, 9.2] as V3, fov: 52 };
-const MED = { p: [1.0, 3.6, 5.6] as V3, l: [0.6, 2.4, 0.4] as V3, p2: [0.95, 3.55, 5.0] as V3, fov: 48 };
-const CLOSE = { p: [0.9, 3.3, 3.6] as V3, l: [0.6, 2.9, 0.5] as V3, p2: [0.85, 3.25, 3.2] as V3, fov: 42 };
-const HEADC = { p: [0.3, 0.1, 8.6] as V3, l: [0.3, 0.1, 0] as V3, p2: [0.35, 0.05, 7.8] as V3, fov: 44, hand: 0.01 };
+// framing matches the onion video: characters head to toe with the setting around them
+const WIDE = { p: [1.4, 4.6, 11.0] as V3, l: [0.6, 2.2, -1.6] as V3, p2: [1.3, 4.5, 10.2] as V3, fov: 52 };
+const MED = { p: [1.1, 4.0, 7.6] as V3, l: [0.6, 2.2, -0.2] as V3, p2: [1.05, 3.95, 7.0] as V3, fov: 50 };
+const LICK = { p: [0.9, 3.5, 4.6] as V3, l: [0.6, 2.75, 0.5] as V3, p2: [0.88, 3.48, 4.2] as V3, fov: 48 };
 const GUYC = { p: [0, 0.3, 7.0] as V3, l: [0, 0.1, 0] as V3, p2: [0, 0.2, 6.2] as V3, fov: 44, hand: 0.01 };
 const aj = (clip: string, o: Record<string, unknown> = {}, off = 0, p: V3 = P, r = PR): ActFn => stand(p, r, clip, { face: "flat", ...o }, off);
+const lick = (o: Record<string, unknown> = {}, p: V3 = P, r = PR): ActFn => stand(p, r, "Drinking", { face: "smile", holdL: "cone", ...o }, -60);
 const park = (extra?: (s: number) => React.ReactNode) => (s: number) => <Park s={s}>{extra?.(s)}</Park>;
-const head3 = (o: (g: number) => Record<string, number>) => (s: number) => <Live s={s} r={(g) => <HeadDiagram s={s} {...o(g)} />} />;
+const FRIEND_A = "Ty", FRIEND_B = "Kaya", SELLER = "Elizabeth";
+const friends = (clipA = "Happy_Idle", clipB = "Happy_Idle"): CastM[] => [c(FRIEND_A, stand([-1.3, 0, 0.0], 0.5, clipA, { hold: "coneUp" }, -8)), c(FRIEND_B, stand([2.4, 0, -0.2], -0.5, clipB, { hold: "coneUp" }, -16))];
 const SEAT_Z = TABLE[2] - 1.2;
-const sitAt = (x: number, clip: string): ActFn => stand([TABLE[0] + x, 0.05, SEAT_Z], 0, clip, {}, -Math.round(Math.abs(x) * 9));
-const TABLEC = { p: [-2.0, 4.0, 5.8] as V3, l: [-2.2, 2.2, -1.6] as V3, p2: [-2.0, 3.9, 5.2] as V3, fov: 54 };
-// "Why does ice cream give you brain freeze?" (title = cover): Aj clutching his head, ice cream in hand
-add({ at: 0, set: park(), cam: MED, aj: (g, s) => aj(g < W(8) - 10 ? "Surprised" : "Crying", { face: "shock", hold: "coneUp", once: g < W(8) - 10 }, g < W(8) - 10 ? -14 : 0)(g, s) });
+const sitAt = (x: number, clip: string, o: Record<string, unknown> = {}): ActFn => stand([TABLE[0] + x, 0.05, SEAT_Z], 0, clip, o, -Math.round(Math.abs(x) * 9));
+const TABLEC = { p: [-2.0, 4.2, 6.6] as V3, l: [-2.4, 2.0, -1.8] as V3, p2: [-2.0, 4.1, 6.0] as V3, fov: 54 };
+const KIOSKC = { p: [5.8, 4.4, 4.8] as V3, l: [1.4, 2.2, -2.0] as V3, p2: [5.5, 4.3, 4.3] as V3, fov: 54 };
+const AJ_K: V3 = [1.0, 0, -1.4];
+const SOFAC = { p: [-2.6, 4.0, 4.0] as V3, l: [-2.6, 2.0, -4.2] as V3, p2: [-2.6, 3.9, 3.4] as V3, fov: 58 };
+const KITC = { p: [1.0, 4.2, 6.6] as V3, l: [0.0, 2.3, -2.0] as V3, p2: [0.9, 4.1, 5.8] as V3, fov: 52 };
+// "Why does ice cream give you brain freeze?" (title = cover): Aj clutching his head with his ice cream, friends laughing
+add({ at: 0, set: park(), cam: MED, aj: (g, s) => aj(g < W(8) - 10 ? "Surprised" : "Crying", { face: "shock", hold: "coneUp", once: g < W(8) - 10 }, g < W(8) - 10 ? -14 : 0)(g, s), cast: friends("Pointing", "Happy_Idle") });
 // "It's a hot day."
-add({ at: W(8), set: park(), cam: WIDE, aj: walk([3.0, 0, -4.0], P, W(12) - W(8), { face: "smile", hold: "coneUp" }, "Walking", "Happy_Idle"), ui: (s) => <TagAt s={s} at={W(10)} text="☀️ HOT DAY" /> });
+add({ at: W(8), set: park(), cam: WIDE, aj: walk([3.2, 0, -5.0], P, W(12) - W(8), { face: "smile" }, "Walking", "Happy_Idle"),
+  cast: [c(FRIEND_A, walk([1.6, 0, -6.0], [-1.3, 0, 0.0], W(12) - W(8), {}, "Walking", "Happy_Idle")), c(FRIEND_B, walk([4.6, 0, -4.4], [2.4, 0, -0.2], W(12) - W(8), {}, "Walking", "Happy_Idle"))], ui: (s) => <TagAt s={s} at={W(10)} text="☀️ HOT DAY" /> });
 // "You've got a giant ice cream. Life is perfect."
-add({ at: W(12), set: park(), cam: MED, aj: aj("Happy_Idle", { face: "smile", hold: "coneUp" }), ui: (s) => <><TagAt s={s} at={W(15)} text="🍦 GIANT ICE CREAM" /><TagAt s={s} at={W(19)} text="LIFE IS PERFECT ✨" top={340} /></> });
+add({ at: W(12), set: park(), cam: KIOSKC, aj: (g, s) => stand(AJ_K, 2.5, g < W(15) ? "Neutral_Idle" : "Happy_Idle", { face: "smile", hold: g < W(15) ? undefined : "coneUp" })(g, s),
+  cast: [c(SELLER, (g, s) => stand([2.3, 0, -3.1], -0.6, "Happy_Idle", { hold: g < W(15) ? "coneUp" : undefined })(g, s)), c(FRIEND_A, stand([-0.4, 0, -0.6], 1.6, "Clapping", {}, -6))],
+  ui: (s) => <><TagAt s={s} at={W(15)} text="🍦 GIANT ICE CREAM" /><TagAt s={s} at={W(19)} text="LIFE IS PERFECT ✨" top={340} /></> });
 // "You take one big, happy bite,"
-add({ at: W(21), set: (s) => <BiteCone s={s} at={W(25)} />, cam: { p: [0, 0.4, 4.6], l: [0, 0.3, 0], p2: [0, 0.6, 3.6], fov: 44, hand: 0.01 }, ui: (s) => <TagAt s={s} at={W(25)} text="CHOMP! 😋" /> });
+add({ at: W(21), set: park(), cam: LICK, aj: lick(), ui: (s) => <TagAt s={s} at={W(25)} text="CHOMP! 😋" /> });
 // "and suddenly it feels like someone stabbed you in the forehead with an icicle."
-add({ at: W(27), set: park(), cam: CLOSE, aj: (g, s) => aj(g < W(29) ? "Surprised" : "Crying", { face: "shock", hold: "coneUp", once: g < W(29) })(g, s),
+add({ at: W(27), set: park(), cam: MED, aj: (g, s) => aj(g < W(29) ? "Surprised" : "Crying", { face: "shock", hold: "coneUp", once: g < W(29) })(g, s), cast: friends("Surprised", "Surprised"),
   ui: (s) => <><Flash s={s} at={W(33)} /><TagAt s={s} at={W(33)} text="🧊💥 ICICLE TO THE FOREHEAD" bg={RED} fg="#fff" /></> });
 // "That ice cream is not your friend. It's attacking you."
 add({ at: W(41), set: (s) => <ConeGuy s={s} />, cam: GUYC, ui: (s) => <><TagAt s={s} at={W(45)} text="NOT YOUR FRIEND 😠" /><TagAt s={s} at={W(49)} text="ATTACKING 🥊" top={340} /></> });
-// "When something freezing touches the roof of your mouth, the blood vessels in that area rapidly react to the cold."
-add({ at: W(51), set: head3((g) => ({ cold: ramp(g, W(54), W(56)), vessels: ramp(g, W(61), W(63)) })), cam: HEADC,
-  ui: (s) => <><TagAt s={s} at={W(56)} text="❄️ ROOF OF THE MOUTH" /><TagAt s={s} at={W(62)} text="🩸 BLOOD VESSELS REACT" top={340} /></> });
-// "The sudden temperature change activates nearby pain-sensitive nerves."
-add({ at: W(71), set: head3((g) => ({ cold: 1, vessels: 1, nerve: ramp(g, W(75), W(77)) })), cam: { ...HEADC, p: [0.7, -0.3, 4.2], l: [0.7, -0.3, 0], p2: [0.7, -0.2, 3.8] },
-  ui: (s) => <TagAt s={s} at={W(76)} text="⚡ PAIN NERVES: ON" /> });
-// "One of those nerves also carries signals from parts of your face and forehead."
-add({ at: W(80), set: head3(() => ({ cold: 1, vessels: 1, nerve: 1 })), cam: HEADC, ui: (s) => <TagAt s={s} at={W(86)} text="NERVE ➡️ FACE + FOREHEAD" /> });
-// "Your brain receives the alarm and interprets the pain as if it's coming from your head."
-add({ at: W(94), set: head3((g) => ({ cold: 1, vessels: 1, nerve: 1, alarm: ramp(g, W(97), W(99)) })), cam: HEADC, ui: (s) => <TagAt s={s} at={W(98)} text={'🚨 BRAIN: "IT\'S THE HEAD!"'} bg={RED} fg="#fff" /> });
-// "That's why the pain isn't in your mouth. It's right behind your eyes."
-add({ at: W(110), set: head3((g) => ({ cold: 1, nerve: 1, target: ramp(g, W(119), W(121)) })), cam: { ...HEADC, p: [0.9, 0.3, 4.6], l: [0.9, 0.2, 0], p2: [1.0, 0.5, 3.8] },
-  ui: (s) => <><TagAt s={s} at={W(114)} text="NOT THE MOUTH ❌" /><TagAt s={s} at={W(120)} text="🎯 BEHIND THE EYES" top={340} /></> });
+// the science, as one animated medical diagram (W51 -> W123)
+add({ at: W(51), set: () => null, cam: GUYC, ui: (s) => <BrainFreezeMG s={s} stage={(g) => ({
+  cold: ramp(g, W(54), W(56)), vessels: ramp(g, W(61), W(70)), nerve: ramp(g, W(75), W(79)) + ramp(g, W(84), W(93)) * 0,
+  alarm: ramp(g, W(95), W(99)) * (1 - ramp(g, W(112), W(114))), referred: ramp(g, W(118), W(121)) })} /> });
 // "That's why one spoonful of ice cream can make a grown man hold his head like he just heard terrible news."
-add({ at: W(123), set: park(), cam: TABLEC, cast: [c(MAN, (g, s) => stand([-1.9, 0, 0.2], 0.2, g < W(135) ? "Happy_Idle" : "Crying", { hold: "coneUp" })(g, s))],
+add({ at: W(123), set: (s) => <Kitchen s={s} onion="none" />, cam: KITC, cast: [c(MAN, (g, s) => stand(COOK, 0, g < W(135) ? "Happy_Idle" : "Crying", { hold: g < W(135) ? "bowl" : undefined })(g, s))],
   ui: (s) => <><TagAt s={s} at={W(126)} text="1 SPOONFUL 🥄" /><TagAt s={s} at={W(141)} text="😱 TERRIBLE NEWS" top={340} bg={RED} fg="#fff" /></> });
 // "So every time you rush a cold treat, it's basically punching you from the inside."
 add({ at: W(144), set: (s) => <ConeGuy s={s} punch={W(152)} />, cam: { p: [1.4, 0.4, 7.0], l: [0.4, 0.1, 0], fov: 46, hand: 0.01 }, ui: (s) => <TagAt s={s} at={W(154)} text="👊 FROM THE INSIDE" bg={RED} fg="#fff" /> });
 // "Want to win?"
-add({ at: W(159), set: park(), cam: MED, aj: aj("Standing_Thumbs_Up", { face: "smile", hold: "coneUp", once: true }), ui: (s) => <TagAt s={s} at={W(160)} text="HOW TO WIN 🏆" /> });
+add({ at: W(159), set: home(), cam: SOFAC, aj: sofa(1, "Sitting_Idle", { face: "smile", hold: "bowl" }), ui: (s) => <TagAt s={s} at={W(160)} text="HOW TO WIN 🏆" /> });
 // "Eat slower, so the roof of your mouth doesn't get such a sudden temperature shock."
-add({ at: W(162), set: park(), cam: CLOSE, aj: aj("Happy_Idle", { face: "smile", hold: "coneUp" }), ui: (s) => <><TagAt s={s} at={W(163)} text="🐢 SLOW BITES" /><TagAt s={s} at={W(173)} text="NO SHOCK ✅" top={340} /></> });
-// "Keep the cold stuff towards the front of your mouth."
-add({ at: W(177), set: head3((g) => ({ front: ramp(g, W(179), W(182)) })), cam: { ...HEADC, p: [0.9, -0.5, 3.6], l: [0.9, -0.6, 0], p2: [0.95, -0.5, 3.2] }, ui: (s) => <TagAt s={s} at={W(183)} text="👄 FRONT OF THE MOUTH" /> });
-// "And if it hits, press your tongue against the roof of your mouth to warm it back up."
-add({ at: W(187), set: head3((g) => ({ cold: 1 - ramp(g, W(199), W(204)), tongue: ramp(g, W(191), W(195)) })), cam: { ...HEADC, p: [0.8, -0.5, 3.6], l: [0.8, -0.6, 0], p2: [0.85, -0.5, 3.2] },
-  ui: (s) => <><TagAt s={s} at={W(193)} text="👅 TONGUE UP" /><TagAt s={s} at={W(201)} text="🔥 WARMING UP" top={340} /></> });
+add({ at: W(162), set: home(), cam: { p: [-1.2, 3.6, 2.6], l: [-2.6, 2.0, -4.0], p2: [-1.3, 3.5, 2.2], fov: 50 }, aj: sofa(1, "Sitting_Talking", { face: "smile", hold: "bowl", look: 0.3 }),
+  ui: (s) => <><TagAt s={s} at={W(163)} text="🐢 SLOW BITES" /><TagAt s={s} at={W(173)} text="NO SHOCK ✅" top={340} /></> });
+// "Keep the cold stuff towards the front of your mouth." + "And if it hits, press your tongue ... to warm it back up."
+add({ at: W(177), set: () => null, cam: GUYC, ui: (s) => <BrainFreezeMG s={s} stage={(g) => ({ front: ramp(g, W(179), W(183)) * (1 - ramp(g, W(186), W(188))),
+  cold: g < W(187) ? 0 : 1 - ramp(g, W(199), W(204)), tongue: ramp(g, W(191), W(195)) })} /> });
 // "A sip of warm water can help too."
-add({ at: W(205), set: park(), cam: MED, aj: aj("Happy_Idle", { face: "smile", hold: "mug" }), ui: (s) => <TagAt s={s} at={W(207)} text="☕ WARM WATER" /> });
+add({ at: W(205), set: home(), cam: SOFAC, aj: sofa(1, "Sitting_Idle", { face: "smile", hold: "mug" }), ui: (s) => <TagAt s={s} at={W(207)} text="☕ WARM WATER" /> });
 // "Some people scream, slap the table, or squeeze their eyes shut."
 const PEOPLE = (scream: string, slap: string, shut: string): CastM[] => [c(SCREAM, sitAt(-1.2, scream)), c(SLAP, sitAt(0, slap)), c(SHUT, sitAt(1.2, shut))];
 add({ at: W(213), set: park(), cam: TABLEC, cast: PEOPLE("Sitting_Yell", "Sitting_Disapproval", "Sitting_Idle"),
   ui: (s) => <>{[[W(215), "😱 SCREAM", 260], [W(216), "✋ SLAP THE TABLE", 340], [W(220), "😖 EYES SHUT", 420]].map(([at, t, top]) => <TagAt key={t as string} s={s} at={at as number} text={t as string} top={top as number} />)}</> });
 // "Mostly, they just look dramatic while waiting for it to pass."
-add({ at: W(224), set: park(), cam: { p: [-2.4, 4.4, 7.6], l: [-2.6, 2.0, -1.8], p2: [-2.4, 4.3, 6.8], fov: 56 }, cast: PEOPLE("Sitting_Yell", "Sitting_Yell", "Sitting_Disapproval"),
+add({ at: W(224), set: park(), cam: { p: [-2.4, 4.6, 8.4], l: [-2.6, 2.0, -1.8], p2: [-2.4, 4.5, 7.6], fov: 56 }, cast: PEOPLE("Sitting_Yell", "Sitting_Yell", "Sitting_Disapproval"),
   ui: (s) => <><TagAt s={s} at={W(228)} text="🎭 SO DRAMATIC" /><TagAt s={s} at={W(231)} text="⏱️ 20 SECONDS LATER…" top={340} /></> });
 // "Small problem: you do everything perfectly. Slow bites. Front of the mouth. Not one brain freeze."
-add({ at: W(235), set: park(), cam: MED, aj: aj("Happy_Idle", { face: "smile", hold: "coneUp" }),
+add({ at: W(235), set: park(), cam: MED, aj: lick(), cast: friends("Happy_Idle", "Happy_Idle"),
   ui: (s) => <><TagAt s={s} at={W(235) + 2} text="SMALL PROBLEM" bg={RED} fg="#fff" /><TagAt s={s} at={W(242)} text="🐢 ✅  👄 ✅" top={340} /><TagAt s={s} at={W(248)} text="0 BRAIN FREEZE 😎" top={420} /></> });
 // "You finally defeat the ice cream."
-add({ at: W(251), set: park(), cam: { p: [1.2, 3.8, 7.2], l: [0.6, 2.4, 0.4], fov: 50 }, aj: aj("Victory", { face: "smile", once: true }), ui: (s) => <TagAt s={s} at={W(253)} text="🏆 ICE CREAM DEFEATED" /> });
+add({ at: W(251), set: park(), cam: MED, aj: aj("Victory", { face: "smile", once: true }), cast: friends("Clapping", "Clapping"), ui: (s) => <TagAt s={s} at={W(253)} text="🏆 ICE CREAM DEFEATED" /> });
 // "Then you look down."
-add({ at: W(257), set: park(), cam: CLOSE, aj: aj("Neutral_Idle", { face: "flat", hold: "coneUp", look: 0.45 }) });
+add({ at: W(257), set: park(), cam: LICK, aj: aj("Neutral_Idle", { face: "flat", hold: "coneUp", look: 0.45 }) });
 // "It melted all over your shirt."
-add({ at: W(261), set: park((s) => <Stain s={s} p={chest(P, PR)} rot={PR} at={W(261) - 4} />), cam: { p: [0.75, 2.7, 2.8], l: [0.62, 2.3, 0.6], fov: 40 }, aj: aj("Neutral_Idle", { face: "shock", hold: "coneUp", look: 0.45 }),
+add({ at: W(261), set: park((s) => <Stain s={s} p={chest(P, PR)} rot={PR} at={W(261) - 4} />), cam: { p: [0.9, 3.2, 4.4], l: [0.6, 2.3, 0.6], fov: 46 }, aj: aj("Neutral_Idle", { face: "shock", hold: "coneUp", look: 0.45 }),
   ui: (s) => <TagAt s={s} at={W(263)} text="🍦💧 SHIRT RUINED" bg={RED} fg="#fff" /> });
 // "The ice cream wins."
 add({ at: W(267), set: (s) => <ConeGuy s={s} mood="smug" />, cam: GUYC, ui: (s) => <TagAt s={s} at={W(268)} text="🍦 1 – 0 YOU" /> });
 // silent stare (no end card)
-add({ at: BZ_VOICE_END - 2, set: park((s) => <Stain s={s} p={chest(P, PR)} rot={PR} />), cam: CLOSE, aj: aj("Neutral_Idle", { face: "sad", hold: "coneUp" }) });
+add({ at: BZ_VOICE_END - 2, set: park((s) => <Stain s={s} p={chest(P, PR)} rot={PR} />), cam: MED, aj: aj("Neutral_Idle", { face: "sad", hold: "coneUp" }), cast: friends("Pointing", "Happy_Idle") });
 const SHOTS = S.map((s, i) => ({ ...s, end: i + 1 < S.length ? S[i + 1].at : BZ_FRAMES }));
 
 // ---------------- captions (the owner's spellings) ----------------
