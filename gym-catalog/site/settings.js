@@ -35,6 +35,7 @@ window.SETTINGS = {
     send: "Send on WhatsApp",
     seeAll: "See the whole catalog",
     chat: "Chat with the store",
+    missing: "Not available",     // shown in Compare when an item has no such fact
     message: "Here are the goods you asked about:"
   }
 };

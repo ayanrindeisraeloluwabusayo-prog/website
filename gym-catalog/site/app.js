@@ -75,7 +75,7 @@ function machine(c){run=view.some(x=>x.code==c)?view:G;cur=run.findIndex(x=>x.co
 
 // ---- 3. compare two machines
 function compare(a,b){const two=[a,b],k=[...new Set(two.flatMap(x=>x.spec.map(s=>s[0])))],val=(x,n)=>x.spec.find(s=>s[0]==n)?.[1];
-  const line=(n,f)=>two.map(x=>{const v=f(x);return`<div><small>${esc(n)}</small>${v?esc(v):'<span class="no">Not listed</span>'}</div>`}).join('');
+  const line=(n,f)=>two.map(x=>{const v=f(x);return`<div><small>${esc(n)}</small>${v?esc(v):`<span class="no">${esc(W.missing)}</span>`}</div>`}).join('');
   $('#screen').innerHTML=`<div class="head"><button class="icon" data-x aria-label="Back">${ic('back')}</button><span>${esc(W.compare)}</span><span style="width:44px"></span></div><div class="scroll"><div class="in" style="padding-bottom:calc(100px + var(--sb))"><div class="cmp">${two.map(x=>`<div class="pic">${pic(x)}${esc(x.name)}</div>`).join('')}${two.map(x=>`<div>${x.off>0?`<s style="font-weight:400">${money(x.was)}</s>`:''}<strong>${money(x.now)}</strong></div>`).join('')}${line('You save',x=>money(x.was-x.now))}${k.map(n=>line(n,x=>val(x,n))).join('')}</div></div></div><div class="foot"><div class="in"><a class="btn main" target="_blank" rel="noopener" href="${esc(wa([a.code,b.code]))}">${ic('send')}Send both on WhatsApp</a></div></div>`}
 
 // ---- 4. what a customer sees from a link
