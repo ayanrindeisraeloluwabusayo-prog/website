@@ -26,6 +26,8 @@ window.SETTINGS = {
 
   // ## Font, edges and sizes | How the writing looks, how round things are and how big they are.
   font: "Figtree",              // Font: Figtree was chosen because its numbers are wide and easy to read.
+  scale: 100,                   // Size of everything: 100 is normal, lower is smaller. Changes the whole screen together. [60-130]
+  boldness: 0,                  // Thickness of all the writing: Below 0 is thinner, above 0 is thicker.
   nameWeight: 600,              // Boldness of item names: Bolder is easier to scan. [400-800 by 100]
   corners: 8,                   // Corners: Left is sharp, right is round. [0-24]
   outline: 1.5,                 // Outline thickness: A thin line is enough to show a box. [0-4 by 0.5]

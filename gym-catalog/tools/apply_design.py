@@ -15,7 +15,7 @@ for k,o in look.get('styles',{}).items():
 out=[];w=False
 for l in (S/'settings.js').read_text().split('\n'):
     if re.match(r'\s*words: \{',l):w=True
-    src=look.get('words',{}) if w else look;m=re.match(r'^(\s*(\w+): )("(?:[^"\\]|\\.)*"|[\d.]+|true|false|\{.*\})(,?.*)$',l)
+    src=look.get('words',{}) if w else look;m=re.match(r'^(\s*(\w+): )("(?:[^"\\]|\\.)*"|-?[\d.]+|true|false|\{.*\})(,?.*)$',l)
     out.append(m[1]+json.dumps(src[m[2]],ensure_ascii=False)+m[4] if m and m[2] in src and m[2]!='words' else l)
 (S/'settings.js').write_text('\n'.join(out))
 rows=list(csv.DictReader(io.StringIO((S/'goods.csv').read_text(encoding='utf-8-sig'))));H=list(rows[0]) if rows else 'code name type normal_price discount specifications picture in_stock'.split()
