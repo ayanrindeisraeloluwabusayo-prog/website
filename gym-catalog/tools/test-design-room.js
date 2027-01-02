@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const R='/tmp/claude-0/s/106676953195/scratchpad/out/room',O='/tmp/claude-0/s/106676953195/scratchpad/t/';
+http.createServer((q,r)=>{const f=q.url.split('?')[0];try{r.setHeader('content-type','text/html');r.end(fs.readFileSync(R+(f=='/'?'/index.html':f)))}catch{r.statusCode=404;r.end()}}).listen(8767,async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.setDefaultTimeout(5000);const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n),W=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:O+n+'.png'});
+await p.addInitScript(()=>{if(top==self&&!localStorage.getItem('gym-design-room'))localStorage.setItem('gym-design-room',JSON.stringify({storeName:'MINDVERSITY SPORTS',mainColour:'#17734a',backdrop:'#e4e9e5',font:'Sora',words:{search:'Name, type or specification'}}))});
+await p.goto('http://localhost:8767/');await W(1000);const f=p.frames()[1];ok('old choices kept',(await f.textContent('#store'))=='MINDVERSITY SPORTS');await shot('n1');
+await p.click('#tabs [data-v=c-101-125]');await W(300);await p.click('#edit');await f.locator('[data-w=missing]').first().click();await W(200);await shot('n2');await p.keyboard.type('No info');await W(200);ok('typed word keeps focus and shows',(await f.locator('[data-w=missing]').first().textContent())=='No info');await shot('n3');await p.click('#done');
+await p.click('#tabs [data-v=""]');await W(200);await f.locator('.go').nth(1).click();await W(200);await p.fill('[data-gk=name]','Runner Pro');await p.fill('[data-gk=normal_price]','500000');await p.fill('[data-gk=specifications]','Motor: 9 HP\nColour: Red');await W(200);ok('goods edit',/Runner Pro.*9 HP, Red.*₦500,000₦400,000/.test(await f.locator('.r').nth(1).textContent()));await shot('n4');await p.click('#done');
+await f.locator('#types [data-t=Bikes]').click();await p.fill('#ty','Cycles');await W(150);ok('type rename',await f.locator('#rows h2:text("Cycles")').count()==1);await p.click('#done');await f.locator('#count span').click();ok('count word opens',(await p.inputValue('#one input'))=='{n} items');await p.click('#done');
+await p.click('#edit');
+await p.fill('#q','not listed');await W(150);ok('find',await p.locator('#ctl [data-f]:visible').count()==1);await p.locator('#find').scrollIntoViewIfNeeded();await shot('n5');await p.fill('#q','');
+await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+for(const k of['showSearch','showTypes','showSort','showCompare','showOldPrice','showSaving','pictureFirst']){await p.locator(`[data-k=${k}]`).evaluate(e=>e.click())}await W(200);ok('hide parts',!(await f.isVisible('.search'))&&!(await f.isVisible('.tick >> nth=0'))&&await f.locator('.go s').count()==0);
+await p.click('#tabs [data-v=i-101]');await W(300);await shot('n6');
+await p.click('#add');await W(300);await p.fill('[data-gk=name]','Yoga Mat');await W(150);await shot('n7');ok('added',(await f.locator('.slide:not([inert]) h2').textContent())=='Yoga Mat');await p.click('#done');
+await p.click('#copy');const out=await p.inputValue('#out');ok('copy',/No info/.test(out)&&/Runner Pro/.test(out)&&/Cycles/.test(out)&&!/"was"/.test(out));
+await p.click('#cset');const set=await p.inputValue('#out');const w={};new Function('window',set)(w);ok('settings file valid',w.SETTINGS.words.missing=='No info'&&w.SETTINGS.showSearch===false&&w.SETTINGS.font=='Sora');
+await p.click('#cgoods');await W(300);const csv=await p.inputValue('#out');ok('goods file '+csv.split('\n').length,csv.split('\n').length==162&&/Yoga Mat/.test(csv)&&/Cycles/.test(csv)&&csv.startsWith('code,'));
+await p.reload();await W(900);ok('survives reload',(await p.frames()[1].textContent('#count'))=='161 items');
+await p.click('#reset');await W(200);ok('reset',(await p.frames()[1].textContent('#store'))=='Your Store');await p.click('#undo');await W(200);ok('undo',(await p.frames()[1].textContent('#store'))=='MINDVERSITY SPORTS');
+await p.click('#tabs [data-v=menu]');await W(400);await shot('n8');
+// every word reaches the screen code; every setting has a control
+const n=await p.evaluate(()=>document.querySelectorAll('[data-f]').length);console.log('controls',n,'wide',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+await p.setViewportSize({width:1280,height:860});await W(300);await shot('n9');await b.close();process.exit()})
