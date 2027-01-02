@@ -7,6 +7,7 @@ window.SETTINGS = {
   storeName: "Your Store",      // Store name: Shown at the top of the list and to customers.
   whatsapp: "",                 // WhatsApp number: With the country code and no plus, like 2348012345678. Customers' "chat" button appears once this is filled in.
   logo: "",                     // Logo: A picture file name, like logo.png. Send the picture to Claude to add it. Empty shows the store name in words.
+  logoAndName: false,           // Show the name beside the logo: Off shows only the logo.
   currency: "₦",                // Money sign: Goes in front of every price.
   discount: 20,                 // Discount percent: Taken off everything, unless an item has its own discount. [0-90]
   customersSeeEverything: true, // Customers can open the whole catalog: They also see every price. Off means they see only what you sent.
@@ -49,6 +50,9 @@ window.SETTINGS = {
   listFacts: 2,                 // Facts under each name in the list: Taken from the first specifications. [0-3]
   keyFacts: 3,                  // Facts under the big picture: Also taken from the first specifications. [0-4]
 
+  // LOOKS OF SINGLE PARTS. The design room writes this.
+  styles: {},
+
   // EVERY WORD
   words: {
     // ## Words on the list
@@ -59,6 +63,7 @@ window.SETTINGS = {
     sortType: "By type",                         // Sorting: normal
     sortLow: "Lowest price first",               // Sorting: cheapest
     sortHigh: "Highest price first",             // Sorting: dearest
+    askPrice: "Ask for price",                   // When an item has no price yet
     outOfStock: "Out of stock",                  // When an item is finished
     emptyTitle: "Nothing matches that",          // When a search finds nothing
     emptyText: "Try fewer letters, or look through everything.", // Line under that
